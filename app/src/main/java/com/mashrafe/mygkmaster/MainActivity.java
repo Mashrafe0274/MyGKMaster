@@ -105,15 +105,15 @@ public class MainActivity extends Activity{
   box.removeAllViews();
   LinearLayout top=row();
   top.addView(chip((isAllCats(selected)?"☑ ":"☐ ")
-   +t("সব Category (All Categories)","All Categories"),isAllCats(selected),
+   +t("সব Category","All Categories"),isAllCats(selected),
    ()->{selected.clear();selected.addAll(allCatKeys());
     fillCatPicker(box,selected,onChange);onChange.run();}));
   box.addView(top);
   LinearLayout acts=row();
-  acts.addView(chip(t("☑ সব Select করুন (Select All)","☑ Select All"),false,
+  acts.addView(chip(t("☑ সব Select","☑ Select All"),false,
    ()->{selected.clear();selected.addAll(allCatKeys());
     fillCatPicker(box,selected,onChange);onChange.run();}));
-  acts.addView(chip(t("☐ সব Deselect করুন (Deselect All)","☐ Deselect All"),false,
+  acts.addView(chip(t("☐ সব বাদ","☐ Deselect All"),false,
    ()->{selected.clear();fillCatPicker(box,selected,onChange);onChange.run();}));
   box.addView(acts);
   for(int i=0;i<CATS.length;i+=2){LinearLayout r=row();
@@ -216,14 +216,28 @@ public class MainActivity extends Activity{
  GradientDrawable gd(int fill,int stroke,float rad){GradientDrawable g=new GradientDrawable();
   g.setColor(fill);g.setCornerRadius(dp(rad));if(stroke!=0)g.setStroke(dp(1),stroke);return g;}
  LinearLayout card(){LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);
-  l.setBackground(gd(CARD,BORDER,16));l.setPadding(dp(14),dp(14),dp(14),dp(14));
+  l.setBackground(gd(CARD,BORDER,15));l.setPadding(dp(13),dp(12),dp(13),dp(12));
   LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);
   lp.setMargins(dp(14),dp(6),dp(14),dp(6));l.setLayoutParams(lp);return l;}
  Button btn(String s,int fill,int fg){Button b=new Button(this);b.setText(s);b.setTextColor(fg);
-  b.setTextSize(15);b.setTypeface(Typeface.DEFAULT_BOLD);b.setAllCaps(false);
-  b.setBackground(gd(fill,fill==CARD?BORDER:0,14));b.setPadding(dp(14),dp(10),dp(14),dp(10));
+  b.setTextSize(14.5f);b.setTypeface(Typeface.DEFAULT_BOLD);b.setAllCaps(false);
+  b.setMinHeight(0);b.setMinimumHeight(0);b.setMinWidth(0);b.setMinimumWidth(0);
+  b.setBackground(gd(fill,fill==CARD?BORDER:0,13));b.setPadding(dp(12),dp(9),dp(12),dp(9));
   LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);
-  lp.setMargins(dp(0),dp(5),dp(0),dp(5));b.setLayoutParams(lp);return b;}
+  lp.setMargins(dp(0),dp(4),dp(0),dp(4));b.setLayoutParams(lp);return b;}
+ LinearLayout setupSection(LinearLayout parent,String title){
+  LinearLayout sec=new LinearLayout(this);sec.setOrientation(LinearLayout.VERTICAL);
+  sec.setBackground(gd(CARD2,BORDER,14));sec.setPadding(dp(12),dp(10),dp(12),dp(10));
+  LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);
+  lp.setMargins(0,dp(5),0,dp(5));sec.setLayoutParams(lp);
+  TextView h=tv(title,14.5f,ACCENT,true);h.setPadding(0,0,0,dp(5));sec.addView(h);
+  parent.addView(sec);return sec;}
+ LinearLayout summaryCard(LinearLayout parent,TextView main,TextView sub){
+  LinearLayout sec=new LinearLayout(this);sec.setOrientation(LinearLayout.VERTICAL);
+  sec.setBackground(gd(CARD,ACCENT,14));sec.setPadding(dp(13),dp(10),dp(13),dp(10));
+  LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);
+  lp.setMargins(0,dp(6),0,dp(5));sec.setLayoutParams(lp);
+  sec.addView(main);sec.addView(sub);parent.addView(sec);return sec;}
  Button accentBtn(String s){return btn(s,ACCENT,ONACC);}
  Button ghostBtn(String s){return btn(s,CARD,TEXT);}
  void addBtn(LinearLayout p,String s,boolean primary,Runnable r){Button b=primary?accentBtn(s):ghostBtn(s);
@@ -238,18 +252,18 @@ public class MainActivity extends Activity{
  void section(LinearLayout p,String s){TextView v=tv(s,16,TEXT,true);
   v.setPadding(dp(16),dp(14),dp(16),dp(4));p.addView(v);}
  EditText input(String hint,boolean password){EditText e=new EditText(this);e.setHint(hint);
-  e.setTextColor(TEXT);e.setHintTextColor(MUTED);e.setTextSize(15);
-  e.setBackground(gd(CARD2,BORDER,12));e.setPadding(dp(12),dp(10),dp(12),dp(10));
+  e.setTextColor(TEXT);e.setHintTextColor(MUTED);e.setTextSize(14);e.setMinHeight(0);
+  e.setBackground(gd(CARD,BORDER,12));e.setPadding(dp(11),dp(8),dp(11),dp(8));
   if(password)e.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);
   LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);
   lp.setMargins(0,dp(5),0,dp(5));e.setLayoutParams(lp);return e;}
  void toast(String s){Toast.makeText(this,s,Toast.LENGTH_SHORT).show();}
  Dialog dialog(View body){Dialog d=new Dialog(this);
   ScrollView sv=new ScrollView(this);LinearLayout box=new LinearLayout(this);
-  box.setOrientation(LinearLayout.VERTICAL);box.setPadding(dp(18),dp(16),dp(18),dp(16));
+  box.setOrientation(LinearLayout.VERTICAL);box.setPadding(dp(16),dp(14),dp(16),dp(14));
   box.setBackground(gd(CARD,ACCENT,20));box.addView(body);sv.addView(box);
   d.setContentView(sv);if(d.getWindow()!=null){d.getWindow().setBackgroundDrawable(new ColorDrawable(0));
-   d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.92),-2);}
+   d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),-2);}
   return d;}
  void confirm(String title,String msg,Runnable yes){LinearLayout b=new LinearLayout(this);
   b.setOrientation(LinearLayout.VERTICAL);b.addView(tv(title,18,TEXT,true));
@@ -277,7 +291,48 @@ public class MainActivity extends Activity{
   if(open!=null&&!open.isEmpty())pendingOpen=open;
   if(!sp().getBoolean("intro_done",false))showIntro(0);
   else if(hasLock()&&!unlocked)showLock();
-  else openPendingOrHome();}
+  else openPendingOrHome();
+  showSplash();}
+ boolean splashShowing=false;Runnable splashTick=null;
+ void showSplash(){if(frame==null||splashShowing)return;splashShowing=true;
+  LinearLayout ov=new LinearLayout(this);ov.setOrientation(LinearLayout.VERTICAL);
+  ov.setGravity(Gravity.CENTER);ov.setBackgroundColor(BG);ov.setPadding(dp(32),dp(32),dp(32),dp(32));
+  ov.setClickable(true);ov.setFocusable(true);
+  ov.setContentDescription(t("Welcome — এগিয়ে যেতে tap করুন","Welcome — tap to continue"));
+  Views.Logo logo=new Views.Logo(this,ACCENT);
+  LinearLayout.LayoutParams llp=new LinearLayout.LayoutParams(dp(104),dp(104));
+  llp.gravity=Gravity.CENTER_HORIZONTAL;logo.setLayoutParams(llp);ov.addView(logo);
+  TextView name=tv("My GK Master",30,ACCENT,true);name.setGravity(Gravity.CENTER);
+  name.setPadding(0,dp(16),0,dp(2));ov.addView(name);
+  TextView wel=tv(t("স্বাগতম!","Welcome!"),18,TEXT,true);wel.setGravity(Gravity.CENTER);ov.addView(wel);
+  TextView tag=tv(t("জ্ঞান বাড়ান, Master হোন","Grow knowledge, be a Master"),14,MUTED);
+  tag.setGravity(Gravity.CENTER);tag.setPadding(0,dp(4),0,dp(26));ov.addView(tag);
+  FrameLayout track=new FrameLayout(this);track.setBackground(gd(CARD2,BORDER,3));
+  LinearLayout.LayoutParams tlp=new LinearLayout.LayoutParams(dp(220),dp(6));
+  tlp.gravity=Gravity.CENTER_HORIZONTAL;track.setLayoutParams(tlp);
+  View fill=new View(this);fill.setBackground(gd(ACCENT,0,3));
+  fill.setLayoutParams(new FrameLayout.LayoutParams(0,-1));track.addView(fill);ov.addView(track);
+  TextView skip=tv(t("এগিয়ে যেতে tap করুন","Tap to continue"),12.5f,MUTED);
+  skip.setGravity(Gravity.CENTER);skip.setPadding(0,dp(16),0,0);ov.addView(skip);
+  frame.addView(ov,new FrameLayout.LayoutParams(-1,-1));
+  logo.setAlpha(0f);logo.setScaleX(0.82f);logo.setScaleY(0.82f);
+  logo.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(650).start();
+  name.setAlpha(0f);name.setTranslationY(dp(14));
+  name.animate().alpha(1f).translationY(0).setStartDelay(180).setDuration(550).start();
+  wel.setAlpha(0f);wel.animate().alpha(1f).setStartDelay(380).setDuration(550).start();
+  final long start=System.currentTimeMillis();final long dur=4500;
+  Runnable[] tick=new Runnable[1];
+  tick[0]=()->{if(!splashShowing)return;
+   float f=Math.min(1f,(System.currentTimeMillis()-start)/(float)dur);
+   FrameLayout.LayoutParams flp=(FrameLayout.LayoutParams)fill.getLayoutParams();
+   flp.width=Math.round(dp(220)*f);fill.setLayoutParams(flp);
+   if(f>=1f)finishSplash(ov);else handler.postDelayed(tick[0],45);};
+  splashTick=tick[0];handler.postDelayed(tick[0],45);
+  ov.setOnClickListener(v->finishSplash(ov));}
+ void finishSplash(View ov){if(!splashShowing)return;splashShowing=false;
+  if(splashTick!=null)handler.removeCallbacks(splashTick);
+  ov.animate().alpha(0f).scaleX(1.04f).scaleY(1.04f).setDuration(320)
+   .withEndAction(()->{if(frame!=null)frame.removeView(ov);maybeUpdatePopup();}).start();}
  String pendingOpen=null;
  void openPendingOrHome(){String o=pendingOpen;pendingOpen=null;
   if(o==null||o.isEmpty()){show("home");return;}
@@ -354,19 +409,49 @@ public class MainActivity extends Activity{
    pullSpinner.setVisibility(View.INVISIBLE);}
   wrap.addView(pullSpinner);
   root.addView(wrap,new LinearLayout.LayoutParams(-1,0,1));
-  LinearLayout nav=row();nav.setBackground(gd(CARD,BORDER,0));nav.setPadding(dp(6),dp(6),dp(6),dp(8));
+  LinearLayout nav=row();nav.setBackground(gd(CARD,BORDER,0));nav.setPadding(dp(6),0,dp(6),0);
+  nav.setClipChildren(false);nav.setClipToPadding(false);
+  root.setClipChildren(false);root.setClipToPadding(false);
   String[][] items={{"home","🏠",t("হোম","Home")},{"daily","🗞️",t("আপডেট","Update")},
    {"exam","🎓",t("পরীক্ষা","Exam")},
    {"stats","📊",t("পরিসংখ্যান","Stats")},{"profile","👤",t("প্রোফাইল","Profile")}};
-  for(String[] it:items){LinearLayout c=new LinearLayout(this);c.setOrientation(LinearLayout.VERTICAL);
-   c.setGravity(Gravity.CENTER);c.setPadding(dp(2),dp(4),dp(2),dp(4));
+  for(String[] it:items){
    boolean sel=screen.equals(it[0])||(it[0].equals("exam")&&(screen.equals("cats")||screen.equals("quiz")||screen.equals("study")||screen.equals("saved")||screen.equals("history")||screen.equals("pdf")))||(it[0].equals("profile")&&screen.equals("settings"));
-   if(sel)c.setBackground(gd(ACCENT,0,14));
-   TextView ic=tv(it[1],16,sel?ONACC:TEXT);ic.setGravity(Gravity.CENTER);c.addView(ic);
-   TextView lb=tv(it[2],10.5f,sel?ONACC:MUTED,true);lb.setSingleLine(true);lb.setGravity(Gravity.CENTER);c.addView(lb);
-   c.setOnClickListener(v->show(it[0]));
-   nav.addView(c,new LinearLayout.LayoutParams(0,-2,1));}
-  if(!gated)root.addView(nav);frame=new FrameLayout(this);frame.addView(root,new FrameLayout.LayoutParams(-1,-1));setContentView(frame);}
+   if(it[0].equals("exam")){
+    // Centre Exam tab: raised circular highlighted button above the bar,
+    // label clear underneath, whole column tappable.
+    FrameLayout c=new FrameLayout(this);c.setClipChildren(false);c.setClipToPadding(false);
+    c.setContentDescription(it[2]);c.setClickable(true);c.setFocusable(true);
+    FrameLayout circle=new FrameLayout(this);
+    circle.setBackground(gd(ACCENT,sel?ONACC:BORDER,27));
+    circle.setElevation(dp(8));
+    TextView ic=tv(it[1],24,ONACC);ic.setGravity(Gravity.CENTER);
+    circle.addView(ic,new FrameLayout.LayoutParams(-1,-1));
+    FrameLayout.LayoutParams clp=new FrameLayout.LayoutParams(dp(54),dp(54));
+    clp.gravity=Gravity.TOP|Gravity.CENTER_HORIZONTAL;circle.setLayoutParams(clp);
+    circle.setTranslationY(-dp(18));c.addView(circle);
+    TextView lb=tv(it[2],11,ACCENT,true);lb.setSingleLine(true);lb.setGravity(Gravity.CENTER);
+    FrameLayout.LayoutParams llp=new FrameLayout.LayoutParams(-1,-2);
+    llp.gravity=Gravity.BOTTOM|Gravity.CENTER_HORIZONTAL;llp.bottomMargin=dp(7);
+    lb.setLayoutParams(llp);c.addView(lb);
+    View ind=new View(this);ind.setBackground(gd(sel?ACCENT:0x00000000,0,2));
+    FrameLayout.LayoutParams ilp=new FrameLayout.LayoutParams(dp(22),dp(3));
+    ilp.gravity=Gravity.BOTTOM|Gravity.CENTER_HORIZONTAL;ilp.bottomMargin=dp(2);
+    ind.setLayoutParams(ilp);c.addView(ind);
+    c.setOnClickListener(v->show(it[0]));
+    nav.addView(c,new LinearLayout.LayoutParams(0,dp(64),1));
+   }else{
+    LinearLayout c=new LinearLayout(this);c.setOrientation(LinearLayout.VERTICAL);
+    c.setGravity(Gravity.CENTER);c.setPadding(dp(2),dp(4),dp(2),dp(4));
+    c.setContentDescription(it[2]);
+    if(sel)c.setBackground(gd(ACCENT,0,14));
+    TextView ic=tv(it[1],16,sel?ONACC:TEXT);ic.setGravity(Gravity.CENTER);c.addView(ic);
+    TextView lb=tv(it[2],10.5f,sel?ONACC:MUTED,true);lb.setSingleLine(true);lb.setGravity(Gravity.CENTER);c.addView(lb);
+    c.setOnClickListener(v->show(it[0]));
+    nav.addView(c,new LinearLayout.LayoutParams(0,dp(64),1));}}
+  if(!gated)root.addView(nav,new LinearLayout.LayoutParams(-1,dp(64)));
+  frame=new FrameLayout(this);frame.setClipChildren(false);frame.setClipToPadding(false);
+  frame.addView(root,new FrameLayout.LayoutParams(-1,-1));setContentView(frame);}
  FrameLayout topIcon(String icon,String desc,Runnable r){
   FrameLayout f=new FrameLayout(this);
   LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(40),dp(40));
@@ -981,9 +1066,16 @@ public class MainActivity extends Activity{
    r.append(num(sec)).append(t(" সেকেন্ড"," sec"));}
   return r.toString();}
  Button chip(String label,boolean selected,Runnable r){Button b=selected?accentBtn(label):ghostBtn(label);
-  b.setTextSize(14);b.setPadding(dp(6),dp(8),dp(6),dp(8));
-  b.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
+  b.setTextSize(12.5f);b.setPadding(dp(5),dp(7),dp(5),dp(7));
+  b.setGravity(Gravity.CENTER);b.setMaxLines(2);b.setEllipsize(TextUtils.TruncateAt.END);
+  b.setLineSpacing(0,1.05f);
+  LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);
+  lp.setMargins(dp(3),dp(3),dp(3),dp(3));b.setLayoutParams(lp);
   b.setOnClickListener(v->r.run());return b;}
+ String cutChipLabel(int per){if(per<=0)return t("Cut নেই","No cut");
+  if(per==2)return t("Half −০.৫","Half −0.5");
+  if(per==4)return t("Quarter −০.২৫","Quarter −0.25");
+  return num(per)+t(" ভুল = −১"," wrong = −1");}
  String cutLabel(int per){if(per<=0)return t("Cut Mark নেই","No cut mark");
   if(per==2)return t("Half Mark — প্রতি ভুলে −০.৫ (২ ভুল = −১)","Half mark — −0.5 per wrong (2 wrong = −1)");
   if(per==4)return t("Quarter Mark — প্রতি ভুলে −০.২৫ (৪ ভুল = −১)","Quarter mark — −0.25 per wrong (4 wrong = −1)");
@@ -992,44 +1084,40 @@ public class MainActivity extends Activity{
    .replaceAll("0+$","").replaceAll("\\.$","");
   return bn()?Prefs.num(this,x):x;}
  void modelTestSetup(){LinearLayout b=col();
-  b.addView(tv(t("📝 Model Test","📝 Model Test"),18,TEXT,true));
-  b.addView(tv(t("Minimum ১০০ MCQ। ১০০ MCQ = মোট ১ ঘণ্টা, একই হিসাবে বাড়বে — ১৫০ MCQ = ১ ঘণ্টা ৩০ মিনিট, ২০০ MCQ = ২ ঘণ্টা। সব Category, একটি Category বা একাধিক Category select করে পরীক্ষা দিন — প্রশ্ন শুধু select করা Category থেকেই আসবে। মাঝে সঠিক/ভুল দেখাবে না, সময় শেষ হলে auto submit হয়ে Result আসবে।",
-   "Minimum 100 MCQs. 100 MCQs = 1 hour total, scaling the same way — 150 MCQs = 1 hour 30 minutes, 200 MCQs = 2 hours. Exam from all categories, one category, or several selected categories — questions come only from the selected categories. No right/wrong during; auto-submits when time ends."),14,MUTED));
+  b.addView(tv(t("📝 Model Test","📝 Model Test"),19,TEXT,true));
+  b.addView(tv(t("১০০ MCQ = মোট ১ ঘণ্টা • সময় শেষে auto submit • মাঝে সঠিক/ভুল দেখাবে না",
+   "100 MCQs = 1 hour total • auto-submits at time up • no right/wrong during"),13,MUTED));
   final int[] count={Math.max(100,sp().getInt("model_count",100))};
   final Set<String> cats=savedCats("model_cats","model_cat");
-  TextView summary=tv("",15,ACCENT,true);summary.setPadding(0,dp(8),0,dp(2));
-  LinearLayout countRow=row(),catBox=col();
+  TextView summary=tv("",16,ACCENT,true);
+  TextView summarySub=tv("",13,MUTED);
+  summaryCard(b,summary,summarySub);
+  LinearLayout countSec=setupSection(b,t("১. কয়টি MCQ? (minimum ১০০)","1. How many MCQs? (minimum 100)"));
+  LinearLayout countRow=row();countSec.addView(countRow);
+  EditText customCount=input(t("Custom সংখ্যা (minimum ১০০)","Custom count (minimum 100)"),false);
+  customCount.setInputType(InputType.TYPE_CLASS_NUMBER);countSec.addView(customCount);
+  LinearLayout cutSec=setupSection(b,t("২. ✂️ Cut Mark (Negative Marking)","2. ✂️ Cut Mark (negative marking)"));
+  LinearLayout cutRow=row();cutSec.addView(cutRow);
+  cutSec.addView(tv(t("Half: ২ ভুল = −১ • Quarter: ৪ ভুল = −১","Half: 2 wrong = −1 • Quarter: 4 wrong = −1"),12,MUTED));
+  EditText customCut=input(t("Custom — কয় ভুলে −১? (যেমন ৩)","Custom — how many wrong = −1? (e.g. 3)"),false);
+  customCut.setInputType(InputType.TYPE_CLASS_NUMBER);cutSec.addView(customCut);
+  LinearLayout catSec=setupSection(b,t("৩. Category বেছে নিন (একটি / একাধিক / সব)","3. Choose categories (one / several / all)"));
+  LinearLayout catBox=col();catSec.addView(catBox);
   final int[] cutPer={sp().getInt("model_cut_per",0)};
-  LinearLayout cutRow=row();
-  EditText customCut=input(t("Custom Cut Mark — কয় ভুলে −১? (যেমন ৩)","Custom cut mark — how many wrong = −1? (e.g. 3)"),false);
-  customCut.setInputType(InputType.TYPE_CLASS_NUMBER);
-  EditText customCount=input(t("Custom MCQ সংখ্যা (minimum ১০০)","Custom MCQ count (minimum 100)"),false);
-  customCount.setInputType(InputType.TYPE_CLASS_NUMBER);
   Runnable[] refresh=new Runnable[1];
   refresh[0]=()->{int pool=catsQ(cats).size();
-   summary.setText("📝 "+num(count[0])+t(" MCQ • মোট "," MCQs • ")+
-    cutLabel(cutPer[0])+" • "+
-    durationLabel(count[0]*36)+t(" fixed time • "," total fixed time • ")+
-    catsLabel(cats)+
-    " ("+num(pool)+t("টি প্রশ্ন আছে)"," questions)"));
+   summary.setText("📝 "+num(count[0])+" MCQ • ⏱️ "+durationLabel(count[0]*36));
+   summarySub.setText(cutLabel(cutPer[0])+"\n"+catsLabel(cats)+
+    " • "+num(pool)+t("টি প্রশ্ন আছে"," questions available"));
    countRow.removeAllViews();
    for(int n:new int[]{100,120,150,200}){final int nn=n;
     countRow.addView(chip(num(nn),count[0]==nn,
      ()->{count[0]=nn;customCount.setText("");refresh[0].run();}));}
    cutRow.removeAllViews();
-   cutRow.addView(chip(t("Cut Mark নেই","No cut"),cutPer[0]==0,
-    ()->{cutPer[0]=0;customCut.setText("");refresh[0].run();}));
-   for(int per:new int[]{2,4}){final int pp=per;
-    cutRow.addView(chip(cutLabel(pp),cutPer[0]==pp,
+   for(int per:new int[]{0,2,4}){final int pp=per;
+    cutRow.addView(chip(cutChipLabel(pp),cutPer[0]==pp,
      ()->{cutPer[0]=pp;customCut.setText("");refresh[0].run();}));}
    fillCatPicker(catBox,cats,()->refresh[0].run());};
-  b.addView(summary);
-  b.addView(tv(t("কয়টি MCQ? (minimum ১০০)","How many MCQs? (minimum 100)"),15,TEXT,true));
-  b.addView(countRow);b.addView(customCount);
-  b.addView(tv(t("✂️ Cut Mark (Negative Marking)?","✂️ Cut Mark (negative marking)?"),15,TEXT,true));
-  b.addView(cutRow);b.addView(customCut);
-  b.addView(tv(t("কোন কোন Category থেকে পরীক্ষা? (একটি বা একাধিক select করুন)","Exam from which categories? (select one or more)"),15,TEXT,true));
-  b.addView(catBox);
   Dialog d=dialog(b);refresh[0].run();
   addBtn(b,t("▶ Model Test শুরু করুন","▶ Start Model Test"),true,()->{
    int cc=parseNum(customCount.getText().toString());if(cc>0)count[0]=cc;
@@ -1262,28 +1350,37 @@ public class MainActivity extends Activity{
    addBtn(b,t("🆕 New Game","🆕 New Game"),false,()->{d.dismiss();
     sp().edit().remove("saved_quiz").apply();quizSetup(c);});
    addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();return;}
-  LinearLayout b=new LinearLayout(this);b.setOrientation(LinearLayout.VERTICAL);
-  b.addView(tv(c[2]+" "+(bn()?c[0]:c[1]),18,TEXT,true));
-  b.addView(tv(t("একটি বা একাধিক Category select করে Quiz খেলুন — প্রশ্ন শুধু select করা Category থেকেই আসবে, বা সব Category বেছে নিন।",
-   "Select one or more categories for this quiz — questions come only from the selected categories, or choose All Categories."),14,MUTED));
+  LinearLayout b=col();
+  b.addView(tv(c[2]+" "+(bn()?c[0]:c[1]),19,TEXT,true));
+  b.addView(tv(t("Category, প্রশ্ন, Timer ও Cut Mark বেছে Quiz শুরু করুন",
+   "Choose categories, questions, timer and cut mark, then start"),13,MUTED));
   final Set<String> cats=savedCats("quiz_cats",null);
   if(!sp().contains("quiz_cats")||!cats.contains(c[0])){
    cats.clear();cats.add(c[0]);}
   final int[] count={10};final int[] timer={savedQuizTimer()};
-  TextView summary=tv("",15,ACCENT,true);summary.setPadding(0,dp(8),0,dp(2));
-  LinearLayout countRow=row(),timerRow1=row(),timerRow2=row(),catBox=col();
+  TextView summary=tv("",16,ACCENT,true);
+  TextView summarySub=tv("",13,MUTED);
+  summaryCard(b,summary,summarySub);
+  LinearLayout countSec=setupSection(b,t("১. কয়টি প্রশ্ন?","1. How many questions?"));
+  LinearLayout countRow=row();countSec.addView(countRow);
+  LinearLayout timerSec=setupSection(b,t("২. ⏱️ প্রতি প্রশ্নে Timer","2. ⏱️ Timer per question"));
+  LinearLayout timerRow1=row(),timerRow2=row();
+  timerSec.addView(timerRow1);timerSec.addView(timerRow2);
+  EditText custom=input(t("Custom Timer — সেকেন্ড","Custom timer — seconds"),false);
+  custom.setInputType(InputType.TYPE_CLASS_NUMBER);timerSec.addView(custom);
+  LinearLayout cutSec=setupSection(b,t("৩. ✂️ Cut Mark (Negative Marking)","3. ✂️ Cut Mark (negative marking)"));
+  LinearLayout cutRow=row();cutSec.addView(cutRow);
+  cutSec.addView(tv(t("Half: ২ ভুল = −১ • Quarter: ৪ ভুল = −১","Half: 2 wrong = −1 • Quarter: 4 wrong = −1"),12,MUTED));
+  EditText customCut=input(t("Custom — কয় ভুলে −১? (যেমন ৩)","Custom — how many wrong = −1? (e.g. 3)"),false);
+  customCut.setInputType(InputType.TYPE_CLASS_NUMBER);cutSec.addView(customCut);
+  LinearLayout catSec=setupSection(b,t("৪. Category বেছে নিন (একটি / একাধিক / সব)","4. Choose categories (one / several / all)"));
+  LinearLayout catBox=col();catSec.addView(catBox);
   final int[] qCut={sp().getInt("quiz_cut_per",0)};
-  LinearLayout cutRow=row();
-  EditText customCut=input(t("Custom Cut Mark — কয় ভুলে −১? (যেমন ৩)","Custom cut mark — how many wrong = −1? (e.g. 3)"),false);
-  customCut.setInputType(InputType.TYPE_CLASS_NUMBER);
-  EditText custom=input(t("Custom Timer — সেকেন্ড লিখুন","Custom timer — enter seconds"),false);
-  custom.setInputType(InputType.TYPE_CLASS_NUMBER);
   Runnable[] refresh=new Runnable[1];
-  refresh[0]=()->{summary.setText("🧠 "+num(count[0])+t(" প্রশ্ন • "," questions • ")+cutLabel(qCut[0])+
-    t(" • প্রতি প্রশ্নে "," • ")+
-    quizTimerLabel(timer[0])+(timer[0]==0?"":t(" Timer"," per question"))+
-    "\n"+catsLabel(cats)+" ("+num(catsQ(cats).size())
-    +t("টি প্রশ্ন আছে)"," questions)"));
+  refresh[0]=()->{summary.setText("🧠 "+num(count[0])+t(" প্রশ্ন • ⏱️ "," questions • ⏱️ ")+
+    quizTimerLabel(timer[0]));
+   summarySub.setText(cutLabel(qCut[0])+"\n"+catsLabel(cats)+
+    " • "+num(catsQ(cats).size())+t("টি প্রশ্ন আছে"," questions available"));
    fillCatPicker(catBox,cats,()->refresh[0].run());
    countRow.removeAllViews();
    for(int n:new int[]{5,10,15,20,30}){final int nn=n;
@@ -1293,24 +1390,14 @@ public class MainActivity extends Activity{
    for(int i=0;i<secs.length;i++){final int sec=secs[i];
     (i<3?timerRow1:timerRow2).addView(chip(num(sec)+t(" সে."," sec"),timer[0]==sec,
      ()->{timer[0]=sec;custom.setText("");refresh[0].run();}));}
-   cutRow.removeAllViews();
-   cutRow.addView(chip(t("Cut Mark নেই","No cut"),qCut[0]==0,
-    ()->{qCut[0]=0;customCut.setText("");refresh[0].run();}));
-   for(int per:new int[]{2,4}){final int pp=per;
-    cutRow.addView(chip(cutLabel(pp),qCut[0]==pp,
-     ()->{qCut[0]=pp;customCut.setText("");refresh[0].run();}));}
    timerRow2.addView(chip(t("Timer নেই","No timer"),timer[0]==0,
-    ()->{timer[0]=0;custom.setText("");refresh[0].run();}));};
-  b.addView(summary);
-  b.addView(tv(t("কয়টি প্রশ্ন খেলবেন?","How many questions?"),15,TEXT,true));b.addView(countRow);
-  b.addView(tv(t("⏱️ প্রতি প্রশ্নে Timer কত সেকেন্ড?","⏱️ Timer per question (seconds)"),15,TEXT,true));
-  b.addView(timerRow1);b.addView(timerRow2);b.addView(custom);
-  b.addView(tv(t("✂️ Cut Mark (Negative Marking)?","✂️ Cut Mark (negative marking)?"),15,TEXT,true));
-  b.addView(cutRow);b.addView(customCut);
-  b.addView(tv(t("কোন কোন Category থেকে প্রশ্ন? (একটি বা একাধিক select করুন)","Questions from which categories? (select one or more)"),15,TEXT,true));
-  b.addView(catBox);
-  b.addView(tv(t("💡 Hint প্রতি Quiz-এ ৩টি, 50/50 ২টি — সবার জন্য একই। Timer ও Category পছন্দ মনে রাখা হবে।",
-   "💡 3 hints and 2 fifty-fifty per quiz — same for everyone. Your timer and category choices are remembered."),13,MUTED));
+    ()->{timer[0]=0;custom.setText("");refresh[0].run();}));
+   cutRow.removeAllViews();
+   for(int per:new int[]{0,2,4}){final int pp=per;
+    cutRow.addView(chip(cutChipLabel(pp),qCut[0]==pp,
+     ()->{qCut[0]=pp;customCut.setText("");refresh[0].run();}));}};
+  b.addView(tv(t("💡 Hint ৩টি, 50/50 ২টি প্রতি Quiz-এ। পছন্দ মনে রাখা হবে।",
+   "💡 3 hints, 2 fifty-fifty per quiz. Choices are remembered."),12.5f,MUTED));
   Dialog d=dialog(b);refresh[0].run();
   addBtn(b,t("▶ Quiz শুরু করুন","▶ Start Quiz"),true,()->{
    int cv=parseNum(custom.getText().toString());if(cv>0)timer[0]=cv;
@@ -1329,9 +1416,15 @@ public class MainActivity extends Activity{
     .putString("quiz_cats",catsJson(cats)).apply();
    d.dismiss();startQuizCats(new LinkedHashSet<>(cats),count[0]);});
   final String[] catStudy=c;
-  addBtn(b,t("📖 বিষয়ভিত্তিক পড়ুন (Study)","📖 Study this subject"),false,
-   ()->{d.dismiss();studyCat=catStudy;show("study");});
-  addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
+  LinearLayout actRow=row();
+  Button study=ghostBtn(t("📖 Study করুন","📖 Study"));
+  study.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
+  study.setOnClickListener(v->{d.dismiss();studyCat=catStudy;show("study");});
+  actRow.addView(study);
+  Button cancel=ghostBtn(t("✕ বাতিল","✕ Cancel"));
+  cancel.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
+  cancel.setOnClickListener(v->d.dismiss());actRow.addView(cancel);
+  b.addView(actRow);d.show();}
  void startDaily(){modelMode=false;List<Q> pool=new ArrayList<>(allQ);
   long seed=System.currentTimeMillis()/86400000L;
   Collections.shuffle(pool,new Random(seed));
@@ -2346,6 +2439,7 @@ public class MainActivity extends Activity{
   section(content,t("⬆️ App Update History","⬆️ App update history"));
   LinearLayout up=card();
   String[][] vers={
+   {"v2.4",t("নিচের nav-এর মাঝখানের পরীক্ষা tab এখন একটু উপরে উঠানো circular highlighted button — বাকিগুলো আগের মতো, label স্পষ্ট; Model Test ও Quiz setup professional compact section/chip/summary দিয়ে নতুন করে সাজানো, পুরো app-এর button/chip/input/dialog compact পরিষ্কার; প্রতিবার app খুললে logo, নাম, Welcome ও ৪.৫ সেকেন্ডের progress lineসহ splash (tap করলে skip), সুন্দর transition-এ app-এ প্রবেশ","Centre Exam tab raised circular highlighted; Model Test and Quiz setup redesigned with compact professional sections, chips and clear summary; buttons/chips/inputs/dialogs tidied app-wide; Welcome splash on every open with logo, name and 4.5-second progress line (tap to skip) transitioning into the app")},
    {"v2.3",t("নিচের nav থেকে MCQ সরিয়ে পরীক্ষা বিভাগে MCQ section যোগ — Category select করে Quiz; নিচে এখন হোম/আপডেট/পরীক্ষা/পরিসংখ্যান/প্রোফাইল","MCQ moved from the bottom nav into the Exam section with category-select quiz; bottom nav is now Home/Update/Exam/Stats/Profile")},
    {"v2.2",t("আলাদা পরীক্ষা বিভাগ (নিচের nav, Home ও উপরের ☰ Menu drawer থেকে — সব Feature expandable sub-menuসহ) — Model Test, Revision, Bookmark, Islamic GK, History, PDF এক জায়গায়; Home card/row-তে লেখা ও arrow overlap/clipping ঠিক","Separate Exam section (bottom nav, Home and top ☰ menu drawer with all features in expandable sub-menus) — Model Test, Revision, Bookmarks, Islamic GK, History, PDF in one place; fixed text/arrow overlap and clipping on Home cards/rows")},
    {"v2.1",t("সব ১৯ Category-তে বিশ্ব ও বাংলাদেশের নতুন তথ্য — Daily Update মোট ৪১৮টি, MCQ মোট ১,৭৫০টি","New world and Bangladesh info in all 19 categories — 418 Daily Updates, 1,750 MCQs")},
@@ -2562,11 +2656,11 @@ public class MainActivity extends Activity{
 
  // ---------- settings ----------
  void menuRow(LinearLayout p,String icon,String label,String sub,Runnable r){
-  LinearLayout row=row();row.setPadding(dp(2),dp(10),dp(2),dp(10));
-  row.addView(rowIcon(icon,17));
+  LinearLayout row=row();row.setPadding(dp(2),dp(8),dp(2),dp(8));
+  row.addView(rowIcon(icon,16));
   LinearLayout c=new LinearLayout(this);c.setOrientation(LinearLayout.VERTICAL);
-  c.setPadding(dp(8),0,dp(6),0);c.addView(tv(label,15,TEXT,true));
-  if(sub!=null&&!sub.isEmpty())c.addView(tv(sub,13,MUTED));
+  c.setPadding(dp(8),0,dp(6),0);c.addView(tv(label,14.5f,TEXT,true));
+  if(sub!=null&&!sub.isEmpty())c.addView(tv(sub,12.5f,MUTED));
   row.addView(c,new LinearLayout.LayoutParams(0,-2,1));
   row.addView(arrowView());row.setOnClickListener(v->r.run());p.addView(row,fullRow());}
  void toggleRow(LinearLayout p,String icon,String label,String key,boolean def){
@@ -2660,7 +2754,7 @@ public class MainActivity extends Activity{
   TextView a=tv("DESIGNED & DEVELOPED BY",12,MUTED,true);a.setGravity(Gravity.CENTER);b.addView(a);
   TextView n=tv("Md. Mashrafe Fardoush",18,TEXT,true);n.setGravity(Gravity.CENTER);b.addView(n);
   TextView v=tv("My GK Master v"+UpdateChecker.currentVersion(this)+
-   "\nBuild 14 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
+   "\nBuild 15 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
  void bugReport(){String body=t("আসসালামু আলাইকুম,\n\nBug-টা কী: \nকোন screen-এ: \n\n---\nApp: My GK Master v",
    "Assalamu alaikum,\n\nBug: \nScreen: \n\n---\nApp: My GK Master v")+UpdateChecker.currentVersion(this);
@@ -2752,7 +2846,7 @@ public class MainActivity extends Activity{
  // ---------- update ----------
  boolean updatePopupShown=false;
  void maybeUpdatePopup(){String pending=UpdateChecker.pendingVersion(this);
-  if(pending.isEmpty()||updatePopupShown||screen.equals("intro")||screen.equals("lock"))return;
+  if(pending.isEmpty()||updatePopupShown||splashShowing||screen.equals("intro")||screen.equals("lock"))return;
   onUpdateAvailable(pending);updatePopupShown=true;
   LinearLayout b=new LinearLayout(this);b.setOrientation(LinearLayout.VERTICAL);
   b.addView(tv(t("⬆️ নতুন Update এসেছে! v","⬆️ New Update! v")+pending,18,ACCENT,true));
