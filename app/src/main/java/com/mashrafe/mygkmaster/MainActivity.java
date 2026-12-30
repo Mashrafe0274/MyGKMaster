@@ -64,7 +64,9 @@ public class MainActivity extends Activity{
       o.write(body.getBytes(StandardCharsets.UTF_8));o.close();parseBank(body);ok=true;}}
    }catch(Exception ignored){}
    final boolean fok=ok;
-   runOnUiThread(()->{if(cb!=null)cb.done(fok);
+   runOnUiThread(()->{int added=allQ.size()-before;
+    if(fok&&added>0)onNewQuestions(added,cb==null);
+    if(cb!=null)cb.done(fok);
     else if(allQ.size()>before&&(screen.equals("home")||screen.equals("cats")))show(screen);});
   }).start();}
  List<Q> catQ(String catBn){List<Q> r=new ArrayList<>();
@@ -132,16 +134,20 @@ public class MainActivity extends Activity{
   if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
     !=android.content.pm.PackageManager.PERMISSION_GRANTED)
    requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},7);
-  buildScaffold();
+  buildScaffold();ensureDailyNotifications();
   if(!sp().getBoolean("intro_done",false))showIntro(0);
   else if(hasLock()&&!unlocked)showLock();
   else show("home");}
  protected void onResume(){super.onResume();fetchBank();
+  ensureDailyNotifications();
+  String pend=UpdateChecker.pendingVersion(this);
+  if(!pend.isEmpty())onUpdateAvailable(pend);
   if(sp().getBoolean("intro_done",false)&&(!hasLock()||unlocked)){
    UpdateChecker.check(this,false,(st,msg)->runOnUiThread(this::maybeUpdatePopup));}
   handler.removeCallbacks(bankTick);handler.postDelayed(bankTick,5*60*1000L);}
  protected void onPause(){super.onPause();handler.removeCallbacks(bankTick);saveQuizState();}
- public void onBackPressed(){if(screen.equals("quiz")){saveQuizState();show("cats");}
+ public void onBackPressed(){if(screen.equals("practice"))show("search");
+  else if(screen.equals("quiz")){saveQuizState();show("cats");}
   else if(!screen.equals("home"))show("home");else super.onBackPressed();}
 
  void buildScaffold(){palette();root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);
@@ -150,11 +156,25 @@ public class MainActivity extends Activity{
   Views.Logo logo=new Views.Logo(this,ACCENT);logo.setLayoutParams(new LinearLayout.LayoutParams(dp(36),dp(36)));
   top.addView(logo);
   LinearLayout tt=new LinearLayout(this);tt.setOrientation(LinearLayout.VERTICAL);
-  tt.setPadding(dp(10),0,0,0);tt.addView(tv("My GK Master",17,TEXT,true));
-  tt.addView(tv(t("জ্ঞান বাড়ান, Master হোন","Grow knowledge, be a Master"),12,MUTED));
+  tt.setPadding(dp(10),0,dp(4),0);
+  TextView appTitle=tv("My GK Master",16.5f,TEXT,true);
+  appTitle.setSingleLine(true);appTitle.setEllipsize(TextUtils.TruncateAt.END);
+  tt.addView(appTitle);
+  TextView appSub=tv(t("জ্ঞান বাড়ান, Master হোন","Grow knowledge, be a Master"),11.5f,MUTED);
+  appSub.setSingleLine(true);appSub.setEllipsize(TextUtils.TruncateAt.END);
+  tt.addView(appSub);
   top.addView(tt,new LinearLayout.LayoutParams(0,-2,1));
-  TextView pts=tv("⭐ "+num(points()),15,ACCENT,true);pts.setBackground(gd(CARD,BORDER,20));
-  pts.setPadding(dp(12),dp(6),dp(12),dp(6));top.addView(pts);
+  boolean gated=screen.equals("intro")||screen.equals("lock");
+  if(!gated){
+   top.addView(topIcon("🔍",t("Search — প্রশ্ন ও category খুঁজুন","Search questions and categories"),
+    ()->show("search")));
+   top.addView(topIcon("🔔",t("Notification — নতুন প্রশ্ন, update ও reminder",
+    "Notifications — new questions, updates and reminders"),()->show("notifications")));
+   FrameLayout prof=avatarView(38,CARD,TEXT);
+   prof.setContentDescription(t("Profile খুলুন","Open Profile"));
+   prof.setOnClickListener(v->show("profile"));
+   LinearLayout.LayoutParams plp=new LinearLayout.LayoutParams(dp(38),dp(38));
+   plp.setMargins(dp(6),0,0,0);prof.setLayoutParams(plp);top.addView(prof);}
   root.addView(top);
   bannerTv=tv("",13,ONACC,true);bannerTv.setGravity(Gravity.CENTER);
   bannerTv.setBackgroundColor(ACCENT);bannerTv.setPadding(dp(12),dp(7),dp(12),dp(7));
@@ -190,11 +210,29 @@ public class MainActivity extends Activity{
    TextView lb=tv(it[2],11,sel?ONACC:MUTED,true);lb.setGravity(Gravity.CENTER);c.addView(lb);
    c.setOnClickListener(v->show(it[0]));
    nav.addView(c,new LinearLayout.LayoutParams(0,-2,1));}
-  root.addView(nav);setContentView(root);}
- void show(String s){screen=s;buildScaffold();content.removeAllViews();
+  if(!gated)root.addView(nav);setContentView(root);}
+ FrameLayout topIcon(String icon,String desc,Runnable r){
+  FrameLayout f=new FrameLayout(this);
+  LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(40),dp(40));
+  lp.setMargins(dp(6),0,0,0);f.setLayoutParams(lp);
+  f.setBackground(gd(CARD,BORDER,20));f.setContentDescription(desc);
+  f.setClickable(true);f.setFocusable(true);
+  TextView ic=tv(icon,17,TEXT);ic.setGravity(Gravity.CENTER);
+  f.addView(ic,new FrameLayout.LayoutParams(-1,-1));
+  if(icon.equals("🔔")){int unread=unreadNotifs();
+   if(unread>0){TextView badge=tv(unread>9?"9+":num(unread),10,0xFFFFFFFF,true);
+    badge.setGravity(Gravity.CENTER);badge.setBackground(gd(BAD,0,10));
+    badge.setPadding(dp(4),0,dp(4),0);
+    FrameLayout.LayoutParams blp=new FrameLayout.LayoutParams(-2,dp(16));
+    blp.gravity=Gravity.TOP|Gravity.END;f.addView(badge,blp);}}
+  f.setOnClickListener(v->r.run());return f;}
+ void show(String s){if(quizActive&&!s.equals("quiz")){saveQuizState();stopTimer();}
+  screen=s;buildScaffold();content.removeAllViews();
   switch(s){case "cats":screenCats();break;case "stats":screenStats();break;
    case "profile":screenProfile();break;case "settings":screenSettings();break;
-   case "quiz":break;default:screenHome();}}
+   case "search":screenSearch();break;
+   case "notifications":screenNotifications();break;
+   case "quiz":case "practice":break;default:screenHome();}}
  long points(){return sp().getLong("points",0);}
  int level(){return (int)(points()/500)+1;}
 
@@ -289,6 +327,7 @@ public class MainActivity extends Activity{
     t(" (মোট "," (total ")+num(after.get(c[0]))+")");}
   String pending=UpdateChecker.pendingVersion(this);
   boolean hasUpdate=!pending.isEmpty()||"update".equals(updStatus);
+  if(hasUpdate&&!pending.isEmpty())onUpdateAvailable(pending);
   boolean failed=!bankOk||"error".equals(updStatus);
   if(pullSpinner!=null){Views.PullSpinner sp=pullSpinner;sp.setSpinning(false);
    sp.animate().translationY(-dp(56)).alpha(0f).setDuration(260)
@@ -449,6 +488,8 @@ public class MainActivity extends Activity{
   next.setOnClickListener(v->{qIdx++;saveQuizState();showQuestion();});
   content.addView(next);saveQuizState();}
  void finishQuiz(){quizActive=false;sp().edit().remove("saved_quiz").apply();
+  int achBefore=achUnlocked(sp().getInt("played",0),sp().getInt("correct_total",0),
+   points(),sp().getInt("streak",0),sp().getInt("perfect",0));
   long today=System.currentTimeMillis()/86400000L;
   SharedPreferences.Editor e=sp().edit();
   e.putLong("points",points()+qScore);
@@ -474,7 +515,15 @@ public class MainActivity extends Activity{
    JSONArray nh=new JSONArray();nh.put(item);
    for(int i=0;i<Math.min(19,hist.length());i++)nh.put(hist.get(i));
    e.putString("quiz_history",nh.toString());}catch(Exception ignored){}
-  e.apply();sound(1318,300);
+  e.apply();
+  int achAfter=achUnlocked(sp().getInt("played",0),sp().getInt("correct_total",0),
+   points(),sp().getInt("streak",0),sp().getInt("perfect",0));
+  sp().edit().putInt("notif_ach_baseline",achAfter).apply();
+  if(achAfter>achBefore)addNotif("achievement","ach:"+achAfter+":"+System.currentTimeMillis(),
+   "🏅 নতুন Achievement আনলক হয়েছে!","🏅 New achievement unlocked!",
+   "অভিনন্দন! মোট "+achAfter+"টি Achievement আনলক হয়েছে। পরিসংখ্যানে দেখুন।",
+   "Congratulations! "+achAfter+" achievements unlocked in total. See Statistics.",true);
+  sound(1318,300);
   buildScaffold();content.removeAllViews();
   LinearLayout c=card();c.setGravity(Gravity.CENTER_HORIZONTAL);
   TextView big=tv("🏆",34,TEXT);big.setGravity(Gravity.CENTER);c.addView(big);
@@ -910,6 +959,319 @@ public class MainActivity extends Activity{
    d.dismiss();buildScaffold();show("profile");});
   addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
 
+ // ---------- search & practice ----------
+ String searchQuery="";LinearLayout searchResults;Q practiceQ;boolean practiceAnswered=false;
+ String norm(String s){if(s==null)return "";StringBuilder b=new StringBuilder();
+  for(char ch:s.toLowerCase(Locale.US).toCharArray()){
+   if(ch>='০'&&ch<='৯')b.append((char)('0'+(ch-'০')));else b.append(ch);}
+  return b.toString().replaceAll("[^\\p{L}\\p{N} ]"," ").replaceAll(" +"," ").trim();}
+ boolean matches(String q,String... fields){String nq=norm(q);if(nq.isEmpty())return false;
+  StringBuilder all=new StringBuilder();
+  for(String f:fields)all.append(norm(f)).append(' ');
+  for(String tok:nq.split(" "))if(!tok.isEmpty()&&all.indexOf(tok)<0)return false;
+  return true;}
+ List<String> recentSearches(){List<String> r=new ArrayList<>();
+  try{JSONArray a=new JSONArray(sp().getString("recent_searches","[]"));
+   for(int i=0;i<a.length();i++)r.add(a.getString(i));}catch(Exception ignored){}
+  return r;}
+ void saveRecent(String q0){final String q=q0.trim();if(q.isEmpty())return;
+  List<String> r=recentSearches();
+  r.removeIf(x->x.equalsIgnoreCase(q));r.add(0,q);
+  while(r.size()>8)r.remove(r.size()-1);
+  sp().edit().putString("recent_searches",new JSONArray(r).toString()).apply();}
+ void screenSearch(){section(content,t("🔍 Search","🔍 Search"));
+  LinearLayout c=card();LinearLayout r=row();
+  EditText in=input(t("প্রশ্ন, category বা history খুঁজুন…","Search questions, categories or history…"),false);
+  in.setSingleLine(true);
+  in.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+  in.setText(searchQuery);in.setSelection(searchQuery.length());
+  in.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));r.addView(in);
+  Button clear=ghostBtn("✕");clear.setLayoutParams(new LinearLayout.LayoutParams(-2,-2));
+  clear.setContentDescription(t("Search মুছুন","Clear search"));
+  clear.setOnClickListener(v->{searchQuery="";in.setText("");});r.addView(clear);
+  c.addView(r);
+  c.addView(tv(t("বাংলা বা English — দুই ভাষাতেই খোঁজা যায়। প্রশ্নে চাপ দিলে Practice হবে (Points যোগ হবে না)।",
+   "Search in Bangla or English. Tap a question to practice (no points added)."),12,MUTED));
+  content.addView(c);
+  searchResults=new LinearLayout(this);searchResults.setOrientation(LinearLayout.VERTICAL);
+  content.addView(searchResults);
+  in.addTextChangedListener(new TextWatcher(){
+   public void beforeTextChanged(CharSequence s,int a,int b,int cc){}
+   public void onTextChanged(CharSequence s,int a,int b,int cc){}
+   public void afterTextChanged(Editable s){searchQuery=s.toString();renderSearchResults();}});
+  in.setOnEditorActionListener((v,actionId,ev)->{saveRecent(searchQuery);
+   renderSearchResults();return true;});
+  renderSearchResults();
+  in.requestFocus();
+  handler.postDelayed(()->{try{((android.view.inputmethod.InputMethodManager)
+   getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(in,0);}catch(Exception ignored){}},250);}
+ void searchCatRow(LinearLayout p,String[] c){
+  LinearLayout card=card();LinearLayout r=row();
+  r.addView(tv(c[2],18,TEXT));
+  LinearLayout lt=col();lt.setPadding(dp(10),0,0,0);
+  lt.addView(tv(bn()?c[0]:c[1],15,TEXT,true));
+  lt.addView(tv(num(catQ(c[0]).size())+t("টি প্রশ্ন"," questions"),12,MUTED));
+  r.addView(lt,new LinearLayout.LayoutParams(0,-2,1));
+  r.addView(tv("›",17,MUTED));card.addView(r);
+  card.setOnClickListener(v->{saveRecent(searchQuery);quizSetup(c);});
+  p.addView(card);}
+ JSONArray quizHistory(){try{return new JSONArray(sp().getString("quiz_history","[]"));}
+  catch(Exception e){return new JSONArray();}}
+ void searchHistoryRow(LinearLayout p,JSONObject h){
+  String cat=h.optString("cat","");String icon="🧠",label=cat;String[] found=null;
+  for(String[] cc:CATS)if(cc[0].equals(cat)){icon=cc[2];label=bn()?cc[0]:cc[1];found=cc;break;}
+  if(found==null&&label.contains("Quiz"))icon="📅";
+  int cor=h.optInt("correct"),tot=h.optInt("total");
+  LinearLayout card=card();LinearLayout r=row();r.addView(tv(icon,17,TEXT));
+  LinearLayout lt=col();lt.setPadding(dp(10),0,0,0);
+  lt.addView(tv(label,14.5f,TEXT,true));
+  lt.addView(tv(Prefs.timeLabel(this,h.optLong("ts")),12,MUTED));
+  r.addView(lt,new LinearLayout.LayoutParams(0,-2,1));
+  r.addView(tv("⭐ "+num(h.optInt("score"))+" • "+num(cor)+"/"+num(tot),13,ACCENT,true));
+  card.addView(r);
+  final String[] f=found;
+  card.setOnClickListener(v->{saveRecent(searchQuery);
+   if(f!=null)quizSetup(f);else show("stats");});
+  p.addView(card);}
+ void renderSearchResults(){if(searchResults==null)return;
+  searchResults.removeAllViews();String q=searchQuery.trim();
+  if(q.isEmpty()){
+   List<String> recent=recentSearches();
+   if(!recent.isEmpty()){section(searchResults,t("🕘 সাম্প্রতিক Search","🕘 Recent Searches"));
+    LinearLayout c=card();
+    for(String rq:recent){LinearLayout r=row();r.setPadding(dp(4),dp(8),dp(4),dp(8));
+     TextView tx=tv("🕘  "+rq,15,TEXT);
+     r.addView(tx,new LinearLayout.LayoutParams(0,-2,1));
+     TextView del=tv("✕",15,MUTED,true);del.setPadding(dp(10),0,dp(4),0);
+     del.setContentDescription(t("মুছুন","Delete"));
+     del.setOnClickListener(v->{List<String> l=recentSearches();l.remove(rq);
+      sp().edit().putString("recent_searches",new JSONArray(l).toString()).apply();
+      renderSearchResults();});
+     r.addView(del);
+     r.setOnClickListener(v->{searchQuery=rq;show("search");});
+     c.addView(r);}
+    addBtn(c,t("সব সাম্প্রতিক Search মুছুন","Clear recent searches"),false,()->{
+     sp().edit().remove("recent_searches").apply();renderSearchResults();});
+    searchResults.addView(c);}
+   section(searchResults,t("🧠 ক্যাটাগরি","🧠 Categories"));
+   for(String[] c:CATS)searchCatRow(searchResults,c);
+   JSONArray hist=quizHistory();
+   if(hist.length()>0){section(searchResults,t("🕘 সাম্প্রতিক Quiz History","🕘 Recent Quiz History"));
+    for(int i=0;i<Math.min(5,hist.length());i++){
+     JSONObject h=hist.optJSONObject(i);if(h!=null)searchHistoryRow(searchResults,h);}}
+   return;}
+  List<String[]> catHits=new ArrayList<>();
+  for(String[] c:CATS)if(matches(q,c[0],c[1]))catHits.add(c);
+  List<Q> qHits=new ArrayList<>();int qTotal=0;
+  for(Q qq:allQ){StringBuilder opts=new StringBuilder();
+   for(String o:qq.bn)opts.append(o).append(' ');
+   for(String o:qq.en)opts.append(o).append(' ');
+   if(matches(q,qq.qBn,qq.qEn,qq.catBn,qq.catEn,opts.toString())){
+    qTotal++;if(qHits.size()<50)qHits.add(qq);}}
+  List<JSONObject> hHits=new ArrayList<>();
+  JSONArray hist=quizHistory();
+  for(int i=0;i<hist.length();i++){JSONObject h=hist.optJSONObject(i);
+   if(h==null)continue;String label=h.optString("cat","");
+   for(String[] cc:CATS)if(cc[0].equals(label))label=label+" "+cc[1];
+   if(matches(q,label,Prefs.timeLabel(this,h.optLong("ts")),
+     String.valueOf(h.optInt("score"))))hHits.add(h);}
+  if(catHits.isEmpty()&&qTotal==0&&hHits.isEmpty()){
+   LinearLayout c=card();c.setGravity(Gravity.CENTER_HORIZONTAL);
+   TextView e=tv("🔍",28,TEXT);e.setGravity(Gravity.CENTER);c.addView(e);
+   TextView m=tv(t("“"+q+"” দিয়ে কিছু পাওয়া যায়নি। অন্য শব্দ বা English/Bাংলা বানানে চেষ্টা করুন।",
+    "Nothing found for “"+q+"”. Try another word or spelling."),14,MUTED);
+   m.setGravity(Gravity.CENTER);c.addView(m);searchResults.addView(c);return;}
+  if(!catHits.isEmpty()){section(searchResults,
+    t("🧠 ক্যাটাগরি (","🧠 Categories (")+num(catHits.size())+")");
+   for(String[] c:catHits)searchCatRow(searchResults,c);}
+  if(qTotal>0){section(searchResults,t("❓ প্রশ্ন (","❓ Questions (")+num(qTotal)+")"+
+    (qTotal>qHits.size()?t(" — প্রথম "," — showing first ")+num(qHits.size()):""));
+   for(Q qq:qHits){LinearLayout card=card();
+    card.addView(tv(qq.cat(bn())+" • "+t("Practice করতে চাপ দিন","Tap to practice"),12,ACCENT,true));
+    card.addView(tv(qq.q(bn()),15,TEXT,true));
+    card.setOnClickListener(v->{saveRecent(q);startPractice(qq);});
+    searchResults.addView(card);}}
+  if(!hHits.isEmpty()){section(searchResults,
+    t("🕘 History (","🕘 History (")+num(hHits.size())+")");
+   for(JSONObject h:hHits)searchHistoryRow(searchResults,h);}}
+ void startPractice(Q q){if(quizActive){saveQuizState();stopTimer();quizActive=false;}
+  practiceQ=q;practiceAnswered=false;screen="practice";buildScaffold();
+  content.removeAllViews();renderPractice();}
+ void renderPractice(){section(content,t("🎯 Practice","🎯 Practice"));
+  Q q=practiceQ;if(q==null){show("search");return;}
+  LinearLayout qc=card();
+  qc.addView(tv(q.cat(bn())+t(" • Practice — Points যোগ হবে না"," • Practice — no points"),12,ACCENT,true));
+  qc.addView(tv(q.q(bn()),17,TEXT,true));content.addView(qc);
+  List<Integer> order=new ArrayList<>(Arrays.asList(0,1,2,3));Collections.shuffle(order);
+  int correct=order.indexOf(0);String[] opts=q.opts(bn());
+  List<Button> btns=new ArrayList<>();
+  TextView fb=tv("",15,TEXT,true);fb.setPadding(dp(16),dp(8),dp(16),dp(4));
+  for(int i=0;i<4;i++){Button b=ghostBtn("ABCD".charAt(i)+". "+opts[order.get(i)]);
+   b.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
+   LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);
+   lp.setMargins(dp(14),dp(4),dp(14),dp(4));b.setLayoutParams(lp);
+   final int pos=i;
+   b.setOnClickListener(v->{if(practiceAnswered)return;practiceAnswered=true;
+    boolean ok=pos==correct;
+    for(int j=0;j<4;j++){btns.get(j).setEnabled(false);
+     if(j==correct)btns.get(j).setBackground(gd(GOOD,0,14));
+     else if(j==pos)btns.get(j).setBackground(gd(BAD,0,14));}
+    fb.setText((ok?t("✅ সঠিক!","✅ Correct!")
+      :t("❌ ভুল। সঠিক উত্তর: ","❌ Wrong. Correct answer: ")+opts[0])
+     +(q.exp.isEmpty()?"":"\n"+q.exp));
+    if(sp().getBoolean("vibrate",true))try{((Vibrator)getSystemService(VIBRATOR_SERVICE))
+     .vibrate(ok?40:120);}catch(Exception ignored){}});
+   btns.add(b);content.addView(b);}
+  content.addView(fb);
+  LinearLayout bc=card();
+  addBtn(bc,t("🔀 এই Category-র আরেকটি প্রশ্ন","🔀 Another question from this category"),true,()->{
+   List<Q> pool=catQ(q.catBn);pool.removeIf(x->x.qBn.equals(q.qBn));
+   if(!pool.isEmpty())startPractice(pool.get(new Random().nextInt(pool.size())));});
+  String[] catArr=null;for(String[] cc:CATS)if(cc[0].equals(q.catBn))catArr=cc;
+  if(catArr!=null){final String[] ca=catArr;
+   addBtn(bc,t("▶ এই Category-র Quiz খেলুন","▶ Play this category's quiz"),false,()->quizSetup(ca));}
+  addBtn(bc,t("⬅ Search-এ ফিরুন","⬅ Back to Search"),false,()->show("search"));
+  content.addView(bc);}
+
+ // ---------- notifications ----------
+ JSONArray notifArray(){try{return new JSONArray(sp().getString("notif_list","[]"));}
+  catch(Exception e){return new JSONArray();}}
+ void saveNotifArray(JSONArray a){sp().edit().putString("notif_list",a.toString()).apply();}
+ int unreadNotifs(){JSONArray a=notifArray();int n=0;
+  for(int i=0;i<a.length();i++){JSONObject o=a.optJSONObject(i);
+   if(o!=null&&!o.optBoolean("read"))n++;}return n;}
+ boolean addNotif(String type,String action,String titleBn,String titleEn,
+   String bodyBn,String bodyEn,boolean systemNotify){
+  if(!sp().getBoolean("notifications",true))return false;
+  JSONArray a=notifArray();
+  if(action!=null&&!action.isEmpty())
+   for(int i=0;i<a.length();i++){JSONObject o=a.optJSONObject(i);
+    if(o!=null&&action.equals(o.optString("action")))return false;}
+  try{JSONObject o=new JSONObject();
+   o.put("id",System.currentTimeMillis());o.put("ts",System.currentTimeMillis());
+   o.put("type",type);o.put("action",action==null?"":action);
+   o.put("titleBn",titleBn);o.put("titleEn",titleEn);
+   o.put("bodyBn",bodyBn);o.put("bodyEn",bodyEn);o.put("read",false);
+   JSONArray na=new JSONArray();na.put(o);
+   for(int i=0;i<Math.min(99,a.length());i++)na.put(a.get(i));
+   saveNotifArray(na);}catch(Exception e){return false;}
+  if(systemNotify)Prefs.notify(this,Prefs.CH_UPDATES,
+   7500+Math.abs(type.hashCode()%90),bn()?titleBn:titleEn,bn()?bodyBn:bodyEn);
+  return true;}
+ void onNewQuestions(int added,boolean systemNotify){
+  addNotif("new_questions","bank:"+allQ.size(),
+   "🧠 নতুন প্রশ্ন যোগ হয়েছে!","🧠 New questions added!",
+   "+"+added+"টি নতুন প্রশ্ন যোগ হয়েছে। এখন মোট "+allQ.size()+"টি প্রশ্ন। চাপ দিলে Category খুলবে।",
+   "+"+added+" new questions added. "+allQ.size()+" questions in total now. Tap to open categories.",
+   systemNotify);}
+ void onUpdateAvailable(String ver){
+  // Real system notification is sent by UpdateChecker; this is the in-app entry.
+  addNotif("update","update:"+ver,
+   "⬆️ নতুন App Update এসেছে — v"+ver,"⬆️ New app update available — v"+ver,
+   "চাপ দিলে কী কী update এলো দেখে app-এর ভেতরেই download ও install করতে পারবেন।",
+   "Tap to see what's new and download & install inside the app.",false);}
+ int achUnlocked(int played,int cor,long pts,int streak,int perfect){
+  int[][] ths={{1,5,10,25,50,100,250},{10,50,100,250,500,1000,2500},
+   {100,500,1000,5000,10000,50000,100000},{2,3,7,14,30,90,365},{1,3,5,10,25,50,100}};
+  int[] vals={played,cor,(int)Math.min(Integer.MAX_VALUE,pts),streak,perfect};
+  int n=0;for(int i=0;i<ths.length;i++)for(int th:ths[i])if(vals[i]>=th)n++;return n;}
+ void ensureDailyNotifications(){
+  if(!sp().getBoolean("intro_done",false))return;
+  if(!sp().contains("notif_ach_baseline"))
+   sp().edit().putInt("notif_ach_baseline",achUnlocked(sp().getInt("played",0),
+    sp().getInt("correct_total",0),points(),sp().getInt("streak",0),
+    sp().getInt("perfect",0))).apply();
+  if(!sp().getBoolean("notifications",true))return;
+  long today=System.currentTimeMillis()/86400000L;
+  long last=sp().getLong("last_day",0);int streak=sp().getInt("streak",0);
+  if(last!=today)addNotif("daily","daily:"+today,
+   "📅 আজকের Quiz তৈরি!","📅 Today's Quiz is ready!",
+   "আজকের ১০টি প্রশ্ন এখনো খেলা হয়নি। চাপ দিলেই শুরু হবে।",
+   "Today's 10 questions are not played yet. Tap to start.",false);
+  if(streak>0&&last==today-1)addNotif("streak","streak:"+today,
+   "🔥 Streak ধরে রাখুন!","🔥 Keep your streak!",
+   "আপনার Streak এখন "+streak+" দিন। আজ একটি Quiz খেললেই Streak বাড়বে।",
+   "Your streak is "+streak+" days. Play a quiz today to grow it.",false);
+  else if(streak>0&&last>0&&last<today-1)addNotif("streak","streak:"+today,
+   "🔥 নতুন করে Streak শুরু করুন","🔥 Restart your streak",
+   "আগের Streak থেমে গেছে। আজ Quiz খেলে নতুন Streak শুরু করুন।",
+   "Your previous streak ended. Play a quiz today to start a new one.",false);}
+ String notifIcon(String type){
+  switch(type){case "new_questions":return "🧠";case "update":return "⬆️";
+   case "daily":return "📅";case "streak":return "🔥";
+   case "achievement":return "🏅";default:return "🔔";}}
+ void screenNotifications(){section(content,t("🔔 Notification","🔔 Notifications"));
+  int unread=unreadNotifs();
+  if(unread>0){TextView u=tv(t("● ","● ")+num(unread)+
+    t("টি নতুন Notification পড়া হয়নি"," unread notification(s)"),13,ACCENT,true);
+   u.setPadding(dp(16),0,dp(16),dp(2));content.addView(u);}
+  LinearLayout tc=card();LinearLayout tr=row();
+  tr.addView(tv("🔔",17,TEXT));
+  LinearLayout tt2=col();tt2.setPadding(dp(12),0,0,0);
+  tt2.addView(tv(t("Notification চালু রাখুন","Keep notifications on"),15,TEXT,true));
+  tt2.addView(tv(sp().getBoolean("notifications",true)
+   ?t("নতুন প্রশ্ন, Update, reminder ও Achievement এখানে আসবে।",
+     "New questions, updates, reminders and achievements arrive here.")
+   :t("বন্ধ আছে — নতুন Notification আসবে না। চালু করলে আবার আসবে।",
+     "Off — no new notifications will arrive. Turn on to receive them again."),12,MUTED));
+  tr.addView(tt2,new LinearLayout.LayoutParams(0,-2,1));
+  Switch sw=new Switch(this);sw.setChecked(sp().getBoolean("notifications",true));
+  sw.setOnCheckedChangeListener((v,chk)->{sp().edit().putBoolean("notifications",chk).apply();
+   if(chk)ensureDailyNotifications();show("notifications");});
+  tr.addView(sw);tc.addView(tr);content.addView(tc);
+  JSONArray a=notifArray();
+  if(a.length()==0){LinearLayout c=card();c.setGravity(Gravity.CENTER_HORIZONTAL);
+   TextView e=tv("🔔",28,TEXT);e.setGravity(Gravity.CENTER);c.addView(e);
+   TextView m=tv(t("এখনো কোনো Notification নেই। নতুন প্রশ্ন, Update, আজকের Quiz reminder বা Achievement এলে এখানে দেখাবে।",
+    "No notifications yet. New questions, updates, daily quiz reminders and achievements will show here."),
+    14,MUTED);m.setGravity(Gravity.CENTER);c.addView(m);content.addView(c);return;}
+  LinearLayout bc=card();LinearLayout br=row();
+  Button markAll=ghostBtn(t("✅ সব পড়া হয়েছে","✅ Mark all read"));
+  markAll.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
+  markAll.setEnabled(unread>0);markAll.setAlpha(unread>0?1f:0.5f);
+  markAll.setOnClickListener(v->{JSONArray arr=notifArray();
+   try{for(int i=0;i<arr.length();i++)arr.getJSONObject(i).put("read",true);}catch(Exception ignored){}
+   saveNotifArray(arr);show("notifications");});
+  br.addView(markAll);
+  Button delAll=ghostBtn(t("🗑️ সব মুছুন","🗑️ Delete all"));
+  delAll.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
+  delAll.setOnClickListener(v->confirm(t("সব Notification মুছবেন?","Delete all notifications?"),
+   t("সব Notification মুছে যাবে। নতুন এলে আবার দেখাবে।",
+    "All notifications will be deleted. New ones will show again."),
+   ()->{sp().edit().remove("notif_list").apply();show("notifications");}));
+  br.addView(delAll);bc.addView(br);content.addView(bc);
+  for(int i=0;i<a.length();i++){JSONObject o=a.optJSONObject(i);if(o==null)continue;
+   boolean read=o.optBoolean("read");
+   LinearLayout card=card();LinearLayout r=row();
+   r.addView(tv(notifIcon(o.optString("type")),18,TEXT));
+   LinearLayout lt=col();lt.setPadding(dp(10),0,0,0);
+   lt.addView(tv((read?"":"● ")+(bn()?o.optString("titleBn"):o.optString("titleEn")),
+    15,read?MUTED:TEXT,true));
+   lt.addView(tv(Prefs.num(this,bn()?o.optString("bodyBn"):o.optString("bodyEn")),13.5f,
+    read?MUTED:TEXT));
+   lt.addView(tv(Prefs.timeLabel(this,o.optLong("ts")),11.5f,MUTED));
+   r.addView(lt,new LinearLayout.LayoutParams(0,-2,1));
+   TextView del=tv("✕",16,MUTED,true);del.setPadding(dp(10),dp(2),dp(2),dp(2));
+   del.setContentDescription(t("Notification মুছুন","Delete notification"));
+   final long id=o.optLong("id");
+   del.setOnClickListener(v->{JSONArray arr=notifArray();JSONArray na=new JSONArray();
+    for(int j=0;j<arr.length();j++){JSONObject x=arr.optJSONObject(j);
+     if(x!=null&&x.optLong("id")!=id)na.put(x);}
+    saveNotifArray(na);show("notifications");});
+   r.addView(del);card.addView(r);
+   if(read)card.setAlpha(0.75f);
+   card.setOnClickListener(v->{JSONArray arr=notifArray();
+    try{for(int j=0;j<arr.length();j++){JSONObject x=arr.getJSONObject(j);
+     if(x.optLong("id")==id)x.put("read",true);}}catch(Exception ignored){}
+    saveNotifArray(arr);
+    switch(o.optString("type")){
+     case "update":show("notifications");showUpdate();break;
+     case "daily":case "streak":startDaily();break;
+     case "new_questions":show("cats");break;
+     case "achievement":show("stats");break;
+     default:show("notifications");}});
+   content.addView(card);}}
+
  // ---------- settings ----------
  void menuRow(LinearLayout p,String icon,String label,String sub,Runnable r){
   LinearLayout row=row();row.setPadding(dp(4),dp(10),dp(4),dp(10));
@@ -982,7 +1344,10 @@ public class MainActivity extends Activity{
    t("🔥 সাম্প্রতিক GK সঙ্গে সঙ্গে যোগ, প্রশ্ন batch অনুযায়ী বাড়ে","🔥 Current GK added immediately, questions grow in batches"),
    t("⬆️ Update popup + notification, app-এর ভেতরে download/install","⬆️ Update popup + notification, in-app download/install"),
    t("🔐 Password/PIN/No lock, 💾 Backup/Restore","🔐 Password/PIN/No lock, 💾 Backup/Restore"),
-   t("🌐 বাংলা/English, 🎨 Dark/Mid/Light/System Theme","🌐 Bangla/English, 🎨 Dark/Mid/Light/System themes")};
+   t("🌐 বাংলা/English, 🎨 Dark/Mid/Light/System Theme","🌐 Bangla/English, 🎨 Dark/Mid/Light/System themes"),
+   t("🔍 Search — প্রশ্ন, category ও history খোঁজা, সাম্প্রতিক search, প্রশ্নে চাপ দিলেই Practice","🔍 Search questions, categories and history, recent searches, tap a question to practice"),
+   t("🔔 Notification — নতুন প্রশ্ন, App Update, আজকের Quiz/Streak reminder ও Achievement, unread সংখ্যা icon-এ","🔔 Notifications — new questions, app updates, daily quiz/streak reminders and achievements, unread count on the icon"),
+   t("👤 উপরে Profile icon (নিচের menu-তেও আছে)","👤 Profile icon on top (also in the bottom menu)")};
   for(String x:f)s.append(x).append("\n\n");
   info(t("🌟 সব Feature","🌟 All Features"),s.toString().trim());}
  void devInfo(){LinearLayout b=new LinearLayout(this);b.setOrientation(LinearLayout.VERTICAL);
@@ -993,7 +1358,7 @@ public class MainActivity extends Activity{
   TextView a=tv("DESIGNED & DEVELOPED BY",12,MUTED,true);a.setGravity(Gravity.CENTER);b.addView(a);
   TextView n=tv("Md. Mashrafe Fardoush",18,TEXT,true);n.setGravity(Gravity.CENTER);b.addView(n);
   TextView v=tv("My GK Master v"+UpdateChecker.currentVersion(this)+
-   "\nBuild 1 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
+   "\nBuild 3 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
  void bugReport(){String body=t("আসসালামু আলাইকুম,\n\nBug-টা কী: \nকোন screen-এ: \n\n---\nApp: My GK Master v",
    "Assalamu alaikum,\n\nBug: \nScreen: \n\n---\nApp: My GK Master v")+UpdateChecker.currentVersion(this);
@@ -1008,7 +1373,7 @@ public class MainActivity extends Activity{
   byte[] h=md.digest((salt+pw).getBytes(StandardCharsets.UTF_8));
   StringBuilder s=new StringBuilder();for(byte x:h)s.append(String.format("%02x",x));
   return s.toString();}catch(Exception e){return "";}}
- void showLock(){content.removeAllViews();screen="lock";
+ void showLock(){screen="lock";buildScaffold();content.removeAllViews();
   LinearLayout c=card();c.setGravity(Gravity.CENTER_HORIZONTAL);
   c.addView(tv("🔐",32,TEXT));
   c.addView(tv(t("Password / PIN দিন","Enter Password / PIN"),18,TEXT,true));
@@ -1053,7 +1418,10 @@ public class MainActivity extends Activity{
       "New events become questions right away. Growing in batches toward minimum 2,000 correct per category.")},
    {"🏆",t("Points, Level, Member Card","Points, Level, Member Card"),
     t("সঠিক উত্তরে Points, Level বাড়ান, Streak ধরে রাখুন, Achievements জিতুন — সব feature সবার জন্য free।",
-      "Earn points, level up, keep your streak, win achievements — every feature free for everyone.")}};
+      "Earn points, level up, keep your streak, win achievements — every feature free for everyone.")},
+   {"🔍",t("Search ও Notification","Search and Notifications"),
+    t("উপরে Search দিয়ে প্রশ্ন/category খুঁজুন, 🔔 Notification-এ নতুন প্রশ্ন, Update ও reminder পাবেন, পাশেই Profile icon।",
+      "Search questions and categories from the top, get new-question, update and reminder alerts in 🔔 Notifications, with your Profile icon beside them.")}};
   LinearLayout c=card();c.setGravity(Gravity.CENTER_HORIZONTAL);
   c.addView(tv(pages[page][0],40,TEXT));
   TextView ti=tv(pages[page][1],19,ACCENT,true);ti.setGravity(Gravity.CENTER);c.addView(ti);
@@ -1069,6 +1437,7 @@ public class MainActivity extends Activity{
   if(page>0)addBtn(bc,t("⬅ Back","⬅ Back"),false,()->showIntro(page-1));
   content.addView(bc);}
  void finishIntro(){sp().edit().putBoolean("intro_done",true).apply();
+  ensureDailyNotifications();
   if(hasLock()&&!unlocked)showLock();else show("home");
   UpdateChecker.check(this,false,(st,msg)->runOnUiThread(this::maybeUpdatePopup));}
 
@@ -1076,7 +1445,7 @@ public class MainActivity extends Activity{
  boolean updatePopupShown=false;
  void maybeUpdatePopup(){String pending=UpdateChecker.pendingVersion(this);
   if(pending.isEmpty()||updatePopupShown||screen.equals("intro")||screen.equals("lock"))return;
-  updatePopupShown=true;
+  onUpdateAvailable(pending);updatePopupShown=true;
   LinearLayout b=new LinearLayout(this);b.setOrientation(LinearLayout.VERTICAL);
   b.addView(tv(t("⬆️ নতুন Update এসেছে! v","⬆️ New Update! v")+pending,18,ACCENT,true));
   b.addView(tv(t("কী কী update এলো:","What's new:"),15,TEXT,true));
