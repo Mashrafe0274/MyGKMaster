@@ -760,6 +760,11 @@ public class MainActivity extends Activity{
   b.setTextSize(14);b.setPadding(dp(6),dp(8),dp(6),dp(8));
   b.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
   b.setOnClickListener(v->r.run());return b;}
+ String cutLabel(int per){return per<=0?t("Cut Mark নেই","No cut mark")
+  :num(per)+t(" ভুল = −১"," wrong = −1");}
+ String fmtMark(double v){String x=String.format(Locale.US,"%.2f",v)
+   .replaceAll("0+$","").replaceAll("\\.$","");
+  return bn()?Prefs.num(this,x):x;}
  void modelTestSetup(){LinearLayout b=col();
   b.addView(tv(t("📝 Model Test","📝 Model Test"),18,TEXT,true));
   b.addView(tv(t("Minimum ৫০ MCQ। ৫০ MCQ = মোট ১ ঘণ্টা, একই হিসাবে বাড়বে — ৮০ MCQ = ১ ঘণ্টা ৩৬ মিনিট, ১০০ MCQ = ২ ঘণ্টা। সব Category মিলিয়ে বা Category অনুযায়ী পরীক্ষা দিন। মাঝে সঠিক/ভুল দেখাবে না, সময় শেষ হলে auto submit হয়ে Result আসবে।",
@@ -768,11 +773,16 @@ public class MainActivity extends Activity{
   final String[] cat={sp().getString("model_cat","")};
   TextView summary=tv("",15,ACCENT,true);summary.setPadding(0,dp(8),0,dp(2));
   LinearLayout countRow=row(),catBox=col();
+  final int[] cutPer={sp().getInt("model_cut_per",0)};
+  LinearLayout cutRow=row();
+  EditText customCut=input(t("Custom Cut Mark — কয় ভুলে −১? (যেমন ৩)","Custom cut mark — how many wrong = −1? (e.g. 3)"),false);
+  customCut.setInputType(InputType.TYPE_CLASS_NUMBER);
   EditText customCount=input(t("Custom MCQ সংখ্যা (minimum ৫০)","Custom MCQ count (minimum 50)"),false);
   customCount.setInputType(InputType.TYPE_CLASS_NUMBER);
   Runnable[] refresh=new Runnable[1];
   refresh[0]=()->{int pool=cat[0].isEmpty()?allQ.size():catQ(cat[0]).size();
    summary.setText("📝 "+num(count[0])+t(" MCQ • মোট "," MCQs • ")+
+    cutLabel(cutPer[0])+" • "+
     durationLabel(count[0]*72)+t(" fixed time • "," total fixed time • ")+
     (cat[0].isEmpty()?t("সব Category","All categories"):cat[0])+
     " ("+num(pool)+t("টি প্রশ্ন আছে)"," questions)"));
@@ -780,6 +790,12 @@ public class MainActivity extends Activity{
    for(int n:new int[]{50,60,80,100}){final int nn=n;
     countRow.addView(chip(num(nn),count[0]==nn,
      ()->{count[0]=nn;customCount.setText("");refresh[0].run();}));}
+   cutRow.removeAllViews();
+   cutRow.addView(chip(t("Cut Mark নেই","No cut"),cutPer[0]==0,
+    ()->{cutPer[0]=0;customCut.setText("");refresh[0].run();}));
+   for(int per:new int[]{4,2}){final int pp=per;
+    cutRow.addView(chip(cutLabel(pp),cutPer[0]==pp,
+     ()->{cutPer[0]=pp;customCut.setText("");refresh[0].run();}));}
    catBox.removeAllViews();
    List<String[]> opts=new ArrayList<>();
    opts.add(new String[]{"",t("সব Category","All Categories"),"🧠"});
@@ -795,6 +811,8 @@ public class MainActivity extends Activity{
   b.addView(summary);
   b.addView(tv(t("কয়টি MCQ? (minimum ৫০)","How many MCQs? (minimum 50)"),15,TEXT,true));
   b.addView(countRow);b.addView(customCount);
+  b.addView(tv(t("✂️ Cut Mark (Negative Marking)?","✂️ Cut Mark (negative marking)?"),15,TEXT,true));
+  b.addView(cutRow);b.addView(customCut);
   b.addView(tv(t("কোন Category থেকে পরীক্ষা?","Exam from which category?"),15,TEXT,true));
   b.addView(catBox);
   Dialog d=dialog(b);refresh[0].run();
@@ -806,7 +824,11 @@ public class MainActivity extends Activity{
    if(count[0]>pool){toast(t("এই Category-তে মাত্র ","Only ")+num(pool)+
     t("টি প্রশ্ন আছে — সংখ্যা কমান বা সব Category বেছে নিন",
      " questions here — lower the count or choose all categories"));return;}
+   int ccut=parseNum(customCut.getText().toString());if(ccut>0)cutPer[0]=ccut;
+   if(cutPer[0]<0||cutPer[0]==1||cutPer[0]>20){toast(t("Cut Mark: কয় ভুলে −১ তা ২–২০-এর মধ্যে দিন",
+    "Cut mark: wrong-per-minus must be 2–20"));return;}
    sp().edit().putInt("model_count",count[0]).putString("model_cat",cat[0])
+    .putInt("model_cut_per",cutPer[0])
     .putInt("model_total_secs",count[0]*72).apply();
    d.dismiss();startModel(count[0],cat[0]);});
   addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
@@ -921,7 +943,7 @@ public class MainActivity extends Activity{
   if(out.isEmpty())out.add("");return out;}
 
  // ---------- quiz ----------
- List<Q> quizQs=new ArrayList<>();int qIdx=0,qScore=0,qCorrect=0,hintsLeft=3,fiftyLeft=2;
+ List<Q> quizQs=new ArrayList<>();int qIdx=0,qScore=0,qCorrect=0,qWrong=0,cutPer=0,hintsLeft=3,fiftyLeft=2;
  String quizCat="";List<String> review=new ArrayList<>();boolean answered=false;
  int timeLeft=30,quizTimerSecs=30;Runnable timerRun;List<Button> optBtns=new ArrayList<>();int correctPos=0;
  TextView timerTv,feedbackTv;boolean quizActive=false;
@@ -946,10 +968,15 @@ public class MainActivity extends Activity{
   final int[] count={10};final int[] timer={savedQuizTimer()};
   TextView summary=tv("",15,ACCENT,true);summary.setPadding(0,dp(8),0,dp(2));
   LinearLayout countRow=row(),timerRow1=row(),timerRow2=row();
+  final int[] qCut={sp().getInt("quiz_cut_per",0)};
+  LinearLayout cutRow=row();
+  EditText customCut=input(t("Custom Cut Mark — কয় ভুলে −১? (যেমন ৩)","Custom cut mark — how many wrong = −1? (e.g. 3)"),false);
+  customCut.setInputType(InputType.TYPE_CLASS_NUMBER);
   EditText custom=input(t("Custom Timer — সেকেন্ড লিখুন","Custom timer — enter seconds"),false);
   custom.setInputType(InputType.TYPE_CLASS_NUMBER);
   Runnable[] refresh=new Runnable[1];
-  refresh[0]=()->{summary.setText("🧠 "+num(count[0])+t(" প্রশ্ন • প্রতি প্রশ্নে "," questions • ")+
+  refresh[0]=()->{summary.setText("🧠 "+num(count[0])+t(" প্রশ্ন • "," questions • ")+cutLabel(qCut[0])+
+    t(" • প্রতি প্রশ্নে "," • ")+
     quizTimerLabel(timer[0])+(timer[0]==0?"":t(" Timer"," per question")));
    countRow.removeAllViews();
    for(int n:new int[]{5,10,15,20,30}){final int nn=n;
@@ -959,12 +986,20 @@ public class MainActivity extends Activity{
    for(int i=0;i<secs.length;i++){final int sec=secs[i];
     (i<3?timerRow1:timerRow2).addView(chip(num(sec)+t(" সে."," sec"),timer[0]==sec,
      ()->{timer[0]=sec;custom.setText("");refresh[0].run();}));}
+   cutRow.removeAllViews();
+   cutRow.addView(chip(t("Cut Mark নেই","No cut"),qCut[0]==0,
+    ()->{qCut[0]=0;customCut.setText("");refresh[0].run();}));
+   for(int per:new int[]{4,2}){final int pp=per;
+    cutRow.addView(chip(cutLabel(pp),qCut[0]==pp,
+     ()->{qCut[0]=pp;customCut.setText("");refresh[0].run();}));}
    timerRow2.addView(chip(t("Timer নেই","No timer"),timer[0]==0,
     ()->{timer[0]=0;custom.setText("");refresh[0].run();}));};
   b.addView(summary);
   b.addView(tv(t("কয়টি প্রশ্ন খেলবেন?","How many questions?"),15,TEXT,true));b.addView(countRow);
   b.addView(tv(t("⏱️ প্রতি প্রশ্নে Timer কত সেকেন্ড?","⏱️ Timer per question (seconds)"),15,TEXT,true));
   b.addView(timerRow1);b.addView(timerRow2);b.addView(custom);
+  b.addView(tv(t("✂️ Cut Mark (Negative Marking)?","✂️ Cut Mark (negative marking)?"),15,TEXT,true));
+  b.addView(cutRow);b.addView(customCut);
   b.addView(tv(t("💡 Hint প্রতি Quiz-এ ৩টি, 50/50 ২টি — সবার জন্য একই। Timer পছন্দ মনে রাখা হবে।",
    "💡 3 hints and 2 fifty-fifty per quiz — same for everyone. Your timer choice is remembered."),13,MUTED));
   Dialog d=dialog(b);refresh[0].run();
@@ -972,7 +1007,10 @@ public class MainActivity extends Activity{
    int cv=parseNum(custom.getText().toString());if(cv>0)timer[0]=cv;
    if(timer[0]<0||timer[0]>3600){toast(t("Custom Timer ১–৩৬০০ সেকেন্ডের মধ্যে দিন",
     "Custom timer must be 1–3600 seconds"));return;}
-   sp().edit().putInt("quiz_timer_secs",timer[0]).apply();
+   int ccut=parseNum(customCut.getText().toString());if(ccut>0)qCut[0]=ccut;
+   if(qCut[0]<0||qCut[0]==1||qCut[0]>20){toast(t("Cut Mark: কয় ভুলে −১ তা ২–২০-এর মধ্যে দিন",
+    "Cut mark: wrong-per-minus must be 2–20"));return;}
+   sp().edit().putInt("quiz_timer_secs",timer[0]).putInt("quiz_cut_per",qCut[0]).apply();
    d.dismiss();startQuiz(c[0],count[0]);});
   final String[] catStudy=c;
   addBtn(b,t("📖 বিষয়ভিত্তিক পড়ুন (Study)","📖 Study this subject"),false,
@@ -986,7 +1024,8 @@ public class MainActivity extends Activity{
   Collections.shuffle(pool);beginQuiz(catBn,pool.subList(0,Math.min(n,pool.size())));}
  void beginQuiz(String cat,List<Q> qs){quizCat=cat;quizQs=new ArrayList<>(qs);
   quizTimerSecs=modelMode?0:savedQuizTimer();
-  qIdx=0;qScore=0;qCorrect=0;hintsLeft=3;fiftyLeft=2;review.clear();quizActive=true;
+  cutPer=sp().getInt(modelMode?"model_cut_per":"quiz_cut_per",0);
+  qIdx=0;qScore=0;qCorrect=0;qWrong=0;hintsLeft=3;fiftyLeft=2;review.clear();quizActive=true;
   screen="quiz";buildScaffold();showQuestion();}
  void showQuestion(){content.removeAllViews();answered=false;optBtns.clear();
   if(qIdx>=quizQs.size()){finishQuiz();return;}
@@ -1071,6 +1110,7 @@ public class MainActivity extends Activity{
    wb.setEnabled(false);wb.setAlpha(0.35f);}sound(660,80);}
  void answer(int pos){if(answered)return;answered=true;if(!modelMode)stopTimer();
   Q q=quizQs.get(qIdx);boolean ok=pos==correctPos;
+  if(pos>=0&&!ok)qWrong++;
   if(!ok){Set<String> w=prefSet("q_wrong");
    if(w.add(q.qBn))savePrefSet("q_wrong",w);}
   else{Set<String> w=prefSet("q_wrong");
@@ -1183,7 +1223,16 @@ public class MainActivity extends Activity{
   TextView sc=tv(num(qCorrect)+"/"+num(quizQs.size())+t(" সঠিক"," correct"),20,ACCENT,true);
   sc.setGravity(Gravity.CENTER);c.addView(sc);
   TextView pt=tv("⭐ +"+num(qScore)+" Points • Level "+num(level()),16,TEXT,true);
-  pt.setGravity(Gravity.CENTER);c.addView(pt);content.addView(c);
+  pt.setGravity(Gravity.CENTER);c.addView(pt);
+  double cut=cutPer>0?qWrong/(double)cutPer:0;
+  double totalMark=qCorrect-cut;
+  TextView br=tv(t("✅ সঠিক: ","✅ Correct: ")+num(qCorrect)+
+   t(" • ❌ ভুল: "," • ❌ Wrong: ")+num(qWrong)+
+   (cutPer>0?t("\n✂️ Cut Mark: −","\n✂️ Cut mark: −")+fmtMark(cut)+
+    " ("+cutLabel(cutPer)+")":"")+
+   t("\n🏁 মোট Mark: ","\n🏁 Total mark: ")+fmtMark(totalMark)+
+   " / "+num(quizQs.size()),15,TEXT,true);
+  br.setGravity(Gravity.CENTER);c.addView(br);content.addView(c);
   section(content,t("📝 Review","📝 Review"));
   for(String r:review){LinearLayout rc=card();rc.addView(tv(r,14,TEXT));content.addView(rc);}
   LinearLayout bc=card();
@@ -1193,6 +1242,7 @@ public class MainActivity extends Activity{
   try{JSONObject o=new JSONObject();o.put("cat",quizCat);o.put("idx",qIdx);
    o.put("score",qScore);o.put("correct",qCorrect);o.put("hints",hintsLeft);o.put("fifty",fiftyLeft);
    o.put("quiz_timer",quizTimerSecs);o.put("model",modelMode);
+   o.put("wrong",qWrong);o.put("cut_per",cutPer);
    o.put("model_left",modelSecsLeft);o.put("model_total",modelTotalSecs);
    JSONArray qs=new JSONArray();for(Q q:quizQs)qs.put(q.qBn);
    o.put("qs",qs);JSONArray rv=new JSONArray();for(String r:review)rv.put(r);o.put("review",rv);
@@ -1207,6 +1257,7 @@ public class MainActivity extends Activity{
   hintsLeft=o.optInt("hints",3);fiftyLeft=o.optInt("fifty",2);
   quizTimerSecs=o.optInt("quiz_timer",savedQuizTimer());
   modelMode=o.optBoolean("model",false);modelTotalSecs=o.optInt("model_total",0);
+  qWrong=o.optInt("wrong",0);cutPer=o.optInt("cut_per",0);
   modelSecsLeft=Math.max(0,o.optInt("model_left",modelTotalSecs));review.clear();
   JSONArray rv=o.optJSONArray("review");
   if(rv!=null)for(int i=0;i<rv.length();i++)review.add(rv.getString(i));
@@ -2095,6 +2146,7 @@ public class MainActivity extends Activity{
    t("📅 আজকের Quiz প্রতিদিন","📅 Daily Today's Quiz"),
    t("⏱️ প্রতি প্রশ্নে Timer বেছে নিন — ৫/১০/১৫/২০/৩০ সেকেন্ড, Custom বা Timer নেই; পছন্দ মনে রাখা হয়","⏱️ Choose timer per question — 5/10/15/20/30 seconds, custom or no timer; choice remembered"),
    t("💡 Hint (প্রতি Quiz ৩টি), 50/50 (২টি)","💡 3 hints & 2 fifty-fifty per quiz"),
+   t("✂️ Cut Mark option — Quiz ও Model Test-এ নেই/৪ ভুলে −১/২ ভুলে −১/Custom, Result-এ সঠিক/ভুল/Cut/মোট Mark","✂️ Cut mark option — in Quiz and Model Test: none / 4 wrong = −1 / 2 wrong = −1 / custom, result shows correct/wrong/cut/total mark"),
    t("✅ উত্তরেই সঠিক/ভুল ও সঠিক উত্তর","✅ Instant right/wrong with correct answer"),
    t("⭐ Points, Level, 🔥 Streak, 🏅 Achievements","⭐ Points, Level, 🔥 Streak, 🏅 Achievements"),
    t("📊 Statistics ও proper Graph","📊 Statistics with proper graph"),
