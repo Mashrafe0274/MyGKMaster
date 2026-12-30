@@ -65,7 +65,7 @@ public class MainActivity extends Activity{
    }catch(Exception ignored){}
    final boolean fok=ok;
    runOnUiThread(()->{int added=allQ.size()-before;
-    if(fok&&added>0)onNewQuestions(added,cb==null);
+    if(fok&&added>0)onNewQuestions(added,true);
     if(cb!=null)cb.done(fok);
     else if(allQ.size()>before&&(screen.equals("home")||screen.equals("cats")))show(screen);});
   }).start();}
@@ -490,6 +490,8 @@ public class MainActivity extends Activity{
  void finishQuiz(){quizActive=false;sp().edit().remove("saved_quiz").apply();
   int achBefore=achUnlocked(sp().getInt("played",0),sp().getInt("correct_total",0),
    points(),sp().getInt("streak",0),sp().getInt("perfect",0));
+  int levelBefore=level(),streakBefore=sp().getInt("streak",0);
+  long intoBefore=points()%500,lastDayBefore=sp().getLong("last_day",0);
   long today=System.currentTimeMillis()/86400000L;
   SharedPreferences.Editor e=sp().edit();
   e.putLong("points",points()+qScore);
@@ -523,6 +525,47 @@ public class MainActivity extends Activity{
    "🏅 নতুন Achievement আনলক হয়েছে!","🏅 New achievement unlocked!",
    "অভিনন্দন! মোট "+achAfter+"টি Achievement আনলক হয়েছে। পরিসংখ্যানে দেখুন।",
    "Congratulations! "+achAfter+" achievements unlocked in total. See Statistics.",true);
+  // progress notifications: level / goal / streak (in-app + system)
+  int levelAfter=level(),streakAfter=sp().getInt("streak",0);
+  long intoAfter=points()%500;
+  if(levelAfter>levelBefore)addNotif("progress","level:"+levelAfter,
+   "🎚️ Level Up! এখন Level "+levelAfter,"🎚️ Level Up! Now Level "+levelAfter,
+   "অভিনন্দন! মোট Points এখন "+points()+"। পরের Level "+(levelAfter+1)+
+    "-এর জন্য আর "+(500-intoAfter)+" Points লাগবে।",
+   "Congratulations! "+points()+" points in total. "+(500-intoAfter)+
+    " more points to Level "+(levelAfter+1)+".",true);
+  else if(intoBefore<250&&intoAfter>=250)addNotif("progress",
+   "level-progress:"+levelAfter+":50",
+   "📈 Level "+(levelAfter+1)+"-এর অর্ধেক পথ হয়ে গেছে!",
+   "📈 Halfway to Level "+(levelAfter+1)+"!",
+   "এই Level-এ "+intoAfter+"/500 Points হয়েছে। আর "+(500-intoAfter)+
+    " Points হলেই Level "+(levelAfter+1)+"।",
+   intoAfter+"/500 points in this level. "+(500-intoAfter)+
+    " more points to Level "+(levelAfter+1)+".",true);
+  else if(intoBefore<400&&intoAfter>=400)addNotif("progress",
+   "level-progress:"+levelAfter+":80",
+   "📈 Level "+(levelAfter+1)+" প্রায় এসে গেছে!",
+   "📈 Almost Level "+(levelAfter+1)+"!",
+   "এই Level-এ "+intoAfter+"/500 Points হয়েছে। আর মাত্র "+(500-intoAfter)+
+    " Points হলেই Level "+(levelAfter+1)+"।",
+   intoAfter+"/500 points in this level. Only "+(500-intoAfter)+
+    " more points to Level "+(levelAfter+1)+".",true);
+  if(lastDayBefore!=today)addNotif("progress","daily-goal:"+today,
+   "🎯 আজকের লক্ষ্য পূরণ হয়েছে!","🎯 Today's goal complete!",
+   "আজকের Quiz খেলা হয়েছে। Points এখন "+points()+" • Level "+levelAfter+
+    " • Streak "+streakAfter+" দিন।",
+   "You played a quiz today. "+points()+" points • Level "+levelAfter+
+    " • "+streakAfter+"-day streak.",true);
+  if(streakAfter>streakBefore){int nextGoal=0;
+   for(int g:new int[]{3,7,14,30,90,180,365})if(g>streakAfter){nextGoal=g;break;}
+   addNotif("progress","streak-progress:"+today+":"+streakAfter,
+    "🔥 Streak এখন "+streakAfter+" দিন!","🔥 "+streakAfter+"-day streak!",
+    nextGoal>0?"আর "+(nextGoal-streakAfter)+" দিন খেললেই "+nextGoal+
+      " দিনের Streak লক্ষ্য পূরণ হবে।"
+     :"অসাধারণ! Streak ধরে রাখুন, প্রতিদিন Quiz খেলুন।",
+    nextGoal>0?(nextGoal-streakAfter)+" more day(s) to reach the "+nextGoal+
+      "-day streak goal."
+     :"Amazing! Keep the streak going, play a quiz every day.",true);}
   sound(1318,300);
   buildScaffold();content.removeAllViews();
   LinearLayout c=card();c.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -1156,13 +1199,17 @@ public class MainActivity extends Activity{
    for(int i=0;i<Math.min(99,a.length());i++)na.put(a.get(i));
    saveNotifArray(na);}catch(Exception e){return false;}
   if(systemNotify)Prefs.notify(this,Prefs.CH_UPDATES,
-   7500+Math.abs(type.hashCode()%90),bn()?titleBn:titleEn,bn()?bodyBn:bodyEn);
+   7500+Math.abs((type+"|"+action).hashCode()%400),bn()?titleBn:titleEn,bn()?bodyBn:bodyEn);
   return true;}
  void onNewQuestions(int added,boolean systemNotify){
   addNotif("new_questions","bank:"+allQ.size(),
    "🧠 নতুন প্রশ্ন যোগ হয়েছে!","🧠 New questions added!",
-   "+"+added+"টি নতুন প্রশ্ন যোগ হয়েছে। এখন মোট "+allQ.size()+"টি প্রশ্ন। চাপ দিলে Category খুলবে।",
-   "+"+added+" new questions added. "+allQ.size()+" questions in total now. Tap to open categories.",
+   "+"+added+"টি নতুন প্রশ্ন/তথ্য যোগ হয়েছে। এখন মোট "+allQ.size()+
+    "টি প্রশ্ন — প্রতি category ২,০০০ করে মোট ৩০,০০০ প্রশ্নের লক্ষ্যের "+
+    (allQ.size()*100/30000)+"% হয়েছে। চাপ দিলে Category খুলবে।",
+   "+"+added+" new questions/info added. "+allQ.size()+
+    " questions in total now — "+(allQ.size()*100/30000)+
+    "% of the 30,000-question goal (2,000 per category). Tap to open categories.",
    systemNotify);}
  void onUpdateAvailable(String ver){
   // Real system notification is sent by UpdateChecker; this is the in-app entry.
@@ -1199,7 +1246,8 @@ public class MainActivity extends Activity{
  String notifIcon(String type){
   switch(type){case "new_questions":return "🧠";case "update":return "⬆️";
    case "daily":return "📅";case "streak":return "🔥";
-   case "achievement":return "🏅";default:return "🔔";}}
+   case "achievement":return "🏅";case "progress":return "📈";
+   default:return "🔔";}}
  void screenNotifications(){section(content,t("🔔 Notification","🔔 Notifications"));
   int unread=unreadNotifs();
   if(unread>0){TextView u=tv(t("● ","● ")+num(unread)+
@@ -1210,8 +1258,8 @@ public class MainActivity extends Activity{
   LinearLayout tt2=col();tt2.setPadding(dp(12),0,0,0);
   tt2.addView(tv(t("Notification চালু রাখুন","Keep notifications on"),15,TEXT,true));
   tt2.addView(tv(sp().getBoolean("notifications",true)
-   ?t("নতুন প্রশ্ন, Update, reminder ও Achievement এখানে আসবে।",
-     "New questions, updates, reminders and achievements arrive here.")
+   ?t("নতুন প্রশ্ন (কয়টা যোগ হলো), Update, reminder, Level/Streak/লক্ষ্যের progress ও Achievement এখানে আসবে।",
+     "New questions (with count), updates, reminders, level/streak/goal progress and achievements arrive here.")
    :t("বন্ধ আছে — নতুন Notification আসবে না। চালু করলে আবার আসবে।",
      "Off — no new notifications will arrive. Turn on to receive them again."),12,MUTED));
   tr.addView(tt2,new LinearLayout.LayoutParams(0,-2,1));
@@ -1269,6 +1317,7 @@ public class MainActivity extends Activity{
      case "daily":case "streak":startDaily();break;
      case "new_questions":show("cats");break;
      case "achievement":show("stats");break;
+     case "progress":show("profile");break;
      default:show("notifications");}});
    content.addView(card);}}
 
@@ -1346,7 +1395,7 @@ public class MainActivity extends Activity{
    t("🔐 Password/PIN/No lock, 💾 Backup/Restore","🔐 Password/PIN/No lock, 💾 Backup/Restore"),
    t("🌐 বাংলা/English, 🎨 Dark/Mid/Light/System Theme","🌐 Bangla/English, 🎨 Dark/Mid/Light/System themes"),
    t("🔍 Search — প্রশ্ন, category ও history খোঁজা, সাম্প্রতিক search, প্রশ্নে চাপ দিলেই Practice","🔍 Search questions, categories and history, recent searches, tap a question to practice"),
-   t("🔔 Notification — নতুন প্রশ্ন, App Update, আজকের Quiz/Streak reminder ও Achievement, unread সংখ্যা icon-এ","🔔 Notifications — new questions, app updates, daily quiz/streak reminders and achievements, unread count on the icon"),
+   t("🔔 Notification — নতুন প্রশ্ন কয়টা যোগ হলো, App Update, আজকের Quiz/Streak reminder, Level/Streak/লক্ষ্যের progress ও Achievement, unread সংখ্যা icon-এ","🔔 Notifications — how many new questions were added, app updates, daily quiz/streak reminders, level/streak/goal progress and achievements, unread count on the icon"),
    t("👤 উপরে Profile icon (নিচের menu-তেও আছে)","👤 Profile icon on top (also in the bottom menu)")};
   for(String x:f)s.append(x).append("\n\n");
   info(t("🌟 সব Feature","🌟 All Features"),s.toString().trim());}
