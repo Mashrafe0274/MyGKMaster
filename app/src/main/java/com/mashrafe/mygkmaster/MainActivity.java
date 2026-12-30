@@ -486,8 +486,10 @@ public class MainActivity extends Activity{
   chev.setLayoutParams(new LinearLayout.LayoutParams(dp(24),-2));head.addView(chev);
   LinearLayout kids=col();kids.setVisibility(expanded?View.VISIBLE:View.GONE);
   for(int i=0;i<items.length;i++)drawerItem(kids,items[i][0],items[i][1],actions[i],overlay);
-  head.setClickable(true);
-  head.setOnClickListener(v->{boolean open=kids.getVisibility()==View.VISIBLE;
+  // Sections start collapsed; only tapping the arrow/sign expands/collapses.
+  chev.setClickable(true);chev.setPadding(dp(8),dp(4),dp(8),dp(4));
+  chev.setContentDescription(t("Sub-menu খুলুন/বন্ধ করুন","Expand/collapse sub-menu"));
+  chev.setOnClickListener(v->{boolean open=kids.getVisibility()==View.VISIBLE;
    kids.setVisibility(open?View.GONE:View.VISIBLE);chev.setText(open?"▸":"▾");});
   p.addView(head,fullRow());p.addView(kids,fullRow());}
  void openDrawer(){if(frame==null)return;
@@ -508,7 +510,7 @@ public class MainActivity extends Activity{
   close.setOnClickListener(v->frame.removeView(overlay));head.addView(close);
   panel.addView(head,fullRow());
   ScrollView sv=new ScrollView(this);LinearLayout list=col();
-  drawerSection(list,"🏠",t("হোম","Home"),true,
+  drawerSection(list,"🏠",t("হোম","Home"),false,
    new String[][]{{"🏠",t("হোম","Home")},{"📅",t("আজকের Quiz","Today's Quiz")},
     {"🔍",t("Search","Search")},{"🔔",t("Notification","Notifications")}},
    new Runnable[]{()->show("home"),this::startDaily,()->show("search"),()->show("notifications")},overlay);
@@ -516,7 +518,7 @@ public class MainActivity extends Activity{
    new String[][]{{"🗞️",t("প্রতিদিনের আপডেট","Daily Update")},
     {"📄",t("PDF Note Download","Download PDF Notes")}},
    new Runnable[]{()->show("daily"),this::pdfMenu},overlay);
-  drawerSection(list,"🎓",t("পরীক্ষা","Exam"),true,
+  drawerSection(list,"🎓",t("পরীক্ষা","Exam"),false,
    new String[][]{{"🎓",t("পরীক্ষা বিভাগ","Exam Section")},
     {"🧠",t("MCQ — সব ক্যাটাগরি","MCQ — All Categories")},
     {"📚",t("বিষয়ভিত্তিক পড়া (Study)","Subject-wise Study")},
@@ -762,8 +764,7 @@ public class MainActivity extends Activity{
    for(String ch:changes)b.addView(tv("• "+ch,14,TEXT));}
   if(hasUpdate){TextView u=tv(t("⬆️ নতুন App Update এসেছে — v","⬆️ New app update available — v")+
     pending,15,TEXT,true);u.setPadding(0,dp(10),0,dp(2));b.addView(u);
-   List<String> items=UpdateChecker.changelogItems(this);
-   for(int i=0;i<Math.min(3,items.size());i++)b.addView(tv("• "+items.get(i),14,MUTED));}
+}
   if(failed&&!bankOk)b.addView(tv(t("⚠️ প্রশ্নের server-এ পৌঁছানো যায়নি, তাই প্রশ্নের খবর অসম্পূর্ণ।",
    "⚠️ Could not reach the question server, so question news may be incomplete."),13,MUTED));
   Dialog d=dialog(b);
@@ -1333,7 +1334,7 @@ public class MainActivity extends Activity{
   Collections.sort(items,(a,b)->a.serial!=b.serial
    ?Integer.compare(a.serial,b.serial):a.date.compareTo(b.date));
   android.graphics.pdf.PdfDocument doc=new android.graphics.pdf.PdfDocument();
-  final int W=595,H=842,margin=36,top=44,bottom=H-34;
+  final int W=595,H=842,margin=36,top=76,bottom=H-42;
   Paint head=new Paint(Paint.ANTI_ALIAS_FLAG);head.setTextSize(16);
   head.setTypeface(Typeface.DEFAULT_BOLD);head.setColor(0xFF07301E);
   Paint sub=new Paint(Paint.ANTI_ALIAS_FLAG);sub.setTextSize(9.5f);
@@ -1358,20 +1359,38 @@ public class MainActivity extends Activity{
     page=doc.startPage(new android.graphics.pdf.PdfDocument.PageInfo
      .Builder(W,H,pageNo).create());
     cv=page.getCanvas();y=top;
-    if(pageNo==1){cv.drawText("My GK Master",margin,y,head);y+=19;
-     cv.drawText(title+" • "+num(items.size())+t("টি তথ্য"," items"),
-      margin,y,sub);y+=8;
-     cv.drawLine(margin,y,W-margin,y,linePaint);y+=16;}
-    else{cv.drawText(title,margin,y,sub);y+=14;}}
+    drawPdfBranding(cv,W,H,margin,title,items.size(),pageNo,head,sub,linePaint);}
    for(String ln:qLines){cv.drawText(ln,margin,y,qPaint);y+=14;}
    for(String ln:aLines){cv.drawText(ln,margin+14,y,aPaint);y+=14;}
    y+=7;}
   if(page!=null){drawPdfFooter(cv,W,H,margin,pageNo,sub);doc.finishPage(page);}
   ByteArrayOutputStream out=new ByteArrayOutputStream();
   doc.writeTo(out);doc.close();return out.toByteArray();}
+ // App-promotion branding on every PDF page: header band, light diagonal
+ // watermark and footer. App name/tagline only — never personal information.
+ void drawPdfBranding(Canvas cv,int W,int H,int margin,String title,int total,
+   int pageNo,Paint head,Paint sub,Paint linePaint){
+  Paint band=new Paint();band.setColor(0xFF07301E);
+  cv.drawRect(0,0,W,58,band);
+  Paint brand=new Paint(head);brand.setColor(0xFFFFFFFF);brand.setTextSize(17);
+  cv.drawText("My GK Master",margin,27,brand);
+  Paint tag=new Paint(sub);tag.setColor(0xFFF2C94C);tag.setTextSize(9.5f);
+  String tagline=t("জ্ঞান বাড়ান, Master হোন","Grow your knowledge, become a Master");
+  cv.drawText(tagline,W-margin-tag.measureText(tagline),27,tag);
+  Paint ttl=new Paint(sub);ttl.setColor(0xFFD9EADF);ttl.setTextSize(9.5f);
+  String line=title+" • "+num(total)+t("টি তথ্য"," items");
+  cv.drawText(line,margin,46,ttl);
+  cv.drawLine(0,58,W,58,linePaint);
+  Paint wm=new Paint(Paint.ANTI_ALIAS_FLAG);wm.setColor(0xFF0B5A34);
+  wm.setAlpha(18);wm.setTextSize(54);wm.setTypeface(Typeface.DEFAULT_BOLD);
+  String w="My GK Master";cv.save();cv.rotate(-30,W/2f,H/2f);
+  cv.drawText(w,(W-wm.measureText(w))/2f,H/2f,wm);cv.restore();}
  void drawPdfFooter(Canvas cv,int W,int H,int margin,int pageNo,Paint sub){
-  String s="My GK Master • "+t("পৃষ্ঠা ","Page ")+num(pageNo);
-  cv.drawText(s,(W-sub.measureText(s))/2f,H-18,sub);}
+  Paint line=new Paint();line.setColor(0xFFD4AF37);line.setStrokeWidth(1.2f);
+  cv.drawLine(margin,H-34,W-margin,H-34,line);
+  String s="My GK Master • "+t("প্রতিদিন MCQ অনুশীলন করুন","Practice MCQs every day")
+   +" • "+t("পৃষ্ঠা ","Page ")+num(pageNo);
+  cv.drawText(s,(W-sub.measureText(s))/2f,H-19,sub);}
  List<String> wrapText(String text,Paint paint,float maxW){
   List<String> out=new ArrayList<>();StringBuilder cur=new StringBuilder();
   for(String word:text.split(" ")){
@@ -2492,40 +2511,7 @@ public class MainActivity extends Activity{
     num(n)+"/"+num(2000)+t("টি প্রশ্ন"," questions"),
     n>=2000?t("✅ পূর্ণ","✅ Full"):t("বাকি ","Left ")+num(2000-n));}
   content.addView(rem);
-  // app update history
-  section(content,t("⬆️ App Update History","⬆️ App update history"));
-  LinearLayout up=card();
-  String[][] vers={
-   {"v2.6",t("PDF Note এখন বছর অনুযায়ী — প্রতি বছরের সব তথ্য একটাই PDF (যেমন ২০২৫, ২০২৬), খুলুন (Open/Preview) ও Download, কয়েক বছর select করে একসঙ্গেও নেওয়া যায়, সব বছর Download; PDF-তে শুধু serial নং, প্রশ্ন ও উত্তর compactভাবে, এক page-এ অনেকগুলো; Bookmark PDF-ও বছর অনুযায়ী","PDF notes are now by year — all info of each year in one PDF (e.g. 2025, 2026) with Open/preview and Download, several selected years combined, or all years; the PDF contains only serial number, question and answer, compactly, many per page; bookmark PDF is by year too")},
-   {"v2.5",t("প্রতিদিনের আপডেট card-এ প্রশ্নের সঙ্গে উত্তরও সবসময় দেখা যায়, বিস্তারিত দেখুন চাপলে detail ও Source খোলে; উপরের bar-এ পুরো My GK Master নাম ও tagline স্পষ্ট","Daily Update cards always show the answer with the question, details and source under Show details; full app name and tagline visible in the top bar")},
-   {"v2.4",t("নিচের nav-এর মাঝখানের পরীক্ষা tab এখন একটু উপরে উঠানো circular highlighted button — বাকিগুলো আগের মতো, label স্পষ্ট; Model Test ও Quiz setup professional compact section/chip/summary দিয়ে নতুন করে সাজানো, পুরো app-এর button/chip/input/dialog compact পরিষ্কার; প্রতিবার app খুললে logo, নাম, Welcome ও ৪.৫ সেকেন্ডের progress lineসহ splash (tap করলে skip), সুন্দর transition-এ app-এ প্রবেশ","Centre Exam tab raised circular highlighted; Model Test and Quiz setup redesigned with compact professional sections, chips and clear summary; buttons/chips/inputs/dialogs tidied app-wide; Welcome splash on every open with logo, name and 4.5-second progress line (tap to skip) transitioning into the app")},
-   {"v2.3",t("নিচের nav থেকে MCQ সরিয়ে পরীক্ষা বিভাগে MCQ section যোগ — Category select করে Quiz; নিচে এখন হোম/আপডেট/পরীক্ষা/পরিসংখ্যান/প্রোফাইল","MCQ moved from the bottom nav into the Exam section with category-select quiz; bottom nav is now Home/Update/Exam/Stats/Profile")},
-   {"v2.2",t("আলাদা পরীক্ষা বিভাগ (নিচের nav, Home ও উপরের ☰ Menu drawer থেকে — সব Feature expandable sub-menuসহ) — Model Test, Revision, Bookmark, Islamic GK, History, PDF এক জায়গায়; Home card/row-তে লেখা ও arrow overlap/clipping ঠিক","Separate Exam section (bottom nav, Home and top ☰ menu drawer with all features in expandable sub-menus) — Model Test, Revision, Bookmarks, Islamic GK, History, PDF in one place; fixed text/arrow overlap and clipping on Home cards/rows")},
-   {"v2.1",t("সব ১৯ Category-তে বিশ্ব ও বাংলাদেশের নতুন তথ্য — Daily Update মোট ৪১৮টি, MCQ মোট ১,৭৫০টি","New world and Bangladesh info in all 19 categories — 418 Daily Updates, 1,750 MCQs")},
-   {"v2.0",t("পরিসংখ্যান ও Profile-এর Category Graph-এ নাম vertical (উপর থেকে নিচে) ও পাশে scroll করা যায় — ১৯টি Category-র নাম আর overlap হবে না, Y-axis স্থির থাকবে",
-     "Statistics and Profile category graphs have vertical top-to-bottom labels and scroll sideways — all 19 category names readable, no overlap, fixed Y axis")},
-   {"v1.9",t("প্রতিদিনের আপডেটে +১২০টি তথ্য (মোট ৩০৩, নং ১৮৪–৩০৩), একদিনে অনেক ঘটনা; date-এর পাশে আরো দেখুন/কম দেখুন button-এ ওই দিনের বাকি তথ্য",
-     "+120 Daily Update items (303 total, No. 184–303), many events per day; See More/See Less beside each date expands that day's remaining items")},
-   {"v1.8",t("Model Test ও Quiz-এ Category select — সব Category, একটি বা একাধিক Category (checkbox, Select All/Deselect All), প্রশ্ন শুধু select করা Category থেকে, পছন্দ মনে থাকে",
-     "Category selection in Model Test and Quiz — All Categories, one or several categories (checkboxes, Select All/Deselect All), questions only from selected categories, choice remembered")},
-   {"v1.7",t("PDF Note তালিকা — প্রতি তথ্য/date-এর পাশে Download, multi-select, Select All/Deselect All, select করা PDF",
-     "PDF note list — Download beside each item/date, multi-select, Select All/Deselect All, selected PDF")},
-   {"v1.6",t("প্রতিদিনের আপডেট serial (নং ১ নিচে, নতুন উপরে), বাংলা/English/গণিত/ICT category, History page, Notification চাপ দিলে নতুন তথ্য খোলে",
-     "Daily Update serial (No. 1 at bottom, newest on top), Bangla/English/Math/ICT categories, History page, notification tap opens new items")},
-   {"v1.5",t("Model Test minimum ১০০ MCQ = ১ ঘণ্টা, Cut Mark Half/Quarter",
-     "Model Test minimum 100 MCQs = 1 hour, half/quarter cut mark")},
-   {"v1.4",t("Quiz Timer select, Model Test মোট সময়, Cut Mark",
-     "Selectable quiz timer, model test total time, cut mark")},
-   {"v1.3",t("প্রতিদিনের আপডেট page (২০১০ সাল থেকে), Model Test, Bookmark, PDF note, Profile Edit",
-     "Daily Update page (from 2010), model test, bookmarks, PDF notes, profile edit")},
-   {"v1.2",t("উপরে Search, Notification, Profile icon; progress/achievement notification",
-     "Top Search, Notifications, Profile icon; progress/achievement notifications")},
-   {"v1.1",t("প্রশ্ন batch, Member Card + graph, pull-to-refresh",
-     "Question batch, Member Card + graph, pull-to-refresh")},
-   {"v1.0",t("প্রথম version — Quiz, category, Points/Level/Streak",
-     "First version — quizzes, categories, points/level/streak")}};
-  for(String[] v:vers)histRow(up,"⬆️","My GK Master "+v[0],v[1],"");
-  content.addView(up);
+  // App update history/changelog is shown ONLY in the update popup.
   // user completion history date-wise
   section(content,t("🏆 আপনার সম্পন্ন কাজ (date অনুযায়ী)",
    "🏆 What you completed (date-wise)"));
@@ -2775,7 +2761,7 @@ public class MainActivity extends Activity{
   addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
  void allFeatures(){StringBuilder s=new StringBuilder();
   String[] f={t("🧠 ১৯টি Category (বাংলা, English, গণিত, ICTসহ), সব প্রশ্ন সবার জন্য free","🧠 19 categories (incl. Bangla, English, Math, ICT), all questions free for everyone"),
-   t("🎓 আলাদা পরীক্ষা বিভাগ (MCQ sectionসহ) ও উপরের ☰ Menu drawer — সব Feature expandable sub-menuসহ, tap করলেই সেখানে যাওয়া যায়","🎓 Separate Exam section (incl. MCQ section) and top ☰ menu drawer — all features in expandable sub-menus, tap to navigate"),
+   t("🎓 আলাদা পরীক্ষা বিভাগ (MCQ sectionসহ) ও উপরের ☰ Menu drawer — সব Feature expandable sub-menuসহ (শুরুতে বন্ধ, arrow চাপলেই খোলে), tap করলেই সেখানে যাওয়া যায়","🎓 Separate Exam section (incl. MCQ section) and top ☰ menu drawer — all features in expandable sub-menus starting collapsed (arrow tap expands), tap to navigate"),
    t("☑ Quiz-এও একটি/একাধিক Category বা সব Category select করা যায় (Select All/Deselect All)","☑ Quiz also lets you select one/several categories or All Categories (Select All/Deselect All)"),
    t("📅 আজকের Quiz প্রতিদিন","📅 Daily Today's Quiz"),
    t("⏱️ প্রতি প্রশ্নে Timer বেছে নিন — ৫/১০/১৫/২০/৩০ সেকেন্ড, Custom বা Timer নেই; পছন্দ মনে রাখা হয়","⏱️ Choose timer per question — 5/10/15/20/30 seconds, custom or no timer; choice remembered"),
@@ -2798,7 +2784,7 @@ public class MainActivity extends Activity{
    t("🔖 Bookmark ও ভুল প্রশ্ন অনুশীলন","🔖 Bookmarks and wrong-question practice"),
    t("💡 দুর্বল Category পরামর্শ","💡 Weak category suggestion"),
    t("🔁 সাপ্তাহিক ও মাসিক Revision Test","🔁 Weekly and monthly revision tests"),
-   t("📄 PDF Note Download — বছর অনুযায়ী একটাই PDF (২০২৫, ২০২৬…), খুলুন/Download, select করা কয়েক বছর একসঙ্গে বা সব বছর; PDF-তে শুধু serial নং, প্রশ্ন ও উত্তর compactভাবে","📄 PDF note download — one PDF per year (2025, 2026…) with Open/Download, selected years combined or all years; PDF contains only serial number, question and answer, compactly"),
+   t("📄 PDF Note Download — বছর অনুযায়ী একটাই PDF (২০২৫, ২০২৬…), খুলুন/Download, select করা কয়েক বছর একসঙ্গে বা সব বছর; PDF-তে শুধু serial নং, প্রশ্ন ও উত্তর compactভাবে, প্রতি page-এ My GK Master header/footer/watermark (personal তথ্য নেই)","📄 PDF note download — one PDF per year (2025, 2026…) with Open/Download, selected years combined or all years; PDF contains only serial number, question and answer, compactly, with My GK Master header/footer/watermark on every page and no personal info"),
    t("🕌 ইসলামিক GK আলাদা করে সামনে","🕌 Islamic GK featured prominently"),
    t("🎯 গ্রেড ১০–২০ চাকরির MCQ প্রস্তুতি — হোম, আপডেট, পরীক্ষা (MCQসহ), পরিসংখ্যান, প্রোফাইল","🎯 Grade 10–20 job MCQ preparation — Home, Update, Exam (incl. MCQ), Stats, Profile"),
    t("🕘 History — কী যোগ হলো, কী বাকি, App Update ও আপনার সম্পন্ন Quiz/Model Test date অনুযায়ী scoreসহ","🕘 History — what was added, what remains, app updates and your completed quizzes/model tests date-wise with scores"),
@@ -2813,7 +2799,7 @@ public class MainActivity extends Activity{
   TextView a=tv("DESIGNED & DEVELOPED BY",12,MUTED,true);a.setGravity(Gravity.CENTER);b.addView(a);
   TextView n=tv("Md. Mashrafe Fardoush",18,TEXT,true);n.setGravity(Gravity.CENTER);b.addView(n);
   TextView v=tv("My GK Master v"+UpdateChecker.currentVersion(this)+
-   "\nBuild 17 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
+   "\nBuild 18 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
  void bugReport(){String body=t("আসসালামু আলাইকুম,\n\nBug-টা কী: \nকোন screen-এ: \n\n---\nApp: My GK Master v",
    "Assalamu alaikum,\n\nBug: \nScreen: \n\n---\nApp: My GK Master v")+UpdateChecker.currentVersion(this);
