@@ -36,7 +36,7 @@ public class Views{
   boolean externalY=false;
   int axisMax(){int max=0;for(int v:values)max=Math.max(max,v);
    return fixedMax>0?fixedMax:axisStep(max)*4;}
-  int axisStepVal(){return fixedMax>0?Math.max(1,fixedMax/4):axisStep(axisMax()/4);}
+  int axisStepVal(){return Math.max(1,axisMax()/4);}
   static final float SLOT_DP=68f;
   protected void onMeasure(int w,int h){
    int avail=MeasureSpec.getSize(w);
@@ -227,8 +227,10 @@ public class Views{
     switch(e.getActionMasked()){
      case MotionEvent.ACTION_MOVE:
       lastDy=Math.max(0,e.getY()-startY);listener.onPull(lastDy,false);return true;
-     case MotionEvent.ACTION_UP:case MotionEvent.ACTION_CANCEL:
-      pulling=false;listener.onPull(lastDy,true);return true;}}
+     case MotionEvent.ACTION_UP:
+      pulling=false;listener.onPull(lastDy,true);return true;
+     case MotionEvent.ACTION_CANCEL:
+      pulling=false;listener.onPull(0,true);return true;}}
    return super.onTouchEvent(e);}
  }
 

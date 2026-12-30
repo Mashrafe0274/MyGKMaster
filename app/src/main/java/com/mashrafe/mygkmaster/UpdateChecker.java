@@ -120,6 +120,7 @@ public class UpdateChecker {
     /** Synchronous check for the background receiver (goAsync): the
      *  process must stay alive until this returns. */
     public static void checkSync(Context ctx,boolean manual,Callback cb){
+        if(!manual&&!Prefs.autoUpdate(ctx)){if(cb!=null)cb.onResult("off","");return;}
         if(!CHECKING.compareAndSet(false,true)){
             if(manual&&cb!=null) cb.onResult("error",Prefs.bn(ctx)
                 ?"Update চেক চলছে…":"Update check already running…");
