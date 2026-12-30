@@ -1176,160 +1176,214 @@ public class MainActivity extends Activity{
   beginQuiz(days==7?t("সাপ্তাহিক Revision","Weekly Revision")
    :t("মাসিক Revision","Monthly Revision"),
    pool.subList(0,Math.min(20,pool.size())));}
- // ---------- PDF notes ----------
+ // ---------- PDF notes (one perfect PDF per year) ----------
  byte[] pendingPdf=null;boolean pdfBookmarksOnly=false;
- Set<String> pdfSelected=new HashSet<>();
+ Set<String> pdfSelectedYears=new HashSet<>();
  void pdfMenu(){LinearLayout b=col();
   b.addView(tv(t("📄 PDF Note Download","📄 Download PDF Notes"),18,TEXT,true));
-  b.addView(tv(t("কোন Note-এর PDF বানাবেন?","Which notes as PDF?"),14,MUTED));
+  b.addView(tv(t("প্রতি বছরের সব তথ্য একটাই PDF — কোনটা নেবেন?",
+   "One PDF for each whole year — which one?"),14,MUTED));
   Dialog d=dialog(b);
   addBtn(b,t("🗞️ প্রতিদিনের আপডেট (সব ","🗞️ Daily Update (all ")+
    num(dailyItems.size())+t("টি)"," items)"),true,
-   ()->{d.dismiss();pdfBookmarksOnly=false;pdfSelected.clear();show("pdf");});
+   ()->{d.dismiss();pdfBookmarksOnly=false;pdfSelectedYears.clear();show("pdf");});
   addBtn(b,t("🔖 Bookmark করা তথ্য","🔖 Bookmarked info"),false,
-   ()->{d.dismiss();pdfBookmarksOnly=true;pdfSelected.clear();show("pdf");});
+   ()->{d.dismiss();pdfBookmarksOnly=true;pdfSelectedYears.clear();show("pdf");});
   addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
  List<DItem> pdfSource(){Set<String> marks=prefSet("daily_bookmarks");
   List<DItem> src=new ArrayList<>();
   for(DItem d:dailyItems)if(!pdfBookmarksOnly||marks.contains(d.id))src.add(d);
   return src;}
+ String pdfYear(DItem d){return d.date!=null&&d.date.length()>=4
+  ?d.date.substring(0,4):t("অন্যান্য","Other");}
+ // year -> items, newest year first for the list
+ LinkedHashMap<String,List<DItem>> pdfByYear(List<DItem> src){
+  TreeMap<String,List<DItem>> sorted=new TreeMap<>(Collections.reverseOrder());
+  for(DItem d:src){List<DItem> g=sorted.get(pdfYear(d));
+   if(g==null){g=new ArrayList<>();sorted.put(pdfYear(d),g);}g.add(d);}
+  return new LinkedHashMap<>(sorted);}
+ List<DItem> pdfYearItems(LinkedHashMap<String,List<DItem>> byYear,
+   Collection<String> years){List<DItem> out=new ArrayList<>();
+  for(String y:years){List<DItem> g=byYear.get(y);if(g!=null)out.addAll(g);}
+  return out;}
+ String pdfYearTitle(String year){return pdfBookmarksOnly
+  ?t("Bookmark PDF — ","Bookmark PDF — ")+numYear(year)
+  :t("প্রতিদিনের আপডেট PDF — ","Daily Update PDF — ")+numYear(year);}
+ String numYear(String year){try{return num(Long.parseLong(year));}
+  catch(Exception e){return year;}}
+ String pdfYearFile(String year){return "MyGKMaster-"+
+  (pdfBookmarksOnly?"Bookmarks-":"")+year+".pdf";}
  void screenPdfList(){fetchDaily();
-  section(content,pdfBookmarksOnly?t("📄 Bookmark PDF","📄 Bookmark PDF")
-   :t("📄 প্রতিদিনের আপডেট PDF","📄 Daily Update PDF"));
+  section(content,pdfBookmarksOnly?t("📄 Bookmark PDF (বছর অনুযায়ী)",
+    "📄 Bookmark PDF (by year)")
+   :t("📄 প্রতিদিনের আপডেট PDF (বছর অনুযায়ী)",
+    "📄 Daily Update PDF (by year)"));
   List<DItem> src=pdfSource();
-  pdfSelected.retainAll(new HashSet<>(idsOf(src)));
-  TextView sub=tv(t("তালিকা থেকে একটা একটা করে, পুরো date-এর, select করা কয়েকটা বা সব তথ্য PDF Download করুন। ☑ দিয়ে mark করুন।",
-   "Download one item, a whole date, several selected items, or everything as PDF. Mark items with the checkbox."),12.5f,MUTED);
+  LinkedHashMap<String,List<DItem>> byYear=pdfByYear(src);
+  pdfSelectedYears.retainAll(byYear.keySet());
+  TextView sub=tv(t("প্রতি বছরের সব তথ্য একটাই PDF-তে — যেমন ২০২৫ সালের PDF, ২০২৬ সালের PDF। একটা একটা করে Download করতে হবে না। PDF-তে শুধু serial নং, প্রশ্ন ও উত্তর compactভাবে থাকবে। বছর select করে কয়েক বছর একসঙ্গেও নেওয়া যাবে।",
+   "All info of each year in one PDF — e.g. the 2025 PDF, the 2026 PDF. No need to download item by item. The PDF contains only serial number, question and answer, compactly. Select years to combine several years too."),
+   12.5f,MUTED);
   sub.setPadding(dp(16),0,dp(16),dp(2));content.addView(sub);
   LinearLayout bar=card();
   bar.addView(tv(t("মোট ","Total ")+num(src.size())+t("টি তথ্য • "," items • ")+
-   num(pdfSelected.size())+t("টি select করা"," selected"),14,TEXT,true));
+   num(byYear.size())+t("টি বছর • "," years • ")+
+   num(pdfSelectedYears.size())+t("টি বছর select করা"," years selected"),
+   14,TEXT,true));
   LinearLayout r1=row();
-  Button all=accentBtn(t("⬇ সব Download","⬇ Download All"));
-  all.setTextSize(13.5f);all.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
+  Button all=accentBtn(t("⬇ সব বছর Download","⬇ Download All Years"));
+  all.setTextSize(13f);all.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
   all.setOnClickListener(v->exportPdfItems(src,
-   pdfBookmarksOnly?"MyGKMaster-Bookmarks.pdf":"MyGKMaster-DailyUpdate.pdf",
-   pdfBookmarksOnly));r1.addView(all);
-  Button sel=accentBtn(t("⬇ Select করা Download","⬇ Download Selected"));
-  sel.setTextSize(13.5f);sel.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
-  sel.setOnClickListener(v->{List<DItem> chosen=new ArrayList<>();
-   for(DItem d:src)if(pdfSelected.contains(d.id))chosen.add(d);
-   if(chosen.isEmpty()){toast(t("আগে ☑ দিয়ে তথ্য select করুন",
-    "Select some items with the checkbox first"));return;}
-   exportPdfItems(chosen,"MyGKMaster-Selected.pdf",pdfBookmarksOnly);});
+   pdfBookmarksOnly?"MyGKMaster-Bookmarks-AllYears.pdf"
+    :"MyGKMaster-DailyUpdate-AllYears.pdf",
+   pdfBookmarksOnly?t("Bookmark PDF — সব বছর","Bookmark PDF — All Years")
+    :t("প্রতিদিনের আপডেট PDF — সব বছর","Daily Update PDF — All Years")));
+  r1.addView(all);
+  Button sel=accentBtn(t("⬇ Select করা বছর","⬇ Selected Years"));
+  sel.setTextSize(13f);sel.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
+  sel.setOnClickListener(v->{if(pdfSelectedYears.isEmpty()){
+    toast(t("আগে ☑ দিয়ে বছর select করুন","Select some years first"));return;}
+   List<String> years=new ArrayList<>(pdfSelectedYears);
+   Collections.sort(years);
+   exportPdfItems(pdfYearItems(byYear,years),
+    "MyGKMaster-SelectedYears.pdf",
+    t("PDF — select করা বছর (","PDF — Selected Years (")+
+     String.join(", ",years)+")");});
   r1.addView(sel);bar.addView(r1);
   LinearLayout r2=row();
-  Button sa=ghostBtn(t("☑ সব Select করুন","☑ Select All"));
-  sa.setTextSize(13.5f);sa.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
-  sa.setOnClickListener(v->{for(DItem d:src)pdfSelected.add(d.id);show("pdf");});
+  Button sa=ghostBtn(t("☑ সব বছর Select","☑ Select All Years"));
+  sa.setTextSize(13f);sa.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
+  sa.setOnClickListener(v->{pdfSelectedYears.addAll(byYear.keySet());show("pdf");});
   r2.addView(sa);
-  Button da=ghostBtn(t("☐ সব Deselect করুন","☐ Deselect All"));
-  da.setTextSize(13.5f);da.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
-  da.setOnClickListener(v->{pdfSelected.clear();show("pdf");});r2.addView(da);
+  Button da=ghostBtn(t("☐ সব Deselect","☐ Deselect All"));
+  da.setTextSize(13f);da.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
+  da.setOnClickListener(v->{pdfSelectedYears.clear();show("pdf");});r2.addView(da);
   bar.addView(r2);
   Button back=ghostBtn(t("⬅ ফিরে যান","⬅ Back"));
-  back.setTextSize(13.5f);back.setOnClickListener(v->show("home"));bar.addView(back);
+  back.setTextSize(13f);back.setOnClickListener(v->show("home"));bar.addView(back);
   content.addView(bar);
   if(src.isEmpty()){LinearLayout c=card();c.setGravity(Gravity.CENTER_HORIZONTAL);
    c.addView(tv(pdfBookmarksOnly?t("এখনো Bookmark করা তথ্য নেই — আগে Bookmark করুন।",
     "No bookmarked info yet — bookmark some first.")
     :t("এখনো তথ্য আসেনি — Refresh করুন।","No info yet — refresh first."),14,MUTED));
    content.addView(c);return;}
-  String lastDate=null;
-  for(DItem d:src){
-   if(!d.date.equals(lastDate)){lastDate=d.date;final String date=d.date;
-    List<DItem> day=new ArrayList<>();
-    for(DItem x:src)if(x.date.equals(date))day.add(x);
-    LinearLayout dh=row();dh.setPadding(dp(16),dp(14),dp(16),dp(2));
-    TextView dt=tv("📅 "+dailyDateLabel(date)+" • "+num(day.size())+
-     t("টি"," items"),14,ACCENT,true);
-    dh.addView(dt,new LinearLayout.LayoutParams(0,-2,1));
-    Button dd=ghostBtn(t("⬇ এই Date","⬇ This Date"));dd.setTextSize(12.5f);
-    dd.setPadding(dp(10),dp(5),dp(10),dp(5));
-    dd.setLayoutParams(new LinearLayout.LayoutParams(-2,-2));
-    dd.setOnClickListener(v->exportPdfItems(day,
-     "MyGKMaster-"+date+".pdf",pdfBookmarksOnly));dh.addView(dd);
-    content.addView(dh);}
-   LinearLayout c=card();c.setPadding(dp(12),dp(9),dp(12),dp(9));
+  for(Map.Entry<String,List<DItem>> e:byYear.entrySet()){
+   final String year=e.getKey();final List<DItem> items=e.getValue();
+   int lo=Integer.MAX_VALUE,hi=0;String first=null,last=null;
+   for(DItem d:items){lo=Math.min(lo,d.serial);hi=Math.max(hi,d.serial);
+    if(first==null||d.date.compareTo(first)<0)first=d.date;
+    if(last==null||d.date.compareTo(last)>0)last=d.date;}
+   LinearLayout c=card();c.setPadding(dp(13),dp(11),dp(13),dp(11));
    LinearLayout r=row();
-   boolean checked=pdfSelected.contains(d.id);
-   TextView box=tv(checked?"☑":"☐",21,checked?ACCENT:MUTED,true);
-   box.setPadding(dp(2),0,dp(8),0);
+   boolean checked=pdfSelectedYears.contains(year);
+   TextView box=tv(checked?"☑":"☐",22,checked?ACCENT:MUTED,true);
+   box.setPadding(dp(2),0,dp(9),0);
    box.setContentDescription(checked?t("Deselect করুন","Deselect")
     :t("Select করুন","Select"));
-   box.setOnClickListener(v->{if(pdfSelected.contains(d.id))pdfSelected.remove(d.id);
-    else pdfSelected.add(d.id);show("pdf");});
-   r.addView(box);
+   Runnable toggle=()->{if(pdfSelectedYears.contains(year))
+     pdfSelectedYears.remove(year);else pdfSelectedYears.add(year);show("pdf");};
+   box.setOnClickListener(v->toggle.run());r.addView(box);
    LinearLayout tx=col();
-   tx.addView(tv(t("নং ","No. ")+num(d.serial)+" • "+d.title(bn()),14,TEXT,true));
-   tx.addView(tv(dailyDateLabel(d.date)+" • "+d.cat(bn()),12,MUTED));
-   tx.setOnClickListener(v->{if(pdfSelected.contains(d.id))pdfSelected.remove(d.id);
-    else pdfSelected.add(d.id);show("pdf");});
-   r.addView(tx,new LinearLayout.LayoutParams(0,-2,1));
-   Button dl=accentBtn(t("⬇ Download","⬇ Download"));dl.setTextSize(12.5f);
-   dl.setPadding(dp(10),dp(6),dp(10),dp(6));
-   dl.setLayoutParams(new LinearLayout.LayoutParams(-2,-2));
-   dl.setOnClickListener(v->exportPdfItems(new ArrayList<>(Arrays.asList(d)),
-    "MyGKMaster-No"+d.serial+".pdf",pdfBookmarksOnly));
-   r.addView(dl);c.addView(r);content.addView(c);}}
- List<String> idsOf(List<DItem> src){List<String> ids=new ArrayList<>();
-  for(DItem d:src)ids.add(d.id);return ids;}
- void exportPdfItems(List<DItem> src,String fileName,boolean bookmarksOnly){
+   tx.addView(tv("📕 "+numYear(year)+t(" সালের PDF"," PDF"),17,TEXT,true));
+   tx.addView(tv(num(items.size())+t("টি তথ্য"," items")+" • "+
+    t("নং ","No. ")+num(lo)+"–"+num(hi)+" • "+
+    dailyDateLabel(first)+" — "+dailyDateLabel(last),12,MUTED));
+   tx.setOnClickListener(v->toggle.run());
+   r.addView(tx,new LinearLayout.LayoutParams(0,-2,1));c.addView(r);
+   LinearLayout br=row();br.setPadding(0,dp(9),0,0);
+   Button open=ghostBtn(t("👁 খুলুন (Open)","👁 Open"));
+   open.setTextSize(13.5f);open.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
+   open.setOnClickListener(v->openPdfItems(items,pdfYearFile(year),
+    pdfYearTitle(year)));br.addView(open);
+   Button dl=accentBtn(t("⬇ Download","⬇ Download"));
+   dl.setTextSize(13.5f);
+   LinearLayout.LayoutParams dlp=new LinearLayout.LayoutParams(0,-2,1);
+   dlp.setMargins(dp(8),0,0,0);dl.setLayoutParams(dlp);
+   dl.setOnClickListener(v->exportPdfItems(items,pdfYearFile(year),
+    pdfYearTitle(year)));br.addView(dl);
+   c.addView(br);content.addView(c);}}
+ void exportPdfItems(List<DItem> src,String fileName,String title){
   if(src.isEmpty()){toast(t("PDF বানানোর মতো তথ্য নেই",
    "Nothing to export"));return;}
-  try{pendingPdf=buildPdf(src,bookmarksOnly);
+  try{pendingPdf=buildPdf(src,title);
    Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);
    i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("application/pdf");
    i.putExtra(Intent.EXTRA_TITLE,fileName);
    startActivityForResult(i,53);
   }catch(Exception e){toast(t("PDF বানানো যায়নি","Could not create PDF"));}}
- byte[] buildPdf(List<DItem> src,boolean bookmarksOnly)throws Exception{
+ void openPdfItems(List<DItem> src,String fileName,String title){
+  if(src.isEmpty()){toast(t("PDF বানানোর মতো তথ্য নেই",
+   "Nothing to export"));return;}
+  try{File f=new File(getCacheDir(),fileName);
+   FileOutputStream o=new FileOutputStream(f);
+   o.write(buildPdf(src,title));o.close();
+   Intent i=new Intent(Intent.ACTION_VIEW);
+   i.setDataAndType(ShareProvider.uriFor(this,f),"application/pdf");
+   i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+   i.setClipData(ClipData.newUri(getContentResolver(),fileName,i.getData()));
+   startActivity(Intent.createChooser(i,title));
+  }catch(ActivityNotFoundException e){
+   toast(t("PDF খোলার app পাওয়া যায়নি — Download করে খুলুন",
+    "No PDF viewer found — download it instead"));
+  }catch(Exception e){toast(t("PDF খোলা যায়নি","Could not open PDF"));}}
+ // Compact yearly PDF: ONLY serial number, question and answer,
+ // many entries per page, chronological (serial ascending).
+ byte[] buildPdf(List<DItem> src,String title)throws Exception{
+  List<DItem> items=new ArrayList<>(src);
+  Collections.sort(items,(a,b)->a.serial!=b.serial
+   ?Integer.compare(a.serial,b.serial):a.date.compareTo(b.date));
   android.graphics.pdf.PdfDocument doc=new android.graphics.pdf.PdfDocument();
-  int W=595,H=842,margin=42,y=margin;
-  Paint title=new Paint(Paint.ANTI_ALIAS_FLAG);title.setTextSize(19);
-  title.setTypeface(Typeface.DEFAULT_BOLD);title.setColor(0xFF07301E);
-  Paint head=new Paint(Paint.ANTI_ALIAS_FLAG);head.setTextSize(13);
+  final int W=595,H=842,margin=36,top=44,bottom=H-34;
+  Paint head=new Paint(Paint.ANTI_ALIAS_FLAG);head.setTextSize(16);
   head.setTypeface(Typeface.DEFAULT_BOLD);head.setColor(0xFF07301E);
-  Paint body=new Paint(Paint.ANTI_ALIAS_FLAG);body.setTextSize(11.5f);
-  body.setColor(0xFF222222);
-  Paint small=new Paint(Paint.ANTI_ALIAS_FLAG);small.setTextSize(9.5f);
-  small.setColor(0xFF666666);
-  android.graphics.pdf.PdfDocument.Page page=doc.startPage(
-   new android.graphics.pdf.PdfDocument.PageInfo.Builder(W,H,1).create());
-  Canvas cv=page.getCanvas();
-  cv.drawText(bookmarksOnly?"My GK Master — Bookmarks":"My GK Master — Daily Update",
-   margin,y,title);y+=22;
-  cv.drawText(t("গ্রেড ১০–২০ চাকরির MCQ প্রস্তুতি","Grade 10-20 Job MCQ Preparation"),
-   margin,y,small);y+=26;
-  String lastDate=null;
-  for(DItem d:src){
-   List<String[]> lines=new ArrayList<>();
-   if(!d.date.equals(lastDate)){lastDate=d.date;
-    lines.add(new String[]{"["+d.date+"]","h"});}
-   lines.add(new String[]{d.title(bn()),"h"});
-   lines.add(new String[]{t("প্রশ্ন: ","Q: ")+d.q(bn()),"b"});
-   lines.add(new String[]{t("উত্তর: ","A: ")+d.a(bn()),"b"});
-   if(!d.detail(bn()).isEmpty())lines.add(new String[]{d.detail(bn()),"b"});
-   if(!d.source.isEmpty())lines.add(new String[]{"Source: "+d.source,"s"});
-   for(String[] ln:lines){
-    Paint paint=ln[1].equals("h")?head:ln[1].equals("s")?small:body;
-    for(String wrapped:wrapText(ln[0],paint,W-margin*2)){
-     if(y>H-margin){doc.finishPage(page);
-      page=doc.startPage(new android.graphics.pdf.PdfDocument.PageInfo
-       .Builder(W,H,doc.getPages().size()+1).create());
-      cv=page.getCanvas();y=margin;}
-     cv.drawText(wrapped,margin,y,paint);y+=paint.getTextSize()+5;}}
-   y+=10;}
-  doc.finishPage(page);
+  Paint sub=new Paint(Paint.ANTI_ALIAS_FLAG);sub.setTextSize(9.5f);
+  sub.setColor(0xFF666666);
+  Paint qPaint=new Paint(Paint.ANTI_ALIAS_FLAG);qPaint.setTextSize(10.5f);
+  qPaint.setColor(0xFF1A1A1A);
+  Paint aPaint=new Paint(Paint.ANTI_ALIAS_FLAG);aPaint.setTextSize(10.5f);
+  aPaint.setTypeface(Typeface.DEFAULT_BOLD);aPaint.setColor(0xFF0B5A34);
+  Paint linePaint=new Paint();linePaint.setColor(0xFFD4AF37);
+  linePaint.setStrokeWidth(1.6f);
+  int pageNo=0;android.graphics.pdf.PdfDocument.Page page=null;Canvas cv=null;
+  int y=top;
+  for(DItem d:items){
+   List<String> qLines=wrapText(t("নং ","No. ")+num(d.serial)+". "+
+    t("প্রশ্ন: ","Q: ")+d.q(bn()),qPaint,W-margin*2);
+   List<String> aLines=wrapText(t("উত্তর: ","A: ")+d.a(bn()),
+    aPaint,W-margin*2-14);
+   int need=qLines.size()*14+aLines.size()*14+7;
+   if(page==null||(y+need>bottom&&need<bottom-top)){
+    if(page!=null){drawPdfFooter(cv,W,H,margin,pageNo,sub);doc.finishPage(page);}
+    pageNo++;
+    page=doc.startPage(new android.graphics.pdf.PdfDocument.PageInfo
+     .Builder(W,H,pageNo).create());
+    cv=page.getCanvas();y=top;
+    if(pageNo==1){cv.drawText("My GK Master",margin,y,head);y+=19;
+     cv.drawText(title+" • "+num(items.size())+t("টি তথ্য"," items"),
+      margin,y,sub);y+=8;
+     cv.drawLine(margin,y,W-margin,y,linePaint);y+=16;}
+    else{cv.drawText(title,margin,y,sub);y+=14;}}
+   for(String ln:qLines){cv.drawText(ln,margin,y,qPaint);y+=14;}
+   for(String ln:aLines){cv.drawText(ln,margin+14,y,aPaint);y+=14;}
+   y+=7;}
+  if(page!=null){drawPdfFooter(cv,W,H,margin,pageNo,sub);doc.finishPage(page);}
   ByteArrayOutputStream out=new ByteArrayOutputStream();
   doc.writeTo(out);doc.close();return out.toByteArray();}
+ void drawPdfFooter(Canvas cv,int W,int H,int margin,int pageNo,Paint sub){
+  String s="My GK Master • "+t("পৃষ্ঠা ","Page ")+num(pageNo);
+  cv.drawText(s,(W-sub.measureText(s))/2f,H-18,sub);}
  List<String> wrapText(String text,Paint paint,float maxW){
   List<String> out=new ArrayList<>();StringBuilder cur=new StringBuilder();
   for(String word:text.split(" ")){
    String trial=cur.length()==0?word:cur+" "+word;
    if(paint.measureText(trial)>maxW&&cur.length()>0){
     out.add(cur.toString());cur=new StringBuilder(word);}
-   else cur=new StringBuilder(trial);}
+   else cur=new StringBuilder(trial);
+   while(paint.measureText(cur.toString())>maxW&&cur.length()>1){
+    int cut=cur.length()-1;
+    while(cut>1&&paint.measureText(cur.substring(0,cut))>maxW)cut--;
+    out.add(cur.substring(0,cut));
+    cur=new StringBuilder(cur.substring(cut));}}
   if(cur.length()>0)out.add(cur.toString());
   if(out.isEmpty())out.add("");return out;}
 
@@ -2442,6 +2496,7 @@ public class MainActivity extends Activity{
   section(content,t("⬆️ App Update History","⬆️ App update history"));
   LinearLayout up=card();
   String[][] vers={
+   {"v2.6",t("PDF Note এখন বছর অনুযায়ী — প্রতি বছরের সব তথ্য একটাই PDF (যেমন ২০২৫, ২০২৬), খুলুন (Open/Preview) ও Download, কয়েক বছর select করে একসঙ্গেও নেওয়া যায়, সব বছর Download; PDF-তে শুধু serial নং, প্রশ্ন ও উত্তর compactভাবে, এক page-এ অনেকগুলো; Bookmark PDF-ও বছর অনুযায়ী","PDF notes are now by year — all info of each year in one PDF (e.g. 2025, 2026) with Open/preview and Download, several selected years combined, or all years; the PDF contains only serial number, question and answer, compactly, many per page; bookmark PDF is by year too")},
    {"v2.5",t("প্রতিদিনের আপডেট card-এ প্রশ্নের সঙ্গে উত্তরও সবসময় দেখা যায়, বিস্তারিত দেখুন চাপলে detail ও Source খোলে; উপরের bar-এ পুরো My GK Master নাম ও tagline স্পষ্ট","Daily Update cards always show the answer with the question, details and source under Show details; full app name and tagline visible in the top bar")},
    {"v2.4",t("নিচের nav-এর মাঝখানের পরীক্ষা tab এখন একটু উপরে উঠানো circular highlighted button — বাকিগুলো আগের মতো, label স্পষ্ট; Model Test ও Quiz setup professional compact section/chip/summary দিয়ে নতুন করে সাজানো, পুরো app-এর button/chip/input/dialog compact পরিষ্কার; প্রতিবার app খুললে logo, নাম, Welcome ও ৪.৫ সেকেন্ডের progress lineসহ splash (tap করলে skip), সুন্দর transition-এ app-এ প্রবেশ","Centre Exam tab raised circular highlighted; Model Test and Quiz setup redesigned with compact professional sections, chips and clear summary; buttons/chips/inputs/dialogs tidied app-wide; Welcome splash on every open with logo, name and 4.5-second progress line (tap to skip) transitioning into the app")},
    {"v2.3",t("নিচের nav থেকে MCQ সরিয়ে পরীক্ষা বিভাগে MCQ section যোগ — Category select করে Quiz; নিচে এখন হোম/আপডেট/পরীক্ষা/পরিসংখ্যান/প্রোফাইল","MCQ moved from the bottom nav into the Exam section with category-select quiz; bottom nav is now Home/Update/Exam/Stats/Profile")},
@@ -2743,7 +2798,7 @@ public class MainActivity extends Activity{
    t("🔖 Bookmark ও ভুল প্রশ্ন অনুশীলন","🔖 Bookmarks and wrong-question practice"),
    t("💡 দুর্বল Category পরামর্শ","💡 Weak category suggestion"),
    t("🔁 সাপ্তাহিক ও মাসিক Revision Test","🔁 Weekly and monthly revision tests"),
-   t("📄 PDF Note Download — প্রতিদিনের আপডেট/Bookmark তালিকা, প্রতি তথ্য/date-এর পাশে Download, multi-select ও Select All/Deselect All","📄 PDF note download — Daily Update/bookmark list, Download beside each item/date, multi-select and Select All/Deselect All"),
+   t("📄 PDF Note Download — বছর অনুযায়ী একটাই PDF (২০২৫, ২০২৬…), খুলুন/Download, select করা কয়েক বছর একসঙ্গে বা সব বছর; PDF-তে শুধু serial নং, প্রশ্ন ও উত্তর compactভাবে","📄 PDF note download — one PDF per year (2025, 2026…) with Open/Download, selected years combined or all years; PDF contains only serial number, question and answer, compactly"),
    t("🕌 ইসলামিক GK আলাদা করে সামনে","🕌 Islamic GK featured prominently"),
    t("🎯 গ্রেড ১০–২০ চাকরির MCQ প্রস্তুতি — হোম, আপডেট, পরীক্ষা (MCQসহ), পরিসংখ্যান, প্রোফাইল","🎯 Grade 10–20 job MCQ preparation — Home, Update, Exam (incl. MCQ), Stats, Profile"),
    t("🕘 History — কী যোগ হলো, কী বাকি, App Update ও আপনার সম্পন্ন Quiz/Model Test date অনুযায়ী scoreসহ","🕘 History — what was added, what remains, app updates and your completed quizzes/model tests date-wise with scores"),
@@ -2758,7 +2813,7 @@ public class MainActivity extends Activity{
   TextView a=tv("DESIGNED & DEVELOPED BY",12,MUTED,true);a.setGravity(Gravity.CENTER);b.addView(a);
   TextView n=tv("Md. Mashrafe Fardoush",18,TEXT,true);n.setGravity(Gravity.CENTER);b.addView(n);
   TextView v=tv("My GK Master v"+UpdateChecker.currentVersion(this)+
-   "\nBuild 16 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
+   "\nBuild 17 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
  void bugReport(){String body=t("আসসালামু আলাইকুম,\n\nBug-টা কী: \nকোন screen-এ: \n\n---\nApp: My GK Master v",
    "Assalamu alaikum,\n\nBug: \nScreen: \n\n---\nApp: My GK Master v")+UpdateChecker.currentVersion(this);
