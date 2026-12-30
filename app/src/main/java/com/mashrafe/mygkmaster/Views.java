@@ -1,5 +1,6 @@
 package com.mashrafe.mygkmaster;
-import android.content.Context;import android.graphics.*;import android.view.View;
+import android.content.Context;import android.graphics.*;import android.view.*;
+import android.widget.ScrollView;
 import java.util.List;
 public class Views{
  public static class Logo extends View{
@@ -22,12 +23,16 @@ public class Views{
  }
  public static class Bars extends View{
   List<String> labels;List<Integer> values;int accent,textCol,mutedCol;boolean bn;long startMs=0;
+  int fixedMax=0;String suffix="";
   public Bars(Context c,List<String> l,List<Integer> v,int a,int t,int m,boolean bn){
    super(c);labels=l;values=v;accent=a;textCol=t;mutedCol=m;this.bn=bn;
    StringBuilder cd=new StringBuilder(bn?"সেরা Score-এর Graph: ":"Best scores graph: ");
    for(int i=0;i<labels.size()&&i<values.size();i++)
     cd.append(labels.get(i)).append(' ').append(Prefs.num(c,String.valueOf(values.get(i)))).append(", ");
    setContentDescription(cd.toString());}
+  public Bars(Context c,List<String> l,List<Integer> v,int a,int t,int m,boolean bn,
+   int fixedMax,String suffix){this(c,l,v,a,t,m,bn);this.fixedMax=fixedMax;
+   this.suffix=suffix==null?"":suffix;}
   protected void onMeasure(int w,int h){setMeasuredDimension(MeasureSpec.getSize(w),dp(238));}
   int dp(float v){return (int)(v*getResources().getDisplayMetrics().density+0.5f);}
   /** Nice axis ceiling: 4 grid steps of 1/2/5 x 10^k covering max. */
@@ -43,12 +48,13 @@ public class Views{
    if(anim<1f)postInvalidateDelayed(16);
    Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
    int max=0;for(int v:values)max=Math.max(max,v);
-   int step=axisStep(max),axisMax=step*4;
+   int step=fixedMax>0?Math.max(1,fixedMax/4):axisStep(max);
+   int axisMax=fixedMax>0?fixedMax:step*4;
    float W=getWidth(),H=getHeight();
    // Plot area: left room for Y labels, top for value labels,
    // bottom for two-line X labels.
    p.setTextSize(dp(11));p.setTypeface(Typeface.DEFAULT_BOLD);
-   float yLabelW=p.measureText(Prefs.num(getContext(),String.valueOf(axisMax)));
+   float yLabelW=p.measureText(Prefs.num(getContext(),String.valueOf(axisMax))+suffix);
    float left=dp(10)+yLabelW+dp(8),right=W-dp(10),top=dp(26),base=H-dp(44);
    // Gridlines + Y-axis scale values (0 .. axisMax, labelled)
    for(int i=0;i<=4;i++){float y=base-(base-top)*i/4f;int val=step*i;
@@ -59,7 +65,8 @@ public class Views{
     p.setStyle(Paint.Style.FILL);p.setColor(mutedCol);
     p.setTextAlign(Paint.Align.RIGHT);p.setTextSize(dp(11));
     p.setTypeface(Typeface.DEFAULT_BOLD);
-    cv.drawText(Prefs.num(getContext(),String.valueOf(val)),left-dp(7),y+dp(4),p);}
+    cv.drawText(Prefs.num(getContext(),String.valueOf(val))+(i==4?suffix:""),
+     left-dp(7),y+dp(4),p);}
    // Axis lines (L shape)
    p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(dp(2));p.setColor(mutedCol);
    cv.drawLine(left,top-dp(6),left,base,p);
@@ -86,7 +93,7 @@ public class Views{
      cv.drawRoundRect(new RectF(cx-bw/2,base-dp(4),cx+bw/2,base),dp(2),dp(2),p);}
     // value on top of the bar
     p.setColor(textCol);p.setTextSize(dp(13.5f));p.setTypeface(Typeface.DEFAULT_BOLD);
-    cv.drawText(Prefs.num(getContext(),String.valueOf(v)),cx,
+    cv.drawText(Prefs.num(getContext(),String.valueOf(v))+suffix,cx,
      base-Math.max(bh,v>0?dp(7):dp(4))-dp(7),p);
     // X label, wrapped to two lines instead of truncated
     p.setTextSize(dp(11.5f));p.setColor(textCol);
@@ -115,5 +122,74 @@ public class Views{
     p.setColor(COLS[(int)a[4]]);p.setAlpha(alpha);cv.save();cv.translate(x,y);cv.rotate(a[3]+t*180);
     if(((int)a[4])%3==0)cv.drawCircle(0,0,dp(4.5f),p);else if(((int)a[4])%3==1)cv.drawRect(-dp(6),-dp(2.5f),dp(6),dp(2.5f),p);else{Path star=new Path();star.moveTo(0,-dp(5));star.lineTo(dp(2),-dp(1));star.lineTo(dp(5),0);star.lineTo(dp(2),dp(2));star.lineTo(0,dp(5));star.lineTo(-dp(2),dp(2));star.lineTo(-dp(5),0);star.lineTo(-dp(2),-dp(1));star.close();cv.drawPath(star,p);}cv.restore();}
    if(t<4)postInvalidateDelayed(16);}
+ }
+
+ /** ScrollView with pull-down-from-top detection (no external library).
+  *  Intercepts only when pullEnabled and already scrolled to the top,
+  *  so normal scrolling and taps are untouched. */
+ public static class PullScrollView extends ScrollView{
+  public interface PullListener{void onPull(float dy,boolean release);}
+  public boolean pullEnabled=false;
+  PullListener listener;float startX=0,startY=0,lastDy=0;boolean pulling=false;
+  public PullScrollView(Context c){super(c);setOverScrollMode(OVER_SCROLL_ALWAYS);}
+  public void setPullListener(PullListener l){listener=l;}
+  public boolean onInterceptTouchEvent(MotionEvent e){
+   if(!pullEnabled||listener==null)return super.onInterceptTouchEvent(e);
+   switch(e.getActionMasked()){
+    case MotionEvent.ACTION_DOWN:
+     startX=e.getX();startY=e.getY();lastDy=0;pulling=false;break;
+    case MotionEvent.ACTION_MOVE:{
+     float dy=e.getY()-startY,dx=e.getX()-startX;
+     int slop=ViewConfiguration.get(getContext()).getScaledTouchSlop();
+     if(getScrollY()<=0&&dy>slop&&dy>Math.abs(dx)){pulling=true;lastDy=dy;return true;}
+     break;}
+    case MotionEvent.ACTION_UP:case MotionEvent.ACTION_CANCEL:pulling=false;break;}
+   return super.onInterceptTouchEvent(e);}
+  public boolean onTouchEvent(MotionEvent e){
+   if(pulling&&listener!=null){
+    switch(e.getActionMasked()){
+     case MotionEvent.ACTION_MOVE:
+      lastDy=Math.max(0,e.getY()-startY);listener.onPull(lastDy,false);return true;
+     case MotionEvent.ACTION_UP:case MotionEvent.ACTION_CANCEL:
+      pulling=false;listener.onPull(lastDy,true);return true;}}
+   return super.onTouchEvent(e);}
+ }
+
+ /** Facebook/Messenger-style circular pull spinner: a small circle with
+  *  an arc that grows/rotates as you pull, then spins while refreshing. */
+ public static class PullSpinner extends View{
+  int bgCol,arcCol,ringCol;float progress=0,angle=-90;boolean spinning=false;long spinStart=0;
+  public PullSpinner(Context c,int bg,int arc,int ring){super(c);
+   bgCol=bg;arcCol=arc;ringCol=ring;setElevation(dp(6));}
+  int dp(float v){return (int)(v*getResources().getDisplayMetrics().density+0.5f);}
+  public void setPull(float p,float angleDeg){progress=Math.max(0,Math.min(1,p));
+   angle=angleDeg;invalidate();}
+  public void setSpinning(boolean on){spinning=on;
+   if(on){spinStart=System.currentTimeMillis();progress=1;}
+   invalidate();}
+  protected void onDraw(Canvas cv){super.onDraw(cv);
+   float w=getWidth(),h=getHeight(),cx=w/2,cy=h/2,r=Math.min(w,h)/2-dp(2);
+   Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
+   p.setColor(0x33000000);cv.drawCircle(cx,cy+dp(2),r,p); // soft shadow
+   p.setColor(bgCol);cv.drawCircle(cx,cy,r,p);
+   p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(dp(1));p.setColor(ringCol);
+   cv.drawCircle(cx,cy,r-dp(0.5f),p);
+   float start,sweep;
+   if(spinning){start=-90+((System.currentTimeMillis()-spinStart)%900)*360f/900f;
+    sweep=270;postInvalidateDelayed(16);}
+   else{start=angle;sweep=30+progress*270;}
+   p.setColor(arcCol);p.setStrokeWidth(dp(3));p.setStrokeCap(Paint.Cap.ROUND);
+   float ar=r-dp(11);
+   cv.drawArc(new RectF(cx-ar,cy-ar,cx+ar,cy+ar),start,sweep,false,p);
+   // arrow head at arc end, like the classic circular-arrow spinner
+   double end=Math.toRadians(start+sweep);
+   float ex=cx+(float)(ar*Math.cos(end)),ey=cy+(float)(ar*Math.sin(end));
+   p.setStyle(Paint.Style.FILL);
+   Path head=new Path();float hs=dp(5);
+   double back=end-Math.PI/2;
+   head.moveTo(ex+(float)(hs*Math.cos(end)),ey+(float)(hs*Math.sin(end)));
+   head.lineTo(ex+(float)(hs*Math.cos(back+2.6)),ey+(float)(hs*Math.sin(back+2.6)));
+   head.lineTo(ex+(float)(hs*Math.cos(back-2.6)),ey+(float)(hs*Math.sin(back-2.6)));
+   head.close();cv.drawPath(head,p);}
  }
 }
