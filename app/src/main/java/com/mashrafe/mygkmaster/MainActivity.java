@@ -358,7 +358,7 @@ public class MainActivity extends Activity{
   LinearLayout feat=card();
   feat.addView(tv(t("🎓 পরীক্ষার প্রস্তুতি","🎓 Exam Preparation"),16,ACCENT,true));
   menuRow(feat,"📝",t("Model Test","Model Test"),
-   t("Minimum ৫০ MCQ • ৫০ MCQ = ১ ঘণ্টা","Minimum 50 MCQs • 50 MCQs = 1 hour"),this::modelTestSetup);
+   t("Minimum ১০০ MCQ • ১০০ MCQ = ১ ঘণ্টা","Minimum 100 MCQs • 100 MCQs = 1 hour"),this::modelTestSetup);
   menuRow(feat,"🔁",t("সাপ্তাহিক Revision Test","Weekly Revision Test"),
    t("শেষ ৭ দিনের তথ্য থেকে","From the last 7 days of info"),()->revisionTest(7));
   menuRow(feat,"🗓️",t("মাসিক Revision Test","Monthly Revision Test"),
@@ -760,16 +760,18 @@ public class MainActivity extends Activity{
   b.setTextSize(14);b.setPadding(dp(6),dp(8),dp(6),dp(8));
   b.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
   b.setOnClickListener(v->r.run());return b;}
- String cutLabel(int per){return per<=0?t("Cut Mark নেই","No cut mark")
-  :num(per)+t(" ভুল = −১"," wrong = −1");}
+ String cutLabel(int per){if(per<=0)return t("Cut Mark নেই","No cut mark");
+  if(per==2)return t("Half Mark — প্রতি ভুলে −০.৫ (২ ভুল = −১)","Half mark — −0.5 per wrong (2 wrong = −1)");
+  if(per==4)return t("Quarter Mark — প্রতি ভুলে −০.২৫ (৪ ভুল = −১)","Quarter mark — −0.25 per wrong (4 wrong = −1)");
+  return num(per)+t(" ভুল = −১"," wrong = −1");}
  String fmtMark(double v){String x=String.format(Locale.US,"%.2f",v)
    .replaceAll("0+$","").replaceAll("\\.$","");
   return bn()?Prefs.num(this,x):x;}
  void modelTestSetup(){LinearLayout b=col();
   b.addView(tv(t("📝 Model Test","📝 Model Test"),18,TEXT,true));
-  b.addView(tv(t("Minimum ৫০ MCQ। ৫০ MCQ = মোট ১ ঘণ্টা, একই হিসাবে বাড়বে — ৮০ MCQ = ১ ঘণ্টা ৩৬ মিনিট, ১০০ MCQ = ২ ঘণ্টা। সব Category মিলিয়ে বা Category অনুযায়ী পরীক্ষা দিন। মাঝে সঠিক/ভুল দেখাবে না, সময় শেষ হলে auto submit হয়ে Result আসবে।",
-   "Minimum 50 MCQs. 50 MCQs = 1 hour total, scaling the same way — 80 MCQs = 1 hour 36 minutes, 100 MCQs = 2 hours. Exam from all categories together or category-wise. No right/wrong during; auto-submits when time ends."),14,MUTED));
-  final int[] count={Math.max(50,sp().getInt("model_count",50))};
+  b.addView(tv(t("Minimum ১০০ MCQ। ১০০ MCQ = মোট ১ ঘণ্টা, একই হিসাবে বাড়বে — ১৫০ MCQ = ১ ঘণ্টা ৩০ মিনিট, ২০০ MCQ = ২ ঘণ্টা। সব Category মিলিয়ে বা Category অনুযায়ী পরীক্ষা দিন। মাঝে সঠিক/ভুল দেখাবে না, সময় শেষ হলে auto submit হয়ে Result আসবে।",
+   "Minimum 100 MCQs. 100 MCQs = 1 hour total, scaling the same way — 150 MCQs = 1 hour 30 minutes, 200 MCQs = 2 hours. Exam from all categories together or category-wise. No right/wrong during; auto-submits when time ends."),14,MUTED));
+  final int[] count={Math.max(100,sp().getInt("model_count",100))};
   final String[] cat={sp().getString("model_cat","")};
   TextView summary=tv("",15,ACCENT,true);summary.setPadding(0,dp(8),0,dp(2));
   LinearLayout countRow=row(),catBox=col();
@@ -777,23 +779,23 @@ public class MainActivity extends Activity{
   LinearLayout cutRow=row();
   EditText customCut=input(t("Custom Cut Mark — কয় ভুলে −১? (যেমন ৩)","Custom cut mark — how many wrong = −1? (e.g. 3)"),false);
   customCut.setInputType(InputType.TYPE_CLASS_NUMBER);
-  EditText customCount=input(t("Custom MCQ সংখ্যা (minimum ৫০)","Custom MCQ count (minimum 50)"),false);
+  EditText customCount=input(t("Custom MCQ সংখ্যা (minimum ১০০)","Custom MCQ count (minimum 100)"),false);
   customCount.setInputType(InputType.TYPE_CLASS_NUMBER);
   Runnable[] refresh=new Runnable[1];
   refresh[0]=()->{int pool=cat[0].isEmpty()?allQ.size():catQ(cat[0]).size();
    summary.setText("📝 "+num(count[0])+t(" MCQ • মোট "," MCQs • ")+
     cutLabel(cutPer[0])+" • "+
-    durationLabel(count[0]*72)+t(" fixed time • "," total fixed time • ")+
+    durationLabel(count[0]*36)+t(" fixed time • "," total fixed time • ")+
     (cat[0].isEmpty()?t("সব Category","All categories"):cat[0])+
     " ("+num(pool)+t("টি প্রশ্ন আছে)"," questions)"));
    countRow.removeAllViews();
-   for(int n:new int[]{50,60,80,100}){final int nn=n;
+   for(int n:new int[]{100,120,150,200}){final int nn=n;
     countRow.addView(chip(num(nn),count[0]==nn,
      ()->{count[0]=nn;customCount.setText("");refresh[0].run();}));}
    cutRow.removeAllViews();
    cutRow.addView(chip(t("Cut Mark নেই","No cut"),cutPer[0]==0,
     ()->{cutPer[0]=0;customCut.setText("");refresh[0].run();}));
-   for(int per:new int[]{4,2}){final int pp=per;
+   for(int per:new int[]{2,4}){final int pp=per;
     cutRow.addView(chip(cutLabel(pp),cutPer[0]==pp,
      ()->{cutPer[0]=pp;customCut.setText("");refresh[0].run();}));}
    catBox.removeAllViews();
@@ -809,7 +811,7 @@ public class MainActivity extends Activity{
      spc.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));r.addView(spc);}
     catBox.addView(r);}};
   b.addView(summary);
-  b.addView(tv(t("কয়টি MCQ? (minimum ৫০)","How many MCQs? (minimum 50)"),15,TEXT,true));
+  b.addView(tv(t("কয়টি MCQ? (minimum ১০০)","How many MCQs? (minimum 100)"),15,TEXT,true));
   b.addView(countRow);b.addView(customCount);
   b.addView(tv(t("✂️ Cut Mark (Negative Marking)?","✂️ Cut Mark (negative marking)?"),15,TEXT,true));
   b.addView(cutRow);b.addView(customCut);
@@ -819,8 +821,8 @@ public class MainActivity extends Activity{
   addBtn(b,t("▶ Model Test শুরু করুন","▶ Start Model Test"),true,()->{
    int cc=parseNum(customCount.getText().toString());if(cc>0)count[0]=cc;
    int pool=cat[0].isEmpty()?allQ.size():catQ(cat[0]).size();
-   if(count[0]<50){toast(t("Model Test-এ minimum ৫০ MCQ লাগবে",
-    "Model Test needs minimum 50 MCQs"));return;}
+   if(count[0]<100){toast(t("Model Test-এ minimum ১০০ MCQ লাগবে",
+    "Model Test needs minimum 100 MCQs"));return;}
    if(count[0]>pool){toast(t("এই Category-তে মাত্র ","Only ")+num(pool)+
     t("টি প্রশ্ন আছে — সংখ্যা কমান বা সব Category বেছে নিন",
      " questions here — lower the count or choose all categories"));return;}
@@ -829,13 +831,13 @@ public class MainActivity extends Activity{
     "Cut mark: wrong-per-minus must be 2–20"));return;}
    sp().edit().putInt("model_count",count[0]).putString("model_cat",cat[0])
     .putInt("model_cut_per",cutPer[0])
-    .putInt("model_total_secs",count[0]*72).apply();
+    .putInt("model_total_secs",count[0]*36).apply();
    d.dismiss();startModel(count[0],cat[0]);});
   addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
  void startModel(int n,String catBn){List<Q> pool=catBn==null||catBn.isEmpty()
    ?new ArrayList<>(allQ):catQ(catBn);
   Collections.shuffle(pool);
-  modelMode=true;modelTotalSecs=n*72;modelSecsLeft=modelTotalSecs;
+  modelMode=true;modelTotalSecs=n*36;modelSecsLeft=modelTotalSecs;
   String label=catBn==null||catBn.isEmpty()?t("Model Test — সব Category","Model Test — All Categories")
    :t("Model Test — ","Model Test — ")+catBn;
   beginQuiz(label,pool.subList(0,Math.min(n,pool.size())));}
@@ -989,7 +991,7 @@ public class MainActivity extends Activity{
    cutRow.removeAllViews();
    cutRow.addView(chip(t("Cut Mark নেই","No cut"),qCut[0]==0,
     ()->{qCut[0]=0;customCut.setText("");refresh[0].run();}));
-   for(int per:new int[]{4,2}){final int pp=per;
+   for(int per:new int[]{2,4}){final int pp=per;
     cutRow.addView(chip(cutLabel(pp),qCut[0]==pp,
      ()->{qCut[0]=pp;customCut.setText("");refresh[0].run();}));}
    timerRow2.addView(chip(t("Timer নেই","No timer"),timer[0]==0,
@@ -2146,7 +2148,7 @@ public class MainActivity extends Activity{
    t("📅 আজকের Quiz প্রতিদিন","📅 Daily Today's Quiz"),
    t("⏱️ প্রতি প্রশ্নে Timer বেছে নিন — ৫/১০/১৫/২০/৩০ সেকেন্ড, Custom বা Timer নেই; পছন্দ মনে রাখা হয়","⏱️ Choose timer per question — 5/10/15/20/30 seconds, custom or no timer; choice remembered"),
    t("💡 Hint (প্রতি Quiz ৩টি), 50/50 (২টি)","💡 3 hints & 2 fifty-fifty per quiz"),
-   t("✂️ Cut Mark option — Quiz ও Model Test-এ নেই/৪ ভুলে −১/২ ভুলে −১/Custom, Result-এ সঠিক/ভুল/Cut/মোট Mark","✂️ Cut mark option — in Quiz and Model Test: none / 4 wrong = −1 / 2 wrong = −1 / custom, result shows correct/wrong/cut/total mark"),
+   t("✂️ Cut Mark option — Quiz ও Model Test-এ Cut নেই/Half Mark (২ ভুলে −১)/Quarter Mark (৪ ভুলে −১)/Custom, Result-এ সঠিক/ভুল/Cut/মোট Mark","✂️ Cut mark option — in Quiz and Model Test: none / half mark (2 wrong = −1) / quarter mark (4 wrong = −1) / custom, result shows correct/wrong/cut/total mark"),
    t("✅ উত্তরেই সঠিক/ভুল ও সঠিক উত্তর","✅ Instant right/wrong with correct answer"),
    t("⭐ Points, Level, 🔥 Streak, 🏅 Achievements","⭐ Points, Level, 🔥 Streak, 🏅 Achievements"),
    t("📊 Statistics ও proper Graph","📊 Statistics with proper graph"),
@@ -2159,7 +2161,7 @@ public class MainActivity extends Activity{
    t("🔍 Search — প্রশ্ন, category ও history খোঁজা, সাম্প্রতিক search, প্রশ্নে চাপ দিলেই Practice","🔍 Search questions, categories and history, recent searches, tap a question to practice"),
    t("🔔 Notification — নতুন প্রশ্ন কয়টা যোগ হলো, App Update, আজকের Quiz/Streak reminder, Level/Streak/লক্ষ্যের progress ও Achievement, unread সংখ্যা icon-এ","🔔 Notifications — how many new questions were added, app updates, daily quiz/streak reminders, level/streak/goal progress and achievements, unread count on the icon"),
    t("🗞️ প্রতিদিনের আপডেট — প্রতিদিন সকাল ৯:০০ am গ্রেড ১০–২০ চাকরির পরীক্ষার সাম্প্রতিক তথ্য, date অনুযায়ী নতুন উপরে, search/bookmark/পড়া mark, প্রতিটি তথ্য থেকে MCQ","🗞️ Daily Update — recent info for grade 10–20 job exams every day at 9:00 am, newest date on top, search/bookmark/read marks, MCQ from every item"),
-   t("📝 Model Test — minimum ৫০ MCQ (৫০/৬০/৮০/১০০/Custom), ৫০ MCQ = মোট ১ ঘণ্টা হিসাবে আনুপাতিক সময়, সব Category বা Category অনুযায়ী, সময় শেষে auto submit ও Result/Review","📝 Model Test — minimum 50 MCQs (50/60/80/100/custom), proportional total time at 50 MCQs = 1 hour, all categories or category-wise, auto-submit with result/review"),
+   t("📝 Model Test — minimum ১০০ MCQ (১০০/১২০/১৫০/২০০/Custom), ১০০ MCQ = মোট ১ ঘণ্টা হিসাবে আনুপাতিক সময়, সব Category বা Category অনুযায়ী, সময় শেষে auto submit ও Result/Review","📝 Model Test — minimum 100 MCQs (100/120/150/200/custom), proportional total time at 100 MCQs = 1 hour, all categories or category-wise, auto-submit with result/review"),
    t("📖 বিষয়ভিত্তিক পড়া (Study) — উত্তর লুকানো, চাপ দিলে দেখা যায়","📖 Subject-wise study — tap to reveal answers"),
    t("🔖 Bookmark ও ভুল প্রশ্ন অনুশীলন","🔖 Bookmarks and wrong-question practice"),
    t("💡 দুর্বল Category পরামর্শ","💡 Weak category suggestion"),
@@ -2178,7 +2180,7 @@ public class MainActivity extends Activity{
   TextView a=tv("DESIGNED & DEVELOPED BY",12,MUTED,true);a.setGravity(Gravity.CENTER);b.addView(a);
   TextView n=tv("Md. Mashrafe Fardoush",18,TEXT,true);n.setGravity(Gravity.CENTER);b.addView(n);
   TextView v=tv("My GK Master v"+UpdateChecker.currentVersion(this)+
-   "\nBuild 5 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
+   "\nBuild 6 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
  void bugReport(){String body=t("আসসালামু আলাইকুম,\n\nBug-টা কী: \nকোন screen-এ: \n\n---\nApp: My GK Master v",
    "Assalamu alaikum,\n\nBug: \nScreen: \n\n---\nApp: My GK Master v")+UpdateChecker.currentVersion(this);
@@ -2243,8 +2245,8 @@ public class MainActivity extends Activity{
     t("সঠিক উত্তরে Points, Level বাড়ান, Streak ধরে রাখুন, Achievements জিতুন — সব feature সবার জন্য free।",
       "Earn points, level up, keep your streak, win achievements — every feature free for everyone.")},
    {"⏱️",t("Timer নিজের মতো","Timer your way"),
-    t("Quiz-এ প্রতি প্রশ্নে ৫/১০/১৫/২০/৩০ সেকেন্ড, Custom বা Timer নেই বেছে নিন। Model Test minimum ৫০ MCQ, ৫০ MCQ = মোট ১ ঘণ্টা হিসাবে সময় — শেষে auto submit।",
-      "In quizzes choose 5/10/15/20/30 seconds per question, custom or no timer. Model Test is minimum 50 MCQs at 50 MCQs = 1 hour total — auto-submits when it ends.")},
+    t("Quiz-এ প্রতি প্রশ্নে ৫/১০/১৫/২০/৩০ সেকেন্ড, Custom বা Timer নেই বেছে নিন। Model Test minimum ১০০ MCQ, ১০০ MCQ = মোট ১ ঘণ্টা হিসাবে সময় — শেষে auto submit।",
+      "In quizzes choose 5/10/15/20/30 seconds per question, custom or no timer. Model Test is minimum 100 MCQs at 100 MCQs = 1 hour total — auto-submits when it ends.")},
    {"🔍",t("Search ও Notification","Search and Notifications"),
     t("উপরে Search দিয়ে প্রশ্ন/category খুঁজুন, 🔔 Notification-এ নতুন প্রশ্ন, Update ও reminder পাবেন, পাশেই Profile icon।",
       "Search questions and categories from the top, get new-question, update and reminder alerts in 🔔 Notifications, with your Profile icon beside them.")}};
