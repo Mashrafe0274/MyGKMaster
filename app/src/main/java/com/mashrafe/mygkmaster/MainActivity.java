@@ -1196,18 +1196,51 @@ public class MainActivity extends Activity{
   TextView v=tv(icon+" "+value,15,0xFFFFF8E7,true);v.setGravity(Gravity.CENTER);cell.addView(v);
   TextView l=tv(label,11,0xFFE8DCC0,true);l.setGravity(Gravity.CENTER);cell.addView(l);
   cell.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));return cell;}
- void screenProfile(){section(content,t("👤 প্রোফাইল","👤 Profile"));
-  content.addView(memberCard());
+ void profileDetailRow(LinearLayout parent,String icon,String label,String value){
+  if(value==null||value.trim().isEmpty())return;
+  LinearLayout r=row();r.setPadding(dp(4),dp(7),dp(4),dp(7));
+  r.addView(tv(icon,16,TEXT));
+  LinearLayout lt=col();lt.setPadding(dp(12),0,0,0);
+  lt.addView(tv(label,12,MUTED,true));
+  lt.addView(tv(value.trim(),15,TEXT,true));
+  r.addView(lt,new LinearLayout.LayoutParams(0,-2,1));parent.addView(r);}
+ void screenProfile(){
+  // Top: photo + user details with small Edit; Member Card below.
+  LinearLayout head=row();head.setPadding(dp(16),dp(14),dp(16),dp(2));
+  TextView ht=tv(t("👤 প্রোফাইল","👤 Profile"),17,TEXT,true);
+  head.addView(ht,new LinearLayout.LayoutParams(0,-2,1));
+  Button edit=btn(t("✏️ Edit","✏️ Edit"),ACCENT,ONACC);
+  edit.setTextSize(13);edit.setPadding(dp(14),dp(5),dp(14),dp(5));
+  edit.setLayoutParams(new LinearLayout.LayoutParams(-2,-2));
+  edit.setOnClickListener(v->editProfile());head.addView(edit);
+  content.addView(head);
   String name=sp().getString("p_name","").trim(),user=sp().getString("p_user","").trim(),
    bio=sp().getString("p_bio","").trim();
-  if(name.isEmpty()&&user.isEmpty()&&bio.isEmpty()&&profileBitmap()==null){
-   TextView hint=tv(t("Profile এখনো খালি — Edit করে নিজের তথ্য দিন।",
-    "Profile is empty — tap Edit to add your info."),13,MUTED);
-   hint.setGravity(Gravity.CENTER);hint.setPadding(dp(16),dp(2),dp(16),0);
-   content.addView(hint);}
-  LinearLayout ew=col();ew.setPadding(dp(14),dp(4),dp(14),0);
-  addBtn(ew,t("✏️ Edit Profile","✏️ Edit Profile"),false,this::editProfile);
-  content.addView(ew);
+  LinearLayout top=card();
+  LinearLayout tr=row();
+  FrameLayout av=avatarView(72,CARD2,TEXT);
+  av.setOnClickListener(v->pickPhoto());tr.addView(av);
+  LinearLayout who=col();who.setPadding(dp(14),0,0,0);
+  who.addView(tv(name.isEmpty()?t("My GK Member","My GK Member"):name,18,TEXT,true));
+  if(!user.isEmpty())who.addView(tv("@"+user,13.5f,ACCENT,true));
+  if(!bio.isEmpty())who.addView(tv(bio,13,MUTED));
+  who.addView(tv(levelTitle()+"  •  Level "+num(level()),12.5f,MUTED,true));
+  tr.addView(who,new LinearLayout.LayoutParams(0,-2,1));top.addView(tr);
+  profileDetailRow(top,"📧","Email",sp().getString("p_email",""));
+  profileDetailRow(top,"📱",t("Mobile নম্বর","Mobile Number"),sp().getString("p_phone",""));
+  profileDetailRow(top,"📍",t("জেলা","District"),sp().getString("p_district",""));
+  profileDetailRow(top,"🎯",t("লক্ষ্য (কোন চাকরি)","Goal (target job)"),
+   sp().getString("p_goal",""));
+  boolean empty=name.isEmpty()&&user.isEmpty()&&bio.isEmpty()&&profileBitmap()==null
+   &&sp().getString("p_email","").trim().isEmpty()
+   &&sp().getString("p_phone","").trim().isEmpty()
+   &&sp().getString("p_district","").trim().isEmpty()
+   &&sp().getString("p_goal","").trim().isEmpty();
+  if(empty){TextView hint=tv(t("Profile এখনো খালি — উপরের Edit চাপ দিয়ে নিজের তথ্য দিন।",
+    "Profile is empty — tap Edit above to add your info."),13,MUTED);
+   hint.setPadding(0,dp(8),0,0);top.addView(hint);}
+  content.addView(top);
+  content.addView(memberCard());
   profileOverview();profileChart();profileAchievements();profileHistory();
   LinearLayout menu=card();
   menuRow(menu,"🗞️",t("প্রতিদিনের আপডেট","Daily Update"),
@@ -1517,7 +1550,17 @@ public class MainActivity extends Activity{
   EditText name=input(t("নাম","Name"),false);name.setText(sp().getString("p_name",""));
   EditText user=input("Username",false);user.setText(sp().getString("p_user",""));
   EditText bio=input("Bio",false);bio.setText(sp().getString("p_bio",""));
+  EditText email=input("Email",false);email.setText(sp().getString("p_email",""));
+  email.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+  EditText phone=input(t("Mobile নম্বর","Mobile Number"),false);
+  phone.setText(sp().getString("p_phone",""));
+  phone.setInputType(InputType.TYPE_CLASS_PHONE);
+  EditText district=input(t("জেলা","District"),false);
+  district.setText(sp().getString("p_district",""));
+  EditText goal=input(t("লক্ষ্য (কোন চাকরি)","Goal (target job)"),false);
+  goal.setText(sp().getString("p_goal",""));
   b.addView(name);b.addView(user);b.addView(bio);
+  b.addView(email);b.addView(phone);b.addView(district);b.addView(goal);
   b.addView(tv(t("খালি রাখলে সেই তথ্য Profile-এ দেখাবে না।",
    "Empty fields stay hidden on your profile."),12,MUTED));
   Dialog d=dialog(b);dh[0]=d;
@@ -1525,7 +1568,12 @@ public class MainActivity extends Activity{
   addBtn(b,t("💾 Save","💾 Save"),true,()->{sp().edit()
    .putString("p_name",name.getText().toString().trim())
    .putString("p_user",user.getText().toString().trim().replace("@",""))
-   .putString("p_bio",bio.getText().toString().trim()).apply();
+   .putString("p_bio",bio.getText().toString().trim())
+   .putString("p_email",email.getText().toString().trim())
+   .putString("p_phone",phone.getText().toString().trim())
+   .putString("p_district",district.getText().toString().trim())
+   .putString("p_goal",goal.getText().toString().trim()).apply();
+   toast(t("✅ Profile Save হয়েছে","✅ Profile saved"));
    d.dismiss();buildScaffold();show("profile");});
   addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
 
