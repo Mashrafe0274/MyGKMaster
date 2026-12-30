@@ -27,7 +27,8 @@
    "qEn": "Which three denominations of new-design banknotes were first released in June 2025?",
    "source": "Bangladesh Bank",
    "titleBn": "নতুন নকশার ব্যাংক নোট",
-   "titleEn": "New-Design Banknotes"
+   "titleEn": "New-Design Banknotes",
+   "aBn": "২০, ৫০ ও ১০০০ টাকা"
   },
   {
    "id": "pope-leo-xiv-elected-2025",
@@ -54,7 +55,8 @@
    "qEn": "Who became the first US-born pope when elected in 2025?",
    "source": "Vatican News",
    "titleBn": "পোপ লিও চতুর্দশ নির্বাচিত",
-   "titleEn": "Pope Leo XIV elected"
+   "titleEn": "Pope Leo XIV elected",
+   "aBn": "পোপ লিও চতুর্দশ"
   },
   {
    "id": "trump-47th-president-2025",
@@ -81,7 +83,8 @@
    "qEn": "As which numbered President of the United States was Donald Trump sworn in in 2025?",
    "source": "The White House",
    "titleBn": "ট্রাম্পের দ্বিতীয় মেয়াদ শুরু",
-   "titleEn": "Trump begins second term"
+   "titleEn": "Trump begins second term",
+   "aBn": "৪৭তম"
   },
   {
    "id": "gk-c-029",
@@ -108,7 +111,8 @@
    "qEn": "What was Merriam-Webster's Word of the Year for 2024?",
    "source": "Merriam-Webster",
    "titleBn": "মেরিয়াম-ওয়েবস্টার বর্ষসেরা শব্দ ২০২৪",
-   "titleEn": "Merriam-Webster Word of the Year 2024"
+   "titleEn": "Merriam-Webster Word of the Year 2024",
+   "aBn": "polarization"
   },
   {
    "id": "gk-c-027",
@@ -135,7 +139,8 @@
    "qEn": "What was Oxford's Word of the Year for 2024?",
    "source": "Oxford University Press",
    "titleBn": "অক্সফোর্ড বর্ষসেরা শব্দ ২০২৪",
-   "titleEn": "Oxford Word of the Year 2024"
+   "titleEn": "Oxford Word of the Year 2024",
+   "aBn": "brain rot"
   },
   {
    "id": "gk-c-016",
@@ -162,7 +167,8 @@
    "qEn": "For which work did Rabindranath Tagore receive the Nobel Prize?",
    "source": "Nobel Prize Organisation",
    "titleBn": "গীতাঞ্জলি ও নোবেল",
-   "titleEn": "Gitanjali and the Nobel Prize"
+   "titleEn": "Gitanjali and the Nobel Prize",
+   "aBn": "গীতাঞ্জলি"
   },
   {
    "id": "gk-c-008",
@@ -189,7 +195,8 @@
    "qEn": "Which team did Bangladesh beat in the 2024 SAFF Women's Championship final?",
    "source": "South Asian Football Federation",
    "titleBn": "সাফ নারী চ্যাম্পিয়নশিপ ২০২৪",
-   "titleEn": "SAFF Women's Championship 2024"
+   "titleEn": "SAFF Women's Championship 2024",
+   "aBn": "নেপাল"
   },
   {
    "id": "largest-known-prime-2024",
@@ -216,7 +223,8 @@
    "qEn": "How many decimal digits does 2^136,279,841 − 1 have?",
    "source": "GIMPS — https://www.mersenne.org/primes/press/M136279841.html",
    "titleBn": "সবচেয়ে বড় জানা মৌলিক সংখ্যা",
-   "titleEn": "Largest known prime number"
+   "titleEn": "Largest known prime number",
+   "aBn": "৪১,০২৪,৩২০টি"
   },
   {
    "id": "nobel-peace-nihon-hidankyo-2024",
@@ -243,7 +251,8 @@
    "qEn": "Which organisation won the 2024 Nobel Peace Prize?",
    "source": "Nobel Prize",
    "titleBn": "২০২৪ সালের নোবেল শান্তি পুরস্কার",
-   "titleEn": "2024 Nobel Peace Prize"
+   "titleEn": "2024 Nobel Peace Prize",
+   "aBn": "নিহন হিদানকিও"
   },
   {
    "id": "gk-c-020",
@@ -270,7 +279,8 @@
    "qEn": "Who wrote the novel 'Hajar Bachhar Dhore'?",
    "source": "Banglapedia, Asiatic Society of Bangladesh",
    "titleBn": "হাজার বছর ধরে",
-   "titleEn": "Hajar Bachhar Dhore"
+   "titleEn": "Hajar Bachhar Dhore",
+   "aBn": "জহির রায়হান"
   },
   {
    "id": "gk-c-010",
@@ -297,7 +307,8 @@
    "qEn": "Who took charge as Governor of Bangladesh Bank in August 2024?",
    "source": "Bangladesh Bank",
    "titleBn": "বাংলাদেশ ব্যাংকের গভর্নর",
-   "titleEn": "Governor of Bangladesh Bank"
+   "titleEn": "Governor of Bangladesh Bank",
+   "aBn": "ড. আহসান এইচ মনসুর"
   },
   {
    "id": "paris-olympics-medals-2024",
@@ -324,7 +335,8 @@
    "qEn": "Which country won the most total medals at the Paris 2024 Olympics?",
    "source": "IOC",
    "titleBn": "প্যারিস অলিম্পিকে পদক তালিকা",
-   "titleEn": "Paris Olympics medal table"
+   "titleEn": "Paris Olympics medal table",
+   "aBn": "যুক্তরাষ্ট্র"
   },
   {
    "id": "gk-c-007",
@@ -351,7 +363,8 @@
    "qEn": "Who became Chief Adviser of the interim government formed in 2024?",
    "source": "Chief Adviser's Office, Bangladesh",
    "titleBn": "অন্তর্বর্তী সরকারের প্রধান উপদেষ্টা",
-   "titleEn": "Chief Adviser of the Interim Government"
+   "titleEn": "Chief Adviser of the Interim Government",
+   "aBn": "ড. মুহাম্মদ ইউনূস"
   },
   {
    "id": "gk-c-006",
@@ -378,7 +391,8 @@
    "qEn": "When did Sheikh Hasina resign as Prime Minister?",
    "source": "BBC News",
    "titleBn": "শেখ হাসিনার পদত্যাগ",
-   "titleEn": "Sheikh Hasina's Resignation"
+   "titleEn": "Sheikh Hasina's Resignation",
+   "aBn": "৫ আগস্ট ২০২৪"
   },
   {
    "id": "gk-c-023",
@@ -405,7 +419,8 @@
    "qEn": "In 'Shesher Kobita', what is the name of Labanya's lover?",
    "source": "Banglapedia, Asiatic Society of Bangladesh",
    "titleBn": "শেষের কবিতা",
-   "titleEn": "Shesher Kobita"
+   "titleEn": "Shesher Kobita",
+   "aBn": "অমিত রায়"
   },
   {
    "id": "gk-c-017",
@@ -432,7 +447,8 @@
    "qEn": "Who wrote the poem 'Bidrohi'?",
    "source": "Banglapedia, Asiatic Society of Bangladesh",
    "titleBn": "বিদ্রোহী কবিতা",
-   "titleEn": "The Poem Bidrohi"
+   "titleEn": "The Poem Bidrohi",
+   "aBn": "কাজী নজরুল ইসলাম"
   },
   {
    "id": "gk-c-022",
@@ -459,7 +475,8 @@
    "qEn": "In Tagore's 'Chokher Bali', what is Binodini's role in the story?",
    "source": "Banglapedia, Asiatic Society of Bangladesh",
    "titleBn": "চোখের বালি",
-   "titleEn": "Chokher Bali"
+   "titleEn": "Chokher Bali",
+   "aBn": "বিধবা নারী, মহেন্দ্রের প্রতি আকৃষ্ট"
   },
   {
    "id": "gk-c-021",
@@ -486,7 +503,8 @@
    "qEn": "What is the name of the central character in 'Putul Nacher Itikatha'?",
    "source": "Banglapedia, Asiatic Society of Bangladesh",
    "titleBn": "পুতুল নাচের ইতিকথা",
-   "titleEn": "Putul Nacher Itikatha"
+   "titleEn": "Putul Nacher Itikatha",
+   "aBn": "শশী"
   },
   {
    "id": "sweden-joins-nato-2024",
@@ -513,7 +531,8 @@
    "qEn": "As which numbered member did Sweden join NATO?",
    "source": "NATO",
    "titleBn": "ন্যাটোতে সুইডেন",
-   "titleEn": "Sweden joins NATO"
+   "titleEn": "Sweden joins NATO",
+   "aBn": "৩২তম"
   },
   {
    "id": "gk-c-012",
@@ -540,7 +559,8 @@
    "qEn": "How many consonants are there in the Bangla alphabet?",
    "source": "Bangla Academy",
    "titleBn": "বাংলা ব্যঞ্জনবর্ণ",
-   "titleEn": "Bangla Consonants"
+   "titleEn": "Bangla Consonants",
+   "aBn": "৩৯টি"
   },
   {
    "id": "gk-c-011",
@@ -567,7 +587,8 @@
    "qEn": "How many vowels are there in the Bangla alphabet?",
    "source": "Bangla Academy",
    "titleBn": "বাংলা স্বরবর্ণ",
-   "titleEn": "Bangla Vowels"
+   "titleEn": "Bangla Vowels",
+   "aBn": "১১টি"
   },
   {
    "id": "gk-c-025",
@@ -594,7 +615,8 @@
    "qEn": "Who introduced blank verse (amitrakshar chhanda) in Bangla poetry?",
    "source": "Banglapedia, Asiatic Society of Bangladesh",
    "titleBn": "মেঘনাদবধ কাব্য ও অমিত্রাক্ষর ছন্দ",
-   "titleEn": "Meghnad Badh Kabya and Blank Verse"
+   "titleEn": "Meghnad Badh Kabya and Blank Verse",
+   "aBn": "মাইকেল মধুসূদন দত্ত"
   },
   {
    "id": "brics-expansion-2024",
@@ -621,7 +643,8 @@
    "qEn": "How many new countries joined BRICS as full members on 1 January 2024?",
    "source": "Reuters",
    "titleBn": "ব্রিকসের সম্প্রসারণ",
-   "titleEn": "BRICS expansion"
+   "titleEn": "BRICS expansion",
+   "aBn": "৪টি"
   },
   {
    "id": "gk-c-026",
@@ -648,7 +671,8 @@
    "qEn": "What was Oxford's Word of the Year for 2023?",
    "source": "Oxford University Press",
    "titleBn": "অক্সফোর্ড বর্ষসেরা শব্দ ২০২৩",
-   "titleEn": "Oxford Word of the Year 2023"
+   "titleEn": "Oxford Word of the Year 2023",
+   "aBn": "rizz"
   },
   {
    "id": "gk-c-024",
@@ -675,7 +699,8 @@
    "qEn": "Who wrote the novel 'Kapalkundala'?",
    "source": "Banglapedia, Asiatic Society of Bangladesh",
    "titleBn": "কপালকুণ্ডলা",
-   "titleEn": "Kapalkundala"
+   "titleEn": "Kapalkundala",
+   "aBn": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
   },
   {
    "id": "australia-cricket-world-cup-2023",
@@ -702,7 +727,8 @@
    "qEn": "Which team won the 2023 ICC Cricket World Cup?",
    "source": "ICC",
    "titleBn": "অস্ট্রেলিয়ার ষষ্ঠ ক্রিকেট বিশ্বকাপ",
-   "titleEn": "Australia's sixth Cricket World Cup"
+   "titleEn": "Australia's sixth Cricket World Cup",
+   "aBn": "অস্ট্রেলিয়া"
   },
   {
    "id": "gk-c-004",
@@ -729,7 +755,8 @@
    "qEn": "Under which river does the Bangabandhu Sheikh Mujibur Rahman Tunnel pass?",
    "source": "Bangladesh Bridge Authority",
    "titleBn": "কর্ণফুলী টানেল উদ্বোধন",
-   "titleEn": "Karnaphuli Tunnel Opening"
+   "titleEn": "Karnaphuli Tunnel Opening",
+   "aBn": "কর্ণফুলী নদী"
   },
   {
    "id": "karnaphuli-tunnel-opening-2023",
@@ -756,7 +783,8 @@
    "qEn": "Bangladesh's first underwater road tunnel passes beneath which river?",
    "source": "Dhaka Tribune — https://www.dhakatribune.com/bangladesh/nation/329337/bangladesh-enters-new-era-as-pm-opens-bangabandhu",
    "titleBn": "কর্ণফুলী টানেল উদ্বোধন",
-   "titleEn": "Karnaphuli Tunnel inaugurated"
+   "titleEn": "Karnaphuli Tunnel inaugurated",
+   "aBn": "কর্ণফুলী নদী"
   },
   {
    "id": "gk-c-019",
@@ -783,7 +811,8 @@
    "qEn": "Who wrote the novel 'Lalsalu'?",
    "source": "Banglapedia, Asiatic Society of Bangladesh",
    "titleBn": "লালসালু উপন্যাস",
-   "titleEn": "The Novel Lalsalu"
+   "titleEn": "The Novel Lalsalu",
+   "aBn": "সৈয়দ ওয়ালীউল্লাহ"
   },
   {
    "id": "gk-c-018",
@@ -810,7 +839,8 @@
    "qEn": "Who wrote the novel 'Pather Panchali'?",
    "source": "Banglapedia, Asiatic Society of Bangladesh",
    "titleBn": "পথের পাঁচালী",
-   "titleEn": "Pather Panchali"
+   "titleEn": "Pather Panchali",
+   "aBn": "বিভূতিভূষণ বন্দ্যোপাধ্যায়"
   },
   {
    "id": "iphone-15-usb-c-2023",
@@ -837,7 +867,8 @@
    "qEn": "Which connector replaced the Lightning port in the iPhone 15 series?",
    "source": "Apple Newsroom — https://www.apple.com/newsroom/2023/09/apple-debuts-iphone-15-and-iphone-15-plus",
    "titleBn": "iPhone-এ USB-C",
-   "titleEn": "USB-C comes to iPhone"
+   "titleEn": "USB-C comes to iPhone",
+   "aBn": "USB-C"
   },
   {
    "id": "djokovic-24th-grand-slam-2023",
@@ -864,7 +895,8 @@
    "qEn": "At which tournament did Novak Djokovic win his 24th Grand Slam singles title?",
    "source": "ATP Tour",
    "titleBn": "জকোভিচের ২৪তম গ্র্যান্ড স্ল্যাম",
-   "titleEn": "Djokovic's 24th Grand Slam"
+   "titleEn": "Djokovic's 24th Grand Slam",
+   "aBn": "ইউএস ওপেন"
   },
   {
    "id": "african-union-g20-2023",
@@ -891,7 +923,8 @@
    "qEn": "Which organisation became a permanent member of the G20 in 2023?",
    "source": "G20 India",
    "titleBn": "জি-২০-এ আফ্রিকান ইউনিয়ন",
-   "titleEn": "African Union joins the G20"
+   "titleEn": "African Union joins the G20",
+   "aBn": "আফ্রিকান ইউনিয়ন"
   },
   {
    "id": "gk-c-005",
@@ -918,7 +951,8 @@
    "qEn": "When was the first section of the Dhaka Elevated Expressway inaugurated?",
    "source": "Bangladesh Bridge Authority",
    "titleBn": "ঢাকা এলিভেটেড এক্সপ্রেসওয়ে",
-   "titleEn": "Dhaka Elevated Expressway"
+   "titleEn": "Dhaka Elevated Expressway",
+   "aBn": "২ সেপ্টেম্বর ২০২৩"
   },
   {
    "id": "chandrayaan-3-landing-2023",
@@ -945,7 +979,8 @@
    "qEn": "Which country's spacecraft first landed successfully near the Moon's south pole?",
    "source": "ISRO",
    "titleBn": "চন্দ্রযান-৩-এর সফল অবতরণ",
-   "titleEn": "Chandrayaan-3 successful landing"
+   "titleEn": "Chandrayaan-3 successful landing",
+   "aBn": "ভারত"
   },
   {
    "id": "gk-c-015",
@@ -972,7 +1007,8 @@
    "qEn": "Who discovered the Charyapada, the oldest specimen of Bangla literature?",
    "source": "Banglapedia, Asiatic Society of Bangladesh",
    "titleBn": "চর্যাপদ আবিষ্কার",
-   "titleEn": "Discovery of Charyapada"
+   "titleEn": "Discovery of Charyapada",
+   "aBn": "হরপ্রসাদ শাস্ত্রী"
   },
   {
    "id": "d-islam-005",
@@ -999,7 +1035,8 @@
    "qEn": "According to official Saudi figures, how many pilgrims performed Hajj in 2023?",
    "source": "Saudi General Authority for Statistics (GASTAT)",
    "titleBn": "২০২৩ সালের হজে ১৮ লাখের বেশি হাজি",
-   "titleEn": "More than 1.8 million pilgrims perform Hajj in 2023"
+   "titleEn": "More than 1.8 million pilgrims perform Hajj in 2023",
+   "aBn": "১৮,৪৫,০৪৫ জন"
   },
   {
    "id": "gk-c-014",
@@ -1026,7 +1063,8 @@
    "qEn": "Who wrote the first printed grammar of the Bangla language?",
    "source": "Banglapedia, Asiatic Society of Bangladesh",
    "titleBn": "প্রথম বাংলা ব্যাকরণ",
-   "titleEn": "First Bangla Grammar"
+   "titleEn": "First Bangla Grammar",
+   "aBn": "ন্যাথানিয়েল ব্র্যাসি হ্যালহেড"
   },
   {
    "id": "gk-c-013",
@@ -1053,7 +1091,8 @@
    "qEn": "What was the name of the first Bangla newspaper?",
    "source": "Banglapedia, Asiatic Society of Bangladesh",
    "titleBn": "প্রথম বাংলা সংবাদপত্র",
-   "titleEn": "First Bangla Newspaper"
+   "titleEn": "First Bangla Newspaper",
+   "aBn": "সমাচার দর্পণ"
   },
   {
    "id": "finland-joins-nato-2023",
@@ -1080,7 +1119,8 @@
    "qEn": "Which country became NATO's 31st member in 2023?",
    "source": "NATO",
    "titleBn": "ন্যাটোতে ফিনল্যান্ড",
-   "titleEn": "Finland joins NATO"
+   "titleEn": "Finland joins NATO",
+   "aBn": "ফিনল্যান্ড"
   },
   {
    "id": "aperiodic-monotile-hat-2023",
@@ -1107,7 +1147,8 @@
    "qEn": "What is the nickname of the single-shape aperiodic tile discovered in 2023?",
    "source": "arXiv:2303.10798 — https://arxiv.org/pdf/2303.10798",
    "titleBn": "অ্যাপিরিয়ডিক মনোটাইল ‘হ্যাট’",
-   "titleEn": "The aperiodic monotile 'hat'"
+   "titleEn": "The aperiodic monotile 'hat'",
+   "aBn": "হ্যাট"
   },
   {
    "id": "gk-c-002",
@@ -1134,7 +1175,8 @@
    "qEn": "With which line did Bangladesh's first metro rail start?",
    "source": "Dhaka Mass Transit Company Limited",
    "titleBn": "ঢাকা মেট্রোরেল চালু",
-   "titleEn": "Dhaka Metro Rail Launch"
+   "titleEn": "Dhaka Metro Rail Launch",
+   "aBn": "এমআরটি লাইন-৬"
   },
   {
    "id": "dhaka-metro-rail-opening-2022",
@@ -1161,7 +1203,8 @@
    "qEn": "Which section was inaugurated in the first phase of MRT Line 6?",
    "source": "The Business Standard — https://www.tbsnews.net/bangladesh/transport/bangladesh-launches-its-first-metro-rail-service-559018",
    "titleBn": "ঢাকা মেট্রো রেল চালু",
-   "titleEn": "Dhaka Metro Rail launched"
+   "titleEn": "Dhaka Metro Rail launched",
+   "aBn": "উত্তরা উত্তর থেকে আগারগাঁও"
   },
   {
    "id": "d-sports-005",
@@ -1188,7 +1231,8 @@
    "qEn": "What was the score after extra time in the 2022 FIFA World Cup final between Argentina and France?",
    "source": "FIFA",
    "titleBn": "টাইব্রেকারে ফ্রান্সকে হারিয়ে আর্জেন্টিনার বিশ্বকাপ",
-   "titleEn": "Argentina beat France on penalties to win World Cup"
+   "titleEn": "Argentina beat France on penalties to win World Cup",
+   "aBn": "৩–৩"
   },
   {
    "id": "argentina-world-cup-2022",
@@ -1215,7 +1259,8 @@
    "qEn": "Which team did Argentina beat in the 2022 FIFA World Cup final?",
    "source": "FIFA",
    "titleBn": "আর্জেন্টিনার বিশ্বকাপ জয়",
-   "titleEn": "Argentina win the World Cup"
+   "titleEn": "Argentina win the World Cup",
+   "aBn": "ফ্রান্স"
   },
   {
    "id": "gk-c-028",
@@ -1242,7 +1287,8 @@
    "qEn": "What was Oxford's Word of the Year for 2022?",
    "source": "Oxford University Press",
    "titleBn": "অক্সফোর্ড বর্ষসেরা শব্দ ২০২২",
-   "titleEn": "Oxford Word of the Year 2022"
+   "titleEn": "Oxford Word of the Year 2022",
+   "aBn": "goblin mode"
   },
   {
    "id": "nif-fusion-ignition-2022",
@@ -1269,7 +1315,8 @@
    "qEn": "On 5 December 2022 at the National Ignition Facility, how much fusion energy was produced from 2.05 megajoules of laser energy?",
    "source": "Lawrence Livermore National Laboratory — https://www.llnl.gov/news/lab-report/llnl-report-dec-16-2022",
    "titleBn": "ফিউশন ইগনিশন অর্জন",
-   "titleEn": "Fusion ignition achieved"
+   "titleEn": "Fusion ignition achieved",
+   "aBn": "৩.১৫ মেগাজুল"
   },
   {
    "id": "d-tech-005",
@@ -1296,7 +1343,8 @@
    "qEn": "Which company launched the AI chatbot ChatGPT?",
    "source": "OpenAI",
    "titleBn": "চ্যাটজিপিটি চালু করে ওপেনএআই",
-   "titleEn": "OpenAI launches ChatGPT"
+   "titleEn": "OpenAI launches ChatGPT",
+   "aBn": "ওপেনএআই (OpenAI)"
   },
   {
    "id": "chatgpt-launch-2022",
@@ -1323,7 +1371,8 @@
    "qEn": "Which organisation launched ChatGPT on 30 November 2022?",
    "source": "OpenAI, Introducing ChatGPT (30 November 2022)",
    "titleBn": "ChatGPT চালু",
-   "titleEn": "ChatGPT launched"
+   "titleEn": "ChatGPT launched",
+   "aBn": "OpenAI"
   },
   {
    "id": "d-islam-004",
@@ -1350,7 +1399,8 @@
    "qEn": "Who recited verses from the Holy Qur'an at the opening ceremony of the 2022 FIFA World Cup in Qatar?",
    "source": "FIFA",
    "titleBn": "কাতার বিশ্বকাপ উদ্বোধনে পবিত্র কুরআনের আয়াত তিলাওয়াত",
-   "titleEn": "Qur'an verses recited at Qatar World Cup opening"
+   "titleEn": "Qur'an verses recited at Qatar World Cup opening",
+   "aBn": "গানিম আল-মুফতাহ"
   },
   {
    "id": "d-world-005",
@@ -1377,7 +1427,8 @@
    "qEn": "According to the United Nations, on what date did the world population reach 8 billion?",
    "source": "United Nations",
    "titleBn": "বিশ্বের জনসংখ্যা পৌঁছায় ৮০০ কোটিতে",
-   "titleEn": "World population reaches 8 billion"
+   "titleEn": "World population reaches 8 billion",
+   "aBn": "১৫ নভেম্বর ২০২২"
   },
   {
    "id": "dart-dimorphos-impact-2022",
@@ -1404,7 +1455,8 @@
    "qEn": "Which asteroid moonlet did NASA's DART spacecraft intentionally impact?",
    "source": "NASA — https://www.nasa.gov/science-research/planetary-science/from-impact-to-innovation-a-year-of-science-and-triumph-for-historic-dart-mission/",
    "titleBn": "DART মহাকাশযানের গ্রহাণুতে আঘাত",
-   "titleEn": "DART spacecraft impacts an asteroid"
+   "titleEn": "DART spacecraft impacts an asteroid",
+   "aBn": "ডিমরফোস"
   },
   {
    "id": "bangladesh-women-saff-2022",
@@ -1431,7 +1483,8 @@
    "qEn": "Which team did Bangladesh beat 3–1 in the final of the 2022 SAFF Women's Championship?",
    "source": "Dhaka Tribune — https://www.dhakatribune.com/sport/football/294382/bangladesh-women-create-history-clinch-saff",
    "titleBn": "বাংলাদেশের প্রথম নারী SAFF শিরোপা",
-   "titleEn": "Bangladesh's first Women's SAFF title"
+   "titleEn": "Bangladesh's first Women's SAFF title",
+   "aBn": "নেপাল"
   },
   {
    "id": "queen-elizabeth-ii-death-2022",
@@ -1458,7 +1511,8 @@
    "qEn": "Who is the longest-reigning monarch in British history?",
    "source": "The Royal Family",
    "titleBn": "রানি দ্বিতীয় এলিজাবেথের মৃত্যু",
-   "titleEn": "Death of Queen Elizabeth II"
+   "titleEn": "Death of Queen Elizabeth II",
+   "aBn": "রানি দ্বিতীয় এলিজাবেথ"
   },
   {
    "id": "jwst-first-images-2022",
@@ -1485,7 +1539,8 @@
    "qEn": "Which space telescope's first full-colour images were released on 12 July 2022?",
    "source": "Smithsonian Magazine — https://www.smithsonianmag.com/science-nature/nasa-releases-first-breathtaking-images-taken-by-james-webb-space-telescope-180980403/",
    "titleBn": "জেমস ওয়েব টেলিস্কোপের প্রথম রঙিন ছবি",
-   "titleEn": "James Webb Telescope's first full-colour images"
+   "titleEn": "James Webb Telescope's first full-colour images",
+   "aBn": "জেমস ওয়েব স্পেস টেলিস্কোপ"
   },
   {
    "id": "gk-c-001",
@@ -1512,7 +1567,8 @@
    "qEn": "When was the Padma Bridge inaugurated?",
    "source": "Bangladesh Bridge Authority",
    "titleBn": "পদ্মা সেতু উদ্বোধন",
-   "titleEn": "Padma Bridge Inauguration"
+   "titleEn": "Padma Bridge Inauguration",
+   "aBn": "২৫ জুন ২০২২"
   },
   {
    "id": "padma-bridge-opening-2022",
@@ -1539,7 +1595,8 @@
    "qEn": "How long is the Padma Multipurpose Bridge?",
    "source": "Al Jazeera — https://www.aljazeera.com/news/2022/6/25/bangladesh-unveils-its-longest-bridge-over-river-padma",
    "titleBn": "পদ্মা সেতু উদ্বোধন",
-   "titleEn": "Padma Bridge inaugurated"
+   "titleEn": "Padma Bridge inaugurated",
+   "aBn": "৬.১৫ কিলোমিটার"
   },
   {
    "id": "pi-100-trillion-digits-2022",
@@ -1566,7 +1623,8 @@
    "qEn": "What is the 100-trillionth decimal digit of π, calculated in 2022?",
    "source": "Google — https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/new-digit-pi-2022/",
    "titleBn": "π-এর ১০০ ট্রিলিয়ন অঙ্ক",
-   "titleEn": "100 trillion digits of π"
+   "titleEn": "100 trillion digits of π",
+   "aBn": "০"
   },
   {
    "id": "http3-rfc9114-2022",
@@ -1593,7 +1651,8 @@
    "qEn": "HTTP/3 runs over which transport protocol?",
    "source": "IETF RFC 9114 — https://www.ietf.org/rfc/rfc9114.pdf",
    "titleBn": "HTTP/3 মান RFC 9114",
-   "titleEn": "HTTP/3 standardised as RFC 9114"
+   "titleEn": "HTTP/3 standardised as RFC 9114",
+   "aBn": "QUIC (UDP-এর ওপর)"
   },
   {
    "id": "indonesia-new-capital-2022",
@@ -1620,7 +1679,8 @@
    "qEn": "What is the name of the city designated as Indonesia's new capital?",
    "source": "Reuters",
    "titleBn": "ইন্দোনেশিয়ার নতুন রাজধানী",
-   "titleEn": "Indonesia's new capital"
+   "titleEn": "Indonesia's new capital",
+   "aBn": "নুসানতারা"
   },
   {
    "id": "hunga-tonga-eruption-2022",
@@ -1647,7 +1707,8 @@
    "qEn": "The Hunga Tonga-Hunga Ha'apai volcano that erupted in 2022 is in which country?",
    "source": "NASA",
    "titleBn": "হুঙ্গা টোঙ্গা আগ্নেয়গিরির বিস্ফোরণ",
-   "titleEn": "Hunga Tonga volcanic eruption"
+   "titleEn": "Hunga Tonga volcanic eruption",
+   "aBn": "টোঙ্গা"
   },
   {
    "id": "d-science-005",
@@ -1674,7 +1735,8 @@
    "qEn": "On which rocket was the James Webb Space Telescope launched?",
    "source": "NASA / ESA",
    "titleBn": "জেমস ওয়েব মহাকাশ টেলিস্কোপের উৎক্ষেপণ",
-   "titleEn": "James Webb Space Telescope launched"
+   "titleEn": "James Webb Space Telescope launched",
+   "aBn": "আরিয়ান ৫"
   },
   {
    "id": "gk-c-030",
@@ -1701,7 +1763,8 @@
    "qEn": "What was Oxford's Word of the Year for 2021?",
    "source": "Oxford University Press",
    "titleBn": "অক্সফোর্ড বর্ষসেরা শব্দ ২০২১",
-   "titleEn": "Oxford Word of the Year 2021"
+   "titleEn": "Oxford Word of the Year 2021",
+   "aBn": "vax"
   },
   {
    "id": "d-sports-004",
@@ -1728,7 +1791,8 @@
    "qEn": "Postponed by one year because of the COVID-19 pandemic, when did the Tokyo 2020 Olympics open?",
    "source": "Olympics.com",
    "titleBn": "এক বছর পিছিয়ে টোকিও অলিম্পিকের উদ্বোধন",
-   "titleEn": "Delayed Tokyo Olympics finally open"
+   "titleEn": "Delayed Tokyo Olympics finally open",
+   "aBn": "২৩ জুলাই ২০২১"
   },
   {
    "id": "perseverance-lands-mars-2021",
@@ -1755,7 +1819,8 @@
    "qEn": "In which Martian crater did NASA's Perseverance rover land?",
    "source": "NASA — https://science.nasa.gov/blogs/perseverance-mars-rover/2021/02/18/blog-nasas-perseverance-has-landed/",
    "titleBn": "পারসিভিয়ারেন্স রোভারের মঙ্গলে অবতরণ",
-   "titleEn": "Perseverance rover lands on Mars"
+   "titleEn": "Perseverance rover lands on Mars",
+   "aBn": "জেজেরো গহ্বর"
   },
   {
    "id": "everest-height-2020",
@@ -1782,7 +1847,8 @@
    "qEn": "What height for Mount Everest did Nepal and China jointly announce?",
    "source": "Reuters",
    "titleBn": "এভারেস্টের নতুন উচ্চতা",
-   "titleEn": "New height of Mount Everest"
+   "titleEn": "New height of Mount Everest",
+   "aBn": "৮,৮৪৮.৮৬ মিটার"
   },
   {
    "id": "alphafold2-casp14-2020",
@@ -1809,7 +1875,8 @@
    "qEn": "At CASP14, AlphaFold2 achieved near-experimental accuracy on which problem?",
    "source": "Proteins: Structure, Function, and Bioinformatics — http://onlinelibrary.wiley.com/doi/10.1002/prot.26257",
    "titleBn": "AlphaFold2-এর প্রোটিন গঠন পূর্বাভাস",
-   "titleEn": "AlphaFold2 protein-structure prediction"
+   "titleEn": "AlphaFold2 protein-structure prediction",
+   "aBn": "অ্যামিনো অ্যাসিড ক্রম থেকে প্রোটিনের ত্রিমাত্রিক গঠন পূর্বাভাস"
   },
   {
    "id": "crispr-nobel-chemistry-2020",
@@ -1836,7 +1903,8 @@
    "qEn": "Who received the 2020 Nobel Prize in Chemistry for developing the CRISPR/Cas9 genome-editing method?",
    "source": "Nobel Prize — https://www.nobelprize.org/uploads/2020/10/press-chemistryprize2020.pdf",
    "titleBn": "CRISPR-এর জন্য রসায়নে নোবেল",
-   "titleEn": "Nobel Prize in Chemistry for CRISPR"
+   "titleEn": "Nobel Prize in Chemistry for CRISPR",
+   "aBn": "এমানুয়েল শারপঁতিয়ে ও জেনিফার ডাউডনা"
   },
   {
    "id": "d-islam-003",
@@ -1863,7 +1931,8 @@
    "qEn": "In which city was the first Friday prayer held at Hagia Sophia as a mosque again on 24 July 2020?",
    "source": "Reuters",
    "titleBn": "হাগিয়া সোফিয়ায় মসজিদ হিসেবে প্রথম জুমার নামাজ",
-   "titleEn": "First Friday prayer at Hagia Sophia as a mosque again"
+   "titleEn": "First Friday prayer at Hagia Sophia as a mosque again",
+   "aBn": "ইস্তাম্বুল"
   },
   {
    "id": "d-tech-004",
@@ -1890,7 +1959,8 @@
    "qEn": "How many astronauts flew to the International Space Station on SpaceX's Crew Dragon Demo-2 mission in 2020?",
    "source": "NASA / SpaceX",
    "titleBn": "স্পেসএক্সের প্রথম মানববাহী মহাকাশযাত্রা",
-   "titleEn": "SpaceX launches its first crewed mission"
+   "titleEn": "SpaceX launches its first crewed mission",
+   "aBn": "২ জন"
   },
   {
    "id": "d-world-004",
@@ -1917,7 +1987,8 @@
    "qEn": "When did the World Health Organization (WHO) characterise COVID-19 as a pandemic?",
    "source": "World Health Organization (WHO)",
    "titleBn": "কোভিড-১৯-কে মহামারি ঘোষণা বিশ্ব স্বাস্থ্য সংস্থার",
-   "titleEn": "WHO declares COVID-19 a pandemic"
+   "titleEn": "WHO declares COVID-19 a pandemic",
+   "aBn": "১১ মার্চ ২০২০"
   },
   {
    "id": "bangladesh-u19-world-cup-2020",
@@ -1944,7 +2015,8 @@
    "qEn": "Which team did Bangladesh beat in the 2020 Under-19 Cricket World Cup final?",
    "source": "ICC",
    "titleBn": "বাংলাদেশের অনূর্ধ্ব-১৯ বিশ্বকাপ জয়",
-   "titleEn": "Bangladesh win Under-19 World Cup"
+   "titleEn": "Bangladesh win Under-19 World Cup",
+   "aBn": "ভারত"
   },
   {
    "id": "uk-leaves-eu-2020",
@@ -1971,7 +2043,8 @@
    "qEn": "On what date did the United Kingdom formally leave the European Union?",
    "source": "UK Government",
    "titleBn": "যুক্তরাজ্যের ইইউ ত্যাগ",
-   "titleEn": "United Kingdom leaves the EU"
+   "titleEn": "United Kingdom leaves the EU",
+   "aBn": "৩১ জানুয়ারি ২০২০"
   },
   {
    "id": "england-cricket-world-cup-2019",
@@ -1998,7 +2071,8 @@
    "qEn": "In which year did England win the Cricket World Cup for the first time?",
    "source": "ICC",
    "titleBn": "ইংল্যান্ডের প্রথম ক্রিকেট বিশ্বকাপ",
-   "titleEn": "England's first Cricket World Cup"
+   "titleEn": "England's first Cricket World Cup",
+   "aBn": "২০১৯"
   },
   {
    "id": "first-starlink-batch-2019",
@@ -2025,7 +2099,8 @@
    "qEn": "How many satellites were launched together in the first large Starlink batch?",
    "source": "Spaceflight Now — https://spaceflightnow.com/2019/05/24/spacexs-first-60-starlink-broadband-satellites-deployed-in-orbit/",
    "titleBn": "Starlink-এর প্রথম বড় ব্যাচ উৎক্ষেপণ",
-   "titleEn": "First large Starlink batch launched"
+   "titleEn": "First large Starlink batch launched",
+   "aBn": "৬০টি"
   },
   {
    "id": "notre-dame-fire-2019",
@@ -2052,7 +2127,8 @@
    "qEn": "In which city is the famous Notre-Dame Cathedral, damaged by fire in 2019, located?",
    "source": "UNESCO",
    "titleBn": "নটর ডেম ক্যাথেড্রালে আগুন",
-   "titleEn": "Notre-Dame Cathedral fire"
+   "titleEn": "Notre-Dame Cathedral fire",
+   "aBn": "প্যারিস"
   },
   {
    "id": "d-science-004",
@@ -2079,7 +2155,8 @@
    "qEn": "The first black hole image released in 2019 was of the centre of which galaxy?",
    "source": "Event Horizon Telescope",
    "titleBn": "কৃষ্ণগহ্বরের প্রথম ছবি প্রকাশ",
-   "titleEn": "First image of a black hole released"
+   "titleEn": "First image of a black hole released",
+   "aBn": "মেসিয়ার ৮৭ (M87)"
   },
   {
    "id": "first-black-hole-image-m87",
@@ -2106,7 +2183,8 @@
    "qEn": "The first black-hole image released in 2019 showed the black hole at the centre of which galaxy?",
    "source": "Event Horizon Telescope — https://eventhorizontelescope.org/press-release-april-10-2019-astronomers-capture-first-image-black-hole",
    "titleBn": "কৃষ্ণগহ্বরের প্রথম ছবি",
-   "titleEn": "First image of a black hole"
+   "titleEn": "First image of a black hole",
+   "aBn": "মেসিয়ার ৮৭ (M87)"
   },
   {
    "id": "d-tech-003",
@@ -2133,7 +2211,8 @@
    "qEn": "Which country launched the world's first nationwide 5G mobile networks?",
    "source": "AFP",
    "titleBn": "দক্ষিণ কোরিয়ায় বিশ্বের প্রথম দেশব্যাপী 5G",
-   "titleEn": "South Korea launches world's first nationwide 5G"
+   "titleEn": "South Korea launches world's first nationwide 5G",
+   "aBn": "দক্ষিণ কোরিয়া"
   },
   {
    "id": "d-islam-002",
@@ -2160,7 +2239,8 @@
    "qEn": "Who signed the Document on Human Fraternity with Pope Francis in Abu Dhabi in 2019?",
    "source": "Vatican News",
    "titleBn": "আবুধাবিতে মানব ভ্রাতৃত্বের দলিল স্বাক্ষরিত",
-   "titleEn": "Document on Human Fraternity signed in Abu Dhabi"
+   "titleEn": "Document on Human Fraternity signed in Abu Dhabi",
+   "aBn": "আল-আজহারের গ্র্যান্ড ইমাম আহমদ আত-তাইয়েব"
   },
   {
    "id": "d-sports-003",
@@ -2187,7 +2267,8 @@
    "qEn": "By what score did France beat Croatia in the 2018 FIFA World Cup final?",
    "source": "FIFA",
    "titleBn": "ক্রোয়েশিয়াকে হারিয়ে ফ্রান্সের বিশ্বকাপ জয়",
-   "titleEn": "France beat Croatia to win the World Cup"
+   "titleEn": "France beat Croatia to win the World Cup",
+   "aBn": "৪–২"
   },
   {
    "id": "gk-c-003",
@@ -2214,7 +2295,8 @@
    "qEn": "What is the name of Bangladesh's first satellite?",
    "source": "Bangladesh Satellite Company Limited",
    "titleBn": "বঙ্গবন্ধু-১ স্যাটেলাইট",
-   "titleEn": "Bangabandhu-1 Satellite"
+   "titleEn": "Bangabandhu-1 Satellite",
+   "aBn": "বঙ্গবন্ধু-১"
   },
   {
    "id": "bangabandhu-1-satellite-launch-2018",
@@ -2241,7 +2323,8 @@
    "qEn": "By what name was Bangladesh's first geostationary communications and broadcasting satellite known at launch?",
    "source": "Banglapedia — https://en.banglapedia.org/index.php/Bangabandhu_Satellite-1",
    "titleBn": "বাংলাদেশের প্রথম ভূস্থির যোগাযোগ উপগ্রহ",
-   "titleEn": "Bangladesh's first geostationary communications satellite"
+   "titleEn": "Bangladesh's first geostationary communications satellite",
+   "aBn": "বঙ্গবন্ধু-১"
   },
   {
    "id": "bangladesh-4g-launch-2018",
@@ -2268,7 +2351,8 @@
    "qEn": "Which generation of mobile Internet service was launched in Bangladesh on 19 February 2018?",
    "source": "Dhaka Tribune — https://www.dhakatribune.com/business/138615/bangladesh-steps-into-4g-era",
    "titleBn": "বাংলাদেশে 4G সেবা চালু",
-   "titleEn": "4G service launched in Bangladesh"
+   "titleEn": "4G service launched in Bangladesh",
+   "aBn": "4G/LTE"
   },
   {
    "id": "unesco-7-march-speech-2017",
@@ -2295,7 +2379,8 @@
    "qEn": "Sheikh Mujibur Rahman's 7 March speech was inscribed in which UNESCO register?",
    "source": "Financial Express — https://old.thefinancialexpress.com.bd/public/print/bd-gets-5-unesco-certificates-over-bangabandhus-march-7-speech-1516792172",
    "titleBn": "৭ মার্চের ভাষণ UNESCO তালিকায়",
-   "titleEn": "7 March speech inscribed by UNESCO"
+   "titleEn": "7 March speech inscribed by UNESCO",
+   "aBn": "Memory of the World Register"
   },
   {
    "id": "bangladesh-first-test-win-australia-2017",
@@ -2322,7 +2407,8 @@
    "qEn": "By how many runs did Bangladesh win its first Test against Australia in Dhaka in 2017?",
    "source": "Cricbuzz — https://m.cricbuzz.com/cricket-news/96770/shakib-nullifies-warner-ton-as-bangladesh-record-historic-victory",
    "titleBn": "অস্ট্রেলিয়ার বিপক্ষে প্রথম টেস্ট জয়",
-   "titleEn": "First Test win over Australia"
+   "titleEn": "First Test win over Australia",
+   "aBn": "২০ রানে"
   },
   {
    "id": "gw170817-neutron-star-merger",
@@ -2349,7 +2435,8 @@
    "qEn": "In GW170817, what was detected about 1.7 seconds after the gravitational waves?",
    "source": "LIGO Scientific Collaboration — https://ligo.org/science-summaries/gw170817mma/",
    "titleBn": "নিউট্রন তারা একীভবন GW170817",
-   "titleEn": "Neutron-star merger GW170817"
+   "titleEn": "Neutron-star merger GW170817",
+   "aBn": "স্বল্পস্থায়ী গামা-রশ্মি বিস্ফোরণ"
   },
   {
    "id": "paris-agreement-force-2016",
@@ -2376,7 +2463,8 @@
    "qEn": "When did the Paris Agreement on climate change enter into force?",
    "source": "UNFCCC",
    "titleBn": "প্যারিস চুক্তি কার্যকর",
-   "titleEn": "Paris Agreement enters into force"
+   "titleEn": "Paris Agreement enters into force",
+   "aBn": "৪ নভেম্বর ২০১৬"
   },
   {
    "id": "d-sports-002",
@@ -2403,7 +2491,8 @@
    "qEn": "Which city hosted the 2016 Olympic Games, the first Olympics held in South America?",
    "source": "Olympics.com",
    "titleBn": "দক্ষিণ আমেরিকায় প্রথম অলিম্পিক রিওতে",
-   "titleEn": "Rio hosts South America's first Olympic Games"
+   "titleEn": "Rio hosts South America's first Olympic Games",
+   "aBn": "রিও ডি জেনেইরো"
   },
   {
    "id": "panama-canal-expansion-2016",
@@ -2430,7 +2519,8 @@
    "qEn": "Which two oceans does the Panama Canal connect?",
    "source": "Panama Canal Authority",
    "titleBn": "পানামা খালের সম্প্রসারণ",
-   "titleEn": "Panama Canal expansion"
+   "titleEn": "Panama Canal expansion",
+   "aBn": "আটলান্টিক ও প্রশান্ত মহাসাগর"
   },
   {
    "id": "brexit-referendum-2016",
@@ -2457,7 +2547,8 @@
    "qEn": "What did voters in the United Kingdom decide in the 2016 referendum?",
    "source": "UK Parliament",
    "titleBn": "ব্রেক্সিট গণভোট",
-   "titleEn": "Brexit referendum"
+   "titleEn": "Brexit referendum",
+   "aBn": "ইউরোপীয় ইউনিয়ন ত্যাগ করা"
   },
   {
    "id": "d-tech-002",
@@ -2484,7 +2575,8 @@
    "qEn": "Whom did the AI AlphaGo beat 4–1 at the game of Go in 2016?",
    "source": "Google DeepMind",
    "titleBn": "গো খেলায় লি সে-দলকে হারায় আলফাগো",
-   "titleEn": "AlphaGo beats Lee Sedol at Go"
+   "titleEn": "AlphaGo beats Lee Sedol at Go",
+   "aBn": "লি সে-দল"
   },
   {
    "id": "viazovska-sphere-packing-2016",
@@ -2511,7 +2603,8 @@
    "qEn": "In which dimension did Maryna Viazovska prove that the E₈ lattice gives the densest sphere packing?",
    "source": "arXiv:1603.04246; Annals of Mathematics 185 (2017)",
    "titleBn": "৮ মাত্রায় গোলক প্যাকিংয়ের সমাধান",
-   "titleEn": "Sphere packing solved in dimension 8"
+   "titleEn": "Sphere packing solved in dimension 8",
+   "aBn": "৮ মাত্রা"
   },
   {
    "id": "d-science-003",
@@ -2538,7 +2631,8 @@
    "qEn": "Which observatory first directly detected gravitational waves?",
    "source": "LIGO / National Science Foundation",
    "titleBn": "মহাকর্ষীয় তরঙ্গের প্রথম সরাসরি শনাক্তকরণ ঘোষণা",
-   "titleEn": "First direct detection of gravitational waves announced"
+   "titleEn": "First direct detection of gravitational waves announced",
+   "aBn": "LIGO"
   },
   {
    "id": "d-world-003",
@@ -2565,7 +2659,8 @@
    "qEn": "At which conference was the 2015 Paris climate agreement adopted?",
    "source": "UNFCCC",
    "titleBn": "প্যারিস জলবায়ু চুক্তি গৃহীত",
-   "titleEn": "Paris climate agreement adopted"
+   "titleEn": "Paris climate agreement adopted",
+   "aBn": "COP21"
   },
   {
    "id": "wasfia-nazreen-seven-summits-2015",
@@ -2592,7 +2687,8 @@
    "qEn": "On which peak did Wasfia Nazreen complete the Seven Summits?",
    "source": "Dhaka Tribune — https://www.dhakatribune.com/bangladesh/bangladesh-others/114440/wasfia-completes-seven-summits-record",
    "titleBn": "ওয়াসফিয়া নাজরীনের সেভেন সামিটস",
-   "titleEn": "Wasfia Nazreen completes the Seven Summits"
+   "titleEn": "Wasfia Nazreen completes the Seven Summits",
+   "aBn": "কার্সটেন্স পিরামিড"
   },
   {
    "id": "d-world-002",
@@ -2619,7 +2715,8 @@
    "qEn": "How many Sustainable Development Goals (SDGs) does the United Nations have?",
    "source": "United Nations",
    "titleBn": "জাতিসংঘে ১৭টি টেকসই উন্নয়ন লক্ষ্য গৃহীত",
-   "titleEn": "UN adopts 17 Sustainable Development Goals"
+   "titleEn": "UN adopts 17 Sustainable Development Goals",
+   "aBn": "১৭টি"
   },
   {
    "id": "un-sdg-adopted-2015",
@@ -2646,7 +2743,8 @@
    "qEn": "How many goals are there in the United Nations Sustainable Development Goals (SDGs)?",
    "source": "United Nations",
    "titleBn": "টেকসই উন্নয়ন লক্ষ্যমাত্রা গৃহীত",
-   "titleEn": "Sustainable Development Goals adopted"
+   "titleEn": "Sustainable Development Goals adopted",
+   "aBn": "১৭টি"
   },
   {
    "id": "first-gravitational-waves-gw150914",
@@ -2673,7 +2771,8 @@
    "qEn": "What event produced the GW150914 signal?",
    "source": "LIGO Lab, Caltech — https://www.ligo.caltech.edu/WA/news/ligo20160211",
    "titleBn": "প্রথম মহাকর্ষীয় তরঙ্গ শনাক্ত",
-   "titleEn": "First gravitational waves detected"
+   "titleEn": "First gravitational waves detected",
+   "aBn": "দুটি কৃষ্ণগহ্বরের সংঘর্ষ ও একীভবন"
   },
   {
    "id": "d-islam-001",
@@ -2700,7 +2799,8 @@
    "qEn": "Radiocarbon analysis dated the parchment of the University of Birmingham Qur'an manuscript to which period?",
    "source": "University of Birmingham",
    "titleBn": "বার্মিংহাম কুরআন পাণ্ডুলিপি বিশ্বের প্রাচীনতমগুলোর একটি",
-   "titleEn": "Birmingham Qur'an manuscript among the world's oldest"
+   "titleEn": "Birmingham Qur'an manuscript among the world's oldest",
+   "aBn": "খ্রিষ্টাব্দ ৫৬৮–৬৪৫"
   },
   {
    "id": "d-science-002",
@@ -2727,7 +2827,8 @@
    "qEn": "Which spacecraft flew by Pluto for the first time in 2015?",
    "source": "NASA",
    "titleBn": "নিউ হরাইজনসের প্লুটো অতিক্রম",
-   "titleEn": "New Horizons flies by Pluto"
+   "titleEn": "New Horizons flies by Pluto",
+   "aBn": "নিউ হরাইজনস"
   },
   {
    "id": "iran-nuclear-deal-2015",
@@ -2754,7 +2855,8 @@
    "qEn": "The 2015 JCPOA nuclear agreement concerned which country's programme?",
    "source": "IAEA",
    "titleBn": "ইরান পারমাণবিক চুক্তি",
-   "titleEn": "Iran nuclear deal"
+   "titleEn": "Iran nuclear deal",
+   "aBn": "ইরান"
   },
   {
    "id": "nepal-earthquake-2015",
@@ -2781,7 +2883,8 @@
    "qEn": "What was the magnitude of the earthquake that struck Nepal on 25 April 2015?",
    "source": "USGS",
    "titleBn": "নেপালের গোর্খা ভূমিকম্প",
-   "titleEn": "Nepal's Gorkha earthquake"
+   "titleEn": "Nepal's Gorkha earthquake",
+   "aBn": "৭.৮"
   },
   {
    "id": "html5-w3c-recommendation-2014",
@@ -2808,7 +2911,8 @@
    "qEn": "Which version of HTML was published as a W3C Recommendation on 28 October 2014?",
    "source": "W3C — https://www.w3.org/press-releases/2014/html5-rec/",
    "titleBn": "HTML5 W3C Recommendation",
-   "titleEn": "HTML5 becomes a W3C Recommendation"
+   "titleEn": "HTML5 becomes a W3C Recommendation",
+   "aBn": "HTML5"
   },
   {
    "id": "scotland-referendum-2014",
@@ -2835,7 +2939,8 @@
    "qEn": "What was the result of the 2014 Scottish independence referendum?",
    "source": "UK Parliament",
    "titleBn": "স্কটল্যান্ডের স্বাধীনতা গণভোট",
-   "titleEn": "Scottish independence referendum"
+   "titleEn": "Scottish independence referendum",
+   "aBn": "স্বাধীনতার বিপক্ষে 'না' জয়ী হয়"
   },
   {
    "id": "pope-francis-elected-2013",
@@ -2862,7 +2967,8 @@
    "qEn": "Who was the first pope elected from Latin America?",
    "source": "Vatican News",
    "titleBn": "পোপ ফ্রান্সিস নির্বাচিত",
-   "titleEn": "Pope Francis elected"
+   "titleEn": "Pope Francis elected",
+   "aBn": "পোপ ফ্রান্সিস"
   },
   {
    "id": "d-sports-001",
@@ -2889,7 +2995,8 @@
    "qEn": "In what time did Usain Bolt win the men's 100m final at the London 2012 Olympics?",
    "source": "World Athletics",
    "titleBn": "লন্ডন অলিম্পিকে বোল্টের ৯.৬৩ সেকেন্ড",
-   "titleEn": "Bolt clocks 9.63 seconds at London Olympics"
+   "titleEn": "Bolt clocks 9.63 seconds at London Olympics",
+   "aBn": "৯.৬৩ সেকেন্ড"
   },
   {
    "id": "d-science-001",
@@ -2916,7 +3023,8 @@
    "qEn": "Which research organisation announced the observation of a Higgs boson-like particle in 2012?",
    "source": "CERN",
    "titleBn": "হিগস বোসনের মতো কণা আবিষ্কারের ঘোষণা",
-   "titleEn": "Discovery of Higgs boson-like particle announced"
+   "titleEn": "Discovery of Higgs boson-like particle announced",
+   "aBn": "CERN"
   },
   {
    "id": "higgs-boson-discovery-2012",
@@ -2943,7 +3051,8 @@
    "qEn": "On 4 July 2012, CERN's ATLAS and CMS experiments announced a new particle consistent with which particle?",
    "source": "CERN ATLAS — https://atlas.cern/discover/physics/higgs/",
    "titleBn": "হিগস বোসন আবিষ্কার",
-   "titleEn": "Discovery of the Higgs boson"
+   "titleEn": "Discovery of the Higgs boson",
+   "aBn": "হিগস বোসন"
   },
   {
    "id": "world-ipv6-launch-2012",
@@ -2970,7 +3079,8 @@
    "qEn": "Through World IPv6 Launch, major websites permanently enabled which Internet Protocol?",
    "source": "Internet Society — https://www.internetsociety.org/news/press-releases/2012/world-ipv6-launch-unites-industry-leaders-to-redefine-the-global-internet/",
    "titleBn": "World IPv6 Launch",
-   "titleEn": "World IPv6 Launch"
+   "titleEn": "World IPv6 Launch",
+   "aBn": "IPv6"
   },
   {
    "id": "nishat-majumder-everest-2012",
@@ -2997,7 +3107,8 @@
    "qEn": "Who became the first Bangladeshi woman to summit Mount Everest?",
    "source": "bdnews24 — https://bdnews24.com/bangladesh/first-bangladeshi-woman-scales-everest",
    "titleBn": "প্রথম বাংলাদেশি নারীর এভারেস্ট জয়",
-   "titleEn": "First Bangladeshi woman summits Everest"
+   "titleEn": "First Bangladeshi woman summits Everest",
+   "aBn": "নিশাত মজুমদার"
   },
   {
    "id": "south-sudan-independence-2011",
@@ -3024,7 +3135,8 @@
    "qEn": "From which country did South Sudan gain independence?",
    "source": "United Nations",
    "titleBn": "দক্ষিণ সুদানের স্বাধীনতা",
-   "titleEn": "Independence of South Sudan"
+   "titleEn": "Independence of South Sudan",
+   "aBn": "সুদান"
   },
   {
    "id": "tohoku-earthquake-2011",
@@ -3051,7 +3163,8 @@
    "qEn": "What was the magnitude of the 2011 Tohoku earthquake?",
    "source": "USGS",
    "titleBn": "জাপানের তোহোকু ভূমিকম্প",
-   "titleEn": "Japan's Tohoku earthquake"
+   "titleEn": "Japan's Tohoku earthquake",
+   "aBn": "৯.১"
   },
   {
    "id": "d-tech-001",
@@ -3078,7 +3191,8 @@
    "qEn": "When did Apple's first iPad go on sale in the United States?",
    "source": "Apple",
    "titleBn": "প্রথম আইপ্যাড বাজারে আসে",
-   "titleEn": "First iPad goes on sale"
+   "titleEn": "First iPad goes on sale",
+   "aBn": "৩ এপ্রিল ২০১০"
   },
   {
    "id": "d-world-001",
@@ -3105,7 +3219,8 @@
    "qEn": "What was the magnitude of the earthquake that struck Haiti on 12 January 2010?",
    "source": "US Geological Survey (USGS)",
    "titleBn": "হাইতিতে ৭.০ মাত্রার ভূমিকম্প",
-   "titleEn": "Magnitude 7.0 earthquake strikes Haiti"
+   "titleEn": "Magnitude 7.0 earthquake strikes Haiti",
+   "aBn": "৭.০"
   },
   {
    "id": "wd-20241001-jimmy-carter-100th-birthday",

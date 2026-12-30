@@ -136,11 +136,12 @@ public class MainActivity extends Activity{
    catBn=o.optString("catBn","সাম্প্রতিক বাংলাদেশ");catEn=o.optString("catEn","Recent Bangladesh");
    titleBn=o.optString("titleBn",o.optString("qBn",""));titleEn=o.optString("titleEn",titleBn);
    qBn=o.optString("qBn",titleBn);qEn=o.optString("qEn",qBn);
-   aBn=o.optString("aBn","");aEn=o.optString("aEn",aBn);
-   detailBn=o.optString("detailBn","");detailEn=o.optString("detailEn",detailBn);
-   source=o.optString("source","");
    bn=o.has("bn")?Q.arr(o.getJSONArray("bn")):new String[0];
-   en=o.has("en")?Q.arr(o.getJSONArray("en")):bn;}
+   en=o.has("en")?Q.arr(o.getJSONArray("en")):bn;
+   aBn=o.optString("aBn","");if(aBn.isEmpty()&&bn.length>0)aBn=bn[0];
+   aEn=o.optString("aEn","");if(aEn.isEmpty()&&en.length>0)aEn=en[0];if(aEn.isEmpty())aEn=aBn;
+   detailBn=o.optString("detailBn","");detailEn=o.optString("detailEn",detailBn);
+   source=o.optString("source","");}
   String title(boolean b){return b?titleBn:titleEn;}
   String q(boolean b){return b?qBn:qEn;} String a(boolean b){return b?aBn:aEn;}
   String detail(boolean b){return b?detailBn:detailEn;}
@@ -356,22 +357,22 @@ public class MainActivity extends Activity{
 
  void buildScaffold(){palette();root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);
   root.setBackgroundColor(BG);
-  LinearLayout top=row();top.setPadding(dp(14),dp(10),dp(14),dp(6));
+  LinearLayout top=row();top.setPadding(dp(10),dp(10),dp(10),dp(6));
   boolean gatedTop=screen.equals("intro")||screen.equals("lock");
   if(!gatedTop){TextView menu=tv("☰",19,TEXT,true);menu.setGravity(Gravity.CENTER);
    menu.setBackground(gd(CARD,BORDER,12));menu.setClickable(true);menu.setFocusable(true);
    menu.setContentDescription(t("Menu — সব Feature","Menu — all features"));
-   LinearLayout.LayoutParams mlp=new LinearLayout.LayoutParams(dp(40),dp(40));
-   mlp.setMargins(0,0,dp(8),0);menu.setLayoutParams(mlp);
+   LinearLayout.LayoutParams mlp=new LinearLayout.LayoutParams(dp(36),dp(36));
+   mlp.setMargins(0,0,dp(6),0);menu.setLayoutParams(mlp);
    menu.setOnClickListener(v->openDrawer());top.addView(menu);}
-  Views.Logo logo=new Views.Logo(this,ACCENT);logo.setLayoutParams(new LinearLayout.LayoutParams(dp(36),dp(36)));
+  Views.Logo logo=new Views.Logo(this,ACCENT);logo.setLayoutParams(new LinearLayout.LayoutParams(dp(32),dp(32)));
   top.addView(logo);
   LinearLayout tt=new LinearLayout(this);tt.setOrientation(LinearLayout.VERTICAL);
-  tt.setPadding(dp(10),0,dp(4),0);
-  TextView appTitle=tv("My GK Master",16.5f,TEXT,true);
+  tt.setPadding(dp(7),0,dp(2),0);
+  TextView appTitle=tv("My GK Master",15,TEXT,true);
   appTitle.setSingleLine(true);appTitle.setEllipsize(TextUtils.TruncateAt.END);
   tt.addView(appTitle);
-  TextView appSub=tv(t("জ্ঞান বাড়ান, Master হোন","Grow knowledge, be a Master"),11.5f,MUTED);
+  TextView appSub=tv(t("জ্ঞান বাড়ান, Master হোন","Grow knowledge, be a Master"),10.5f,MUTED);
   appSub.setSingleLine(true);appSub.setEllipsize(TextUtils.TruncateAt.END);
   tt.addView(appSub);
   top.addView(tt,new LinearLayout.LayoutParams(0,-2,1));
@@ -381,11 +382,11 @@ public class MainActivity extends Activity{
     ()->show("search")));
    top.addView(topIcon("🔔",t("Notification — নতুন প্রশ্ন, update ও reminder",
     "Notifications — new questions, updates and reminders"),()->show("notifications")));
-   FrameLayout prof=avatarView(38,CARD,TEXT);
+   FrameLayout prof=avatarView(34,CARD,TEXT);
    prof.setContentDescription(t("Profile খুলুন","Open Profile"));
    prof.setOnClickListener(v->show("profile"));
-   LinearLayout.LayoutParams plp=new LinearLayout.LayoutParams(dp(38),dp(38));
-   plp.setMargins(dp(6),0,0,0);prof.setLayoutParams(plp);top.addView(prof);}
+   LinearLayout.LayoutParams plp=new LinearLayout.LayoutParams(dp(34),dp(34));
+   plp.setMargins(dp(5),0,0,0);prof.setLayoutParams(plp);top.addView(prof);}
   root.addView(top);
   bannerTv=tv("",13,ONACC,true);bannerTv.setGravity(Gravity.CENTER);
   bannerTv.setBackgroundColor(ACCENT);bannerTv.setPadding(dp(12),dp(7),dp(12),dp(7));
@@ -454,9 +455,9 @@ public class MainActivity extends Activity{
   frame.addView(root,new FrameLayout.LayoutParams(-1,-1));setContentView(frame);}
  FrameLayout topIcon(String icon,String desc,Runnable r){
   FrameLayout f=new FrameLayout(this);
-  LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(40),dp(40));
-  lp.setMargins(dp(6),0,0,0);f.setLayoutParams(lp);
-  f.setBackground(gd(CARD,BORDER,20));f.setContentDescription(desc);
+  LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(36),dp(36));
+  lp.setMargins(dp(5),0,0,0);f.setLayoutParams(lp);
+  f.setBackground(gd(CARD,BORDER,18));f.setContentDescription(desc);
   f.setClickable(true);f.setFocusable(true);
   TextView ic=tv(icon,17,TEXT);ic.setGravity(Gravity.CENTER);
   f.addView(ic,new FrameLayout.LayoutParams(-1,-1));
@@ -906,8 +907,10 @@ public class MainActivity extends Activity{
    savePrefSet("daily_bookmarks",m);render[0].run();});
   top.addView(bm);c.addView(top);
   TextView title=tv(d.title(bn()),15,TEXT,true);title.setPadding(0,dp(6),0,0);c.addView(title);
-  TextView qa=tv(t("প্রশ্ন: ","Q: ")+d.q(bn())+"\n"+t("উত্তর: ","A: ")+d.a(bn()),14,TEXT);
+  TextView qa=tv(t("প্রশ্ন: ","Q: ")+d.q(bn()),14,TEXT);
   qa.setPadding(0,dp(4),0,0);c.addView(qa);
+  TextView ans=tv(t("✅ উত্তর: ","✅ Answer: ")+d.a(bn()),14,ACCENT,true);
+  ans.setPadding(0,dp(3),0,0);c.addView(ans);
   if(expanded){
    if(!d.detail(bn()).isEmpty()){TextView det=tv(d.detail(bn()),13.5f,MUTED);
     det.setPadding(0,dp(6),0,0);c.addView(det);}
@@ -933,7 +936,7 @@ public class MainActivity extends Activity{
     Set<String> r=prefSet("daily_read");
     if(r.add(d.id))savePrefSet("daily_read",r);}
    render[0].run();};
-  title.setOnClickListener(toggle);qa.setOnClickListener(toggle);
+  title.setOnClickListener(toggle);qa.setOnClickListener(toggle);ans.setOnClickListener(toggle);
   more.setOnClickListener(toggle);
   return c;}
  void practiceDaily(DItem d){
@@ -1846,7 +1849,7 @@ public class MainActivity extends Activity{
   lp.setMargins(dp(14),dp(6),dp(14),dp(8));c.setLayoutParams(lp);
   LinearLayout top=row();
   Views.Logo logo=new Views.Logo(this,0xFFD4AF37);
-  logo.setLayoutParams(new LinearLayout.LayoutParams(dp(36),dp(36)));top.addView(logo);
+  logo.setLayoutParams(new LinearLayout.LayoutParams(dp(32),dp(32)));top.addView(logo);
   LinearLayout titles=col();titles.setPadding(dp(9),0,dp(6),0);
   titles.addView(tv("My GK Master",15.5f,cream,true));
   TextView mc=tv("👑 MEMBER CARD",11.5f,amber,true);mc.setLetterSpacing(0.12f);
@@ -2439,6 +2442,7 @@ public class MainActivity extends Activity{
   section(content,t("⬆️ App Update History","⬆️ App update history"));
   LinearLayout up=card();
   String[][] vers={
+   {"v2.5",t("প্রতিদিনের আপডেট card-এ প্রশ্নের সঙ্গে উত্তরও সবসময় দেখা যায়, বিস্তারিত দেখুন চাপলে detail ও Source খোলে; উপরের bar-এ পুরো My GK Master নাম ও tagline স্পষ্ট","Daily Update cards always show the answer with the question, details and source under Show details; full app name and tagline visible in the top bar")},
    {"v2.4",t("নিচের nav-এর মাঝখানের পরীক্ষা tab এখন একটু উপরে উঠানো circular highlighted button — বাকিগুলো আগের মতো, label স্পষ্ট; Model Test ও Quiz setup professional compact section/chip/summary দিয়ে নতুন করে সাজানো, পুরো app-এর button/chip/input/dialog compact পরিষ্কার; প্রতিবার app খুললে logo, নাম, Welcome ও ৪.৫ সেকেন্ডের progress lineসহ splash (tap করলে skip), সুন্দর transition-এ app-এ প্রবেশ","Centre Exam tab raised circular highlighted; Model Test and Quiz setup redesigned with compact professional sections, chips and clear summary; buttons/chips/inputs/dialogs tidied app-wide; Welcome splash on every open with logo, name and 4.5-second progress line (tap to skip) transitioning into the app")},
    {"v2.3",t("নিচের nav থেকে MCQ সরিয়ে পরীক্ষা বিভাগে MCQ section যোগ — Category select করে Quiz; নিচে এখন হোম/আপডেট/পরীক্ষা/পরিসংখ্যান/প্রোফাইল","MCQ moved from the bottom nav into the Exam section with category-select quiz; bottom nav is now Home/Update/Exam/Stats/Profile")},
    {"v2.2",t("আলাদা পরীক্ষা বিভাগ (নিচের nav, Home ও উপরের ☰ Menu drawer থেকে — সব Feature expandable sub-menuসহ) — Model Test, Revision, Bookmark, Islamic GK, History, PDF এক জায়গায়; Home card/row-তে লেখা ও arrow overlap/clipping ঠিক","Separate Exam section (bottom nav, Home and top ☰ menu drawer with all features in expandable sub-menus) — Model Test, Revision, Bookmarks, Islamic GK, History, PDF in one place; fixed text/arrow overlap and clipping on Home cards/rows")},
@@ -2754,7 +2758,7 @@ public class MainActivity extends Activity{
   TextView a=tv("DESIGNED & DEVELOPED BY",12,MUTED,true);a.setGravity(Gravity.CENTER);b.addView(a);
   TextView n=tv("Md. Mashrafe Fardoush",18,TEXT,true);n.setGravity(Gravity.CENTER);b.addView(n);
   TextView v=tv("My GK Master v"+UpdateChecker.currentVersion(this)+
-   "\nBuild 15 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
+   "\nBuild 16 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
  void bugReport(){String body=t("আসসালামু আলাইকুম,\n\nBug-টা কী: \nকোন screen-এ: \n\n---\nApp: My GK Master v",
    "Assalamu alaikum,\n\nBug: \nScreen: \n\n---\nApp: My GK Master v")+UpdateChecker.currentVersion(this);
