@@ -356,11 +356,11 @@ public class MainActivity extends Activity{
   root.addView(wrap,new LinearLayout.LayoutParams(-1,0,1));
   LinearLayout nav=row();nav.setBackground(gd(CARD,BORDER,0));nav.setPadding(dp(6),dp(6),dp(6),dp(8));
   String[][] items={{"home","🏠",t("হোম","Home")},{"daily","🗞️",t("আপডেট","Update")},
-   {"cats","🧠",t("MCQ","MCQ")},{"exam","🎓",t("পরীক্ষা","Exam")},
+   {"exam","🎓",t("পরীক্ষা","Exam")},
    {"stats","📊",t("পরিসংখ্যান","Stats")},{"profile","👤",t("প্রোফাইল","Profile")}};
   for(String[] it:items){LinearLayout c=new LinearLayout(this);c.setOrientation(LinearLayout.VERTICAL);
    c.setGravity(Gravity.CENTER);c.setPadding(dp(2),dp(4),dp(2),dp(4));
-   boolean sel=screen.equals(it[0])||(it[0].equals("cats")&&screen.equals("quiz"))||(it[0].equals("profile")&&screen.equals("settings"));
+   boolean sel=screen.equals(it[0])||(it[0].equals("exam")&&(screen.equals("cats")||screen.equals("quiz")||screen.equals("study")||screen.equals("saved")||screen.equals("history")||screen.equals("pdf")))||(it[0].equals("profile")&&screen.equals("settings"));
    if(sel)c.setBackground(gd(ACCENT,0,14));
    TextView ic=tv(it[1],16,sel?ONACC:TEXT);ic.setGravity(Gravity.CENTER);c.addView(ic);
    TextView lb=tv(it[2],10.5f,sel?ONACC:MUTED,true);lb.setSingleLine(true);lb.setGravity(Gravity.CENTER);c.addView(lb);
@@ -430,18 +430,17 @@ public class MainActivity extends Activity{
    new String[][]{{"🗞️",t("প্রতিদিনের আপডেট","Daily Update")},
     {"📄",t("PDF Note Download","Download PDF Notes")}},
    new Runnable[]{()->show("daily"),this::pdfMenu},overlay);
-  drawerSection(list,"🧠",t("MCQ","MCQ"),false,
-   new String[][]{{"🧠",t("সব ক্যাটাগরি","All Categories")},
-    {"📚",t("বিষয়ভিত্তিক পড়া (Study)","Subject-wise Study")}},
-   new Runnable[]{()->show("cats"),()->show("study")},overlay);
   drawerSection(list,"🎓",t("পরীক্ষা","Exam"),true,
-   new String[][]{{"🎓",t("পরীক্ষা বিভাগ","Exam Section")},{"📝",t("Model Test","Model Test")},
+   new String[][]{{"🎓",t("পরীক্ষা বিভাগ","Exam Section")},
+    {"🧠",t("MCQ — সব ক্যাটাগরি","MCQ — All Categories")},
+    {"📚",t("বিষয়ভিত্তিক পড়া (Study)","Subject-wise Study")},
+    {"📝",t("Model Test","Model Test")},
     {"🔁",t("সাপ্তাহিক Revision Test","Weekly Revision Test")},
     {"🗓️",t("মাসিক Revision Test","Monthly Revision Test")},
     {"🔖",t("Bookmark ও ভুল প্রশ্ন","Bookmarks & Wrong Questions")},
     {"🕌",t("ইসলামিক GK","Islamic GK")},{"🕘",t("History","History")},
     {"📄",t("PDF Note Download","Download PDF Notes")}},
-   new Runnable[]{()->show("exam"),this::modelTestSetup,()->revisionTest(7),()->revisionTest(30),
+   new Runnable[]{()->show("exam"),()->show("cats"),()->show("study"),this::modelTestSetup,()->revisionTest(7),()->revisionTest(30),
     ()->show("saved"),()->quizSetup(new String[]{"ইসলাম","Islam","🕌"}),
     ()->show("history"),this::pdfMenu},overlay);
   drawerSection(list,"📊",t("পরিসংখ্যান","Statistics"),false,
@@ -531,8 +530,8 @@ public class MainActivity extends Activity{
   LinearLayout feat=card();
   feat.addView(tv(t("🎓 পরীক্ষা","🎓 Exam"),16,ACCENT,true));
   menuRow(feat,"🎓",t("পরীক্ষা বিভাগ","Exam Section"),
-   t("Model Test, Revision, Bookmark, Islamic GK, History, PDF — সব এক জায়গায়",
-     "Model Test, Revision, Bookmarks, Islamic GK, History, PDF — all in one place"),
+   t("MCQ, Model Test, Revision, Bookmark, Islamic GK, History, PDF — সব এক জায়গায়",
+     "MCQ, Model Test, Revision, Bookmarks, Islamic GK, History, PDF — all in one place"),
    ()->show("exam"));
   content.addView(feat);
   weakCard(content);
@@ -560,9 +559,20 @@ public class MainActivity extends Activity{
   content.addView(sc);}
  void screenExam(){section(content,t("🎓 পরীক্ষা","🎓 Exam"));
   LinearLayout intro=card();
-  intro.addView(tv(t("পরীক্ষার সব প্রস্তুতি এক জায়গায় — Model Test, Revision, Bookmark ও ভুল প্রশ্ন, Islamic GK, History আর PDF Note।",
-   "All exam preparation in one place — Model Test, Revision, bookmarks & wrong questions, Islamic GK, History and PDF notes."),13.5f,MUTED));
+  intro.addView(tv(t("পরীক্ষার সব প্রস্তুতি এক জায়গায় — MCQ, Model Test, Revision, Bookmark ও ভুল প্রশ্ন, Islamic GK, History আর PDF Note।",
+   "All exam preparation in one place — MCQ, Model Test, Revision, bookmarks & wrong questions, Islamic GK, History and PDF notes."),13.5f,MUTED));
   content.addView(intro);
+  LinearLayout mcq=card();
+  mcq.addView(tv(t("🧠 MCQ","🧠 MCQ"),16,ACCENT,true));
+  mcq.addView(tv(t("একটি বা একাধিক Category select করে Quiz খেলুন, বা সব Category বেছে নিন — প্রশ্ন শুধু select করা Category থেকেই আসবে।",
+   "Select one or more categories, or All Categories — questions come only from the selected categories."),13.5f,MUTED));
+  menuRow(mcq,"🧠",t("MCQ — Category select করে Quiz","MCQ — Quiz with category selection"),
+   num(allQ.size())+t("টি প্রশ্ন • ১৯টি Category"," questions • 19 categories"),()->show("cats"));
+  menuRow(mcq,"📚",t("বিষয়ভিত্তিক পড়া (Study)","Subject-wise Study"),
+   t("উত্তর লুকানো, চাপ দিলে দেখা যায়","Tap to reveal answers"),()->show("study"));
+  content.addView(mcq);
+  section(content,t("🧠 ক্যাটাগরি বেছে Quiz","🧠 Choose a Category"));
+  catGrid(content);
   LinearLayout feat=card();
   feat.addView(tv(t("🎓 পরীক্ষার প্রস্তুতি","🎓 Exam Preparation"),16,ACCENT,true));
   menuRow(feat,"📝",t("Model Test","Model Test"),
@@ -2336,6 +2346,7 @@ public class MainActivity extends Activity{
   section(content,t("⬆️ App Update History","⬆️ App update history"));
   LinearLayout up=card();
   String[][] vers={
+   {"v2.3",t("নিচের nav থেকে MCQ সরিয়ে পরীক্ষা বিভাগে MCQ section যোগ — Category select করে Quiz; নিচে এখন হোম/আপডেট/পরীক্ষা/পরিসংখ্যান/প্রোফাইল","MCQ moved from the bottom nav into the Exam section with category-select quiz; bottom nav is now Home/Update/Exam/Stats/Profile")},
    {"v2.2",t("আলাদা পরীক্ষা বিভাগ (নিচের nav, Home ও উপরের ☰ Menu drawer থেকে — সব Feature expandable sub-menuসহ) — Model Test, Revision, Bookmark, Islamic GK, History, PDF এক জায়গায়; Home card/row-তে লেখা ও arrow overlap/clipping ঠিক","Separate Exam section (bottom nav, Home and top ☰ menu drawer with all features in expandable sub-menus) — Model Test, Revision, Bookmarks, Islamic GK, History, PDF in one place; fixed text/arrow overlap and clipping on Home cards/rows")},
    {"v2.1",t("সব ১৯ Category-তে বিশ্ব ও বাংলাদেশের নতুন তথ্য — Daily Update মোট ৪১৮টি, MCQ মোট ১,৭৫০টি","New world and Bangladesh info in all 19 categories — 418 Daily Updates, 1,750 MCQs")},
    {"v2.0",t("পরিসংখ্যান ও Profile-এর Category Graph-এ নাম vertical (উপর থেকে নিচে) ও পাশে scroll করা যায় — ১৯টি Category-র নাম আর overlap হবে না, Y-axis স্থির থাকবে",
@@ -2611,7 +2622,7 @@ public class MainActivity extends Activity{
   addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
  void allFeatures(){StringBuilder s=new StringBuilder();
   String[] f={t("🧠 ১৯টি Category (বাংলা, English, গণিত, ICTসহ), সব প্রশ্ন সবার জন্য free","🧠 19 categories (incl. Bangla, English, Math, ICT), all questions free for everyone"),
-   t("🎓 আলাদা পরীক্ষা বিভাগ ও উপরের ☰ Menu drawer — সব Feature expandable sub-menuসহ, tap করলেই সেখানে যাওয়া যায়","🎓 Separate Exam section and top ☰ menu drawer — all features in expandable sub-menus, tap to navigate"),
+   t("🎓 আলাদা পরীক্ষা বিভাগ (MCQ sectionসহ) ও উপরের ☰ Menu drawer — সব Feature expandable sub-menuসহ, tap করলেই সেখানে যাওয়া যায়","🎓 Separate Exam section (incl. MCQ section) and top ☰ menu drawer — all features in expandable sub-menus, tap to navigate"),
    t("☑ Quiz-এও একটি/একাধিক Category বা সব Category select করা যায় (Select All/Deselect All)","☑ Quiz also lets you select one/several categories or All Categories (Select All/Deselect All)"),
    t("📅 আজকের Quiz প্রতিদিন","📅 Daily Today's Quiz"),
    t("⏱️ প্রতি প্রশ্নে Timer বেছে নিন — ৫/১০/১৫/২০/৩০ সেকেন্ড, Custom বা Timer নেই; পছন্দ মনে রাখা হয়","⏱️ Choose timer per question — 5/10/15/20/30 seconds, custom or no timer; choice remembered"),
@@ -2636,7 +2647,7 @@ public class MainActivity extends Activity{
    t("🔁 সাপ্তাহিক ও মাসিক Revision Test","🔁 Weekly and monthly revision tests"),
    t("📄 PDF Note Download — প্রতিদিনের আপডেট/Bookmark তালিকা, প্রতি তথ্য/date-এর পাশে Download, multi-select ও Select All/Deselect All","📄 PDF note download — Daily Update/bookmark list, Download beside each item/date, multi-select and Select All/Deselect All"),
    t("🕌 ইসলামিক GK আলাদা করে সামনে","🕌 Islamic GK featured prominently"),
-   t("🎯 গ্রেড ১০–২০ চাকরির MCQ প্রস্তুতি — হোম, আপডেট, MCQ, পরিসংখ্যান, প্রোফাইল","🎯 Grade 10–20 job MCQ preparation — Home, Update, MCQ, Stats, Profile"),
+   t("🎯 গ্রেড ১০–২০ চাকরির MCQ প্রস্তুতি — হোম, আপডেট, পরীক্ষা (MCQসহ), পরিসংখ্যান, প্রোফাইল","🎯 Grade 10–20 job MCQ preparation — Home, Update, Exam (incl. MCQ), Stats, Profile"),
    t("🕘 History — কী যোগ হলো, কী বাকি, App Update ও আপনার সম্পন্ন Quiz/Model Test date অনুযায়ী scoreসহ","🕘 History — what was added, what remains, app updates and your completed quizzes/model tests date-wise with scores"),
    t("👤 উপরে Profile icon (নিচের menu-তেও আছে)","👤 Profile icon on top (also in the bottom menu)")};
   for(String x:f)s.append(x).append("\n\n");
@@ -2649,7 +2660,7 @@ public class MainActivity extends Activity{
   TextView a=tv("DESIGNED & DEVELOPED BY",12,MUTED,true);a.setGravity(Gravity.CENTER);b.addView(a);
   TextView n=tv("Md. Mashrafe Fardoush",18,TEXT,true);n.setGravity(Gravity.CENTER);b.addView(n);
   TextView v=tv("My GK Master v"+UpdateChecker.currentVersion(this)+
-   "\nBuild 13 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
+   "\nBuild 14 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
  void bugReport(){String body=t("আসসালামু আলাইকুম,\n\nBug-টা কী: \nকোন screen-এ: \n\n---\nApp: My GK Master v",
    "Assalamu alaikum,\n\nBug: \nScreen: \n\n---\nApp: My GK Master v")+UpdateChecker.currentVersion(this);
