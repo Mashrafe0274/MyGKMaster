@@ -1491,7 +1491,7 @@ public class MainActivity extends Activity{
     JSONObject one=cs.optJSONObject(c[0]);vals.add(one==null?0:one.optInt("best"));}
   }catch(Exception ignored){}
   LinearLayout gc=card();
-  gc.addView(new Views.Bars(this,labels,vals,ACCENT,TEXT,MUTED,bn()));
+  gc.addView(Views.scrollableBars(new Views.Bars(this,labels,vals,ACCENT,TEXT,MUTED,bn())));
   content.addView(gc);
   weakCard(content);
   section(content,t("🏅 Achievements","🏅 Achievements"));
@@ -1815,9 +1815,9 @@ public class MainActivity extends Activity{
    List<String> labels=new ArrayList<>();List<Integer> vals=new ArrayList<>();
    for(int i:order){labels.add(bn()?playedCats.get(i)[0]:playedCats.get(i)[1]);
     vals.add(playedVals.get(i)[idx]);}
-   chartBox.addView(profileChartScore
+   chartBox.addView(Views.scrollableBars(profileChartScore
     ?new Views.Bars(this,labels,vals,ACCENT,TEXT,MUTED,bn())
-    :new Views.Bars(this,labels,vals,ACCENT,TEXT,MUTED,bn(),100,"%"));
+    :new Views.Bars(this,labels,vals,ACCENT,TEXT,MUTED,bn(),100,"%")));
    bAcc.setBackground(gd(profileChartScore?CARD:ACCENT,
     profileChartScore?BORDER:0,14));
    bAcc.setTextColor(profileChartScore?TEXT:ONACC);
@@ -2231,6 +2231,8 @@ public class MainActivity extends Activity{
   section(content,t("⬆️ App Update History","⬆️ App update history"));
   LinearLayout up=card();
   String[][] vers={
+   {"v2.0",t("পরিসংখ্যান ও Profile-এর Category Graph-এ নাম vertical (উপর থেকে নিচে) ও পাশে scroll করা যায় — ১৯টি Category-র নাম আর overlap হবে না, Y-axis স্থির থাকবে",
+     "Statistics and Profile category graphs have vertical top-to-bottom labels and scroll sideways — all 19 category names readable, no overlap, fixed Y axis")},
    {"v1.9",t("প্রতিদিনের আপডেটে +১২০টি তথ্য (মোট ৩০৩, নং ১৮৪–৩০৩), একদিনে অনেক ঘটনা; date-এর পাশে আরো দেখুন/কম দেখুন button-এ ওই দিনের বাকি তথ্য",
      "+120 Daily Update items (303 total, No. 184–303), many events per day; See More/See Less beside each date expands that day's remaining items")},
    {"v1.8",t("Model Test ও Quiz-এ Category select — সব Category, একটি বা একাধিক Category (checkbox, Select All/Deselect All), প্রশ্ন শুধু select করা Category থেকে, পছন্দ মনে থাকে",
@@ -2539,7 +2541,7 @@ public class MainActivity extends Activity{
   TextView a=tv("DESIGNED & DEVELOPED BY",12,MUTED,true);a.setGravity(Gravity.CENTER);b.addView(a);
   TextView n=tv("Md. Mashrafe Fardoush",18,TEXT,true);n.setGravity(Gravity.CENTER);b.addView(n);
   TextView v=tv("My GK Master v"+UpdateChecker.currentVersion(this)+
-   "\nBuild 10 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
+   "\nBuild 11 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
  void bugReport(){String body=t("আসসালামু আলাইকুম,\n\nBug-টা কী: \nকোন screen-এ: \n\n---\nApp: My GK Master v",
    "Assalamu alaikum,\n\nBug: \nScreen: \n\n---\nApp: My GK Master v")+UpdateChecker.currentVersion(this);

@@ -1,6 +1,6 @@
 package com.mashrafe.mygkmaster;
 import android.content.Context;import android.graphics.*;import android.view.*;
-import android.widget.ScrollView;
+import android.widget.*;
 import java.util.List;
 public class Views{
  public static class Logo extends View{
@@ -33,7 +33,18 @@ public class Views{
   public Bars(Context c,List<String> l,List<Integer> v,int a,int t,int m,boolean bn,
    int fixedMax,String suffix){this(c,l,v,a,t,m,bn);this.fixedMax=fixedMax;
    this.suffix=suffix==null?"":suffix;}
-  protected void onMeasure(int w,int h){setMeasuredDimension(MeasureSpec.getSize(w),dp(238));}
+  boolean externalY=false;
+  int axisMax(){int max=0;for(int v:values)max=Math.max(max,v);
+   return fixedMax>0?fixedMax:axisStep(max)*4;}
+  int axisStepVal(){return fixedMax>0?Math.max(1,fixedMax/4):axisStep(axisMax()/4);}
+  static final float SLOT_DP=68f;
+  protected void onMeasure(int w,int h){
+   int avail=MeasureSpec.getSize(w);
+   int need=dp(14)+dp(SLOT_DP)*Math.max(1,values.size())+dp(10);
+   // Inside HorizontalScrollView avail is huge/0: use exact needed width
+   // so every category gets a full 68dp slot and labels never overlap.
+   int width=(avail<=0||avail>need)?need:Math.max(avail,need);
+   setMeasuredDimension(width,dp(330));}
   int dp(float v){return (int)(v*getResources().getDisplayMetrics().density+0.5f);}
   /** Nice axis ceiling: 4 grid steps of 1/2/5 x 10^k covering max. */
   static int axisStep(int max){
@@ -55,7 +66,7 @@ public class Views{
    // bottom for two-line X labels.
    p.setTextSize(dp(11));p.setTypeface(Typeface.DEFAULT_BOLD);
    float yLabelW=p.measureText(Prefs.num(getContext(),String.valueOf(axisMax))+suffix);
-   float left=dp(10)+yLabelW+dp(8),right=W-dp(10),top=dp(26),base=H-dp(44);
+   float left=externalY?dp(8):dp(10)+yLabelW+dp(8),right=W-dp(10),top=dp(26),base=H-dp(130);
    // Gridlines + Y-axis scale values (0 .. axisMax, labelled)
    for(int i=0;i<=4;i++){float y=base-(base-top)*i/4f;int val=step*i;
     p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(dp(i==0?2:1));
@@ -65,7 +76,7 @@ public class Views{
     p.setStyle(Paint.Style.FILL);p.setColor(mutedCol);
     p.setTextAlign(Paint.Align.RIGHT);p.setTextSize(dp(11));
     p.setTypeface(Typeface.DEFAULT_BOLD);
-    cv.drawText(Prefs.num(getContext(),String.valueOf(val))+(i==4?suffix:""),
+    if(!externalY)cv.drawText(Prefs.num(getContext(),String.valueOf(val))+(i==4?suffix:""),
      left-dp(7),y+dp(4),p);}
    // Axis lines (L shape)
    p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(dp(2));p.setColor(mutedCol);
@@ -95,19 +106,59 @@ public class Views{
     p.setColor(textCol);p.setTextSize(dp(13.5f));p.setTypeface(Typeface.DEFAULT_BOLD);
     cv.drawText(Prefs.num(getContext(),String.valueOf(v))+suffix,cx,
      base-Math.max(bh,v>0?dp(7):dp(4))-dp(7),p);
-    // X label, wrapped to two lines instead of truncated
-    p.setTextSize(dp(11.5f));p.setColor(textCol);
-    String label=labels.get(i);
-    if(p.measureText(label)<=slot-dp(4))
-     cv.drawText(label,cx,H-dp(24),p);
-    else{String[] words=label.split(" ");
-     String l1="",l2="";
-     for(String w:words){if(p.measureText((l1+" "+w).trim())<=slot-dp(4))l1=(l1+" "+w).trim();
-      else l2=(l2+" "+w).trim();}
-     if(l2.isEmpty()){l2=l1;l1="";}
-     cv.drawText(l1,cx,H-dp(26),p);cv.drawText(l2,cx,H-dp(11),p);}}
+    // X label: vertical, rotated top-to-bottom under its bar, so
+    // long category names stay fully readable and never overlap
+    // the neighbouring label (chart also scrolls sideways).
+    p.setTextSize(dp(11.5f));p.setColor(textCol);p.setTypeface(Typeface.DEFAULT_BOLD);
+    String label=labels.get(i);float maxLen=dp(118);
+    if(p.measureText(label)>maxLen){
+     int cnt=p.breakText(label,true,maxLen-p.measureText("…"),null);
+     label=label.substring(0,Math.max(1,cnt))+"…";}
+    cv.save();cv.translate(cx+dp(4),base+dp(8));cv.rotate(90);
+    p.setTextAlign(Paint.Align.LEFT);
+    cv.drawText(label,0,0,p);cv.restore();
+    p.setTextAlign(Paint.Align.CENTER);}
   }
  }
+
+ /** Fixed Y-axis scale that stays visible while bars scroll sideways. */
+ public static class YAxis extends View{
+  Bars bars;YAxis(Context c,Bars b){super(c);bars=b;}
+  int dp(float v){return (int)(v*getResources().getDisplayMetrics().density+0.5f);}
+  protected void onMeasure(int w,int h){setMeasuredDimension(dp(46),dp(330));}
+  protected void onDraw(Canvas cv){super.onDraw(cv);
+   Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
+   float H=getHeight(),top=dp(26),base=H-dp(130);
+   int step=bars.axisStepVal();
+   p.setTextAlign(Paint.Align.RIGHT);p.setTextSize(dp(11));
+   p.setTypeface(Typeface.DEFAULT_BOLD);p.setColor(bars.mutedCol);
+   for(int i=0;i<=4;i++){float y=base-(base-top)*i/4f;
+    cv.drawText(Prefs.num(getContext(),String.valueOf(step*i))+(i==4?bars.suffix:""),
+     getWidth()-dp(6),y+dp(4),p);}
+   p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(dp(2));
+   cv.drawLine(getWidth()-dp(1),top-dp(6),getWidth()-dp(1),base,p);}}
+ /** Category chart: fixed Y axis + horizontally scrollable bars.
+  *  Every bar gets a 68dp slot, so 19 category labels stay readable
+  *  in Dark/Mid/Light instead of overlapping. */
+ public static View scrollableBars(Bars bars){
+  Context c=bars.getContext();bars.externalY=true;
+  LinearLayout outer=new LinearLayout(c);outer.setOrientation(LinearLayout.VERTICAL);
+  LinearLayout row=new LinearLayout(c);row.setOrientation(LinearLayout.HORIZONTAL);
+  row.addView(new YAxis(c,bars));
+  HorizontalScrollView hs=new HorizontalScrollView(c);
+  hs.setHorizontalScrollBarEnabled(true);hs.setScrollbarFadingEnabled(false);
+  hs.setFadingEdgeLength(bars.dp(24));
+  hs.addView(bars);
+  row.addView(hs,new LinearLayout.LayoutParams(0,-2,1));
+  outer.addView(row);
+  if(bars.values.size()>5){
+   TextView hint=new TextView(c);
+   hint.setText(bars.bn?"◀ ▶ পাশে scroll করে সব Category দেখুন"
+    :"◀ ▶ Scroll sideways to see all categories");
+   hint.setTextSize(11.5f);hint.setTextColor(bars.mutedCol);
+   hint.setGravity(android.view.Gravity.CENTER);
+   hint.setPadding(0,bars.dp(2),0,bars.dp(4));outer.addView(hint);}
+  return outer;}
 
  public static class Confetti extends View{
   java.util.Random r=new java.util.Random(42);float[][] parts=new float[150][5];long start=0;
