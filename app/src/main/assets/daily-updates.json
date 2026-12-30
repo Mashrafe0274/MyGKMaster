@@ -3,6 +3,3366 @@
  "updated": "2026-12-30",
  "items": [
   {
+   "id": "wd-20241001-jimmy-carter-100th-birthday",
+   "serial": 303,
+   "date": "2024-10-01",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "জিমি কার্টারের ১০০তম জন্মদিন",
+   "titleEn": "Jimmy Carter turns 100",
+   "qBn": "১০০ বছর বয়সে পৌঁছানো প্রথম মার্কিন রাষ্ট্রপতি কে?",
+   "qEn": "Who was the first US president to reach the age of 100?",
+   "aBn": "জিমি কার্টার",
+   "aEn": "Jimmy Carter",
+   "detailBn": "১ অক্টোবর ২০২৪ জিমি কার্টার ১০০ বছর পূর্ণ করেন।",
+   "detailEn": "Jimmy Carter turned 100 on 1 October 2024.",
+   "source": "Carter Center",
+   "bn": [
+    "জিমি কার্টার",
+    "জর্জ এইচ. ডব্লিউ. বুশ",
+    "রোনাল্ড রেগান",
+    "জেরাল্ড ফোর্ড"
+   ],
+   "en": [
+    "Jimmy Carter",
+    "George H. W. Bush",
+    "Ronald Reagan",
+    "Gerald Ford"
+   ]
+  },
+  {
+   "id": "wd-20241001-sheinbaum-first-woman-president-mexico",
+   "serial": 302,
+   "date": "2024-10-01",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "মেক্সিকোর প্রথম নারী রাষ্ট্রপতি",
+   "titleEn": "Mexico's first woman president",
+   "qBn": "মেক্সিকোর প্রথম নারী রাষ্ট্রপতি হিসেবে দায়িত্ব নেন কে?",
+   "qEn": "Who took office as Mexico's first woman president?",
+   "aBn": "ক্লাউদিয়া শেইনবাউম",
+   "aEn": "Claudia Sheinbaum",
+   "detailBn": "১ অক্টোবর ২০২৪ ক্লাউদিয়া শেইনবাউম রাষ্ট্রপতি হিসেবে শপথ নেন।",
+   "detailEn": "Claudia Sheinbaum was sworn in as president on 1 October 2024.",
+   "source": "Reuters",
+   "bn": [
+    "ক্লাউদিয়া শেইনবাউম",
+    "আন্দ্রেস মানুয়েল লোপেস ওব্রাদোর",
+    "সোচিতল গালভেস",
+    "দিলমা রুসেফ"
+   ],
+   "en": [
+    "Claudia Sheinbaum",
+    "Andrés Manuel López Obrador",
+    "Xóchitl Gálvez",
+    "Dilma Rousseff"
+   ]
+  },
+  {
+   "id": "bd-20240811-refaat-ahmed-chief-justice-oath",
+   "serial": 301,
+   "date": "2024-08-11",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "প্রধান বিচারপতি হিসেবে রেফাত আহমেদের শপথ",
+   "titleEn": "Refaat Ahmed sworn in as chief justice",
+   "qBn": "সৈয়দ রেফাত আহমেদ প্রধান বিচারপতি হিসেবে কবে শপথ নেন?",
+   "qEn": "When was Syed Refaat Ahmed sworn in as chief justice?",
+   "aBn": "১১ আগস্ট ২০২৪",
+   "aEn": "11 August 2024",
+   "detailBn": "২০২৪ সালের ১১ আগস্ট সৈয়দ রেফাত আহমেদ বাংলাদেশের ২৫তম প্রধান বিচারপতি হিসেবে শপথ নেন।",
+   "detailEn": "Syed Refaat Ahmed was sworn in as the 25th chief justice of Bangladesh on 11 August 2024.",
+   "source": "Bangabhaban",
+   "bn": [
+    "১১ আগস্ট ২০২৪",
+    "১০ আগস্ট ২০২৪",
+    "১১ আগস্ট ২০২৩",
+    "১১ সেপ্টেম্বর ২০২৪"
+   ],
+   "en": [
+    "11 August 2024",
+    "10 August 2024",
+    "11 August 2023",
+    "11 September 2024"
+   ]
+  },
+  {
+   "id": "bd-20240806-parliament-dissolved",
+   "serial": 300,
+   "date": "2024-08-06",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "জাতীয় সংসদ ভেঙে দেওয়া হয়",
+   "titleEn": "Parliament dissolved",
+   "qBn": "দ্বাদশ জাতীয় সংসদ কবে ভেঙে দেওয়া হয়?",
+   "qEn": "When was the Twelfth Jatiya Sangsad dissolved?",
+   "aBn": "৬ আগস্ট ২০২৪",
+   "aEn": "6 August 2024",
+   "detailBn": "২০২৪ সালের ৬ আগস্ট রাষ্ট্রপতি মো. সাহাবুদ্দিন দ্বাদশ জাতীয় সংসদ ভেঙে দেন।",
+   "detailEn": "President Mohammed Shahabuddin dissolved the Twelfth Jatiya Sangsad on 6 August 2024.",
+   "source": "Bangabhaban",
+   "bn": [
+    "৬ আগস্ট ২০২৪",
+    "৫ আগস্ট ২০২৪",
+    "৬ আগস্ট ২০২৩",
+    "৮ আগস্ট ২০২৪"
+   ],
+   "en": [
+    "6 August 2024",
+    "5 August 2024",
+    "6 August 2023",
+    "8 August 2024"
+   ]
+  },
+  {
+   "id": "bd-20240721-quota-verdict-93-percent-merit",
+   "serial": 299,
+   "date": "2024-07-21",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "সরকারি চাকরিতে ৯৩ শতাংশ মেধা",
+   "titleEn": "93 percent merit in government jobs",
+   "qBn": "২০২৪ সালের আপিল বিভাগের রায় অনুযায়ী সরকারি চাকরিতে কত শতাংশ মেধার ভিত্তিতে নিয়োগ হবে?",
+   "qEn": "Under the Appellate Division verdict of 2024, what percentage of government jobs will be filled on merit?",
+   "aBn": "৯৩ শতাংশ",
+   "aEn": "93 percent",
+   "detailBn": "২০২৪ সালের ২১ জুলাইয়ের রায়ে সরকারি চাকরিতে ৯৩ শতাংশ মেধা ও ৭ শতাংশ কোটায় নিয়োগের নির্দেশ দেওয়া হয়।",
+   "detailEn": "The verdict of 21 July 2024 directed that 93 percent of government jobs be filled on merit and 7 percent by quota.",
+   "source": "Supreme Court of Bangladesh",
+   "bn": [
+    "৯৩ শতাংশ",
+    "৫৬ শতাংশ",
+    "৪৪ শতাংশ",
+    "৯৫ শতাংশ"
+   ],
+   "en": [
+    "93 percent",
+    "56 percent",
+    "44 percent",
+    "95 percent"
+   ]
+  },
+  {
+   "id": "bd-20240721-supreme-court-quota-verdict",
+   "serial": 298,
+   "date": "2024-07-21",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "কোটা নিয়ে সুপ্রিম কোর্টের রায়",
+   "titleEn": "Supreme Court quota verdict",
+   "qBn": "কোটা সংস্কার নিয়ে আপিল বিভাগের রায় কবে দেওয়া হয়?",
+   "qEn": "When did the Appellate Division deliver its verdict on quota reform?",
+   "aBn": "২১ জুলাই ২০২৪",
+   "aEn": "21 July 2024",
+   "detailBn": "২০২৪ সালের ২১ জুলাই আপিল বিভাগ হাইকোর্টের রায় বাতিল করে কোটা ব্যবস্থা পুনর্নির্ধারণ করেন।",
+   "detailEn": "On 21 July 2024 the Appellate Division set aside the High Court verdict and reset the quota system.",
+   "source": "Supreme Court of Bangladesh",
+   "bn": [
+    "২১ জুলাই ২০২৪",
+    "২১ জুলাই ২০২৩",
+    "২০ জুলাই ২০২৪",
+    "২১ জুন ২০২৪"
+   ],
+   "en": [
+    "21 July 2024",
+    "21 July 2023",
+    "20 July 2024",
+    "21 June 2024"
+   ]
+  },
+  {
+   "id": "wd-20240609-modi-third-term-oath",
+   "serial": 297,
+   "date": "2024-06-09",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "মোদির তৃতীয় মেয়াদের শপথ",
+   "titleEn": "Modi third-term oath",
+   "qBn": "নরেন্দ্র মোদি তৃতীয় মেয়াদে ভারতের প্রধানমন্ত্রী হিসেবে শপথ নেন কবে?",
+   "qEn": "When was Narendra Modi sworn in for his third term as India's prime minister?",
+   "aBn": "৯ জুন ২০২৪",
+   "aEn": "9 June 2024",
+   "detailBn": "৯ জুন ২০২৪ নরেন্দ্র মোদি তৃতীয় মেয়াদে প্রধানমন্ত্রী হিসেবে শপথ নেন।",
+   "detailEn": "Narendra Modi was sworn in for a third term on 9 June 2024.",
+   "source": "Press Information Bureau, India",
+   "bn": [
+    "৯ জুন ২০২৪",
+    "৪ জুন ২০২৪",
+    "৯ জুন ২০১৯",
+    "৩০ মে ২০২৪"
+   ],
+   "en": [
+    "9 June 2024",
+    "4 June 2024",
+    "9 June 2019",
+    "30 May 2024"
+   ]
+  },
+  {
+   "id": "bd-20240605-high-court-quota-reinstated",
+   "serial": 296,
+   "date": "2024-06-05",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "হাইকোর্টে মুক্তিযোদ্ধা কোটা পুনর্বহাল",
+   "titleEn": "High Court reinstates freedom-fighter quota",
+   "qBn": "হাইকোর্ট সরকারি চাকরিতে মুক্তিযোদ্ধা কোটা পুনর্বহালের রায় কবে দেন?",
+   "qEn": "When did the High Court give the verdict reinstating the freedom-fighter quota in government jobs?",
+   "aBn": "৫ জুন ২০২৪",
+   "aEn": "5 June 2024",
+   "detailBn": "২০২৪ সালের ৫ জুন হাইকোর্ট ২০১৮ সালের কোটা বাতিলের পরিপত্র অবৈধ ঘোষণা করে মুক্তিযোদ্ধা কোটা পুনর্বহাল করেন।",
+   "detailEn": "On 5 June 2024 the High Court declared the 2018 quota-abolition circular illegal and reinstated the freedom-fighter quota.",
+   "source": "Supreme Court of Bangladesh",
+   "bn": [
+    "৫ জুন ২০২৪",
+    "৫ জুন ২০২৩",
+    "৪ জুন ২০২৪",
+    "৫ জুলাই ২০২৪"
+   ],
+   "en": [
+    "5 June 2024",
+    "5 June 2023",
+    "4 June 2024",
+    "5 July 2024"
+   ]
+  },
+  {
+   "id": "wd-20240307-sweden-joins-nato",
+   "serial": 295,
+   "date": "2024-03-07",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "সুইডেনের ন্যাটোতে যোগ",
+   "titleEn": "Sweden joins NATO",
+   "qBn": "সুইডেন ন্যাটোর কততম সদস্য হয়?",
+   "qEn": "Sweden became NATO's which member?",
+   "aBn": "৩২তম",
+   "aEn": "32nd",
+   "detailBn": "৭ মার্চ ২০২৪ সুইডেন ন্যাটোর ৩২তম সদস্য হয়।",
+   "detailEn": "Sweden became NATO's 32nd member on 7 March 2024.",
+   "source": "NATO",
+   "bn": [
+    "৩২তম",
+    "৩০তম",
+    "৩১তম",
+    "৩৩তম"
+   ],
+   "en": [
+    "32nd",
+    "30th",
+    "31st",
+    "33rd"
+   ]
+  },
+  {
+   "id": "bd-20231217-u19-asia-cup-maiden-title",
+   "serial": 294,
+   "date": "2023-12-17",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "অনূর্ধ্ব-১৯ এশিয়া কাপে প্রথম শিরোপা",
+   "titleEn": "Maiden Under-19 Asia Cup title",
+   "qBn": "বাংলাদেশ অনূর্ধ্ব-১৯ দল প্রথমবার এশিয়া কাপ জেতে কবে?",
+   "qEn": "When did Bangladesh Under-19 win the Asia Cup for the first time?",
+   "aBn": "১৭ ডিসেম্বর ২০২৩",
+   "aEn": "17 December 2023",
+   "detailBn": "২০২৩ সালের ১৭ ডিসেম্বর দুবাইয়ে ফাইনালে সংযুক্ত আরব আমিরাতকে ১৯৫ রানে হারিয়ে বাংলাদেশ অনূর্ধ্ব-১৯ দল প্রথম এশিয়া কাপ জেতে।",
+   "detailEn": "Bangladesh Under-19 won their first Asia Cup by beating the UAE by 195 runs in the final in Dubai on 17 December 2023.",
+   "source": "Asian Cricket Council",
+   "bn": [
+    "১৭ ডিসেম্বর ২০২৩",
+    "১৭ ডিসেম্বর ২০২২",
+    "১৬ ডিসেম্বর ২০২৩",
+    "১৭ নভেম্বর ২০২৩"
+   ],
+   "en": [
+    "17 December 2023",
+    "17 December 2022",
+    "16 December 2023",
+    "17 November 2023"
+   ]
+  },
+  {
+   "id": "bd-20231111-matarbari-deep-sea-port-channel",
+   "serial": 293,
+   "date": "2023-11-11",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "মাতারবাড়ী গভীর সমুদ্রবন্দরের চ্যানেল উদ্বোধন",
+   "titleEn": "Matarbari deep-sea port channel inaugurated",
+   "qBn": "মাতারবাড়ী গভীর সমুদ্রবন্দরের চ্যানেল কবে উদ্বোধন করা হয়?",
+   "qEn": "When was the channel of the Matarbari deep-sea port inaugurated?",
+   "aBn": "১১ নভেম্বর ২০২৩",
+   "aEn": "11 November 2023",
+   "detailBn": "২০২৩ সালের ১১ নভেম্বর কক্সবাজারের মহেশখালীতে মাতারবাড়ী গভীর সমুদ্রবন্দরের ১৪.৩ কিলোমিটার চ্যানেল উদ্বোধন করা হয়।",
+   "detailEn": "The 14.3 km channel of the Matarbari deep-sea port at Maheshkhali, Cox's Bazar, was inaugurated on 11 November 2023.",
+   "source": "Chittagong Port Authority",
+   "bn": [
+    "১১ নভেম্বর ২০২৩",
+    "১১ নভেম্বর ২০২২",
+    "১০ নভেম্বর ২০২৩",
+    "১১ ডিসেম্বর ২০২৩"
+   ],
+   "en": [
+    "11 November 2023",
+    "11 November 2022",
+    "10 November 2023",
+    "11 December 2023"
+   ]
+  },
+  {
+   "id": "bd-20231107-garment-minimum-wage-12500",
+   "serial": 292,
+   "date": "2023-11-07",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "পোশাকশ্রমিকদের ন্যূনতম মজুরি ১২,৫০০ টাকা",
+   "titleEn": "Garment minimum wage Tk 12,500",
+   "qBn": "২০২৩ সালে পোশাকশ্রমিকদের ন্যূনতম মজুরি কত টাকা ঘোষণা করা হয়?",
+   "qEn": "What minimum wage was announced for garment workers in 2023?",
+   "aBn": "১২,৫০০ টাকা",
+   "aEn": "Tk 12,500",
+   "detailBn": "২০২৩ সালের ৭ নভেম্বর পোশাকশ্রমিকদের ন্যূনতম মজুরি ১২,৫০০ টাকা ঘোষণা করা হয়, যা ১ ডিসেম্বর থেকে কার্যকর হয়।",
+   "detailEn": "A minimum wage of Tk 12,500 for garment workers was announced on 7 November 2023, effective from 1 December.",
+   "source": "Ministry of Labour and Employment",
+   "bn": [
+    "১২,৫০০ টাকা",
+    "৮,০০০ টাকা",
+    "১০,৪০০ টাকা",
+    "১৩,৭০০ টাকা"
+   ],
+   "en": [
+    "Tk 12,500",
+    "Tk 8,000",
+    "Tk 10,400",
+    "Tk 13,700"
+   ]
+  },
+  {
+   "id": "bd-20231007-hsia-third-terminal-soft-opening",
+   "serial": 291,
+   "date": "2023-10-07",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "শাহজালাল বিমানবন্দরের তৃতীয় টার্মিনালের সফট ওপেনিং",
+   "titleEn": "HSIA third terminal soft opening",
+   "qBn": "হজরত শাহজালাল আন্তর্জাতিক বিমানবন্দরের তৃতীয় টার্মিনালের সফট ওপেনিং কবে হয়?",
+   "qEn": "When was the soft opening of the third terminal of Hazrat Shahjalal International Airport?",
+   "aBn": "৭ অক্টোবর ২০২৩",
+   "aEn": "7 October 2023",
+   "detailBn": "২০২৩ সালের ৭ অক্টোবর হজরত শাহজালাল আন্তর্জাতিক বিমানবন্দরের তৃতীয় টার্মিনালের সফট ওপেনিং হয়।",
+   "detailEn": "The soft opening of the third terminal of Hazrat Shahjalal International Airport took place on 7 October 2023.",
+   "source": "CAAB",
+   "bn": [
+    "৭ অক্টোবর ২০২৩",
+    "৭ অক্টোবর ২০২২",
+    "৬ অক্টোবর ২০২৩",
+    "৭ নভেম্বর ২০২৩"
+   ],
+   "en": [
+    "7 October 2023",
+    "7 October 2022",
+    "6 October 2023",
+    "7 November 2023"
+   ]
+  },
+  {
+   "id": "wd-20230505-who-ends-covid-emergency",
+   "serial": 290,
+   "date": "2023-05-05",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "কোভিড জরুরি অবস্থার সমাপ্তি",
+   "titleEn": "WHO ends COVID emergency",
+   "qBn": "বিশ্ব স্বাস্থ্য সংস্থা কোভিড-১৯-এর বৈশ্বিক স্বাস্থ্য জরুরি অবস্থা শেষ ঘোষণা করে কবে?",
+   "qEn": "When did WHO declare an end to the COVID-19 global health emergency?",
+   "aBn": "৫ মে ২০২৩",
+   "aEn": "5 May 2023",
+   "detailBn": "৫ মে ২০২৩ বিশ্ব স্বাস্থ্য সংস্থা জরুরি অবস্থার সমাপ্তি ঘোষণা করে।",
+   "detailEn": "WHO declared the emergency over on 5 May 2023.",
+   "source": "WHO",
+   "bn": [
+    "৫ মে ২০২৩",
+    "১১ মার্চ ২০২০",
+    "৫ মে ২০২২",
+    "১১ মে ২০২৪"
+   ],
+   "en": [
+    "5 May 2023",
+    "11 March 2020",
+    "5 May 2022",
+    "11 May 2024"
+   ]
+  },
+  {
+   "id": "wd-20230404-trump-arraigned-2023",
+   "serial": 289,
+   "date": "2023-04-04",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "ট্রাম্পের আদালতে হাজিরা",
+   "titleEn": "Trump arraigned",
+   "qBn": "প্রথম সাবেক মার্কিন রাষ্ট্রপতি হিসেবে ফৌজদারি অভিযোগে আদালতে হাজির হন কে?",
+   "qEn": "Who was the first former US president to face criminal charges in court?",
+   "aBn": "ডোনাল্ড ট্রাম্প",
+   "aEn": "Donald Trump",
+   "detailBn": "৪ এপ্রিল ২০২৩ নিউইয়র্কে ট্রাম্প ৩৪টি অভিযোগে নিজেকে নির্দোষ দাবি করেন।",
+   "detailEn": "Trump pleaded not guilty to 34 counts in New York on 4 April 2023.",
+   "source": "Reuters",
+   "bn": [
+    "ডোনাল্ড ট্রাম্প",
+    "জর্জ ডব্লিউ. বুশ",
+    "বিল ক্লিনটন",
+    "রিচার্ড নিক্সন"
+   ],
+   "en": [
+    "Donald Trump",
+    "George W. Bush",
+    "Bill Clinton",
+    "Richard Nixon"
+   ]
+  },
+  {
+   "id": "wd-20230404-finland-joins-nato",
+   "serial": 288,
+   "date": "2023-04-04",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "ফিনল্যান্ডের ন্যাটোতে যোগ",
+   "titleEn": "Finland joins NATO",
+   "qBn": "ফিনল্যান্ড ন্যাটোর কততম সদস্য হয়?",
+   "qEn": "Finland became NATO's which member?",
+   "aBn": "৩১তম",
+   "aEn": "31st",
+   "detailBn": "৪ এপ্রিল ২০২৩ ফিনল্যান্ড ন্যাটোর ৩১তম সদস্য হয়।",
+   "detailEn": "Finland became NATO's 31st member on 4 April 2023.",
+   "source": "NATO",
+   "bn": [
+    "৩১তম",
+    "২৯তম",
+    "৩০তম",
+    "৩২তম"
+   ],
+   "en": [
+    "31st",
+    "29th",
+    "30th",
+    "32nd"
+   ]
+  },
+  {
+   "id": "wd-20230206-turkey-syria-earthquake-2023",
+   "serial": 287,
+   "date": "2023-02-06",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "তুরস্ক-সিরিয়া ভূমিকম্প",
+   "titleEn": "Turkey-Syria earthquake",
+   "qBn": "২০২৩ সালে তুরস্ক ও সিরিয়ায় আঘাত হানা প্রথম বড় ভূমিকম্পের মাত্রা কত ছিল?",
+   "qEn": "What was the magnitude of the first major earthquake that struck Turkey and Syria in 2023?",
+   "aBn": "৭.৮",
+   "aEn": "7.8",
+   "detailBn": "৬ ফেব্রুয়ারি ২০২৩ ৭.৮ মাত্রার ভূমিকম্পে দুই দেশে বহু হাজার মানুষ নিহত হন।",
+   "detailEn": "The magnitude 7.8 earthquake of 6 February 2023 killed many thousands in the two countries.",
+   "source": "USGS",
+   "bn": [
+    "৭.৮",
+    "৬.৮",
+    "৭.৫",
+    "৮.১"
+   ],
+   "en": [
+    "7.8",
+    "6.8",
+    "7.5",
+    "8.1"
+   ]
+  },
+  {
+   "id": "bd-20230130-first-imf-rsf-access",
+   "serial": 286,
+   "date": "2023-01-30",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "আইএমএফের আরএসএফে প্রথম বাংলাদেশ",
+   "titleEn": "Bangladesh first to access IMF RSF",
+   "qBn": "আইএমএফের নতুন রেজিলিয়েন্স অ্যান্ড সাসটেইনেবিলিটি ফ্যাসিলিটি (আরএসএফ) সুবিধা প্রথম পায় কোন দেশ?",
+   "qEn": "Which country was the first to access the IMF's new Resilience and Sustainability Facility (RSF)?",
+   "aBn": "বাংলাদেশ",
+   "aEn": "Bangladesh",
+   "detailBn": "২০২৩ সালের ৩০ জানুয়ারির প্যাকেজে বাংলাদেশ আইএমএফের নতুন আরএসএফ সুবিধা পাওয়া প্রথম দেশ হয়।",
+   "detailEn": "With the package of 30 January 2023, Bangladesh became the first country to access the IMF's new RSF.",
+   "source": "IMF",
+   "bn": [
+    "বাংলাদেশ",
+    "শ্রীলঙ্কা",
+    "পাকিস্তান",
+    "নেপাল"
+   ],
+   "en": [
+    "Bangladesh",
+    "Sri Lanka",
+    "Pakistan",
+    "Nepal"
+   ]
+  },
+  {
+   "id": "bd-20230130-imf-loan-package-approved",
+   "serial": 285,
+   "date": "2023-01-30",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "আইএমএফের ঋণ প্যাকেজ অনুমোদন",
+   "titleEn": "IMF loan package approved",
+   "qBn": "আইএমএফের নির্বাহী বোর্ড বাংলাদেশের জন্য কত ডলারের ঋণ প্যাকেজ অনুমোদন করে?",
+   "qEn": "What size loan package did the IMF Executive Board approve for Bangladesh?",
+   "aBn": "৪.৭ বিলিয়ন ডলার",
+   "aEn": "$4.7 billion",
+   "detailBn": "২০২৩ সালের ৩০ জানুয়ারি আইএমএফের নির্বাহী বোর্ড বাংলাদেশের জন্য ৪.৭ বিলিয়ন ডলারের ঋণ প্যাকেজ অনুমোদন করে।",
+   "detailEn": "The IMF Executive Board approved a $4.7 billion loan package for Bangladesh on 30 January 2023.",
+   "source": "IMF",
+   "bn": [
+    "৪.৭ বিলিয়ন ডলার",
+    "৪.৫ বিলিয়ন ডলার",
+    "৩.৩ বিলিয়ন ডলার",
+    "১.৪ বিলিয়ন ডলার"
+   ],
+   "en": [
+    "$4.7 billion",
+    "$4.5 billion",
+    "$3.3 billion",
+    "$1.4 billion"
+   ]
+  },
+  {
+   "id": "wd-20221130-jiang-zemin-dies",
+   "serial": 284,
+   "date": "2022-11-30",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "জিয়াং জেমিনের মৃত্যু",
+   "titleEn": "Jiang Zemin dies",
+   "qBn": "২০২২ সালে মারা যাওয়া চীনের সাবেক রাষ্ট্রপতি কে?",
+   "qEn": "Which former Chinese president died in 2022?",
+   "aBn": "জিয়াং জেমিন",
+   "aEn": "Jiang Zemin",
+   "detailBn": "৩০ নভেম্বর ২০২২ ৯৬ বছর বয়সে জিয়াং জেমিন মারা যান।",
+   "detailEn": "Jiang Zemin died aged 96 on 30 November 2022.",
+   "source": "Xinhua",
+   "bn": [
+    "জিয়াং জেমিন",
+    "হু জিনতাও",
+    "দেং জিয়াওপিং",
+    "লি পেং"
+   ],
+   "en": [
+    "Jiang Zemin",
+    "Hu Jintao",
+    "Deng Xiaoping",
+    "Li Peng"
+   ]
+  },
+  {
+   "id": "wd-20221130-chatgpt-launch",
+   "serial": 283,
+   "date": "2022-11-30",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "চ্যাটজিপিটি চালু",
+   "titleEn": "ChatGPT launch",
+   "qBn": "ওপেনএআই চ্যাটজিপিটি চালু করে কবে?",
+   "qEn": "When did OpenAI launch ChatGPT?",
+   "aBn": "৩০ নভেম্বর ২০২২",
+   "aEn": "30 November 2022",
+   "detailBn": "৩০ নভেম্বর ২০২২ ওপেনএআই চ্যাটজিপিটি জনসাধারণের জন্য চালু করে।",
+   "detailEn": "OpenAI released ChatGPT to the public on 30 November 2022.",
+   "source": "OpenAI",
+   "bn": [
+    "৩০ নভেম্বর ২০২২",
+    "৩০ নভেম্বর ২০২১",
+    "৩০ অক্টোবর ২০২২",
+    "৩০ জানুয়ারি ২০২৩"
+   ],
+   "en": [
+    "30 November 2022",
+    "30 November 2021",
+    "30 October 2022",
+    "30 January 2023"
+   ]
+  },
+  {
+   "id": "wd-20221025-rishi-sunak-prime-minister",
+   "serial": 282,
+   "date": "2022-10-25",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "ঋষি সুনাক প্রধানমন্ত্রী",
+   "titleEn": "Rishi Sunak becomes PM",
+   "qBn": "যুক্তরাজ্যের প্রথম ব্রিটিশ-এশীয় প্রধানমন্ত্রী কে?",
+   "qEn": "Who became the UK's first British Asian prime minister?",
+   "aBn": "ঋষি সুনাক",
+   "aEn": "Rishi Sunak",
+   "detailBn": "২৫ অক্টোবর ২০২২ ঋষি সুনাক প্রধানমন্ত্রী হন।",
+   "detailEn": "Rishi Sunak became prime minister on 25 October 2022.",
+   "source": "UK Government",
+   "bn": [
+    "ঋষি সুনাক",
+    "লিজ ট্রাস",
+    "বরিস জনসন",
+    "সাজিদ জাভিদ"
+   ],
+   "en": [
+    "Rishi Sunak",
+    "Liz Truss",
+    "Boris Johnson",
+    "Sajid Javid"
+   ]
+  },
+  {
+   "id": "bd-20221004-national-grid-failure-blackout",
+   "serial": 281,
+   "date": "2022-10-04",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "জাতীয় গ্রিড বিপর্যয়ে ব্ল্যাকআউট",
+   "titleEn": "National grid failure blackout",
+   "qBn": "জাতীয় বিদ্যুৎ গ্রিড বিপর্যয়ে দেশের বড় অংশে ব্ল্যাকআউট কবে হয়?",
+   "qEn": "When did a national power grid failure black out much of Bangladesh?",
+   "aBn": "৪ অক্টোবর ২০২২",
+   "aEn": "4 October 2022",
+   "detailBn": "২০২২ সালের ৪ অক্টোবর জাতীয় গ্রিড বিপর্যয়ে দেশের ৭৫-৮০ শতাংশ এলাকায় বিদ্যুৎ সরবরাহ বন্ধ হয়ে যায়।",
+   "detailEn": "A national grid failure on 4 October 2022 cut electricity to 75-80 percent of Bangladesh.",
+   "source": "Bangladesh Power Development Board",
+   "bn": [
+    "৪ অক্টোবর ২০২২",
+    "৪ অক্টোবর ২০২১",
+    "৩ অক্টোবর ২০২২",
+    "৪ নভেম্বর ২০২২"
+   ],
+   "en": [
+    "4 October 2022",
+    "4 October 2021",
+    "3 October 2022",
+    "4 November 2022"
+   ]
+  },
+  {
+   "id": "bd-20220919-women-saff-final-nepal-score",
+   "serial": 280,
+   "date": "2022-09-19",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "সাফ ফাইনালে নেপালকে ৩-১ গোলে হারায় বাংলাদেশ",
+   "titleEn": "Bangladesh beat Nepal 3-1 in SAFF final",
+   "qBn": "২০২২ সালের নারী সাফ চ্যাম্পিয়নশিপ ফাইনালে বাংলাদেশ কোন দলকে কত গোলে হারায়?",
+   "qEn": "Whom did Bangladesh beat, and by what score, in the 2022 Women's SAFF Championship final?",
+   "aBn": "নেপালকে ৩-১ গোলে",
+   "aEn": "Nepal by 3-1",
+   "detailBn": "২০২২ সালের ১৯ সেপ্টেম্বর কাঠমান্ডুর দশরথ স্টেডিয়ামে ফাইনালে বাংলাদেশ স্বাগতিক নেপালকে ৩-১ গোলে হারায়।",
+   "detailEn": "Bangladesh beat hosts Nepal 3-1 in the final at Dasharath Stadium, Kathmandu, on 19 September 2022.",
+   "source": "SAFF",
+   "bn": [
+    "নেপালকে ৩-১ গোলে",
+    "ভারতকে ৩-১ গোলে",
+    "নেপালকে ২-১ গোলে",
+    "ভুটানকে ৩-১ গোলে"
+   ],
+   "en": [
+    "Nepal by 3-1",
+    "India by 3-1",
+    "Nepal by 2-1",
+    "Bhutan by 3-1"
+   ]
+  },
+  {
+   "id": "bd-20220919-women-saff-championship-win",
+   "serial": 279,
+   "date": "2022-09-19",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "নারী সাফ চ্যাম্পিয়নশিপ জয়",
+   "titleEn": "Women's SAFF Championship win",
+   "qBn": "বাংলাদেশ নারী ফুটবল দল প্রথমবার সাফ চ্যাম্পিয়নশিপ জেতে কবে?",
+   "qEn": "When did the Bangladesh women's football team win the SAFF Championship for the first time?",
+   "aBn": "১৯ সেপ্টেম্বর ২০২২",
+   "aEn": "19 September 2022",
+   "detailBn": "২০২২ সালের ১৯ সেপ্টেম্বর কাঠমান্ডুতে বাংলাদেশ নারী ফুটবল দল প্রথমবার সাফ চ্যাম্পিয়নশিপ জেতে।",
+   "detailEn": "The Bangladesh women's football team won the SAFF Championship for the first time in Kathmandu on 19 September 2022.",
+   "source": "SAFF",
+   "bn": [
+    "১৯ সেপ্টেম্বর ২০২২",
+    "১৯ সেপ্টেম্বর ২০২১",
+    "১৮ সেপ্টেম্বর ২০২২",
+    "১৯ অক্টোবর ২০২২"
+   ],
+   "en": [
+    "19 September 2022",
+    "19 September 2021",
+    "18 September 2022",
+    "19 October 2022"
+   ]
+  },
+  {
+   "id": "bd-20220805-record-fuel-price-hike",
+   "serial": 278,
+   "date": "2022-08-05",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "রেকর্ড জ্বালানি তেলের দাম বৃদ্ধি",
+   "titleEn": "Record fuel price hike",
+   "qBn": "বাংলাদেশে রেকর্ড পরিমাণ জ্বালানি তেলের দাম বৃদ্ধির ঘোষণা কবে দেওয়া হয়?",
+   "qEn": "When was the record fuel oil price hike announced in Bangladesh?",
+   "aBn": "৫ আগস্ট ২০২২",
+   "aEn": "5 August 2022",
+   "detailBn": "২০২২ সালের ৫ আগস্ট ডিজেলের দাম লিটারে ৮০ টাকা থেকে বাড়িয়ে ১১৪ টাকা করা হয়, যা পরদিন থেকে কার্যকর হয়।",
+   "detailEn": "On 5 August 2022 the diesel price was raised from Tk 80 to Tk 114 per litre, effective from the next day.",
+   "source": "Ministry of Power, Energy and Mineral Resources",
+   "bn": [
+    "৫ আগস্ট ২০২২",
+    "৫ আগস্ট ২০২১",
+    "৬ আগস্ট ২০২২",
+    "৪ নভেম্বর ২০২১"
+   ],
+   "en": [
+    "5 August 2022",
+    "5 August 2021",
+    "6 August 2022",
+    "4 November 2021"
+   ]
+  },
+  {
+   "id": "wd-20220708-shinzo-abe-assassinated",
+   "serial": 277,
+   "date": "2022-07-08",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "শিনজো আবের হত্যা",
+   "titleEn": "Shinzo Abe assassinated",
+   "qBn": "জাপানের সাবেক প্রধানমন্ত্রী শিনজো আবে গুলিতে নিহত হন কোন শহরে?",
+   "qEn": "In which city was former Japanese prime minister Shinzo Abe shot dead?",
+   "aBn": "নারা",
+   "aEn": "Nara",
+   "detailBn": "৮ জুলাই ২০২২ নারায় নির্বাচনী বক্তৃতার সময় শিনজো আবেকে গুলি করা হয়।",
+   "detailEn": "Shinzo Abe was shot during a campaign speech in Nara on 8 July 2022.",
+   "source": "Reuters",
+   "bn": [
+    "নারা",
+    "টোকিও",
+    "কিয়োতো",
+    "ওসাকা"
+   ],
+   "en": [
+    "Nara",
+    "Tokyo",
+    "Kyoto",
+    "Osaka"
+   ]
+  },
+  {
+   "id": "bd-20220604-sitakunda-container-depot-fire",
+   "serial": 276,
+   "date": "2022-06-04",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "সীতাকুণ্ড কনটেইনার ডিপোতে আগুন",
+   "titleEn": "Sitakunda container depot fire",
+   "qBn": "চট্টগ্রামের সীতাকুণ্ডে বিএম কনটেইনার ডিপোতে আগুন ও বিস্ফোরণ কবে ঘটে?",
+   "qEn": "When did the fire and explosions occur at BM Container Depot in Sitakunda, Chattogram?",
+   "aBn": "৪ জুন ২০২২",
+   "aEn": "4 June 2022",
+   "detailBn": "২০২২ সালের ৪ জুন রাতে সীতাকুণ্ডের বিএম কনটেইনার ডিপোতে আগুন ও বিস্ফোরণে অন্তত ৪৭ জন নিহত হন।",
+   "detailEn": "At least 47 people were killed in a fire and explosions at BM Container Depot in Sitakunda on the night of 4 June 2022.",
+   "source": "Fire Service and Civil Defence",
+   "bn": [
+    "৪ জুন ২০২২",
+    "৪ জুন ২০২১",
+    "৫ জুন ২০২২",
+    "৪ জুলাই ২০২২"
+   ],
+   "en": [
+    "4 June 2022",
+    "4 June 2021",
+    "5 June 2022",
+    "4 July 2022"
+   ]
+  },
+  {
+   "id": "wd-20220224-russia-invades-ukraine",
+   "serial": 275,
+   "date": "2022-02-24",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "রাশিয়ার ইউক্রেন আক্রমণ",
+   "titleEn": "Russia invades Ukraine",
+   "qBn": "রাশিয়া ইউক্রেনে পূর্ণমাত্রার আক্রমণ শুরু করে কবে?",
+   "qEn": "When did Russia launch its full-scale invasion of Ukraine?",
+   "aBn": "২৪ ফেব্রুয়ারি ২০২২",
+   "aEn": "24 February 2022",
+   "detailBn": "২৪ ফেব্রুয়ারি ২০২২ রাশিয়া ইউক্রেনে পূর্ণমাত্রার আক্রমণ শুরু করে।",
+   "detailEn": "Russia launched its full-scale invasion of Ukraine on 24 February 2022.",
+   "source": "Reuters",
+   "bn": [
+    "২৪ ফেব্রুয়ারি ২০২২",
+    "২৪ ফেব্রুয়ারি ২০২১",
+    "২১ ফেব্রুয়ারি ২০২২",
+    "২৪ মার্চ ২০২২"
+   ],
+   "en": [
+    "24 February 2022",
+    "24 February 2021",
+    "21 February 2022",
+    "24 March 2022"
+   ]
+  },
+  {
+   "id": "bd-20211224-mv-avijan-10-fire",
+   "serial": 274,
+   "date": "2021-12-24",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "এমভি অভিযান-১০ লঞ্চে আগুন",
+   "titleEn": "MV Avijan-10 launch fire",
+   "qBn": "ঝালকাঠিতে এমভি অভিযান-১০ লঞ্চে আগুন কবে লাগে?",
+   "qEn": "When did fire break out on the MV Avijan-10 launch at Jhalakathi?",
+   "aBn": "২৪ ডিসেম্বর ২০২১",
+   "aEn": "24 December 2021",
+   "detailBn": "২০২১ সালের ২৪ ডিসেম্বর ঝালকাঠিতে সুগন্ধা নদীতে এমভি অভিযান-১০ লঞ্চে আগুনে বহু যাত্রী নিহত হন।",
+   "detailEn": "Many passengers were killed when the MV Avijan-10 launch caught fire on the Sugandha river at Jhalakathi on 24 December 2021.",
+   "source": "Fire Service and Civil Defence",
+   "bn": [
+    "২৪ ডিসেম্বর ২০২১",
+    "২৪ ডিসেম্বর ২০২০",
+    "২৩ ডিসেম্বর ২০২১",
+    "২৪ নভেম্বর ২০২১"
+   ],
+   "en": [
+    "24 December 2021",
+    "24 December 2020",
+    "23 December 2021",
+    "24 November 2021"
+   ]
+  },
+  {
+   "id": "wd-20210815-taliban-takes-kabul",
+   "serial": 273,
+   "date": "2021-08-15",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "তালেবানের কাবুল দখল",
+   "titleEn": "Taliban takes Kabul",
+   "qBn": "তালেবান আফগানিস্তানের রাজধানী কাবুলে প্রবেশ করে কবে?",
+   "qEn": "When did the Taliban enter Kabul, the Afghan capital?",
+   "aBn": "১৫ আগস্ট ২০২১",
+   "aEn": "15 August 2021",
+   "detailBn": "১৫ আগস্ট ২০২১ তালেবান কাবুলে ঢোকে এবং রাষ্ট্রপতি আশরাফ গনি দেশ ছাড়েন।",
+   "detailEn": "The Taliban entered Kabul on 15 August 2021 and President Ashraf Ghani left the country.",
+   "source": "Reuters",
+   "bn": [
+    "১৫ আগস্ট ২০২১",
+    "১৫ আগস্ট ২০২০",
+    "৩০ আগস্ট ২০২১",
+    "১৫ সেপ্টেম্বর ২০২১"
+   ],
+   "en": [
+    "15 August 2021",
+    "15 August 2020",
+    "30 August 2021",
+    "15 September 2021"
+   ]
+  },
+  {
+   "id": "wd-20210711-branson-virgin-galactic-flight",
+   "serial": 272,
+   "date": "2021-07-11",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "ব্র্যানসনের মহাকাশযাত্রা",
+   "titleEn": "Branson Virgin Galactic flight",
+   "qBn": "২০২১ সালে ভার্জিন গ্যালাকটিকের যানে মহাকাশের প্রান্তে যান কোন ধনকুবের?",
+   "qEn": "Which billionaire flew to the edge of space aboard a Virgin Galactic craft in 2021?",
+   "aBn": "রিচার্ড ব্র্যানসন",
+   "aEn": "Richard Branson",
+   "detailBn": "১১ জুলাই ২০২১ রিচার্ড ব্র্যানসন ইউনিটি ২২ যানে মহাকাশযাত্রা করেন।",
+   "detailEn": "Richard Branson flew aboard Unity 22 on 11 July 2021.",
+   "source": "Virgin Galactic",
+   "bn": [
+    "রিচার্ড ব্র্যানসন",
+    "জেফ বেজোস",
+    "ইলন মাস্ক",
+    "বিল গেটস"
+   ],
+   "en": [
+    "Richard Branson",
+    "Jeff Bezos",
+    "Elon Musk",
+    "Bill Gates"
+   ]
+  },
+  {
+   "id": "wd-20210711-italy-wins-euro-2020",
+   "serial": 271,
+   "date": "2021-07-11",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "ইতালির ইউরো ২০২০ জয়",
+   "titleEn": "Italy wins Euro 2020",
+   "qBn": "ইউরো ২০২০ ফাইনালে ইংল্যান্ডকে হারিয়ে চ্যাম্পিয়ন হয় কোন দল?",
+   "qEn": "Which team beat England in the Euro 2020 final?",
+   "aBn": "ইতালি",
+   "aEn": "Italy",
+   "detailBn": "১১ জুলাই ২০২১ ওয়েম্বলিতে টাইব্রেকারে ইতালি ইংল্যান্ডকে হারায়।",
+   "detailEn": "Italy beat England on penalties at Wembley on 11 July 2021.",
+   "source": "UEFA",
+   "bn": [
+    "ইতালি",
+    "ইংল্যান্ড",
+    "স্পেন",
+    "ডেনমার্ক"
+   ],
+   "en": [
+    "Italy",
+    "England",
+    "Spain",
+    "Denmark"
+   ]
+  },
+  {
+   "id": "bd-20210708-hashem-foods-fire",
+   "serial": 270,
+   "date": "2021-07-08",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "হাশেম ফুডস কারখানায় আগুন",
+   "titleEn": "Hashem Foods factory fire",
+   "qBn": "নারায়ণগঞ্জের রূপগঞ্জে হাশেম ফুডস কারখানায় ভয়াবহ আগুন কবে লাগে?",
+   "qEn": "When did the deadly fire break out at the Hashem Foods factory in Rupganj, Narayanganj?",
+   "aBn": "৮ জুলাই ২০২১",
+   "aEn": "8 July 2021",
+   "detailBn": "২০২১ সালের ৮ জুলাই রূপগঞ্জের হাশেম ফুডস কারখানায় আগুনে ৫০ জনের বেশি শ্রমিক নিহত হন।",
+   "detailEn": "More than 50 workers were killed in a fire at the Hashem Foods factory in Rupganj on 8 July 2021.",
+   "source": "Fire Service and Civil Defence",
+   "bn": [
+    "৮ জুলাই ২০২১",
+    "৮ জুলাই ২০২০",
+    "৯ জুলাই ২০২১",
+    "৮ জুন ২০২১"
+   ],
+   "en": [
+    "8 July 2021",
+    "8 July 2020",
+    "9 July 2021",
+    "8 June 2021"
+   ]
+  },
+  {
+   "id": "bd-20210226-ldc-graduation-recommendation",
+   "serial": 269,
+   "date": "2021-02-26",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "এলডিসি উত্তরণের সুপারিশ",
+   "titleEn": "LDC graduation recommendation",
+   "qBn": "জাতিসংঘের উন্নয়ন নীতি কমিটি (সিডিপি) বাংলাদেশকে স্বল্পোন্নত দেশ (এলডিসি) থেকে উত্তরণের সুপারিশ কবে করে?",
+   "qEn": "When did the UN Committee for Development Policy (CDP) recommend Bangladesh for graduation from the LDC category?",
+   "aBn": "২৬ ফেব্রুয়ারি ২০২১",
+   "aEn": "26 February 2021",
+   "detailBn": "২০২১ সালের ২৬ ফেব্রুয়ারি জাতিসংঘের সিডিপি পাঁচ বছরের প্রস্তুতিমূলক সময়সহ বাংলাদেশকে এলডিসি থেকে উত্তরণের সুপারিশ করে।",
+   "detailEn": "On 26 February 2021 the UN CDP recommended Bangladesh for LDC graduation with a five-year preparatory period.",
+   "source": "UN CDP",
+   "bn": [
+    "২৬ ফেব্রুয়ারি ২০২১",
+    "২৬ ফেব্রুয়ারি ২০২০",
+    "৮ জুন ২০২১",
+    "২৬ মার্চ ২০২১"
+   ],
+   "en": [
+    "26 February 2021",
+    "26 February 2020",
+    "8 June 2021",
+    "26 March 2021"
+   ]
+  },
+  {
+   "id": "wd-20210201-myanmar-coup-2021",
+   "serial": 268,
+   "date": "2021-02-01",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "মিয়ানমারে সামরিক অভ্যুত্থান",
+   "titleEn": "Myanmar military coup",
+   "qBn": "মিয়ানমারে সামরিক বাহিনী অং সান সু চিকে আটক করে ক্ষমতা নেয় কবে?",
+   "qEn": "When did Myanmar's military detain Aung San Suu Kyi and seize power?",
+   "aBn": "১ ফেব্রুয়ারি ২০২১",
+   "aEn": "1 February 2021",
+   "detailBn": "১ ফেব্রুয়ারি ২০২১ অভ্যুত্থানে অং সান সু চিসহ নেতাদের আটক করা হয়।",
+   "detailEn": "Aung San Suu Kyi and other leaders were detained in the coup of 1 February 2021.",
+   "source": "Reuters",
+   "bn": [
+    "১ ফেব্রুয়ারি ২০২১",
+    "১ ফেব্রুয়ারি ২০২০",
+    "৮ নভেম্বর ২০২০",
+    "১ মার্চ ২০২১"
+   ],
+   "en": [
+    "1 February 2021",
+    "1 February 2020",
+    "8 November 2020",
+    "1 March 2021"
+   ]
+  },
+  {
+   "id": "bd-20210127-first-vaccine-recipient-runu",
+   "serial": 267,
+   "date": "2021-01-27",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "প্রথম টিকা নেন রুনু ভেরোনিকা কস্তা",
+   "titleEn": "Runu Veronica Costa first vaccine recipient",
+   "qBn": "বাংলাদেশে প্রথম করোনা টিকা গ্রহণ করেন কে?",
+   "qEn": "Who received the first Covid-19 vaccine dose in Bangladesh?",
+   "aBn": "রুনু ভেরোনিকা কস্তা",
+   "aEn": "Runu Veronica Costa",
+   "detailBn": "কুর্মিটোলা জেনারেল হাসপাতালের জ্যেষ্ঠ নার্স রুনু ভেরোনিকা কস্তা ২০২১ সালের ২৭ জানুয়ারি দেশে প্রথম করোনা টিকা নেন।",
+   "detailEn": "Runu Veronica Costa, a senior nurse at Kurmitola General Hospital, received the first Covid-19 vaccine dose in Bangladesh on 27 January 2021.",
+   "source": "DGHS",
+   "bn": [
+    "রুনু ভেরোনিকা কস্তা",
+    "নাসিমা সুলতানা",
+    "দীপা ইয়াসমিন",
+    "জাহিদ মালেক"
+   ],
+   "en": [
+    "Runu Veronica Costa",
+    "Nasima Sultana",
+    "Dipa Yasmin",
+    "Zahid Maleque"
+   ]
+  },
+  {
+   "id": "bd-20210127-covid-vaccination-pilot-begins",
+   "serial": 266,
+   "date": "2021-01-27",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "করোনা টিকাদান শুরু",
+   "titleEn": "Covid vaccination begins",
+   "qBn": "বাংলাদেশে পরীক্ষামূলক করোনা টিকাদান কবে শুরু হয়?",
+   "qEn": "When did pilot Covid-19 vaccination begin in Bangladesh?",
+   "aBn": "২৭ জানুয়ারি ২০২১",
+   "aEn": "27 January 2021",
+   "detailBn": "২০২১ সালের ২৭ জানুয়ারি ঢাকার কুর্মিটোলা জেনারেল হাসপাতালে পরীক্ষামূলক করোনা টিকাদান শুরু হয়; দেশব্যাপী টিকাদান শুরু হয় ৭ ফেব্রুয়ারি।",
+   "detailEn": "Pilot Covid-19 vaccination began at Kurmitola General Hospital in Dhaka on 27 January 2021; nationwide vaccination began on 7 February.",
+   "source": "DGHS",
+   "bn": [
+    "২৭ জানুয়ারি ২০২১",
+    "৭ ফেব্রুয়ারি ২০২১",
+    "২৭ জানুয়ারি ২০২০",
+    "২১ জানুয়ারি ২০২১"
+   ],
+   "en": [
+    "27 January 2021",
+    "7 February 2021",
+    "27 January 2020",
+    "21 January 2021"
+   ]
+  },
+  {
+   "id": "wd-20210120-kamala-harris-first-woman-vp",
+   "serial": 265,
+   "date": "2021-01-20",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "কমলা হ্যারিস প্রথম নারী উপরাষ্ট্রপতি",
+   "titleEn": "Kamala Harris first woman VP",
+   "qBn": "যুক্তরাষ্ট্রের প্রথম নারী উপরাষ্ট্রপতি কে?",
+   "qEn": "Who became the first woman vice president of the United States?",
+   "aBn": "কমলা হ্যারিস",
+   "aEn": "Kamala Harris",
+   "detailBn": "২০ জানুয়ারি ২০২১ কমলা হ্যারিস প্রথম নারী মার্কিন উপরাষ্ট্রপতি হিসেবে শপথ নেন।",
+   "detailEn": "Kamala Harris was sworn in as the first woman US vice president on 20 January 2021.",
+   "source": "White House",
+   "bn": [
+    "কমলা হ্যারিস",
+    "হিলারি ক্লিনটন",
+    "ন্যান্সি পেলোসি",
+    "জিল বাইডেন"
+   ],
+   "en": [
+    "Kamala Harris",
+    "Hillary Clinton",
+    "Nancy Pelosi",
+    "Jill Biden"
+   ]
+  },
+  {
+   "id": "wd-20210120-biden-inauguration-46th",
+   "serial": 264,
+   "date": "2021-01-20",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "বাইডেনের শপথ",
+   "titleEn": "Biden inauguration",
+   "qBn": "জো বাইডেন যুক্তরাষ্ট্রের কততম রাষ্ট্রপতি হিসেবে শপথ নেন?",
+   "qEn": "Joe Biden was sworn in as which US president?",
+   "aBn": "৪৬তম",
+   "aEn": "46th",
+   "detailBn": "২০ জানুয়ারি ২০২১ জো বাইডেন ৪৬তম মার্কিন রাষ্ট্রপতি হিসেবে শপথ নেন।",
+   "detailEn": "Joe Biden was sworn in as the 46th US president on 20 January 2021.",
+   "source": "White House",
+   "bn": [
+    "৪৬তম",
+    "৪৪তম",
+    "৪৫তম",
+    "৪৭তম"
+   ],
+   "en": [
+    "46th",
+    "44th",
+    "45th",
+    "47th"
+   ]
+  },
+  {
+   "id": "wd-20201208-first-covid-vaccine-keenan",
+   "serial": 263,
+   "date": "2020-12-08",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "প্রথম কোভিড টিকা গ্রহণ",
+   "titleEn": "First COVID-19 vaccine recipient",
+   "qBn": "পরীক্ষার বাইরে বিশ্বে প্রথম অনুমোদিত কোভিড-১৯ টিকা নেন কে?",
+   "qEn": "Who was the first person to receive an approved COVID-19 vaccine outside a trial?",
+   "aBn": "মার্গারেট কিনান",
+   "aEn": "Margaret Keenan",
+   "detailBn": "৮ ডিসেম্বর ২০২০ ইংল্যান্ডের কভেন্ট্রিতে ৯০ বছর বয়সী মার্গারেট কিনান ফাইজার-বায়োএনটেক টিকা নেন।",
+   "detailEn": "Margaret Keenan, aged 90, received the Pfizer-BioNTech vaccine in Coventry, England, on 8 December 2020.",
+   "source": "NHS",
+   "bn": [
+    "মার্গারেট কিনান",
+    "উইলিয়াম শেক্সপিয়ার",
+    "মে পারসনস",
+    "জো বাইডেন"
+   ],
+   "en": [
+    "Margaret Keenan",
+    "William Shakespeare",
+    "May Parsons",
+    "Joe Biden"
+   ]
+  },
+  {
+   "id": "wd-20200915-abraham-accords-bahrain",
+   "serial": 262,
+   "date": "2020-09-15",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "আব্রাহাম চুক্তি: বাহরাইন",
+   "titleEn": "Abraham Accords: Bahrain",
+   "qBn": "আব্রাহাম চুক্তিতে ইসরায়েলের সঙ্গে সম্পর্ক স্বাভাবিক করা চতুর্থ আরব দেশ কোনটি?",
+   "qEn": "Which was the fourth Arab country to normalise relations with Israel under the Abraham Accords?",
+   "aBn": "বাহরাইন",
+   "aEn": "Bahrain",
+   "detailBn": "১৫ সেপ্টেম্বর ২০২০ হোয়াইট হাউসে ইসরায়েল-বাহরাইন চুক্তিও স্বাক্ষরিত হয়।",
+   "detailEn": "The Israel-Bahrain agreement was also signed at the White House on 15 September 2020.",
+   "source": "US Department of State",
+   "bn": [
+    "বাহরাইন",
+    "সংযুক্ত আরব আমিরাত",
+    "মরক্কো",
+    "সুদান"
+   ],
+   "en": [
+    "Bahrain",
+    "United Arab Emirates",
+    "Morocco",
+    "Sudan"
+   ]
+  },
+  {
+   "id": "wd-20200915-abraham-accords-uae",
+   "serial": 261,
+   "date": "2020-09-15",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "আব্রাহাম চুক্তি: সংযুক্ত আরব আমিরাত",
+   "titleEn": "Abraham Accords: UAE",
+   "qBn": "আব্রাহাম চুক্তিতে ইসরায়েলের সঙ্গে সম্পর্ক স্বাভাবিক করা তৃতীয় আরব দেশ কোনটি?",
+   "qEn": "Which was the third Arab country to normalise relations with Israel under the Abraham Accords?",
+   "aBn": "সংযুক্ত আরব আমিরাত",
+   "aEn": "United Arab Emirates",
+   "detailBn": "১৫ সেপ্টেম্বর ২০২০ হোয়াইট হাউসে ইসরায়েল-আমিরাত চুক্তি স্বাক্ষরিত হয়।",
+   "detailEn": "The Israel-UAE agreement was signed at the White House on 15 September 2020.",
+   "source": "US Department of State",
+   "bn": [
+    "সংযুক্ত আরব আমিরাত",
+    "বাহরাইন",
+    "মরক্কো",
+    "সুদান"
+   ],
+   "en": [
+    "United Arab Emirates",
+    "Bahrain",
+    "Morocco",
+    "Sudan"
+   ]
+  },
+  {
+   "id": "wd-20200804-beirut-port-explosion",
+   "serial": 260,
+   "date": "2020-08-04",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "বৈরুত বন্দরে বিস্ফোরণ",
+   "titleEn": "Beirut port explosion",
+   "qBn": "২০২০ সালে বৈরুত বন্দরে বিস্ফোরণ ঘটে কোন রাসায়নিক থেকে?",
+   "qEn": "Which chemical caused the 2020 Beirut port explosion?",
+   "aBn": "অ্যামোনিয়াম নাইট্রেট",
+   "aEn": "Ammonium nitrate",
+   "detailBn": "৪ আগস্ট ২০২০ মজুত অ্যামোনিয়াম নাইট্রেট বিস্ফোরিত হয়ে ২০০ জনের বেশি মানুষ মারা যান।",
+   "detailEn": "Stored ammonium nitrate exploded on 4 August 2020, killing more than 200 people.",
+   "source": "Reuters",
+   "bn": [
+    "অ্যামোনিয়াম নাইট্রেট",
+    "অ্যামোনিয়া গ্যাস",
+    "সালফিউরিক অ্যাসিড",
+    "ক্লোরিন"
+   ],
+   "en": [
+    "Ammonium nitrate",
+    "Ammonia gas",
+    "Sulfuric acid",
+    "Chlorine"
+   ]
+  },
+  {
+   "id": "bd-20200731-major-sinha-killed",
+   "serial": 259,
+   "date": "2020-07-31",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "মেজর সিনহা হত্যা",
+   "titleEn": "Major Sinha killed",
+   "qBn": "অবসরপ্রাপ্ত মেজর সিনহা মো. রাশেদ খান কক্সবাজারের টেকনাফে কবে নিহত হন?",
+   "qEn": "When was retired Major Sinha Md Rashed Khan killed at Teknaf, Cox's Bazar?",
+   "aBn": "৩১ জুলাই ২০২০",
+   "aEn": "31 July 2020",
+   "detailBn": "২০২০ সালের ৩১ জুলাই রাতে টেকনাফের শামলাপুর চেকপোস্টে পুলিশের গুলিতে অবসরপ্রাপ্ত মেজর সিনহা মো. রাশেদ খান নিহত হন।",
+   "detailEn": "Retired Major Sinha Md Rashed Khan was shot dead by police at Shamlapur checkpoint in Teknaf on the night of 31 July 2020.",
+   "source": "The Business Standard",
+   "bn": [
+    "৩১ জুলাই ২০২০",
+    "৩১ জুলাই ২০২১",
+    "৩০ জুলাই ২০২০",
+    "৫ আগস্ট ২০২০"
+   ],
+   "en": [
+    "31 July 2020",
+    "31 July 2021",
+    "30 July 2020",
+    "5 August 2020"
+   ]
+  },
+  {
+   "id": "bd-20200317-mujib-year-begins",
+   "serial": 258,
+   "date": "2020-03-17",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "মুজিব বর্ষের শুরু",
+   "titleEn": "Mujib Year begins",
+   "qBn": "বঙ্গবন্ধুর জন্মশতবার্ষিকী উপলক্ষে মুজিব বর্ষ কবে শুরু হয়?",
+   "qEn": "When did Mujib Year begin, marking Bangabandhu's birth centenary?",
+   "aBn": "১৭ মার্চ ২০২০",
+   "aEn": "17 March 2020",
+   "detailBn": "বঙ্গবন্ধু শেখ মুজিবুর রহমানের জন্মশতবার্ষিকীতে ২০২০ সালের ১৭ মার্চ মুজিব বর্ষ শুরু হয়।",
+   "detailEn": "Mujib Year began on 17 March 2020, the birth centenary of Bangabandhu Sheikh Mujibur Rahman.",
+   "source": "Government of Bangladesh",
+   "bn": [
+    "১৭ মার্চ ২০২০",
+    "১৭ মার্চ ২০২১",
+    "২৬ মার্চ ২০২০",
+    "১০ জানুয়ারি ২০২০"
+   ],
+   "en": [
+    "17 March 2020",
+    "17 March 2021",
+    "26 March 2020",
+    "10 January 2020"
+   ]
+  },
+  {
+   "id": "bd-20200201-atiqul-dncc-mayor",
+   "serial": 257,
+   "date": "2020-02-01",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "ঢাকা উত্তরের মেয়র আতিকুল",
+   "titleEn": "Atiqul elected Dhaka North mayor",
+   "qBn": "২০২০ সালের ঢাকা উত্তর সিটি করপোরেশন নির্বাচনে মেয়র নির্বাচিত হন কে?",
+   "qEn": "Who was elected mayor in the 2020 Dhaka North City Corporation election?",
+   "aBn": "আতিকুল ইসলাম",
+   "aEn": "Atiqul Islam",
+   "detailBn": "২০২০ সালের ১ ফেব্রুয়ারির নির্বাচনে আতিকুল ইসলাম ঢাকা উত্তর সিটি করপোরেশনের মেয়র নির্বাচিত হন।",
+   "detailEn": "Atiqul Islam was elected mayor of Dhaka North City Corporation in the election of 1 February 2020.",
+   "source": "Bangladesh Election Commission",
+   "bn": [
+    "আতিকুল ইসলাম",
+    "তাবিথ আউয়াল",
+    "আনিসুল হক",
+    "শেখ ফজলে নূর তাপস"
+   ],
+   "en": [
+    "Atiqul Islam",
+    "Tabith Awal",
+    "Annisul Huq",
+    "Sheikh Fazle Noor Taposh"
+   ]
+  },
+  {
+   "id": "bd-20200201-taposh-dscc-mayor",
+   "serial": 256,
+   "date": "2020-02-01",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "ঢাকা দক্ষিণের মেয়র তাপস",
+   "titleEn": "Taposh elected Dhaka South mayor",
+   "qBn": "২০২০ সালের ঢাকা দক্ষিণ সিটি করপোরেশন নির্বাচনে মেয়র নির্বাচিত হন কে?",
+   "qEn": "Who was elected mayor in the 2020 Dhaka South City Corporation election?",
+   "aBn": "শেখ ফজলে নূর তাপস",
+   "aEn": "Sheikh Fazle Noor Taposh",
+   "detailBn": "২০২০ সালের ১ ফেব্রুয়ারির নির্বাচনে শেখ ফজলে নূর তাপস ঢাকা দক্ষিণ সিটি করপোরেশনের মেয়র নির্বাচিত হন।",
+   "detailEn": "Sheikh Fazle Noor Taposh was elected mayor of Dhaka South City Corporation in the election of 1 February 2020.",
+   "source": "Bangladesh Election Commission",
+   "bn": [
+    "শেখ ফজলে নূর তাপস",
+    "ইশরাক হোসেন",
+    "সাঈদ খোকন",
+    "আতিকুল ইসলাম"
+   ],
+   "en": [
+    "Sheikh Fazle Noor Taposh",
+    "Ishraque Hossain",
+    "Sayeed Khokon",
+    "Atiqul Islam"
+   ]
+  },
+  {
+   "id": "wd-20200131-uk-leaves-eu-brexit",
+   "serial": 255,
+   "date": "2020-01-31",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "যুক্তরাজ্যের ইইউ ত্যাগ",
+   "titleEn": "UK leaves the EU",
+   "qBn": "যুক্তরাজ্য আনুষ্ঠানিকভাবে ইউরোপীয় ইউনিয়ন ছাড়ে কবে?",
+   "qEn": "When did the United Kingdom formally leave the European Union?",
+   "aBn": "৩১ জানুয়ারি ২০২০",
+   "aEn": "31 January 2020",
+   "detailBn": "৩১ জানুয়ারি ২০২০ যুক্তরাজ্য ইইউ ছাড়ে; এরপর রূপান্তরকাল চলে।",
+   "detailEn": "The UK left the EU on 31 January 2020, followed by a transition period.",
+   "source": "European Commission",
+   "bn": [
+    "৩১ জানুয়ারি ২০২০",
+    "২৩ জুন ২০১৬",
+    "২৯ মার্চ ২০১৯",
+    "৩১ ডিসেম্বর ২০২১"
+   ],
+   "en": [
+    "31 January 2020",
+    "23 June 2016",
+    "29 March 2019",
+    "31 December 2021"
+   ]
+  },
+  {
+   "id": "bd-20191220-fazle-hasan-abed-dies",
+   "serial": 254,
+   "date": "2019-12-20",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "ফজলে হাসান আবেদের মৃত্যু",
+   "titleEn": "Fazle Hasan Abed dies",
+   "qBn": "ব্র্যাকের প্রতিষ্ঠাতা স্যার ফজলে হাসান আবেদ কবে মারা যান?",
+   "qEn": "When did BRAC founder Sir Fazle Hasan Abed die?",
+   "aBn": "২০ ডিসেম্বর ২০১৯",
+   "aEn": "20 December 2019",
+   "detailBn": "ব্র্যাকের প্রতিষ্ঠাতা স্যার ফজলে হাসান আবেদ ২০১৯ সালের ২০ ডিসেম্বর ৮৩ বছর বয়সে মারা যান।",
+   "detailEn": "BRAC founder Sir Fazle Hasan Abed died on 20 December 2019 at the age of 83.",
+   "source": "BRAC",
+   "bn": [
+    "২০ ডিসেম্বর ২০১৯",
+    "২০ ডিসেম্বর ২০২০",
+    "১৯ ডিসেম্বর ২০১৯",
+    "২০ নভেম্বর ২০১৯"
+   ],
+   "en": [
+    "20 December 2019",
+    "20 December 2020",
+    "19 December 2019",
+    "20 November 2019"
+   ]
+  },
+  {
+   "id": "bd-20191112-kasba-train-collision",
+   "serial": 253,
+   "date": "2019-11-12",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "কসবায় ট্রেন সংঘর্ষ",
+   "titleEn": "Kasba train collision",
+   "qBn": "ব্রাহ্মণবাড়িয়ার কসবায় তূর্ণা নিশীথা ও উদয়ন এক্সপ্রেসের সংঘর্ষ কবে ঘটে?",
+   "qEn": "When did the Turna Nishita and Udayan Express collide at Kasba, Brahmanbaria?",
+   "aBn": "১২ নভেম্বর ২০১৯",
+   "aEn": "12 November 2019",
+   "detailBn": "২০১৯ সালের ১২ নভেম্বর কসবার মন্দবাগ স্টেশনে দুই ট্রেনের সংঘর্ষে অন্তত ১৬ জন নিহত হন।",
+   "detailEn": "At least 16 people were killed when two trains collided at Mandobagh station in Kasba on 12 November 2019.",
+   "source": "Bangladesh Railway",
+   "bn": [
+    "১২ নভেম্বর ২০১৯",
+    "১২ নভেম্বর ২০২০",
+    "১১ নভেম্বর ২০১৯",
+    "১২ ডিসেম্বর ২০১৯"
+   ],
+   "en": [
+    "12 November 2019",
+    "12 November 2020",
+    "11 November 2019",
+    "12 December 2019"
+   ]
+  },
+  {
+   "id": "wd-20190805-article-370-revoked",
+   "serial": 252,
+   "date": "2019-08-05",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "৩৭০ অনুচ্ছেদ বাতিল",
+   "titleEn": "Article 370 revoked",
+   "qBn": "২০১৯ সালে ভারত কোন অঞ্চলের বিশেষ মর্যাদা দেওয়া ৩৭০ অনুচ্ছেদ বাতিল করে?",
+   "qEn": "Which region's special status under Article 370 did India revoke in 2019?",
+   "aBn": "জম্মু ও কাশ্মীর",
+   "aEn": "Jammu and Kashmir",
+   "detailBn": "৫ আগস্ট ২০১৯ ভারত সরকার জম্মু ও কাশ্মীরের বিশেষ মর্যাদা বাতিলের পদক্ষেপ নেয়।",
+   "detailEn": "On 5 August 2019 the Indian government moved to revoke Jammu and Kashmir's special status.",
+   "source": "Reuters",
+   "bn": [
+    "জম্মু ও কাশ্মীর",
+    "পাঞ্জাব",
+    "আসাম",
+    "গোয়া"
+   ],
+   "en": [
+    "Jammu and Kashmir",
+    "Punjab",
+    "Assam",
+    "Goa"
+   ]
+  },
+  {
+   "id": "wd-20190722-chandrayaan-2-launch",
+   "serial": 251,
+   "date": "2019-07-22",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "চন্দ্রযান-২ উৎক্ষেপণ",
+   "titleEn": "Chandrayaan-2 launch",
+   "qBn": "ভারতের চন্দ্রযান-২ কবে উৎক্ষেপণ করা হয়?",
+   "qEn": "When was India's Chandrayaan-2 launched?",
+   "aBn": "২২ জুলাই ২০১৯",
+   "aEn": "22 July 2019",
+   "detailBn": "ইসরো ২২ জুলাই ২০১৯ শ্রীহরিকোটা থেকে চন্দ্রযান-২ উৎক্ষেপণ করে।",
+   "detailEn": "ISRO launched Chandrayaan-2 from Sriharikota on 22 July 2019.",
+   "source": "ISRO",
+   "bn": [
+    "২২ জুলাই ২০১৯",
+    "১৫ জুলাই ২০১৯",
+    "২২ জুন ২০১৯",
+    "৭ সেপ্টেম্বর ২০১৯"
+   ],
+   "en": [
+    "22 July 2019",
+    "15 July 2019",
+    "22 June 2019",
+    "7 September 2019"
+   ]
+  },
+  {
+   "id": "wd-20190421-zelensky-wins-ukraine-runoff",
+   "serial": 250,
+   "date": "2019-04-21",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "জেলেনস্কির ইউক্রেন নির্বাচনে জয়",
+   "titleEn": "Zelensky wins Ukraine runoff",
+   "qBn": "২০১৯ সালের ইউক্রেনের রাষ্ট্রপতি নির্বাচনের দ্বিতীয় দফায় কে জেতেন?",
+   "qEn": "Who won the second round of Ukraine's 2019 presidential election?",
+   "aBn": "ভলোদিমির জেলেনস্কি",
+   "aEn": "Volodymyr Zelensky",
+   "detailBn": "২১ এপ্রিল ২০১৯ জেলেনস্কি পেত্রো পোরোশেঙ্কোকে হারিয়ে জেতেন।",
+   "detailEn": "Zelensky defeated Petro Poroshenko on 21 April 2019.",
+   "source": "Reuters",
+   "bn": [
+    "ভলোদিমির জেলেনস্কি",
+    "পেত্রো পোরোশেঙ্কো",
+    "ইউলিয়া তিমোশেঙ্কো",
+    "ভিক্তর ইয়ানুকোভিচ"
+   ],
+   "en": [
+    "Volodymyr Zelensky",
+    "Petro Poroshenko",
+    "Yulia Tymoshenko",
+    "Viktor Yanukovych"
+   ]
+  },
+  {
+   "id": "wd-20190421-sri-lanka-easter-bombings",
+   "serial": 249,
+   "date": "2019-04-21",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "শ্রীলঙ্কায় ইস্টার বোমা হামলা",
+   "titleEn": "Sri Lanka Easter bombings",
+   "qBn": "শ্রীলঙ্কায় গির্জা ও হোটেলে ধারাবাহিক বোমা হামলা কবে হয়?",
+   "qEn": "When did the series of bombings at churches and hotels in Sri Lanka take place?",
+   "aBn": "২১ এপ্রিল ২০১৯",
+   "aEn": "21 April 2019",
+   "detailBn": "ইস্টার রবিবার ২১ এপ্রিল ২০১৯ গির্জা ও হোটেলে হামলায় শত শত মানুষ নিহত হন।",
+   "detailEn": "Hundreds were killed in attacks on churches and hotels on Easter Sunday, 21 April 2019.",
+   "source": "Reuters",
+   "bn": [
+    "২১ এপ্রিল ২০১৯",
+    "২১ এপ্রিল ২০১৮",
+    "২১ মে ২০১৯",
+    "২৫ ডিসেম্বর ২০১৯"
+   ],
+   "en": [
+    "21 April 2019",
+    "21 April 2018",
+    "21 May 2019",
+    "25 December 2019"
+   ]
+  },
+  {
+   "id": "wd-20190415-notre-dame-fire",
+   "serial": 248,
+   "date": "2019-04-15",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "নোত্র দাম ক্যাথেড্রালে আগুন",
+   "titleEn": "Notre Dame Cathedral fire",
+   "qBn": "২০১৯ সালে প্যারিসের কোন বিখ্যাত ক্যাথেড্রালে ভয়াবহ আগুন লাগে?",
+   "qEn": "Which famous Paris cathedral was badly damaged by fire in 2019?",
+   "aBn": "নোত্র দাম ক্যাথেড্রাল",
+   "aEn": "Notre Dame Cathedral",
+   "detailBn": "১৫ এপ্রিল ২০১৯ আগুনে নোত্র দামের ছাদ ও চূড়া ধসে পড়ে।",
+   "detailEn": "The roof and spire of Notre Dame collapsed in the fire of 15 April 2019.",
+   "source": "BBC News",
+   "bn": [
+    "নোত্র দাম ক্যাথেড্রাল",
+    "সাক্রে-ক্যর",
+    "সাঁত-শাপেল",
+    "প্যানথিয়ন"
+   ],
+   "en": [
+    "Notre Dame Cathedral",
+    "Sacré-Cœur",
+    "Sainte-Chapelle",
+    "Panthéon"
+   ]
+  },
+  {
+   "id": "bd-20190410-nusrat-jahan-rafi-dies",
+   "serial": 247,
+   "date": "2019-04-10",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "নুসরাত জাহান রাফির মৃত্যু",
+   "titleEn": "Nusrat Jahan Rafi dies",
+   "qBn": "ফেনীর মাদরাসাছাত্রী নুসরাত জাহান রাফি কবে মারা যান?",
+   "qEn": "When did Feni madrasa student Nusrat Jahan Rafi die?",
+   "aBn": "১০ এপ্রিল ২০১৯",
+   "aEn": "10 April 2019",
+   "detailBn": "৬ এপ্রিল ২০১৯ গায়ে আগুন দেওয়ার পর ১০ এপ্রিল ঢাকায় চিকিৎসাধীন অবস্থায় নুসরাত জাহান রাফি মারা যান।",
+   "detailEn": "Nusrat Jahan Rafi, set on fire on 6 April 2019, died under treatment in Dhaka on 10 April.",
+   "source": "The Business Standard",
+   "bn": [
+    "১০ এপ্রিল ২০১৯",
+    "৬ এপ্রিল ২০১৯",
+    "১০ এপ্রিল ২০২০",
+    "২৪ অক্টোবর ২০১৯"
+   ],
+   "en": [
+    "10 April 2019",
+    "6 April 2019",
+    "10 April 2020",
+    "24 October 2019"
+   ]
+  },
+  {
+   "id": "wd-20190315-christchurch-mosque-attacks",
+   "serial": 246,
+   "date": "2019-03-15",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "ক্রাইস্টচার্চ মসজিদে হামলা",
+   "titleEn": "Christchurch mosque attacks",
+   "qBn": "২০১৯ সালে দুটি মসজিদে সন্ত্রাসী হামলা হয় নিউজিল্যান্ডের কোন শহরে?",
+   "qEn": "In which New Zealand city were two mosques attacked in 2019?",
+   "aBn": "ক্রাইস্টচার্চ",
+   "aEn": "Christchurch",
+   "detailBn": "১৫ মার্চ ২০১৯ ক্রাইস্টচার্চের দুটি মসজিদে হামলায় ৫১ জন নিহত হন।",
+   "detailEn": "51 people were killed in attacks on two mosques in Christchurch on 15 March 2019.",
+   "source": "Reuters",
+   "bn": [
+    "ক্রাইস্টচার্চ",
+    "অকল্যান্ড",
+    "ওয়েলিংটন",
+    "হ্যামিল্টন"
+   ],
+   "en": [
+    "Christchurch",
+    "Auckland",
+    "Wellington",
+    "Hamilton"
+   ]
+  },
+  {
+   "id": "bd-20190311-ducsu-vp-nurul-haque-nur",
+   "serial": 245,
+   "date": "2019-03-11",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "ডাকসুর ভিপি নুরুল হক নুর",
+   "titleEn": "Nurul Haque Nur elected DUCSU VP",
+   "qBn": "২০১৯ সালের ডাকসু নির্বাচনে সহসভাপতি (ভিপি) নির্বাচিত হন কে?",
+   "qEn": "Who was elected vice-president (VP) in the 2019 DUCSU election?",
+   "aBn": "নুরুল হক নুর",
+   "aEn": "Nurul Haque Nur",
+   "detailBn": "২০১৯ সালের ১১ মার্চের ডাকসু নির্বাচনে কোটা সংস্কার আন্দোলনের নেতা নুরুল হক নুর ভিপি নির্বাচিত হন।",
+   "detailEn": "Quota-reform leader Nurul Haque Nur was elected VP in the DUCSU election of 11 March 2019.",
+   "source": "Dhaka University",
+   "bn": [
+    "নুরুল হক নুর",
+    "গোলাম রাব্বানী",
+    "রেজওয়ানুল হক চৌধুরী শোভন",
+    "সাদ্দাম হোসেন"
+   ],
+   "en": [
+    "Nurul Haque Nur",
+    "Golam Rabbani",
+    "Rezwanul Haque Chowdhury Shovon",
+    "Saddam Hossain"
+   ]
+  },
+  {
+   "id": "bd-20190311-ducsu-election-after-28-years",
+   "serial": 244,
+   "date": "2019-03-11",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "২৮ বছর পর ডাকসু নির্বাচন",
+   "titleEn": "DUCSU election after 28 years",
+   "qBn": "২৮ বছর পর ঢাকা বিশ্ববিদ্যালয় কেন্দ্রীয় ছাত্র সংসদ (ডাকসু) নির্বাচন কবে অনুষ্ঠিত হয়?",
+   "qEn": "When was the Dhaka University Central Students' Union (DUCSU) election held after 28 years?",
+   "aBn": "১১ মার্চ ২০১৯",
+   "aEn": "11 March 2019",
+   "detailBn": "২০১৯ সালের ১১ মার্চ ২৮ বছর পর ডাকসু ও হল সংসদ নির্বাচন অনুষ্ঠিত হয়।",
+   "detailEn": "The DUCSU and hall union elections were held on 11 March 2019 after 28 years.",
+   "source": "Dhaka University",
+   "bn": [
+    "১১ মার্চ ২০১৯",
+    "১১ মার্চ ২০১৮",
+    "১১ এপ্রিল ২০১৯",
+    "১০ মার্চ ২০২০"
+   ],
+   "en": [
+    "11 March 2019",
+    "11 March 2018",
+    "11 April 2019",
+    "10 March 2020"
+   ]
+  },
+  {
+   "id": "wd-20181008-nordhaus-romer-nobel-economics",
+   "serial": 243,
+   "date": "2018-10-08",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "নর্ডহাউস ও রোমারের অর্থনীতিতে নোবেল",
+   "titleEn": "Nordhaus and Romer Nobel Economics",
+   "qBn": "২০১৮ সালে অর্থনীতিতে নোবেল যৌথভাবে কারা পান?",
+   "qEn": "Who jointly won the 2018 Nobel Prize in Economic Sciences?",
+   "aBn": "উইলিয়াম নর্ডহাউস ও পল রোমার",
+   "aEn": "William Nordhaus and Paul Romer",
+   "detailBn": "২০১৮ সালের ৮ অক্টোবর জলবায়ু পরিবর্তন ও প্রযুক্তিগত উদ্ভাবন অর্থনীতিতে যুক্ত করার জন্য উইলিয়াম নর্ডহাউস ও পল রোমারকে অর্থনীতিতে নোবেল দেওয়ার ঘোষণা হয়।",
+   "detailEn": "William Nordhaus and Paul Romer were announced on 8 October 2018 as Economics laureates for integrating climate change and technological innovation into economics.",
+   "source": "Nobel Prize",
+   "bn": [
+    "উইলিয়াম নর্ডহাউস ও পল রোমার",
+    "রিচার্ড থেলার ও রবার্ট শিলার",
+    "অলিভার হার্ট ও বেংট হোমস্ট্রম",
+    "অ্যাঙ্গাস ডিটন ও জিন তিরোল"
+   ],
+   "en": [
+    "William Nordhaus and Paul Romer",
+    "Richard Thaler and Robert Shiller",
+    "Oliver Hart and Bengt Holmström",
+    "Angus Deaton and Jean Tirole"
+   ]
+  },
+  {
+   "id": "wd-20181008-ipcc-15c-report-2018",
+   "serial": 242,
+   "date": "2018-10-08",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "IPCC-এর ১.৫ ডিগ্রি প্রতিবেদন",
+   "titleEn": "IPCC 1.5°C report",
+   "qBn": "২০১৮ সালের ৮ অক্টোবর প্রকাশিত IPCC বিশেষ প্রতিবেদনের বিষয় ছিল বৈশ্বিক উষ্ণায়ন কত ডিগ্রিতে সীমিত রাখা?",
+   "qEn": "The IPCC special report released on 8 October 2018 concerned limiting global warming to how many degrees?",
+   "aBn": "১.৫° সেলসিয়াস",
+   "aEn": "1.5°C",
+   "detailBn": "IPCC ২০১৮ সালের ৮ অক্টোবর ‘Global Warming of 1.5°C’ বিশেষ প্রতিবেদন প্রকাশ করে, যাতে দ্রুত ও গভীর নির্গমন কমানোর কথা বলা হয়।",
+   "detailEn": "The IPCC released its Special Report on Global Warming of 1.5°C on 8 October 2018, calling for rapid, deep emissions cuts.",
+   "source": "IPCC",
+   "bn": [
+    "১.৫° সেলসিয়াস",
+    "১.০° সেলসিয়াস",
+    "২.০° সেলসিয়াস",
+    "২.৫° সেলসিয়াস"
+   ],
+   "en": [
+    "1.5°C",
+    "1.0°C",
+    "2.0°C",
+    "2.5°C"
+   ]
+  },
+  {
+   "id": "wd-20180612-trump-kim-singapore-summit",
+   "serial": 241,
+   "date": "2018-06-12",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "ট্রাম্প-কিম সিঙ্গাপুর সম্মেলন",
+   "titleEn": "Trump-Kim Singapore summit",
+   "qBn": "২০১৮ সালের ১২ জুন ডোনাল্ড ট্রাম্প ও কিম জং উনের প্রথম সম্মেলন কোথায় হয়?",
+   "qEn": "Where was the first summit between Donald Trump and Kim Jong Un held on 12 June 2018?",
+   "aBn": "সিঙ্গাপুর",
+   "aEn": "Singapore",
+   "detailBn": "যুক্তরাষ্ট্রের রাষ্ট্রপতি ডোনাল্ড ট্রাম্প ও উত্তর কোরিয়ার নেতা কিম জং উন ২০১৮ সালের ১২ জুন সিঙ্গাপুরে প্রথমবার সম্মেলনে মিলিত হন।",
+   "detailEn": "US President Donald Trump and North Korean leader Kim Jong Un met for their first summit in Singapore on 12 June 2018.",
+   "source": "Singapore Ministry of Foreign Affairs",
+   "bn": [
+    "সিঙ্গাপুর",
+    "হ্যানয়",
+    "সিউল",
+    "পিয়ংইয়ং"
+   ],
+   "en": [
+    "Singapore",
+    "Hanoi",
+    "Seoul",
+    "Pyongyang"
+   ]
+  },
+  {
+   "id": "bd-20180610-rumana-player-of-final-2018",
+   "serial": 240,
+   "date": "2018-06-10",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "রুমানা ফাইনালের সেরা",
+   "titleEn": "Rumana player of the final",
+   "qBn": "২০১৮ নারী এশিয়া কাপ ফাইনালে ম্যাচসেরা হন কে?",
+   "qEn": "Who was player of the match in the 2018 Women's Asia Cup final?",
+   "aBn": "রুমানা আহমেদ",
+   "aEn": "Rumana Ahmed",
+   "detailBn": "২০১৮ সালের ১০ জুন ফাইনালে রুমানা আহমেদ ২৩ রান ও ২ উইকেট নিয়ে ম্যাচসেরা হন।",
+   "detailEn": "Rumana Ahmed scored 23 and took 2 wickets to be player of the match in the final on 10 June 2018.",
+   "source": "Asian Cricket Council",
+   "bn": [
+    "রুমানা আহমেদ",
+    "নিগার সুলতানা",
+    "সালমা খাতুন",
+    "জাহানারা আলম"
+   ],
+   "en": [
+    "Rumana Ahmed",
+    "Nigar Sultana",
+    "Salma Khatun",
+    "Jahanara Alam"
+   ]
+  },
+  {
+   "id": "bd-20180610-women-asia-cup-title-2018",
+   "serial": 239,
+   "date": "2018-06-10",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "নারী এশিয়া কাপে বাংলাদেশের শিরোপা",
+   "titleEn": "Bangladesh women Asia Cup title",
+   "qBn": "বাংলাদেশ নারী দল প্রথম এশিয়া কাপ শিরোপা জেতে কোন দলকে হারিয়ে?",
+   "qEn": "Which team did Bangladesh women beat to win their first Asia Cup title?",
+   "aBn": "ভারত",
+   "aEn": "India",
+   "detailBn": "২০১৮ সালের ১০ জুন কুয়ালালামপুরে ফাইনালে ভারতকে ৩ উইকেটে হারিয়ে বাংলাদেশ প্রথম নারী এশিয়া কাপ জেতে।",
+   "detailEn": "Bangladesh beat India by 3 wickets in the final in Kuala Lumpur on 10 June 2018 to win their first Women's Asia Cup.",
+   "source": "Asian Cricket Council",
+   "bn": [
+    "ভারত",
+    "পাকিস্তান",
+    "শ্রীলঙ্কা",
+    "থাইল্যান্ড"
+   ],
+   "en": [
+    "India",
+    "Pakistan",
+    "Sri Lanka",
+    "Thailand"
+   ]
+  },
+  {
+   "id": "wd-20180206-falcon-heavy-first-launch",
+   "serial": 238,
+   "date": "2018-02-06",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "ফ্যালকন হেভির প্রথম উৎক্ষেপণ",
+   "titleEn": "Falcon Heavy first launch",
+   "qBn": "২০১৮ সালের ৬ ফেব্রুয়ারি Falcon Heavy-এর প্রথম পরীক্ষামূলক উৎক্ষেপণে পেলোড হিসেবে কী পাঠানো হয়?",
+   "qEn": "What payload was sent on Falcon Heavy's first test launch on 6 February 2018?",
+   "aBn": "Tesla Roadster গাড়ি (Starman ম্যানিকিনসহ)",
+   "aEn": "A Tesla Roadster car with the Starman mannequin",
+   "detailBn": "SpaceX ২০১৮ সালের ৬ ফেব্রুয়ারি Falcon Heavy-এর প্রথম উৎক্ষেপণে Starman ম্যানিকিনসহ একটি Tesla Roadster গাড়ি মহাকাশে পাঠায়।",
+   "detailEn": "SpaceX sent a Tesla Roadster with the Starman mannequin into space on Falcon Heavy's first launch on 6 February 2018.",
+   "source": "NASA",
+   "bn": [
+    "Tesla Roadster গাড়ি (Starman ম্যানিকিনসহ)",
+    "একটি যোগাযোগ স্যাটেলাইট",
+    "একটি চন্দ্রযান",
+    "আন্তর্জাতিক মহাকাশ স্টেশনের মডিউল"
+   ],
+   "en": [
+    "A Tesla Roadster car with the Starman mannequin",
+    "A communications satellite",
+    "A lunar lander",
+    "An International Space Station module"
+   ]
+  },
+  {
+   "id": "bd-20170930-padma-bridge-first-span",
+   "serial": 237,
+   "date": "2017-09-30",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "পদ্মা সেতুর প্রথম স্প্যান",
+   "titleEn": "Padma Bridge first span",
+   "qBn": "পদ্মা সেতুর প্রথম স্প্যান কবে বসানো হয়?",
+   "qEn": "When was the first span of the Padma Bridge installed?",
+   "aBn": "৩০ সেপ্টেম্বর ২০১৭",
+   "aEn": "30 September 2017",
+   "detailBn": "২০১৭ সালের ৩০ সেপ্টেম্বর ৩৭ ও ৩৮ নম্বর পিলারের ওপর পদ্মা সেতুর প্রথম স্প্যান বসানো হয়।",
+   "detailEn": "The first span of the Padma Bridge was installed on piers 37 and 38 on 30 September 2017.",
+   "source": "Bangladesh Bridge Authority",
+   "bn": [
+    "৩০ সেপ্টেম্বর ২০১৭",
+    "৩০ সেপ্টেম্বর ২০১৬",
+    "১২ ডিসেম্বর ২০১৫",
+    "৩০ অক্টোবর ২০১৭"
+   ],
+   "en": [
+    "30 September 2017",
+    "30 September 2016",
+    "12 December 2015",
+    "30 October 2017"
+   ]
+  },
+  {
+   "id": "bd-20170830-shakib-ten-wickets-australia",
+   "serial": 236,
+   "date": "2017-08-30",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "সাকিবের ম্যাচে ১০ উইকেট",
+   "titleEn": "Shakib ten wickets in the match",
+   "qBn": "অস্ট্রেলিয়ার বিপক্ষে প্রথম টেস্ট জয়ে ম্যাচে ১০ উইকেট নেন কে?",
+   "qEn": "Who took 10 wickets in the match in the first Test win over Australia?",
+   "aBn": "সাকিব আল হাসান",
+   "aEn": "Shakib Al Hasan",
+   "detailBn": "২০১৭ সালের ৩০ আগস্ট শেষ হওয়া টেস্টে সাকিব আল হাসান দুই ইনিংসে ৫টি করে মোট ১০ উইকেট নেন।",
+   "detailEn": "Shakib Al Hasan took five wickets in each innings, 10 in the match, in the Test ending on 30 August 2017.",
+   "source": "ICC",
+   "bn": [
+    "সাকিব আল হাসান",
+    "তাইজুল ইসলাম",
+    "মেহেদী হাসান মিরাজ",
+    "মুস্তাফিজুর রহমান"
+   ],
+   "en": [
+    "Shakib Al Hasan",
+    "Taijul Islam",
+    "Mehidy Hasan Miraz",
+    "Mustafizur Rahman"
+   ]
+  },
+  {
+   "id": "bd-20170830-first-test-win-australia",
+   "serial": 235,
+   "date": "2017-08-30",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "অস্ট্রেলিয়ার বিপক্ষে প্রথম টেস্ট জয়",
+   "titleEn": "First Test win over Australia",
+   "qBn": "বাংলাদেশ অস্ট্রেলিয়ার বিপক্ষে প্রথম টেস্ট জয় পায় কবে?",
+   "qEn": "When did Bangladesh record their first Test win over Australia?",
+   "aBn": "৩০ আগস্ট ২০১৭",
+   "aEn": "30 August 2017",
+   "detailBn": "২০১৭ সালের ৩০ আগস্ট মিরপুরে অস্ট্রেলিয়াকে ২০ রানে হারায় বাংলাদেশ।",
+   "detailEn": "Bangladesh beat Australia by 20 runs at Mirpur on 30 August 2017.",
+   "source": "ICC",
+   "bn": [
+    "৩০ আগস্ট ২০১৭",
+    "৩০ আগস্ট ২০১৬",
+    "২৭ আগস্ট ২০১৭",
+    "৩০ সেপ্টেম্বর ২০১৭"
+   ],
+   "en": [
+    "30 August 2017",
+    "30 August 2016",
+    "27 August 2017",
+    "30 September 2017"
+   ]
+  },
+  {
+   "id": "wd-20170707-g20-hamburg-summit-2017",
+   "serial": 234,
+   "date": "2017-07-07",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "হামবুর্গে G20 সম্মেলন",
+   "titleEn": "G20 Hamburg summit",
+   "qBn": "২০১৭ সালের ৭ জুলাই শুরু হওয়া G20 সম্মেলন জার্মানির কোন শহরে হয়?",
+   "qEn": "In which German city did the G20 summit beginning on 7 July 2017 take place?",
+   "aBn": "হামবুর্গ",
+   "aEn": "Hamburg",
+   "detailBn": "G20 নেতাদের সম্মেলন ২০১৭ সালের ৭-৮ জুলাই জার্মানির হামবুর্গে অনুষ্ঠিত হয়।",
+   "detailEn": "The G20 leaders' summit was held in Hamburg, Germany, on 7-8 July 2017.",
+   "source": "G20 Germany",
+   "bn": [
+    "হামবুর্গ",
+    "বার্লিন",
+    "মিউনিখ",
+    "ফ্রাঙ্কফুর্ট"
+   ],
+   "en": [
+    "Hamburg",
+    "Berlin",
+    "Munich",
+    "Frankfurt"
+   ]
+  },
+  {
+   "id": "wd-20170707-nuclear-weapons-ban-treaty",
+   "serial": 233,
+   "date": "2017-07-07",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "পারমাণবিক অস্ত্র নিষেধাজ্ঞা চুক্তি",
+   "titleEn": "Nuclear weapons ban treaty",
+   "qBn": "২০১৭ সালের ৭ জুলাই পারমাণবিক অস্ত্র নিষেধাজ্ঞা চুক্তি কত ভোটে গৃহীত হয়?",
+   "qEn": "By how many votes in favour was the Treaty on the Prohibition of Nuclear Weapons adopted on 7 July 2017?",
+   "aBn": "১২২ ভোট",
+   "aEn": "122 votes",
+   "detailBn": "জাতিসংঘ সম্মেলনে ২০১৭ সালের ৭ জুলাই ১২২ ভোটে পারমাণবিক অস্ত্র নিষেধাজ্ঞা চুক্তি গৃহীত হয়; বিপক্ষে ছিল ১ ভোট।",
+   "detailEn": "The Treaty on the Prohibition of Nuclear Weapons was adopted at a UN conference on 7 July 2017 by 122 votes to 1.",
+   "source": "United Nations",
+   "bn": [
+    "১২২ ভোট",
+    "১০১ ভোট",
+    "১১২ ভোট",
+    "১৩২ ভোট"
+   ],
+   "en": [
+    "122 votes",
+    "101 votes",
+    "112 votes",
+    "132 votes"
+   ]
+  },
+  {
+   "id": "bd-20170707-brac-onnesha-deployed",
+   "serial": 232,
+   "date": "2017-07-07",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "ব্র্যাক অন্বেষা কক্ষপথে",
+   "titleEn": "BRAC Onnesha in orbit",
+   "qBn": "বাংলাদেশের প্রথম ন্যানো-স্যাটেলাইটের নাম কী?",
+   "qEn": "What is the name of Bangladesh's first nanosatellite?",
+   "aBn": "ব্র্যাক অন্বেষা",
+   "aEn": "BRAC Onnesha",
+   "detailBn": "২০১৭ সালের ৭ জুলাই আন্তর্জাতিক মহাকাশ স্টেশন থেকে ব্র্যাক অন্বেষা কক্ষপথে ছাড়া হয়।",
+   "detailEn": "BRAC Onnesha was deployed into orbit from the International Space Station on 7 July 2017.",
+   "source": "BRAC University / JAXA",
+   "bn": [
+    "ব্র্যাক অন্বেষা",
+    "বঙ্গবন্ধু-১",
+    "ব্র্যাক অন্বেষণ",
+    "অন্বেষা-১"
+   ],
+   "en": [
+    "BRAC Onnesha",
+    "Bangabandhu-1",
+    "BRAC Onneshon",
+    "Onnesha-1"
+   ]
+  },
+  {
+   "id": "wd-20170618-koepka-us-open-golf-2017",
+   "serial": 231,
+   "date": "2017-06-18",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "কোয়েপকার ইউএস ওপেন গলফ জয়",
+   "titleEn": "Koepka wins US Open golf",
+   "qBn": "২০১৭ সালের ১৮ জুন ইউএস ওপেন গলফে প্রথম মেজর শিরোপা জেতেন কে?",
+   "qEn": "Who won his first major title at the US Open golf on 18 June 2017?",
+   "aBn": "ব্রুকস কোয়েপকা",
+   "aEn": "Brooks Koepka",
+   "detailBn": "ব্রুকস কোয়েপকা ২০১৭ সালের ১৮ জুন এরিন হিলসে চার শটের ব্যবধানে ইউএস ওপেন জিতে প্রথম মেজর শিরোপা পান।",
+   "detailEn": "Brooks Koepka won the US Open at Erin Hills by four shots on 18 June 2017 for his first major title.",
+   "source": "USGA",
+   "bn": [
+    "ব্রুকস কোয়েপকা",
+    "ডাস্টিন জনসন",
+    "রোরি ম্যাকইলরয়",
+    "সের্হিও গার্সিয়া"
+   ],
+   "en": [
+    "Brooks Koepka",
+    "Dustin Johnson",
+    "Rory McIlroy",
+    "Sergio Garcia"
+   ]
+  },
+  {
+   "id": "wd-20170618-pakistan-champions-trophy-2017",
+   "serial": 230,
+   "date": "2017-06-18",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "পাকিস্তানের চ্যাম্পিয়ন্স ট্রফি জয়",
+   "titleEn": "Pakistan wins Champions Trophy",
+   "qBn": "২০১৭ সালের ১৮ জুন ICC চ্যাম্পিয়ন্স ট্রফি ফাইনালে পাকিস্তান ভারতকে কত রানে হারায়?",
+   "qEn": "By how many runs did Pakistan beat India in the ICC Champions Trophy final on 18 June 2017?",
+   "aBn": "১৮০ রান",
+   "aEn": "180 runs",
+   "detailBn": "পাকিস্তান ২০১৭ সালের ১৮ জুন ওভালে ভারতকে ১৮০ রানে হারিয়ে ICC চ্যাম্পিয়ন্স ট্রফি জেতে।",
+   "detailEn": "Pakistan beat India by 180 runs at The Oval on 18 June 2017 to win the ICC Champions Trophy.",
+   "source": "ICC",
+   "bn": [
+    "১৮০ রান",
+    "৭২ রান",
+    "১২০ রান",
+    "১৫৮ রান"
+   ],
+   "en": [
+    "180 runs",
+    "72 runs",
+    "120 runs",
+    "158 runs"
+   ]
+  },
+  {
+   "id": "wd-20161108-india-demonetisation-2016",
+   "serial": 229,
+   "date": "2016-11-08",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "ভারতে নোট বাতিল",
+   "titleEn": "India demonetisation",
+   "qBn": "২০১৬ সালের ৮ নভেম্বর ভারত সরকার কোন মূল্যমানের নোট বাতিলের ঘোষণা দেয়?",
+   "qEn": "Which banknotes did India's government announce as demonetised on 8 November 2016?",
+   "aBn": "৫০০ ও ১,০০০ রুপির নোট",
+   "aEn": "500 and 1,000 rupee notes",
+   "detailBn": "ভারত সরকার ২০১৬ সালের ৮ নভেম্বর ৫০০ ও ১,০০০ রুপির নোট আইনি মুদ্রা হিসেবে বাতিলের ঘোষণা দেয়।",
+   "detailEn": "India's government announced on 8 November 2016 that 500 and 1,000 rupee notes would cease to be legal tender.",
+   "source": "Reserve Bank of India",
+   "bn": [
+    "৫০০ ও ১,০০০ রুপির নোট",
+    "১০০ ও ৫০০ রুপির নোট",
+    "৫০০ ও ২,০০০ রুপির নোট",
+    "১,০০০ ও ২,০০০ রুপির নোট"
+   ],
+   "en": [
+    "500 and 1,000 rupee notes",
+    "100 and 500 rupee notes",
+    "500 and 2,000 rupee notes",
+    "1,000 and 2,000 rupee notes"
+   ]
+  },
+  {
+   "id": "bd-20160711-siddikur-olympic-qualification",
+   "serial": 228,
+   "date": "2016-07-11",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "সিদ্দিকুরের সরাসরি অলিম্পিক যোগ্যতা",
+   "titleEn": "Siddikur direct Olympic qualification",
+   "qBn": "সরাসরি যোগ্যতা অর্জন করে অলিম্পিকে যাওয়া প্রথম বাংলাদেশি ক্রীড়াবিদ কে?",
+   "qEn": "Who was the first Bangladeshi athlete to qualify directly for the Olympic Games?",
+   "aBn": "সিদ্দিকুর রহমান",
+   "aEn": "Siddikur Rahman",
+   "detailBn": "২০১৬ সালের ১১ জুলাই চূড়ান্ত র‍্যাঙ্কিংয়ে ৫৬তম হয়ে গলফার সিদ্দিকুর রহমান রিও অলিম্পিকে সরাসরি যোগ্যতা পান।",
+   "detailEn": "Golfer Siddikur Rahman finished 56th in the final rankings on 11 July 2016 to qualify directly for the Rio Olympics.",
+   "source": "International Golf Federation / Olympics",
+   "bn": [
+    "সিদ্দিকুর রহমান",
+    "আব্দুল্লাহেল বাকি",
+    "শ্যামলী রায়",
+    "মাহফিজুর রহমান সাগর"
+   ],
+   "en": [
+    "Siddikur Rahman",
+    "Abdullahel Baki",
+    "Shyamoly Roy",
+    "Mahfizur Rahman Sagor"
+   ]
+  },
+  {
+   "id": "wd-20160710-murray-wimbledon-2016",
+   "serial": 227,
+   "date": "2016-07-10",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "মারের উইম্বলডন জয় ২০১৬",
+   "titleEn": "Murray wins Wimbledon 2016",
+   "qBn": "২০১৬ সালের ১০ জুলাই উইম্বলডন পুরুষ এককের ফাইনালে অ্যান্ডি মারে কাকে হারান?",
+   "qEn": "Whom did Andy Murray beat in the Wimbledon men's singles final on 10 July 2016?",
+   "aBn": "মিলোস রাওনিচ",
+   "aEn": "Milos Raonic",
+   "detailBn": "অ্যান্ডি মারে ২০১৬ সালের ১০ জুলাই মিলোস রাওনিচকে সরাসরি সেটে হারিয়ে দ্বিতীয় উইম্বলডন শিরোপা জেতেন।",
+   "detailEn": "Andy Murray beat Milos Raonic in straight sets on 10 July 2016 to win his second Wimbledon title.",
+   "source": "Wimbledon",
+   "bn": [
+    "মিলোস রাওনিচ",
+    "নোভাক জোকোভিচ",
+    "রজার ফেদেরার",
+    "টমাশ বের্ডিচ"
+   ],
+   "en": [
+    "Milos Raonic",
+    "Novak Djokovic",
+    "Roger Federer",
+    "Tomas Berdych"
+   ]
+  },
+  {
+   "id": "wd-20160710-portugal-euro-2016",
+   "serial": 226,
+   "date": "2016-07-10",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "পর্তুগালের ইউরো জয়",
+   "titleEn": "Portugal wins Euro 2016",
+   "qBn": "ইউরো ২০১৬ ফাইনালে ২০১৬ সালের ১০ জুলাই পর্তুগাল কোন দলকে হারায়?",
+   "qEn": "Which team did Portugal beat in the Euro 2016 final on 10 July 2016?",
+   "aBn": "ফ্রান্স",
+   "aEn": "France",
+   "detailBn": "পর্তুগাল ২০১৬ সালের ১০ জুলাই অতিরিক্ত সময়ে এদেরের গোলে স্বাগতিক ফ্রান্সকে ১-০ গোলে হারিয়ে প্রথম বড় শিরোপা জেতে।",
+   "detailEn": "Portugal beat hosts France 1-0 after extra time through Eder's goal on 10 July 2016 to win their first major title.",
+   "source": "UEFA",
+   "bn": [
+    "ফ্রান্স",
+    "জার্মানি",
+    "স্পেন",
+    "ইতালি"
+   ],
+   "en": [
+    "France",
+    "Germany",
+    "Spain",
+    "Italy"
+   ]
+  },
+  {
+   "id": "wd-20160601-gotthard-base-tunnel-opens",
+   "serial": 225,
+   "date": "2016-06-01",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "গোথার্ড বেস টানেল উদ্বোধন",
+   "titleEn": "Gotthard Base Tunnel opens",
+   "qBn": "২০১৬ সালের ১ জুন উদ্বোধন হওয়া বিশ্বের দীর্ঘতম রেল টানেল গোথার্ড বেস টানেল কোন দেশে?",
+   "qEn": "In which country is the Gotthard Base Tunnel, the world's longest rail tunnel opened on 1 June 2016?",
+   "aBn": "সুইজারল্যান্ড",
+   "aEn": "Switzerland",
+   "detailBn": "প্রায় ৫৭ কিলোমিটার দীর্ঘ গোথার্ড বেস টানেল ২০১৬ সালের ১ জুন সুইজারল্যান্ডে উদ্বোধন হয়; এটি বিশ্বের দীর্ঘতম ও গভীরতম রেল টানেল।",
+   "detailEn": "The roughly 57 km Gotthard Base Tunnel opened in Switzerland on 1 June 2016 as the world's longest and deepest rail tunnel.",
+   "source": "Swiss Federal Railways",
+   "bn": [
+    "সুইজারল্যান্ড",
+    "অস্ট্রিয়া",
+    "ইতালি",
+    "ফ্রান্স"
+   ],
+   "en": [
+    "Switzerland",
+    "Austria",
+    "Italy",
+    "France"
+   ]
+  },
+  {
+   "id": "bd-20160306-sabbir-player-of-tournament-2016",
+   "serial": 224,
+   "date": "2016-03-06",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "সাব্বির টুর্নামেন্টসেরা",
+   "titleEn": "Sabbir player of the tournament",
+   "qBn": "২০১৬ এশিয়া কাপ টি-টোয়েন্টিতে টুর্নামেন্টসেরা হন কোন বাংলাদেশি ক্রিকেটার?",
+   "qEn": "Which Bangladeshi cricketer was player of the tournament at the 2016 Asia Cup T20?",
+   "aBn": "সাব্বির রহমান",
+   "aEn": "Sabbir Rahman",
+   "detailBn": "২০১৬ সালের ৬ মার্চ ফাইনাল শেষে ১৭৬ রান করা সাব্বির রহমান টুর্নামেন্টসেরা হন।",
+   "detailEn": "Sabbir Rahman, who scored 176 runs, was named player of the tournament after the final on 6 March 2016.",
+   "source": "Asian Cricket Council",
+   "bn": [
+    "সাব্বির রহমান",
+    "মাহমুদউল্লাহ",
+    "সাকিব আল হাসান",
+    "তামিম ইকবাল"
+   ],
+   "en": [
+    "Sabbir Rahman",
+    "Mahmudullah",
+    "Shakib Al Hasan",
+    "Tamim Iqbal"
+   ]
+  },
+  {
+   "id": "bd-20160306-asia-cup-t20-final-2016",
+   "serial": 223,
+   "date": "2016-03-06",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "এশিয়া কাপ টি-টোয়েন্টি ফাইনাল ২০১৬",
+   "titleEn": "Asia Cup T20 final 2016",
+   "qBn": "২০১৬ এশিয়া কাপ টি-টোয়েন্টির ফাইনালে বাংলাদেশ কার কাছে হারে?",
+   "qEn": "Who beat Bangladesh in the 2016 Asia Cup T20 final?",
+   "aBn": "ভারত",
+   "aEn": "India",
+   "detailBn": "২০১৬ সালের ৬ মার্চ মিরপুরে ফাইনালে ভারত বাংলাদেশকে ৮ উইকেটে হারায়।",
+   "detailEn": "India beat Bangladesh by 8 wickets in the final at Mirpur on 6 March 2016.",
+   "source": "Asian Cricket Council",
+   "bn": [
+    "ভারত",
+    "পাকিস্তান",
+    "শ্রীলঙ্কা",
+    "সংযুক্ত আরব আমিরাত"
+   ],
+   "en": [
+    "India",
+    "Pakistan",
+    "Sri Lanka",
+    "United Arab Emirates"
+   ]
+  },
+  {
+   "id": "wd-20160211-gravitational-waves-announced",
+   "serial": 222,
+   "date": "2016-02-11",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "মহাকর্ষীয় তরঙ্গ ঘোষণা",
+   "titleEn": "Gravitational waves announced",
+   "qBn": "২০১৬ সালের ১১ ফেব্রুয়ারি LIGO বিজ্ঞানীরা প্রথম সরাসরি শনাক্তের ঘোষণা দেন কিসের?",
+   "qEn": "What did LIGO scientists announce the first direct detection of on 11 February 2016?",
+   "aBn": "মহাকর্ষীয় তরঙ্গ",
+   "aEn": "Gravitational waves",
+   "detailBn": "LIGO ও Virgo সহযোগীরা ২০১৬ সালের ১১ ফেব্রুয়ারি দুটি কৃষ্ণগহ্বরের সংঘর্ষ থেকে মহাকর্ষীয় তরঙ্গ প্রথম সরাসরি শনাক্তের ঘোষণা দেন; সংকেতটি ধরা পড়েছিল ২০১৫ সালের ১৪ সেপ্টেম্বর।",
+   "detailEn": "LIGO and Virgo announced on 11 February 2016 the first direct detection of gravitational waves from merging black holes; the signal was recorded on 14 September 2015.",
+   "source": "LIGO",
+   "bn": [
+    "মহাকর্ষীয় তরঙ্গ",
+    "হিগস বোসন",
+    "মহাজাগতিক পটভূমি বিকিরণ",
+    "নিউট্রিনো দোলন"
+   ],
+   "en": [
+    "Gravitational waves",
+    "Higgs boson",
+    "Cosmic background radiation",
+    "Neutrino oscillation"
+   ]
+  },
+  {
+   "id": "bd-20151118-wasfia-seven-summits",
+   "serial": 221,
+   "date": "2015-11-18",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "ওয়াসফিয়ার সেভেন সামিটস জয়",
+   "titleEn": "Wasfia completes Seven Summits",
+   "qBn": "সাত মহাদেশের সর্বোচ্চ চূড়া জয় করা প্রথম বাংলাদেশি কে?",
+   "qEn": "Who was the first Bangladeshi to climb the highest peaks of all seven continents?",
+   "aBn": "ওয়াসফিয়া নাজরীন",
+   "aEn": "Wasfia Nazreen",
+   "detailBn": "২০১৫ সালের ১৮ নভেম্বর কার্স্টেন্স পিরামিডের চূড়ায় উঠে ওয়াসফিয়া নাজরীন সেভেন সামিটস পূর্ণ করেন।",
+   "detailEn": "Wasfia Nazreen completed the Seven Summits by summiting Carstensz Pyramid on 18 November 2015.",
+   "source": "National Geographic",
+   "bn": [
+    "ওয়াসফিয়া নাজরীন",
+    "নিশাত মজুমদার",
+    "মুসা ইব্রাহীম",
+    "এম এ মুহিত"
+   ],
+   "en": [
+    "Wasfia Nazreen",
+    "Nishat Majumdar",
+    "Musa Ibrahim",
+    "M A Muhith"
+   ]
+  },
+  {
+   "id": "wd-20151008-alexievich-nobel-literature",
+   "serial": 220,
+   "date": "2015-10-08",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "আলেক্সিয়েভিচের সাহিত্যে নোবেল",
+   "titleEn": "Alexievich Nobel Literature",
+   "qBn": "২০১৫ সালে সাহিত্যে নোবেল পান বেলারুশের কোন লেখক?",
+   "qEn": "Which Belarusian author won the 2015 Nobel Prize in Literature?",
+   "aBn": "স্ভেতলানা আলেক্সিয়েভিচ",
+   "aEn": "Svetlana Alexievich",
+   "detailBn": "২০১৫ সালের ৮ অক্টোবর বেলারুশের লেখক স্ভেতলানা আলেক্সিয়েভিচকে সাহিত্যে নোবেল দেওয়ার ঘোষণা হয়।",
+   "detailEn": "Belarusian author Svetlana Alexievich was announced on 8 October 2015 as the Literature Nobel laureate.",
+   "source": "Nobel Prize",
+   "bn": [
+    "স্ভেতলানা আলেক্সিয়েভিচ",
+    "হারুকি মুরাকামি",
+    "প্যাট্রিক মোদিয়ানো",
+    "অ্যালিস মুনরো"
+   ],
+   "en": [
+    "Svetlana Alexievich",
+    "Haruki Murakami",
+    "Patrick Modiano",
+    "Alice Munro"
+   ]
+  },
+  {
+   "id": "bd-20150715-first-odi-series-win-south-africa",
+   "serial": 219,
+   "date": "2015-07-15",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "দক্ষিণ আফ্রিকার বিপক্ষে প্রথম সিরিজ জয়",
+   "titleEn": "First ODI series win over South Africa",
+   "qBn": "বাংলাদেশ দক্ষিণ আফ্রিকার বিপক্ষে প্রথম ওয়ানডে সিরিজ জয় নিশ্চিত করে কবে?",
+   "qEn": "When did Bangladesh secure their first ODI series win over South Africa?",
+   "aBn": "১৫ জুলাই ২০১৫",
+   "aEn": "15 July 2015",
+   "detailBn": "২০১৫ সালের ১৫ জুলাই চট্টগ্রামে দক্ষিণ আফ্রিকাকে হারিয়ে বাংলাদেশ ২-১ ব্যবধানে সিরিজ জেতে।",
+   "detailEn": "Bangladesh beat South Africa in Chattogram on 15 July 2015 to win the series 2-1.",
+   "source": "ICC",
+   "bn": [
+    "১৫ জুলাই ২০১৫",
+    "১৫ জুলাই ২০১৪",
+    "১২ জুলাই ২০১৫",
+    "১৫ আগস্ট ২০১৫"
+   ],
+   "en": [
+    "15 July 2015",
+    "15 July 2014",
+    "12 July 2015",
+    "15 August 2015"
+   ]
+  },
+  {
+   "id": "wd-20150714-iran-nuclear-deal-jcpoa",
+   "serial": 218,
+   "date": "2015-07-14",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "ইরান পারমাণবিক চুক্তি",
+   "titleEn": "Iran nuclear deal",
+   "qBn": "২০১৫ সালের ১৪ জুলাই ইরানের সঙ্গে সম্পন্ন পারমাণবিক চুক্তির নাম কী?",
+   "qEn": "What is the name of the nuclear agreement reached with Iran on 14 July 2015?",
+   "aBn": "Joint Comprehensive Plan of Action (JCPOA)",
+   "aEn": "Joint Comprehensive Plan of Action (JCPOA)",
+   "detailBn": "ইরান ও ছয় বিশ্বশক্তি ২০১৫ সালের ১৪ জুলাই ভিয়েনায় Joint Comprehensive Plan of Action (JCPOA) চুক্তিতে পৌঁছায়।",
+   "detailEn": "Iran and six world powers reached the Joint Comprehensive Plan of Action (JCPOA) in Vienna on 14 July 2015.",
+   "source": "IAEA",
+   "bn": [
+    "Joint Comprehensive Plan of Action (JCPOA)",
+    "Paris Agreement",
+    "Kyoto Protocol",
+    "Nuclear Non-Proliferation Treaty"
+   ],
+   "en": [
+    "Joint Comprehensive Plan of Action (JCPOA)",
+    "Paris Agreement",
+    "Kyoto Protocol",
+    "Nuclear Non-Proliferation Treaty"
+   ]
+  },
+  {
+   "id": "bd-20150618-mustafizur-five-wickets-debut",
+   "serial": 217,
+   "date": "2015-06-18",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "অভিষেকে মুস্তাফিজুরের পাঁচ উইকেট",
+   "titleEn": "Mustafizur five wickets on debut",
+   "qBn": "মুস্তাফিজুর রহমান ওয়ানডে অভিষেকে কোন দলের বিপক্ষে পাঁচ উইকেট নেন?",
+   "qEn": "Against which team did Mustafizur Rahman take five wickets on ODI debut?",
+   "aBn": "ভারত",
+   "aEn": "India",
+   "detailBn": "২০১৫ সালের ১৮ জুন ভারতের বিপক্ষে অভিষেকে মুস্তাফিজুর রহমান ৫০ রানে ৫ উইকেট নেন।",
+   "detailEn": "Mustafizur Rahman took 5 for 50 on debut against India on 18 June 2015.",
+   "source": "ICC",
+   "bn": [
+    "ভারত",
+    "পাকিস্তান",
+    "দক্ষিণ আফ্রিকা",
+    "শ্রীলঙ্কা"
+   ],
+   "en": [
+    "India",
+    "Pakistan",
+    "South Africa",
+    "Sri Lanka"
+   ]
+  },
+  {
+   "id": "wd-20150425-nepal-earthquake-2015",
+   "serial": 216,
+   "date": "2015-04-25",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "নেপালে ভূমিকম্প",
+   "titleEn": "Nepal earthquake",
+   "qBn": "২০১৫ সালের ২৫ এপ্রিল নেপালে আঘাত হানা ভূমিকম্পের মাত্রা কত ছিল?",
+   "qEn": "What was the magnitude of the earthquake that struck Nepal on 25 April 2015?",
+   "aBn": "৭.৮",
+   "aEn": "7.8",
+   "detailBn": "২০১৫ সালের ২৫ এপ্রিল নেপালে ৭.৮ মাত্রার ভূমিকম্পে প্রায় নয় হাজার মানুষ মারা যান।",
+   "detailEn": "A magnitude 7.8 earthquake struck Nepal on 25 April 2015, killing about 9,000 people.",
+   "source": "USGS",
+   "bn": [
+    "৭.৮",
+    "৭.৩",
+    "৭.৫",
+    "৮.১"
+   ],
+   "en": [
+    "7.8",
+    "7.3",
+    "7.5",
+    "8.1"
+   ]
+  },
+  {
+   "id": "bd-20150422-soumya-127-pakistan",
+   "serial": 215,
+   "date": "2015-04-22",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "সৌম্যের অপরাজিত ১২৭",
+   "titleEn": "Soumya unbeaten 127",
+   "qBn": "২০১৫ সালে পাকিস্তানের বিপক্ষে অপরাজিত ১২৭ রান করেন কোন বাংলাদেশি ব্যাটার?",
+   "qEn": "Which Bangladeshi batter scored an unbeaten 127 against Pakistan in 2015?",
+   "aBn": "সৌম্য সরকার",
+   "aEn": "Soumya Sarkar",
+   "detailBn": "২০১৫ সালের ২২ এপ্রিল সৌম্য সরকার পাকিস্তানের বিপক্ষে অপরাজিত ১২৭ রান করেন।",
+   "detailEn": "Soumya Sarkar scored an unbeaten 127 against Pakistan on 22 April 2015.",
+   "source": "ICC",
+   "bn": [
+    "সৌম্য সরকার",
+    "তামিম ইকবাল",
+    "মুশফিকুর রহিম",
+    "সাকিব আল হাসান"
+   ],
+   "en": [
+    "Soumya Sarkar",
+    "Tamim Iqbal",
+    "Mushfiqur Rahim",
+    "Shakib Al Hasan"
+   ]
+  },
+  {
+   "id": "bd-20150422-pakistan-odi-whitewash-2015",
+   "serial": 214,
+   "date": "2015-04-22",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "পাকিস্তানকে ওয়ানডে হোয়াইটওয়াশ",
+   "titleEn": "ODI whitewash of Pakistan",
+   "qBn": "বাংলাদেশ পাকিস্তানকে প্রথম ওয়ানডে সিরিজে হোয়াইটওয়াশ সম্পন্ন করে কবে?",
+   "qEn": "When did Bangladesh complete their first ODI series whitewash of Pakistan?",
+   "aBn": "২২ এপ্রিল ২০১৫",
+   "aEn": "22 April 2015",
+   "detailBn": "২০১৫ সালের ২২ এপ্রিল তৃতীয় ওয়ানডে জিতে বাংলাদেশ পাকিস্তানকে ৩-০ ব্যবধানে হোয়াইটওয়াশ করে।",
+   "detailEn": "Bangladesh won the third ODI on 22 April 2015 to whitewash Pakistan 3-0.",
+   "source": "ICC",
+   "bn": [
+    "২২ এপ্রিল ২০১৫",
+    "২২ এপ্রিল ২০১৪",
+    "১৯ এপ্রিল ২০১৫",
+    "২২ মে ২০১৫"
+   ],
+   "en": [
+    "22 April 2015",
+    "22 April 2014",
+    "19 April 2015",
+    "22 May 2015"
+   ]
+  },
+  {
+   "id": "bd-20141201-zimbabwe-odi-whitewash-5-0",
+   "serial": 213,
+   "date": "2014-12-01",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "জিম্বাবুয়েকে ৫-০ হোয়াইটওয়াশ",
+   "titleEn": "5-0 whitewash of Zimbabwe",
+   "qBn": "২০১৪ সালে জিম্বাবুয়ের বিপক্ষে ওয়ানডে সিরিজ বাংলাদেশ কত ব্যবধানে জেতে?",
+   "qEn": "By what margin did Bangladesh win the 2014 ODI series against Zimbabwe?",
+   "aBn": "৫-০",
+   "aEn": "5-0",
+   "detailBn": "২০১৪ সালের ১ ডিসেম্বর শেষ ওয়ানডে জিতে বাংলাদেশ সিরিজ ৫-০ ব্যবধানে জেতে।",
+   "detailEn": "Bangladesh won the final ODI on 1 December 2014 to take the series 5-0.",
+   "source": "ICC",
+   "bn": [
+    "৫-০",
+    "৪-১",
+    "৩-২",
+    "৪-০"
+   ],
+   "en": [
+    "5-0",
+    "4-1",
+    "3-2",
+    "4-0"
+   ]
+  },
+  {
+   "id": "bd-20141201-taijul-hattrick-debut",
+   "serial": 212,
+   "date": "2014-12-01",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "অভিষেকে তাইজুলের হ্যাটট্রিক",
+   "titleEn": "Taijul hat-trick on debut",
+   "qBn": "ওয়ানডে অভিষেকে হ্যাটট্রিক করা প্রথম ক্রিকেটার কে?",
+   "qEn": "Who was the first cricketer to take a hat-trick on ODI debut?",
+   "aBn": "তাইজুল ইসলাম",
+   "aEn": "Taijul Islam",
+   "detailBn": "২০১৪ সালের ১ ডিসেম্বর জিম্বাবুয়ের বিপক্ষে অভিষেকে তাইজুল ইসলাম হ্যাটট্রিক করেন।",
+   "detailEn": "Taijul Islam took a hat-trick on debut against Zimbabwe on 1 December 2014.",
+   "source": "ICC",
+   "bn": [
+    "তাইজুল ইসলাম",
+    "রুবেল হোসেন",
+    "আব্দুর রাজ্জাক",
+    "শাহাদাত হোসেন"
+   ],
+   "en": [
+    "Taijul Islam",
+    "Rubel Hossain",
+    "Abdur Razzak",
+    "Shahadat Hossain"
+   ]
+  },
+  {
+   "id": "wd-20140924-mangalyaan-mars-orbit",
+   "serial": 211,
+   "date": "2014-09-24",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "মঙ্গলযান মঙ্গলের কক্ষপথে",
+   "titleEn": "Mangalyaan enters Mars orbit",
+   "qBn": "ভারতের মঙ্গলযান ২০১৪ সালের ২৪ সেপ্টেম্বর কোন গ্রহের কক্ষপথে প্রবেশ করে?",
+   "qEn": "Which planet's orbit did India's Mangalyaan enter on 24 September 2014?",
+   "aBn": "মঙ্গল",
+   "aEn": "Mars",
+   "detailBn": "ভারতের Mars Orbiter Mission বা মঙ্গলযান ২০১৪ সালের ২৪ সেপ্টেম্বর প্রথম প্রচেষ্টাতেই মঙ্গলের কক্ষপথে প্রবেশ করে।",
+   "detailEn": "India's Mars Orbiter Mission, Mangalyaan, entered Mars orbit on its first attempt on 24 September 2014.",
+   "source": "ISRO",
+   "bn": [
+    "মঙ্গল",
+    "শুক্র",
+    "বৃহস্পতি",
+    "শনি"
+   ],
+   "en": [
+    "Mars",
+    "Venus",
+    "Jupiter",
+    "Saturn"
+   ]
+  },
+  {
+   "id": "bd-20140617-taskin-five-wickets-debut",
+   "serial": 210,
+   "date": "2014-06-17",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "অভিষেকে তাসকিনের পাঁচ উইকেট",
+   "titleEn": "Taskin five wickets on debut",
+   "qBn": "ওয়ানডে অভিষেকে পাঁচ উইকেট নেওয়া প্রথম বাংলাদেশি বোলার কে?",
+   "qEn": "Who was the first Bangladeshi bowler to take five wickets on ODI debut?",
+   "aBn": "তাসকিন আহমেদ",
+   "aEn": "Taskin Ahmed",
+   "detailBn": "২০১৪ সালের ১৭ জুন ভারতের বিপক্ষে অভিষেকে তাসকিন আহমেদ ২৮ রানে ৫ উইকেট নেন।",
+   "detailEn": "Taskin Ahmed took 5 for 28 on debut against India on 17 June 2014.",
+   "source": "ICC",
+   "bn": [
+    "তাসকিন আহমেদ",
+    "মুস্তাফিজুর রহমান",
+    "রুবেল হোসেন",
+    "আল-আমিন হোসেন"
+   ],
+   "en": [
+    "Taskin Ahmed",
+    "Mustafizur Rahman",
+    "Rubel Hossain",
+    "Al-Amin Hossain"
+   ]
+  },
+  {
+   "id": "wd-20140308-mh370-disappears",
+   "serial": 209,
+   "date": "2014-03-08",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "MH370 নিখোঁজ",
+   "titleEn": "MH370 disappears",
+   "qBn": "২০১৪ সালের ৮ মার্চ নিখোঁজ মালয়েশিয়া এয়ারলাইন্সের MH370 ফ্লাইটে মোট কতজন ছিলেন?",
+   "qEn": "How many people were aboard Malaysia Airlines flight MH370 when it disappeared on 8 March 2014?",
+   "aBn": "২৩৯ জন",
+   "aEn": "239 people",
+   "detailBn": "কুয়ালালামপুর থেকে বেইজিংগামী MH370 ফ্লাইট ২০১৪ সালের ৮ মার্চ ২২৭ যাত্রী ও ১২ ক্রুসহ মোট ২৩৯ জন নিয়ে নিখোঁজ হয়।",
+   "detailEn": "Flight MH370 from Kuala Lumpur to Beijing disappeared on 8 March 2014 with 227 passengers and 12 crew, 239 people in total.",
+   "source": "Malaysia Airlines",
+   "bn": [
+    "২৩৯ জন",
+    "২২৭ জন",
+    "২৩০ জন",
+    "২৪৯ জন"
+   ],
+   "en": [
+    "239 people",
+    "227 people",
+    "230 people",
+    "249 people"
+   ]
+  },
+  {
+   "id": "wd-20131205-nelson-mandela-dies",
+   "serial": 208,
+   "date": "2013-12-05",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "নেলসন ম্যান্ডেলার মৃত্যু",
+   "titleEn": "Nelson Mandela dies",
+   "qBn": "২০১৩ সালের ৫ ডিসেম্বর মৃত্যুর সময় নেলসন ম্যান্ডেলার বয়স কত ছিল?",
+   "qEn": "How old was Nelson Mandela when he died on 5 December 2013?",
+   "aBn": "৯৫ বছর",
+   "aEn": "95 years",
+   "detailBn": "দক্ষিণ আফ্রিকার প্রথম গণতান্ত্রিকভাবে নির্বাচিত রাষ্ট্রপতি নেলসন ম্যান্ডেলা ২০১৩ সালের ৫ ডিসেম্বর জোহানেসবার্গে ৯৫ বছর বয়সে মারা যান।",
+   "detailEn": "Nelson Mandela, South Africa's first democratically elected president, died in Johannesburg aged 95 on 5 December 2013.",
+   "source": "Nelson Mandela Foundation",
+   "bn": [
+    "৯৫ বছর",
+    "৯০ বছর",
+    "৯৩ বছর",
+    "৯৮ বছর"
+   ],
+   "en": [
+    "95 years",
+    "90 years",
+    "93 years",
+    "98 years"
+   ]
+  },
+  {
+   "id": "wd-20131108-typhoon-haiyan-philippines",
+   "serial": 207,
+   "date": "2013-11-08",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "ফিলিপাইনে টাইফুন হাইয়ান",
+   "titleEn": "Typhoon Haiyan hits Philippines",
+   "qBn": "২০১৩ সালের ৮ নভেম্বর সুপার টাইফুন হাইয়ান কোন দেশে আঘাত হানে?",
+   "qEn": "Which country did Super Typhoon Haiyan strike on 8 November 2013?",
+   "aBn": "ফিলিপাইন",
+   "aEn": "Philippines",
+   "detailBn": "সুপার টাইফুন হাইয়ান ২০১৩ সালের ৮ নভেম্বর ফিলিপাইনে আঘাত হানে এবং ছয় হাজারের বেশি মানুষ মারা যান।",
+   "detailEn": "Super Typhoon Haiyan struck the Philippines on 8 November 2013, killing more than 6,000 people.",
+   "source": "UN OCHA",
+   "bn": [
+    "ফিলিপাইন",
+    "জাপান",
+    "ভিয়েতনাম",
+    "ইন্দোনেশিয়া"
+   ],
+   "en": [
+    "Philippines",
+    "Japan",
+    "Vietnam",
+    "Indonesia"
+   ]
+  },
+  {
+   "id": "bd-20130908-3g-spectrum-auction",
+   "serial": 206,
+   "date": "2013-09-08",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "থ্রিজি স্পেকট্রাম নিলাম",
+   "titleEn": "3G spectrum auction",
+   "qBn": "বাংলাদেশে থ্রিজি স্পেকট্রাম নিলাম কবে হয়?",
+   "qEn": "When was the 3G spectrum auction held in Bangladesh?",
+   "aBn": "৮ সেপ্টেম্বর ২০১৩",
+   "aEn": "8 September 2013",
+   "detailBn": "২০১৩ সালের ৮ সেপ্টেম্বরের নিলামে গ্রামীণফোন, বাংলালিংক, রবি ও এয়ারটেল থ্রিজি স্পেকট্রাম পায়।",
+   "detailEn": "Grameenphone, Banglalink, Robi and Airtel won 3G spectrum at the auction on 8 September 2013.",
+   "source": "Bangladesh Telecommunication Regulatory Commission (BTRC)",
+   "bn": [
+    "৮ সেপ্টেম্বর ২০১৩",
+    "৮ সেপ্টেম্বর ২০১২",
+    "৮ অক্টোবর ২০১৩",
+    "৮ সেপ্টেম্বর ২০১৪"
+   ],
+   "en": [
+    "8 September 2013",
+    "8 September 2012",
+    "8 October 2013",
+    "8 September 2014"
+   ]
+  },
+  {
+   "id": "bd-20130430-shirin-sharmin-first-woman-speaker",
+   "serial": 205,
+   "date": "2013-04-30",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "প্রথম নারী স্পিকার শিরীন শারমিন",
+   "titleEn": "Shirin Sharmin first woman Speaker",
+   "qBn": "জাতীয় সংসদের প্রথম নারী স্পিকার কে?",
+   "qEn": "Who was the first woman Speaker of the Jatiya Sangsad?",
+   "aBn": "শিরীন শারমিন চৌধুরী",
+   "aEn": "Shirin Sharmin Chaudhury",
+   "detailBn": "২০১৩ সালের ৩০ এপ্রিল শিরীন শারমিন চৌধুরী প্রথম নারী স্পিকার নির্বাচিত হন।",
+   "detailEn": "Shirin Sharmin Chaudhury was elected the first woman Speaker on 30 April 2013.",
+   "source": "Jatiya Sangsad",
+   "bn": [
+    "শিরীন শারমিন চৌধুরী",
+    "সৈয়দা সাজেদা চৌধুরী",
+    "মতিয়া চৌধুরী",
+    "দীপু মনি"
+   ],
+   "en": [
+    "Shirin Sharmin Chaudhury",
+    "Syeda Sajeda Chowdhury",
+    "Matia Chowdhury",
+    "Dipu Moni"
+   ]
+  },
+  {
+   "id": "bd-20130424-abdul-hamid-president-sworn",
+   "serial": 204,
+   "date": "2013-04-24",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "আব্দুল হামিদের রাষ্ট্রপতি হিসেবে শপথ",
+   "titleEn": "Abdul Hamid sworn in as president",
+   "qBn": "মো. আব্দুল হামিদ রাষ্ট্রপতি হিসেবে কবে শপথ নেন?",
+   "qEn": "When was Md Abdul Hamid sworn in as president?",
+   "aBn": "২৪ এপ্রিল ২০১৩",
+   "aEn": "24 April 2013",
+   "detailBn": "২০১৩ সালের ২৪ এপ্রিল আব্দুল হামিদ বাংলাদেশের ২০তম রাষ্ট্রপতি হিসেবে শপথ নেন।",
+   "detailEn": "Abdul Hamid was sworn in as the 20th president of Bangladesh on 24 April 2013.",
+   "source": "Bangabhaban",
+   "bn": [
+    "২৪ এপ্রিল ২০১৩",
+    "২৪ এপ্রিল ২০১২",
+    "২২ এপ্রিল ২০১৩",
+    "২৪ মে ২০১৩"
+   ],
+   "en": [
+    "24 April 2013",
+    "24 April 2012",
+    "22 April 2013",
+    "24 May 2013"
+   ]
+  },
+  {
+   "id": "bd-20130328-abdur-razzak-200-odi-wickets",
+   "serial": 203,
+   "date": "2013-03-28",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "আব্দুর রাজ্জাকের ২০০ ওয়ানডে উইকেট",
+   "titleEn": "Abdur Razzak 200 ODI wickets",
+   "qBn": "প্রথম বাংলাদেশি বোলার হিসেবে ওয়ানডেতে ২০০ উইকেট পান কে?",
+   "qEn": "Who was the first Bangladeshi bowler to take 200 ODI wickets?",
+   "aBn": "আব্দুর রাজ্জাক",
+   "aEn": "Abdur Razzak",
+   "detailBn": "২০১৩ সালের ২৮ মার্চ শ্রীলঙ্কার বিপক্ষে ৫ উইকেট নিয়ে আব্দুর রাজ্জাক প্রথম বাংলাদেশি হিসেবে ২০০ ওয়ানডে উইকেট পূর্ণ করেন।",
+   "detailEn": "Abdur Razzak took five wickets against Sri Lanka on 28 March 2013 to become the first Bangladeshi to reach 200 ODI wickets.",
+   "source": "ICC",
+   "bn": [
+    "আব্দুর রাজ্জাক",
+    "সাকিব আল হাসান",
+    "মাশরাফি বিন মুর্তজা",
+    "রুবেল হোসেন"
+   ],
+   "en": [
+    "Abdur Razzak",
+    "Shakib Al Hasan",
+    "Mashrafe Bin Mortaza",
+    "Rubel Hossain"
+   ]
+  },
+  {
+   "id": "bd-20130328-first-odi-win-in-sri-lanka",
+   "serial": 202,
+   "date": "2013-03-28",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "শ্রীলঙ্কায় প্রথম ওয়ানডে জয়",
+   "titleEn": "First ODI win in Sri Lanka",
+   "qBn": "শ্রীলঙ্কার মাটিতে বাংলাদেশ প্রথম ওয়ানডে জয় পায় কবে?",
+   "qEn": "When did Bangladesh record their first ODI win on Sri Lankan soil?",
+   "aBn": "২৮ মার্চ ২০১৩",
+   "aEn": "28 March 2013",
+   "detailBn": "২০১৩ সালের ২৮ মার্চ পাল্লেকেলেতে বৃষ্টি-আইনে শ্রীলঙ্কাকে ৩ উইকেটে হারায় বাংলাদেশ।",
+   "detailEn": "Bangladesh beat Sri Lanka by 3 wickets under the rain rule at Pallekele on 28 March 2013.",
+   "source": "ICC",
+   "bn": [
+    "২৮ মার্চ ২০১৩",
+    "২৮ মার্চ ২০১২",
+    "২৩ মার্চ ২০১৩",
+    "২৮ এপ্রিল ২০১৩"
+   ],
+   "en": [
+    "28 March 2013",
+    "28 March 2012",
+    "23 March 2013",
+    "28 April 2013"
+   ]
+  },
+  {
+   "id": "wd-20130215-asteroid-2012-da14-flyby",
+   "serial": 201,
+   "date": "2013-02-15",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "গ্রহাণু 2012 DA14-এর কাছ দিয়ে যাওয়া",
+   "titleEn": "Asteroid 2012 DA14 flyby",
+   "qBn": "২০১৩ সালের ১৫ ফেব্রুয়ারি গ্রহাণু 2012 DA14 পৃথিবীর পৃষ্ঠ থেকে প্রায় কত দূর দিয়ে যায়?",
+   "qEn": "About how far from Earth's surface did asteroid 2012 DA14 pass on 15 February 2013?",
+   "aBn": "২৭,৭০০ কিলোমিটার",
+   "aEn": "27,700 kilometres",
+   "detailBn": "গ্রহাণু 2012 DA14 ২০১৩ সালের ১৫ ফেব্রুয়ারি পৃথিবীর পৃষ্ঠ থেকে প্রায় ২৭,৭০০ কিলোমিটার দূর দিয়ে যায়, যা চেলিয়াবিনস্ক ঘটনার সঙ্গে সম্পর্কিত ছিল না।",
+   "detailEn": "Asteroid 2012 DA14 passed about 27,700 km from Earth's surface on 15 February 2013, unrelated to the Chelyabinsk event.",
+   "source": "NASA",
+   "bn": [
+    "২৭,৭০০ কিলোমিটার",
+    "৭,৭০০ কিলোমিটার",
+    "৭৭,০০০ কিলোমিটার",
+    "৩,৮৪,০০০ কিলোমিটার"
+   ],
+   "en": [
+    "27,700 kilometres",
+    "7,700 kilometres",
+    "77,000 kilometres",
+    "384,000 kilometres"
+   ]
+  },
+  {
+   "id": "wd-20130215-chelyabinsk-meteor",
+   "serial": 200,
+   "date": "2013-02-15",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "চেলিয়াবিনস্ক উল্কা বিস্ফোরণ",
+   "titleEn": "Chelyabinsk meteor explosion",
+   "qBn": "২০১৩ সালের ১৫ ফেব্রুয়ারি রাশিয়ার কোন শহরের আকাশে উল্কা বিস্ফোরিত হয়?",
+   "qEn": "Over which Russian city did a meteor explode on 15 February 2013?",
+   "aBn": "চেলিয়াবিনস্ক",
+   "aEn": "Chelyabinsk",
+   "detailBn": "২০১৩ সালের ১৫ ফেব্রুয়ারি রাশিয়ার চেলিয়াবিনস্কের আকাশে একটি উল্কা বিস্ফোরিত হয়ে প্রায় ১,৫০০ মানুষ আহত হন।",
+   "detailEn": "A meteor exploded over Chelyabinsk, Russia, on 15 February 2013, injuring about 1,500 people.",
+   "source": "NASA",
+   "bn": [
+    "চেলিয়াবিনস্ক",
+    "মস্কো",
+    "কাজান",
+    "নোভোসিবিরস্ক"
+   ],
+   "en": [
+    "Chelyabinsk",
+    "Moscow",
+    "Kazan",
+    "Novosibirsk"
+   ]
+  },
+  {
+   "id": "bd-20130102-hatirjheel-opened",
+   "serial": 199,
+   "date": "2013-01-02",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "হাতিরঝিল উদ্বোধন",
+   "titleEn": "Hatirjheel opened",
+   "qBn": "ঢাকার হাতিরঝিল প্রকল্প কবে জনসাধারণের জন্য খুলে দেওয়া হয়?",
+   "qEn": "When was Dhaka's Hatirjheel project opened to the public?",
+   "aBn": "২ জানুয়ারি ২০১৩",
+   "aEn": "2 January 2013",
+   "detailBn": "২০১৩ সালের ২ জানুয়ারি হাতিরঝিল-বেগুনবাড়ি প্রকল্প উদ্বোধন করা হয়।",
+   "detailEn": "The Hatirjheel-Begunbari project was inaugurated on 2 January 2013.",
+   "source": "Rajdhani Unnayan Kartripakkha (RAJUK)",
+   "bn": [
+    "২ জানুয়ারি ২০১৩",
+    "২ জানুয়ারি ২০১২",
+    "২ জানুয়ারি ২০১৪",
+    "১ ফেব্রুয়ারি ২০১৩"
+   ],
+   "en": [
+    "2 January 2013",
+    "2 January 2012",
+    "2 January 2014",
+    "1 February 2013"
+   ]
+  },
+  {
+   "id": "wd-20121014-baumgartner-space-jump",
+   "serial": 198,
+   "date": "2012-10-14",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "বাউমগার্টনারের মহাকাশ লাফ",
+   "titleEn": "Baumgartner space jump",
+   "qBn": "মুক্তপতনে প্রথম শব্দের বাধা ভাঙেন কে, ২০১২ সালের ১৪ অক্টোবর?",
+   "qEn": "Who first broke the sound barrier in freefall on 14 October 2012?",
+   "aBn": "ফেলিক্স বাউমগার্টনার",
+   "aEn": "Felix Baumgartner",
+   "detailBn": "অস্ট্রিয়ান ফেলিক্স বাউমগার্টনার ২০১২ সালের ১৪ অক্টোবর প্রায় ৩৯ কিলোমিটার উচ্চতা থেকে লাফ দিয়ে মুক্তপতনে শব্দের বাধা ভাঙেন।",
+   "detailEn": "Austria's Felix Baumgartner jumped from about 39 km on 14 October 2012 and broke the sound barrier in freefall.",
+   "source": "FAI",
+   "bn": [
+    "ফেলিক্স বাউমগার্টনার",
+    "অ্যালান ইউস্টেস",
+    "জোসেফ কিটিঙ্গার",
+    "ইউরি গ্যাগারিন"
+   ],
+   "en": [
+    "Felix Baumgartner",
+    "Alan Eustace",
+    "Joseph Kittinger",
+    "Yuri Gagarin"
+   ]
+  },
+  {
+   "id": "wd-20120805-murray-olympic-tennis-gold",
+   "serial": 197,
+   "date": "2012-08-05",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "মারের অলিম্পিক টেনিস স্বর্ণ",
+   "titleEn": "Murray Olympic tennis gold",
+   "qBn": "লন্ডন অলিম্পিকে ২০১২ সালের ৫ আগস্ট পুরুষ এককে টেনিস স্বর্ণ জেতেন কে?",
+   "qEn": "Who won the men's singles tennis gold at the London Olympics on 5 August 2012?",
+   "aBn": "অ্যান্ডি মারে",
+   "aEn": "Andy Murray",
+   "detailBn": "অ্যান্ডি মারে ২০১২ সালের ৫ আগস্ট উইম্বলডনে রজার ফেদেরারকে সরাসরি সেটে হারিয়ে অলিম্পিক স্বর্ণ জেতেন।",
+   "detailEn": "Andy Murray beat Roger Federer in straight sets at Wimbledon on 5 August 2012 to win Olympic gold.",
+   "source": "Olympics",
+   "bn": [
+    "অ্যান্ডি মারে",
+    "রজার ফেদেরার",
+    "নোভাক জোকোভিচ",
+    "হুয়ান মার্টিন দেল পোত্রো"
+   ],
+   "en": [
+    "Andy Murray",
+    "Roger Federer",
+    "Novak Djokovic",
+    "Juan Martín del Potro"
+   ]
+  },
+  {
+   "id": "wd-20120805-bolt-london-100m-gold",
+   "serial": 196,
+   "date": "2012-08-05",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "বোল্টের লন্ডন ১০০ মিটার স্বর্ণ",
+   "titleEn": "Bolt London 100m gold",
+   "qBn": "লন্ডন অলিম্পিকে ২০১২ সালের ৫ আগস্ট উসাইন বোল্ট কত সেকেন্ডে ১০০ মিটার স্বর্ণ জেতেন?",
+   "qEn": "In what time did Usain Bolt win the London Olympic 100m gold on 5 August 2012?",
+   "aBn": "৯.৬৩ সেকেন্ড",
+   "aEn": "9.63 seconds",
+   "detailBn": "উসাইন বোল্ট ২০১২ সালের ৫ আগস্ট লন্ডনে অলিম্পিক রেকর্ড ৯.৬৩ সেকেন্ডে ১০০ মিটার স্বর্ণ ধরে রাখেন।",
+   "detailEn": "Usain Bolt retained the Olympic 100m title in London on 5 August 2012 in an Olympic record 9.63 seconds.",
+   "source": "Olympics",
+   "bn": [
+    "৯.৬৩ সেকেন্ড",
+    "৯.৫৮ সেকেন্ড",
+    "৯.৬৯ সেকেন্ড",
+    "৯.৭৫ সেকেন্ড"
+   ],
+   "en": [
+    "9.63 seconds",
+    "9.58 seconds",
+    "9.69 seconds",
+    "9.75 seconds"
+   ]
+  },
+  {
+   "id": "bd-20120519-nishat-majumdar-everest",
+   "serial": 195,
+   "date": "2012-05-19",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "নিশাত মজুমদারের এভারেস্ট জয়",
+   "titleEn": "Nishat Majumdar summits Everest",
+   "qBn": "প্রথম বাংলাদেশি নারী হিসেবে এভারেস্টের চূড়ায় ওঠেন কে?",
+   "qEn": "Who was the first Bangladeshi woman to summit Mount Everest?",
+   "aBn": "নিশাত মজুমদার",
+   "aEn": "Nishat Majumdar",
+   "detailBn": "২০১২ সালের ১৯ মে নিশাত মজুমদার প্রথম বাংলাদেশি নারী হিসেবে এভারেস্টের চূড়ায় ওঠেন।",
+   "detailEn": "Nishat Majumdar became the first Bangladeshi woman to summit Everest on 19 May 2012.",
+   "source": "Bangla Mountaineering and Trekking Club",
+   "bn": [
+    "নিশাত মজুমদার",
+    "ওয়াসফিয়া নাজরীন",
+    "শামসুন্নাহার",
+    "ফারজানা হক"
+   ],
+   "en": [
+    "Nishat Majumdar",
+    "Wasfia Nazreen",
+    "Shamsunnahar",
+    "Farzana Hoque"
+   ]
+  },
+  {
+   "id": "bd-20120229-dhaka-gladiators-first-bpl",
+   "serial": 194,
+   "date": "2012-02-29",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "প্রথম বিপিএল চ্যাম্পিয়ন ঢাকা গ্ল্যাডিয়েটর্স",
+   "titleEn": "Dhaka Gladiators first BPL champions",
+   "qBn": "বিপিএলের প্রথম আসরের চ্যাম্পিয়ন কোন দল?",
+   "qEn": "Which team won the first edition of the BPL?",
+   "aBn": "ঢাকা গ্ল্যাডিয়েটর্স",
+   "aEn": "Dhaka Gladiators",
+   "detailBn": "২০১২ সালের ২৯ ফেব্রুয়ারি ফাইনালে বরিশাল বার্নার্সকে হারিয়ে ঢাকা গ্ল্যাডিয়েটর্স প্রথম বিপিএলের শিরোপা জেতে।",
+   "detailEn": "Dhaka Gladiators beat Barisal Burners in the final on 29 February 2012 to win the first BPL title.",
+   "source": "Bangladesh Cricket Board",
+   "bn": [
+    "ঢাকা গ্ল্যাডিয়েটর্স",
+    "বরিশাল বার্নার্স",
+    "খুলনা রয়েল বেঙ্গলস",
+    "চট্টগ্রাম কিংস"
+   ],
+   "en": [
+    "Dhaka Gladiators",
+    "Barisal Burners",
+    "Khulna Royal Bengals",
+    "Chittagong Kings"
+   ]
+  },
+  {
+   "id": "wd-20111007-nobel-peace-three-women",
+   "serial": 193,
+   "date": "2011-10-07",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "তিন নারীর শান্তিতে নোবেল",
+   "titleEn": "Nobel Peace for three women",
+   "qBn": "২০১১ সালে শান্তিতে নোবেল যৌথভাবে কারা পান?",
+   "qEn": "Who jointly won the 2011 Nobel Peace Prize?",
+   "aBn": "এলেন জনসন সারলিফ, লেইমা বোই ও তাওয়াক্কুল কারমান",
+   "aEn": "Ellen Johnson Sirleaf, Leymah Gbowee and Tawakkol Karman",
+   "detailBn": "নারীর নিরাপত্তা ও শান্তি প্রতিষ্ঠায় অহিংস সংগ্রামের জন্য ২০১১ সালের ৭ অক্টোবর এই তিন নারীকে যৌথভাবে শান্তিতে নোবেল দেওয়ার ঘোষণা হয়।",
+   "detailEn": "The three women were announced on 7 October 2011 as joint Peace laureates for their non-violent struggle for women's safety and peace-building.",
+   "source": "Nobel Prize",
+   "bn": [
+    "এলেন জনসন সারলিফ, লেইমা বোই ও তাওয়াক্কুল কারমান",
+    "মালালা ইউসুফজাই, কৈলাশ সত্যার্থী ও নাদিয়া মুরাদ",
+    "আং সান সু চি, শিরিন এবাদি ও ওয়াংগারি মাথাই",
+    "লিউ শিয়াওবো, বারাক ওবামা ও আল গোর"
+   ],
+   "en": [
+    "Ellen Johnson Sirleaf, Leymah Gbowee and Tawakkol Karman",
+    "Malala Yousafzai, Kailash Satyarthi and Nadia Murad",
+    "Aung San Suu Kyi, Shirin Ebadi and Wangari Maathai",
+    "Liu Xiaobo, Barack Obama and Al Gore"
+   ]
+  },
+  {
+   "id": "wd-20111005-shechtman-nobel-chemistry",
+   "serial": 192,
+   "date": "2011-10-05",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "শেখটম্যানের রসায়নে নোবেল",
+   "titleEn": "Shechtman Nobel Chemistry",
+   "qBn": "কোয়াসিক্রিস্টাল আবিষ্কারের জন্য ২০১১ সালে রসায়নে নোবেল পান কে?",
+   "qEn": "Who won the 2011 Nobel Prize in Chemistry for discovering quasicrystals?",
+   "aBn": "ড্যান শেখটম্যান",
+   "aEn": "Dan Shechtman",
+   "detailBn": "২০১১ সালের ৫ অক্টোবর কোয়াসিক্রিস্টাল আবিষ্কারের জন্য ইসরায়েলি বিজ্ঞানী ড্যান শেখটম্যানকে রসায়নে নোবেল দেওয়ার ঘোষণা হয়।",
+   "detailEn": "Israeli scientist Dan Shechtman was announced on 5 October 2011 as the Chemistry Nobel laureate for discovering quasicrystals.",
+   "source": "Nobel Prize",
+   "bn": [
+    "ড্যান শেখটম্যান",
+    "আকিরা সুজুকি",
+    "রিচার্ড হেক",
+    "ই-ইচি নেগিশি"
+   ],
+   "en": [
+    "Dan Shechtman",
+    "Akira Suzuki",
+    "Richard Heck",
+    "Ei-ichi Negishi"
+   ]
+  },
+  {
+   "id": "wd-20111005-steve-jobs-dies",
+   "serial": 191,
+   "date": "2011-10-05",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "স্টিভ জবসের মৃত্যু",
+   "titleEn": "Steve Jobs dies",
+   "qBn": "২০১১ সালের ৫ অক্টোবর Apple-এর কোন সহ-প্রতিষ্ঠাতা ৫৬ বছর বয়সে মারা যান?",
+   "qEn": "Which Apple co-founder died aged 56 on 5 October 2011?",
+   "aBn": "স্টিভ জবস",
+   "aEn": "Steve Jobs",
+   "detailBn": "Apple-এর সহ-প্রতিষ্ঠাতা স্টিভ জবস ২০১১ সালের ৫ অক্টোবর অগ্ন্যাশয়ের ক্যানসারে ৫৬ বছর বয়সে মারা যান।",
+   "detailEn": "Apple co-founder Steve Jobs died of pancreatic cancer aged 56 on 5 October 2011.",
+   "source": "Apple",
+   "bn": [
+    "স্টিভ জবস",
+    "বিল গেটস",
+    "জেফ বেজোস",
+    "মার্ক জাকারবার্গ"
+   ],
+   "en": [
+    "Steve Jobs",
+    "Bill Gates",
+    "Jeff Bezos",
+    "Mark Zuckerberg"
+   ]
+  },
+  {
+   "id": "bd-20110311-imrul-kayes-player-of-match-england",
+   "serial": 190,
+   "date": "2011-03-11",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "ইমরুল কায়েস ম্যাচসেরা",
+   "titleEn": "Imrul Kayes player of the match",
+   "qBn": "২০১১ বিশ্বকাপে ইংল্যান্ডের বিপক্ষে জয়ের ম্যাচে ম্যাচসেরা হন কে?",
+   "qEn": "Who was player of the match in the 2011 World Cup win over England?",
+   "aBn": "ইমরুল কায়েস",
+   "aEn": "Imrul Kayes",
+   "detailBn": "২০১১ সালের ১১ মার্চ ইমরুল কায়েস ৬০ রান করে ম্যাচসেরা হন।",
+   "detailEn": "Imrul Kayes scored 60 and was player of the match on 11 March 2011.",
+   "source": "ICC",
+   "bn": [
+    "ইমরুল কায়েস",
+    "তামিম ইকবাল",
+    "সাকিব আল হাসান",
+    "মাহমুদউল্লাহ"
+   ],
+   "en": [
+    "Imrul Kayes",
+    "Tamim Iqbal",
+    "Shakib Al Hasan",
+    "Mahmudullah"
+   ]
+  },
+  {
+   "id": "bd-20110311-beat-england-world-cup-2011",
+   "serial": 189,
+   "date": "2011-03-11",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "বিশ্বকাপে ইংল্যান্ডকে হারায় বাংলাদেশ",
+   "titleEn": "Bangladesh beat England at World Cup",
+   "qBn": "২০১১ বিশ্বকাপে বাংলাদেশ ইংল্যান্ডকে কত উইকেটে হারায়?",
+   "qEn": "By how many wickets did Bangladesh beat England at the 2011 World Cup?",
+   "aBn": "২ উইকেটে",
+   "aEn": "By 2 wickets",
+   "detailBn": "২০১১ সালের ১১ মার্চ চট্টগ্রামে ইংল্যান্ডের ২২৫ রান তাড়া করে বাংলাদেশ ২ উইকেটে জেতে।",
+   "detailEn": "Bangladesh chased England's 225 in Chattogram on 11 March 2011 to win by 2 wickets.",
+   "source": "ICC",
+   "bn": [
+    "২ উইকেটে",
+    "৩ উইকেটে",
+    "৫ উইকেটে",
+    "১ উইকেটে"
+   ],
+   "en": [
+    "By 2 wickets",
+    "By 3 wickets",
+    "By 5 wickets",
+    "By 1 wicket"
+   ]
+  },
+  {
+   "id": "wd-20101202-qatar-2022-world-cup-host",
+   "serial": 188,
+   "date": "2010-12-02",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "কাতার ২০২২ বিশ্বকাপের আয়োজক",
+   "titleEn": "Qatar awarded 2022 World Cup",
+   "qBn": "২০১০ সালের ২ ডিসেম্বর FIFA ২০২২ বিশ্বকাপের আয়োজক হিসেবে কোন দেশকে বেছে নেয়?",
+   "qEn": "Which country did FIFA choose on 2 December 2010 to host the 2022 World Cup?",
+   "aBn": "কাতার",
+   "aEn": "Qatar",
+   "detailBn": "২০১০ সালের ২ ডিসেম্বর জুরিখে FIFA ২০১৮ বিশ্বকাপের জন্য রাশিয়া ও ২০২২ বিশ্বকাপের জন্য কাতারকে আয়োজক ঘোষণা করে।",
+   "detailEn": "On 2 December 2010 in Zurich, FIFA awarded the 2018 World Cup to Russia and the 2022 World Cup to Qatar.",
+   "source": "FIFA",
+   "bn": [
+    "কাতার",
+    "যুক্তরাষ্ট্র",
+    "জাপান",
+    "অস্ট্রেলিয়া"
+   ],
+   "en": [
+    "Qatar",
+    "United States",
+    "Japan",
+    "Australia"
+   ]
+  },
+  {
+   "id": "bd-20101017-new-zealand-odi-whitewash",
+   "serial": 187,
+   "date": "2010-10-17",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "নিউজিল্যান্ডকে ৪-০ ব্যবধানে হোয়াইটওয়াশ (২০১০)",
+   "titleEn": "4-0 ODI whitewash of New Zealand (2010)",
+   "qBn": "বাংলাদেশ নিউজিল্যান্ডকে ৪-০ ব্যবধানে ওয়ানডে সিরিজে হোয়াইটওয়াশ সম্পন্ন করে কবে?",
+   "qEn": "When did Bangladesh complete a 4-0 ODI series whitewash of New Zealand?",
+   "aBn": "১৭ অক্টোবর ২০১০",
+   "aEn": "17 October 2010",
+   "detailBn": "২০১০ সালের ১৭ অক্টোবর শেষ ওয়ানডে জিতে বাংলাদেশ নিউজিল্যান্ডকে ৪-০ ব্যবধানে হোয়াইটওয়াশ করে; একটি ম্যাচ বৃষ্টিতে পরিত্যক্ত হয়েছিল।",
+   "detailEn": "Bangladesh won the final ODI on 17 October 2010 to whitewash New Zealand 4-0; one match was abandoned due to rain.",
+   "source": "ICC",
+   "bn": [
+    "১৭ অক্টোবর ২০১০",
+    "১৭ অক্টোবর ২০১১",
+    "১৪ অক্টোবর ২০১০",
+    "১৭ নভেম্বর ২০১০"
+   ],
+   "en": [
+    "17 October 2010",
+    "17 October 2011",
+    "14 October 2010",
+    "17 November 2010"
+   ]
+  },
+  {
+   "id": "wd-20101013-chile-miners-rescued",
+   "serial": 186,
+   "date": "2010-10-13",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "চিলির খনি শ্রমিক উদ্ধার",
+   "titleEn": "Chile miners rescued",
+   "qBn": "২০১০ সালে চিলির সান হোসে খনিতে আটকা পড়া কতজন শ্রমিককে জীবিত উদ্ধার করা হয়?",
+   "qEn": "How many miners trapped in Chile's San José mine were rescued alive in 2010?",
+   "aBn": "৩৩ জন",
+   "aEn": "33",
+   "detailBn": "২০১০ সালের ১৩ অক্টোবর ৬৯ দিন ভূগর্ভে থাকার পর চিলির সান হোসে খনির সব ৩৩ শ্রমিককে জীবিত উদ্ধার করা হয়।",
+   "detailEn": "All 33 miners trapped in Chile's San José mine were rescued alive on 13 October 2010 after 69 days underground.",
+   "source": "Britannica",
+   "bn": [
+    "৩৩ জন",
+    "২৭ জন",
+    "৩০ জন",
+    "৩৬ জন"
+   ],
+   "en": [
+    "33",
+    "27",
+    "30",
+    "36"
+   ]
+  },
+  {
+   "id": "bd-20100616-jute-genome-decoded",
+   "serial": 185,
+   "date": "2010-06-16",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "পাটের জিনোম উন্মোচন",
+   "titleEn": "Jute genome decoded",
+   "qBn": "বাংলাদেশি গবেষকদের পাটের জিনোম উন্মোচনের ঘোষণা কবে দেওয়া হয়?",
+   "qEn": "When was the decoding of the jute genome by Bangladeshi researchers announced?",
+   "aBn": "১৬ জুন ২০১০",
+   "aEn": "16 June 2010",
+   "detailBn": "২০১০ সালের ১৬ জুন সংসদে জানানো হয়, বাংলাদেশি গবেষকরা পাটের খসড়া জিনোম সিকোয়েন্স উন্মোচন করেছেন।",
+   "detailEn": "On 16 June 2010 it was announced in parliament that Bangladeshi researchers had decoded the draft jute genome sequence.",
+   "source": "University of Dhaka / Bangladesh Jute Research Institute",
+   "bn": [
+    "১৬ জুন ২০১০",
+    "১৬ জুন ২০০৯",
+    "১৬ জুন ২০১১",
+    "১৫ জুলাই ২০১০"
+   ],
+   "en": [
+    "16 June 2010",
+    "16 June 2009",
+    "16 June 2011",
+    "15 July 2010"
+   ]
+  },
+  {
+   "id": "bd-20100129-south-asian-games-dhaka",
+   "serial": 184,
+   "date": "2010-01-29",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "ঢাকায় দক্ষিণ এশীয় গেমস",
+   "titleEn": "South Asian Games in Dhaka",
+   "qBn": "একাদশ দক্ষিণ এশীয় গেমস কোথায় শুরু হয়?",
+   "qEn": "Where did the 11th South Asian Games begin?",
+   "aBn": "ঢাকা, বাংলাদেশ",
+   "aEn": "Dhaka, Bangladesh",
+   "detailBn": "২০১০ সালের ২৯ জানুয়ারি ঢাকায় একাদশ দক্ষিণ এশীয় গেমস শুরু হয়।",
+   "detailEn": "The 11th South Asian Games began in Dhaka on 29 January 2010.",
+   "source": "Bangladesh Olympic Association",
+   "bn": [
+    "ঢাকা, বাংলাদেশ",
+    "কলম্বো, শ্রীলঙ্কা",
+    "কাঠমান্ডু, নেপাল",
+    "গুয়াহাটি, ভারত"
+   ],
+   "en": [
+    "Dhaka, Bangladesh",
+    "Colombo, Sri Lanka",
+    "Kathmandu, Nepal",
+    "Guwahati, India"
+   ]
+  },
+  {
    "id": "bd-20260821-fakhrul-sworn-president",
    "serial": 183,
    "date": "2026-08-21",

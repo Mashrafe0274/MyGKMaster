@@ -591,7 +591,7 @@ public class MainActivity extends Activity{
   catGrid(content);}
 
  // ---------- daily update page ----------
- String dailyQuery="";String dailyFilter="all";Set<String> dailyExpanded=new HashSet<>();
+ String dailyQuery="";String dailyFilter="all";Set<String> dailyExpanded=new HashSet<>();Set<String> dailyDateExpanded=new HashSet<>();
  String dailyDateLabel(String iso){try{
    java.text.SimpleDateFormat in=new java.text.SimpleDateFormat("yyyy-MM-dd",Locale.US);
    java.text.SimpleDateFormat out=new java.text.SimpleDateFormat("d MMMM yyyy",
@@ -634,7 +634,9 @@ public class MainActivity extends Activity{
   Runnable[] render=new Runnable[1];
   render[0]=()->{list.removeAllViews();
    Set<String> read=prefSet("daily_read"),marks=prefSet("daily_bookmarks");
-   String q=dailyQuery.trim();String lastDate=null;int shown=0;
+   String q=dailyQuery.trim();int shown=0;
+   // group filtered items by date (order preserved); a day may have many events
+   java.util.LinkedHashMap<String,List<DItem>> byDate=new java.util.LinkedHashMap<>();
    for(DItem d:dailyItems){
     if(dailyFilter.equals("unread")&&read.contains(d.id))continue;
     if(dailyFilter.equals("bookmark")&&!marks.contains(d.id))continue;
@@ -643,15 +645,31 @@ public class MainActivity extends Activity{
     if(!q.isEmpty()&&!matches(q,d.titleBn,d.titleEn,d.qBn,d.qEn,d.aBn,d.aEn,
       d.detailBn,d.detailEn,d.catBn,d.catEn,d.date,
       String.valueOf(d.serial),"নং "+d.serial,"#"+d.serial))continue;
-    if(!d.date.equals(lastDate)){lastDate=d.date;
-     LinearLayout dhr=row();dhr.setPadding(dp(16),dp(14),dp(16),dp(2));
-     TextView dot=tv("●",13,ACCENT,true);dhr.addView(dot);
-     TextView dh=tv("  📅 "+dailyDateLabel(d.date),14,ACCENT,true);
-     dhr.addView(dh,new LinearLayout.LayoutParams(0,-2,1));
-     View line=new View(this);line.setBackgroundColor(BORDER);
-     dhr.addView(line,new LinearLayout.LayoutParams(dp(60),dp(1)));
-     list.addView(dhr);}
-    shown++;list.addView(dailyCard(d,read,marks,render));}
+    List<DItem> g=byDate.get(d.date);
+    if(g==null){g=new ArrayList<>();byDate.put(d.date,g);}g.add(d);}
+   for(java.util.Map.Entry<String,List<DItem>> e:byDate.entrySet()){
+    String date=e.getKey();List<DItem> g=e.getValue();int total=g.size();
+    boolean open=dailyDateExpanded.contains(date)||!q.isEmpty();
+    LinearLayout dhr=row();dhr.setPadding(dp(16),dp(14),dp(16),dp(2));
+    TextView dot=tv("●",13,ACCENT,true);dhr.addView(dot);
+    TextView dh=tv("  📅 "+dailyDateLabel(date)+" • "+num(total)+
+     t("টি তথ্য"," items"),14,ACCENT,true);
+    dhr.addView(dh,new LinearLayout.LayoutParams(0,-2,1));
+    View line=new View(this);line.setBackgroundColor(BORDER);
+    dhr.addView(line,new LinearLayout.LayoutParams(dp(28),dp(1)));
+    if(total>1&&q.isEmpty()){
+     Button more=ghostBtn(open?t("কম দেখুন ▲","See Less ▲")
+      :t("আরো দেখুন (","See More (")+"+"+num(total-1)+") ▼");
+     more.setTextSize(12.5f);more.setPadding(dp(10),dp(4),dp(10),dp(4));
+     LinearLayout.LayoutParams mlp=new LinearLayout.LayoutParams(-2,-2);
+     mlp.setMargins(dp(8),0,0,0);more.setLayoutParams(mlp);
+     more.setOnClickListener(v->{if(dailyDateExpanded.contains(date))
+       dailyDateExpanded.remove(date);else dailyDateExpanded.add(date);
+      render[0].run();});
+     dhr.addView(more);}
+    list.addView(dhr);
+    int limit=open?total:1;
+    for(int i=0;i<limit;i++){shown++;list.addView(dailyCard(g.get(i),read,marks,render));}}
    if(shown==0){LinearLayout c=card();c.setGravity(Gravity.CENTER_HORIZONTAL);
     TextView e=tv("🗞️",28,TEXT);e.setGravity(Gravity.CENTER);c.addView(e);
     TextView m=tv(dailyItems.isEmpty()
@@ -2213,6 +2231,8 @@ public class MainActivity extends Activity{
   section(content,t("⬆️ App Update History","⬆️ App update history"));
   LinearLayout up=card();
   String[][] vers={
+   {"v1.9",t("প্রতিদিনের আপডেটে +১২০টি তথ্য (মোট ৩০৩, নং ১৮৪–৩০৩), একদিনে অনেক ঘটনা; date-এর পাশে আরো দেখুন/কম দেখুন button-এ ওই দিনের বাকি তথ্য",
+     "+120 Daily Update items (303 total, No. 184–303), many events per day; See More/See Less beside each date expands that day's remaining items")},
    {"v1.8",t("Model Test ও Quiz-এ Category select — সব Category, একটি বা একাধিক Category (checkbox, Select All/Deselect All), প্রশ্ন শুধু select করা Category থেকে, পছন্দ মনে থাকে",
      "Category selection in Model Test and Quiz — All Categories, one or several categories (checkboxes, Select All/Deselect All), questions only from selected categories, choice remembered")},
    {"v1.7",t("PDF Note তালিকা — প্রতি তথ্য/date-এর পাশে Download, multi-select, Select All/Deselect All, select করা PDF",
@@ -2519,7 +2539,7 @@ public class MainActivity extends Activity{
   TextView a=tv("DESIGNED & DEVELOPED BY",12,MUTED,true);a.setGravity(Gravity.CENTER);b.addView(a);
   TextView n=tv("Md. Mashrafe Fardoush",18,TEXT,true);n.setGravity(Gravity.CENTER);b.addView(n);
   TextView v=tv("My GK Master v"+UpdateChecker.currentVersion(this)+
-   "\nBuild 9 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
+   "\nBuild 10 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
  void bugReport(){String body=t("আসসালামু আলাইকুম,\n\nBug-টা কী: \nকোন screen-এ: \n\n---\nApp: My GK Master v",
    "Assalamu alaikum,\n\nBug: \nScreen: \n\n---\nApp: My GK Master v")+UpdateChecker.currentVersion(this);
