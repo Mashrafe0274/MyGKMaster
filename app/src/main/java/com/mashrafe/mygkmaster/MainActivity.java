@@ -73,6 +73,60 @@ public class MainActivity extends Activity{
   }).start();}
  List<Q> catQ(String catBn){List<Q> r=new ArrayList<>();
   for(Q q:allQ)if(q.catBn.equals(catBn))r.add(q);return r;}
+ // ---------- category multi-select (Model Test / Quiz) ----------
+ List<Q> catsQ(Set<String> cats){List<Q> r=new ArrayList<>();
+  for(Q q:allQ)if(cats.contains(q.catBn))r.add(q);return r;}
+ Set<String> allCatKeys(){Set<String> r=new LinkedHashSet<>();
+  for(String[] c:CATS)r.add(c[0]);return r;}
+ boolean isAllCats(Set<String> cats){return cats.size()>=CATS.length
+  &&cats.containsAll(allCatKeys());}
+ String catsLabel(Set<String> cats){
+  if(cats.isEmpty())return t("কোনো Category নয়","No category");
+  if(isAllCats(cats))return t("সব Category","All Categories");
+  List<String> names=new ArrayList<>();
+  for(String[] c:CATS)if(cats.contains(c[0]))names.add(bn()?c[0]:c[1]);
+  if(names.size()<=3)return String.join(" + ",names);
+  return names.get(0)+" + "+names.get(1)+t(" + আরো "," + ")+num(names.size()-2)
+   +t("টি Category"," more categories");}
+ Set<String> savedCats(String key,String legacyKey){
+  if(sp().contains(key)){Set<String> r=new LinkedHashSet<>();
+   for(String[] c:CATS)if(prefSet(key).contains(c[0]))r.add(c[0]);return r;}
+  String legacy=legacyKey==null?"":sp().getString(legacyKey,"");
+  if(legacy==null||legacy.isEmpty())return allCatKeys();
+  Set<String> r=new LinkedHashSet<>();r.add(legacy);return r;}
+ String catsJson(Set<String> cats){
+  List<String> ordered=new ArrayList<>();
+  for(String[] c:CATS)if(cats.contains(c[0]))ordered.add(c[0]);
+  return new JSONArray(ordered).toString();}
+ // Checkbox grid: All Categories + Select All / Deselect All + one
+ // checkbox per category (with its question count). onChange re-renders
+ // the caller's summary; this box re-renders itself.
+ void fillCatPicker(LinearLayout box,Set<String> selected,Runnable onChange){
+  box.removeAllViews();
+  LinearLayout top=row();
+  top.addView(chip((isAllCats(selected)?"☑ ":"☐ ")
+   +t("সব Category (All Categories)","All Categories"),isAllCats(selected),
+   ()->{selected.clear();selected.addAll(allCatKeys());
+    fillCatPicker(box,selected,onChange);onChange.run();}));
+  box.addView(top);
+  LinearLayout acts=row();
+  acts.addView(chip(t("☑ সব Select করুন (Select All)","☑ Select All"),false,
+   ()->{selected.clear();selected.addAll(allCatKeys());
+    fillCatPicker(box,selected,onChange);onChange.run();}));
+  acts.addView(chip(t("☐ সব Deselect করুন (Deselect All)","☐ Deselect All"),false,
+   ()->{selected.clear();fillCatPicker(box,selected,onChange);onChange.run();}));
+  box.addView(acts);
+  for(int i=0;i<CATS.length;i+=2){LinearLayout r=row();
+   for(int j=i;j<Math.min(i+2,CATS.length);j++){String[] c=CATS[j];
+    boolean sel=selected.contains(c[0]);
+    r.addView(chip((sel?"☑ ":"☐ ")+c[2]+" "+(bn()?c[0]:c[1])
+     +" ("+num(catQ(c[0]).size())+")",sel,
+     ()->{if(selected.contains(c[0]))selected.remove(c[0]);
+      else selected.add(c[0]);
+      fillCatPicker(box,selected,onChange);onChange.run();}));}
+   if(r.getChildCount()<2){View spc=new View(this);
+    spc.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));r.addView(spc);}
+   box.addView(r);}}
 
  // ---------- daily updates ----------
  static class DItem{String id,date,catBn,catEn,titleBn,titleEn,qBn,qEn,aBn,aEn,
@@ -806,10 +860,10 @@ public class MainActivity extends Activity{
   return bn()?Prefs.num(this,x):x;}
  void modelTestSetup(){LinearLayout b=col();
   b.addView(tv(t("📝 Model Test","📝 Model Test"),18,TEXT,true));
-  b.addView(tv(t("Minimum ১০০ MCQ। ১০০ MCQ = মোট ১ ঘণ্টা, একই হিসাবে বাড়বে — ১৫০ MCQ = ১ ঘণ্টা ৩০ মিনিট, ২০০ MCQ = ২ ঘণ্টা। সব Category মিলিয়ে বা Category অনুযায়ী পরীক্ষা দিন। মাঝে সঠিক/ভুল দেখাবে না, সময় শেষ হলে auto submit হয়ে Result আসবে।",
-   "Minimum 100 MCQs. 100 MCQs = 1 hour total, scaling the same way — 150 MCQs = 1 hour 30 minutes, 200 MCQs = 2 hours. Exam from all categories together or category-wise. No right/wrong during; auto-submits when time ends."),14,MUTED));
+  b.addView(tv(t("Minimum ১০০ MCQ। ১০০ MCQ = মোট ১ ঘণ্টা, একই হিসাবে বাড়বে — ১৫০ MCQ = ১ ঘণ্টা ৩০ মিনিট, ২০০ MCQ = ২ ঘণ্টা। সব Category, একটি Category বা একাধিক Category select করে পরীক্ষা দিন — প্রশ্ন শুধু select করা Category থেকেই আসবে। মাঝে সঠিক/ভুল দেখাবে না, সময় শেষ হলে auto submit হয়ে Result আসবে।",
+   "Minimum 100 MCQs. 100 MCQs = 1 hour total, scaling the same way — 150 MCQs = 1 hour 30 minutes, 200 MCQs = 2 hours. Exam from all categories, one category, or several selected categories — questions come only from the selected categories. No right/wrong during; auto-submits when time ends."),14,MUTED));
   final int[] count={Math.max(100,sp().getInt("model_count",100))};
-  final String[] cat={sp().getString("model_cat","")};
+  final Set<String> cats=savedCats("model_cats","model_cat");
   TextView summary=tv("",15,ACCENT,true);summary.setPadding(0,dp(8),0,dp(2));
   LinearLayout countRow=row(),catBox=col();
   final int[] cutPer={sp().getInt("model_cut_per",0)};
@@ -819,11 +873,11 @@ public class MainActivity extends Activity{
   EditText customCount=input(t("Custom MCQ সংখ্যা (minimum ১০০)","Custom MCQ count (minimum 100)"),false);
   customCount.setInputType(InputType.TYPE_CLASS_NUMBER);
   Runnable[] refresh=new Runnable[1];
-  refresh[0]=()->{int pool=cat[0].isEmpty()?allQ.size():catQ(cat[0]).size();
+  refresh[0]=()->{int pool=catsQ(cats).size();
    summary.setText("📝 "+num(count[0])+t(" MCQ • মোট "," MCQs • ")+
     cutLabel(cutPer[0])+" • "+
     durationLabel(count[0]*36)+t(" fixed time • "," total fixed time • ")+
-    (cat[0].isEmpty()?t("সব Category","All categories"):cat[0])+
+    catsLabel(cats)+
     " ("+num(pool)+t("টি প্রশ্ন আছে)"," questions)"));
    countRow.removeAllViews();
    for(int n:new int[]{100,120,150,200}){final int nn=n;
@@ -835,49 +889,41 @@ public class MainActivity extends Activity{
    for(int per:new int[]{2,4}){final int pp=per;
     cutRow.addView(chip(cutLabel(pp),cutPer[0]==pp,
      ()->{cutPer[0]=pp;customCut.setText("");refresh[0].run();}));}
-   catBox.removeAllViews();
-   List<String[]> opts=new ArrayList<>();
-   opts.add(new String[]{"",t("সব Category","All Categories"),"🧠"});
-   for(String[] c:CATS)opts.add(c);
-   for(int i=0;i<opts.size();i+=2){LinearLayout r=row();
-    for(int j=i;j<Math.min(i+2,opts.size());j++){String[] c=opts.get(j);
-     final String key=c[0];
-     r.addView(chip(c[2]+" "+(key.isEmpty()?c[1]:(bn()?c[0]:c[1])),
-      cat[0].equals(key),()->{cat[0]=key;refresh[0].run();}));}
-    if(r.getChildCount()<2){View spc=new View(this);
-     spc.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));r.addView(spc);}
-    catBox.addView(r);}};
+   fillCatPicker(catBox,cats,()->refresh[0].run());};
   b.addView(summary);
   b.addView(tv(t("কয়টি MCQ? (minimum ১০০)","How many MCQs? (minimum 100)"),15,TEXT,true));
   b.addView(countRow);b.addView(customCount);
   b.addView(tv(t("✂️ Cut Mark (Negative Marking)?","✂️ Cut Mark (negative marking)?"),15,TEXT,true));
   b.addView(cutRow);b.addView(customCut);
-  b.addView(tv(t("কোন Category থেকে পরীক্ষা?","Exam from which category?"),15,TEXT,true));
+  b.addView(tv(t("কোন কোন Category থেকে পরীক্ষা? (একটি বা একাধিক select করুন)","Exam from which categories? (select one or more)"),15,TEXT,true));
   b.addView(catBox);
   Dialog d=dialog(b);refresh[0].run();
   addBtn(b,t("▶ Model Test শুরু করুন","▶ Start Model Test"),true,()->{
    int cc=parseNum(customCount.getText().toString());if(cc>0)count[0]=cc;
-   int pool=cat[0].isEmpty()?allQ.size():catQ(cat[0]).size();
+   if(cats.isEmpty()){toast(t("অন্তত একটি Category select করুন",
+    "Select at least one category"));return;}
+   int pool=catsQ(cats).size();
    if(count[0]<100){toast(t("Model Test-এ minimum ১০০ MCQ লাগবে",
     "Model Test needs minimum 100 MCQs"));return;}
-   if(count[0]>pool){toast(t("এই Category-তে মাত্র ","Only ")+num(pool)+
-    t("টি প্রশ্ন আছে — সংখ্যা কমান বা সব Category বেছে নিন",
-     " questions here — lower the count or choose all categories"));return;}
+   if(count[0]>pool){toast(t("Select করা Category-তে মাত্র ","Only ")+num(pool)+
+    t("টি প্রশ্ন আছে — সংখ্যা কমান বা আরো Category / সব Category select করুন",
+     " questions in the selected categories — lower the count or select more / all categories"));return;}
    int ccut=parseNum(customCut.getText().toString());if(ccut>0)cutPer[0]=ccut;
    if(cutPer[0]<0||cutPer[0]==1||cutPer[0]>20){toast(t("Cut Mark: কয় ভুলে −১ তা ২–২০-এর মধ্যে দিন",
     "Cut mark: wrong-per-minus must be 2–20"));return;}
-   sp().edit().putInt("model_count",count[0]).putString("model_cat",cat[0])
+   sp().edit().putInt("model_count",count[0])
+    .putString("model_cats",catsJson(cats))
+    .putString("model_cat",isAllCats(cats)?""
+     :cats.size()==1?cats.iterator().next():"")
     .putInt("model_cut_per",cutPer[0])
     .putInt("model_total_secs",count[0]*36).apply();
-   d.dismiss();startModel(count[0],cat[0]);});
+   d.dismiss();startModel(count[0],new LinkedHashSet<>(cats));});
   addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
- void startModel(int n,String catBn){List<Q> pool=catBn==null||catBn.isEmpty()
-   ?new ArrayList<>(allQ):catQ(catBn);
+ void startModel(int n,Set<String> cats){List<Q> pool=catsQ(cats);
   Collections.shuffle(pool);
   modelMode=true;modelTotalSecs=n*36;modelSecsLeft=modelTotalSecs;
-  String label=catBn==null||catBn.isEmpty()?t("Model Test — সব Category","Model Test — All Categories")
-   :t("Model Test — ","Model Test — ")+catBn;
-  beginQuiz(label,pool.subList(0,Math.min(n,pool.size())));}
+  beginQuiz(t("Model Test — ","Model Test — ")+catsLabel(cats),
+   pool.subList(0,Math.min(n,pool.size())));}
  Q dailyToQ(DItem d){try{JSONObject o=new JSONObject();
    o.put("catBn",d.catBn);o.put("catEn",d.catEn);o.put("qBn",d.qBn);o.put("qEn",d.qEn);
    o.put("bn",new JSONArray(Arrays.asList(d.bn)));
@@ -1085,10 +1131,14 @@ public class MainActivity extends Activity{
    addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();return;}
   LinearLayout b=new LinearLayout(this);b.setOrientation(LinearLayout.VERTICAL);
   b.addView(tv(c[2]+" "+(bn()?c[0]:c[1]),18,TEXT,true));
-  b.addView(tv(num(catQ(c[0]).size())+t("টি প্রশ্ন আছে।"," questions available."),14,MUTED));
+  b.addView(tv(t("একটি বা একাধিক Category select করে Quiz খেলুন — প্রশ্ন শুধু select করা Category থেকেই আসবে, বা সব Category বেছে নিন।",
+   "Select one or more categories for this quiz — questions come only from the selected categories, or choose All Categories."),14,MUTED));
+  final Set<String> cats=savedCats("quiz_cats",null);
+  if(!sp().contains("quiz_cats")||!cats.contains(c[0])){
+   cats.clear();cats.add(c[0]);}
   final int[] count={10};final int[] timer={savedQuizTimer()};
   TextView summary=tv("",15,ACCENT,true);summary.setPadding(0,dp(8),0,dp(2));
-  LinearLayout countRow=row(),timerRow1=row(),timerRow2=row();
+  LinearLayout countRow=row(),timerRow1=row(),timerRow2=row(),catBox=col();
   final int[] qCut={sp().getInt("quiz_cut_per",0)};
   LinearLayout cutRow=row();
   EditText customCut=input(t("Custom Cut Mark — কয় ভুলে −১? (যেমন ৩)","Custom cut mark — how many wrong = −1? (e.g. 3)"),false);
@@ -1098,7 +1148,10 @@ public class MainActivity extends Activity{
   Runnable[] refresh=new Runnable[1];
   refresh[0]=()->{summary.setText("🧠 "+num(count[0])+t(" প্রশ্ন • "," questions • ")+cutLabel(qCut[0])+
     t(" • প্রতি প্রশ্নে "," • ")+
-    quizTimerLabel(timer[0])+(timer[0]==0?"":t(" Timer"," per question")));
+    quizTimerLabel(timer[0])+(timer[0]==0?"":t(" Timer"," per question"))+
+    "\n"+catsLabel(cats)+" ("+num(catsQ(cats).size())
+    +t("টি প্রশ্ন আছে)"," questions)"));
+   fillCatPicker(catBox,cats,()->refresh[0].run());
    countRow.removeAllViews();
    for(int n:new int[]{5,10,15,20,30}){final int nn=n;
     countRow.addView(chip(num(nn),count[0]==nn,()->{count[0]=nn;refresh[0].run();}));}
@@ -1121,8 +1174,10 @@ public class MainActivity extends Activity{
   b.addView(timerRow1);b.addView(timerRow2);b.addView(custom);
   b.addView(tv(t("✂️ Cut Mark (Negative Marking)?","✂️ Cut Mark (negative marking)?"),15,TEXT,true));
   b.addView(cutRow);b.addView(customCut);
-  b.addView(tv(t("💡 Hint প্রতি Quiz-এ ৩টি, 50/50 ২টি — সবার জন্য একই। Timer পছন্দ মনে রাখা হবে।",
-   "💡 3 hints and 2 fifty-fifty per quiz — same for everyone. Your timer choice is remembered."),13,MUTED));
+  b.addView(tv(t("কোন কোন Category থেকে প্রশ্ন? (একটি বা একাধিক select করুন)","Questions from which categories? (select one or more)"),15,TEXT,true));
+  b.addView(catBox);
+  b.addView(tv(t("💡 Hint প্রতি Quiz-এ ৩টি, 50/50 ২টি — সবার জন্য একই। Timer ও Category পছন্দ মনে রাখা হবে।",
+   "💡 3 hints and 2 fifty-fifty per quiz — same for everyone. Your timer and category choices are remembered."),13,MUTED));
   Dialog d=dialog(b);refresh[0].run();
   addBtn(b,t("▶ Quiz শুরু করুন","▶ Start Quiz"),true,()->{
    int cv=parseNum(custom.getText().toString());if(cv>0)timer[0]=cv;
@@ -1131,8 +1186,15 @@ public class MainActivity extends Activity{
    int ccut=parseNum(customCut.getText().toString());if(ccut>0)qCut[0]=ccut;
    if(qCut[0]<0||qCut[0]==1||qCut[0]>20){toast(t("Cut Mark: কয় ভুলে −১ তা ২–২০-এর মধ্যে দিন",
     "Cut mark: wrong-per-minus must be 2–20"));return;}
-   sp().edit().putInt("quiz_timer_secs",timer[0]).putInt("quiz_cut_per",qCut[0]).apply();
-   d.dismiss();startQuiz(c[0],count[0]);});
+   if(cats.isEmpty()){toast(t("অন্তত একটি Category select করুন",
+    "Select at least one category"));return;}
+   int pool=catsQ(cats).size();
+   if(count[0]>pool){toast(t("Select করা Category-তে মাত্র ","Only ")+num(pool)+
+    t("টি প্রশ্ন আছে — প্রশ্ন কমান বা আরো Category / সব Category select করুন",
+     " questions in the selected categories — fewer questions or select more / all categories"));return;}
+   sp().edit().putInt("quiz_timer_secs",timer[0]).putInt("quiz_cut_per",qCut[0])
+    .putString("quiz_cats",catsJson(cats)).apply();
+   d.dismiss();startQuizCats(new LinkedHashSet<>(cats),count[0]);});
   final String[] catStudy=c;
   addBtn(b,t("📖 বিষয়ভিত্তিক পড়ুন (Study)","📖 Study this subject"),false,
    ()->{d.dismiss();studyCat=catStudy;show("study");});
@@ -1143,6 +1205,10 @@ public class MainActivity extends Activity{
   beginQuiz(t("আজকের Quiz","Today's Quiz"),pool.subList(0,Math.min(10,pool.size())));}
  void startQuiz(String catBn,int n){modelMode=false;List<Q> pool=catQ(catBn);
   Collections.shuffle(pool);beginQuiz(catBn,pool.subList(0,Math.min(n,pool.size())));}
+ void startQuizCats(Set<String> cats,int n){modelMode=false;
+  List<Q> pool=catsQ(cats);Collections.shuffle(pool);
+  String label=cats.size()==1?cats.iterator().next():catsLabel(cats);
+  beginQuiz(label,pool.subList(0,Math.min(n,pool.size())));}
  void beginQuiz(String cat,List<Q> qs){quizCat=cat;quizQs=new ArrayList<>(qs);
   quizTimerSecs=modelMode?0:savedQuizTimer();
   cutPer=sp().getInt(modelMode?"model_cut_per":"quiz_cut_per",0);
@@ -1494,8 +1560,12 @@ public class MainActivity extends Activity{
   TextView ht=tv(t("👤 প্রোফাইল","👤 Profile"),17,TEXT,true);
   head.addView(ht,new LinearLayout.LayoutParams(0,-2,1));
   Button edit=btn(t("✏️ Edit","✏️ Edit"),ACCENT,ONACC);
-  edit.setTextSize(13);edit.setPadding(dp(14),dp(5),dp(14),dp(5));
-  edit.setLayoutParams(new LinearLayout.LayoutParams(-2,-2));
+  edit.setTextSize(12);edit.setPadding(dp(10),dp(3),dp(10),dp(3));
+  edit.setMinHeight(0);edit.setMinimumHeight(0);
+  edit.setMinWidth(0);edit.setMinimumWidth(0);
+  edit.setBackground(gd(ACCENT,0,10));
+  LinearLayout.LayoutParams elp=new LinearLayout.LayoutParams(-2,-2);
+  elp.setMargins(0,0,0,0);edit.setLayoutParams(elp);
   edit.setOnClickListener(v->editProfile());head.addView(edit);
   content.addView(head);
   String name=sp().getString("p_name","").trim(),user=sp().getString("p_user","").trim(),
@@ -2143,6 +2213,8 @@ public class MainActivity extends Activity{
   section(content,t("⬆️ App Update History","⬆️ App update history"));
   LinearLayout up=card();
   String[][] vers={
+   {"v1.8",t("Model Test ও Quiz-এ Category select — সব Category, একটি বা একাধিক Category (checkbox, Select All/Deselect All), প্রশ্ন শুধু select করা Category থেকে, পছন্দ মনে থাকে",
+     "Category selection in Model Test and Quiz — All Categories, one or several categories (checkboxes, Select All/Deselect All), questions only from selected categories, choice remembered")},
    {"v1.7",t("PDF Note তালিকা — প্রতি তথ্য/date-এর পাশে Download, multi-select, Select All/Deselect All, select করা PDF",
      "PDF note list — Download beside each item/date, multi-select, Select All/Deselect All, selected PDF")},
    {"v1.6",t("প্রতিদিনের আপডেট serial (নং ১ নিচে, নতুন উপরে), বাংলা/English/গণিত/ICT category, History page, Notification চাপ দিলে নতুন তথ্য খোলে",
@@ -2410,6 +2482,7 @@ public class MainActivity extends Activity{
   addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
  void allFeatures(){StringBuilder s=new StringBuilder();
   String[] f={t("🧠 ১৯টি Category (বাংলা, English, গণিত, ICTসহ), সব প্রশ্ন সবার জন্য free","🧠 19 categories (incl. Bangla, English, Math, ICT), all questions free for everyone"),
+   t("☑ Quiz-এও একটি/একাধিক Category বা সব Category select করা যায় (Select All/Deselect All)","☑ Quiz also lets you select one/several categories or All Categories (Select All/Deselect All)"),
    t("📅 আজকের Quiz প্রতিদিন","📅 Daily Today's Quiz"),
    t("⏱️ প্রতি প্রশ্নে Timer বেছে নিন — ৫/১০/১৫/২০/৩০ সেকেন্ড, Custom বা Timer নেই; পছন্দ মনে রাখা হয়","⏱️ Choose timer per question — 5/10/15/20/30 seconds, custom or no timer; choice remembered"),
    t("💡 Hint (প্রতি Quiz ৩টি), 50/50 (২টি)","💡 3 hints & 2 fifty-fifty per quiz"),
@@ -2426,7 +2499,7 @@ public class MainActivity extends Activity{
    t("🔍 Search — প্রশ্ন, category ও history খোঁজা, সাম্প্রতিক search, প্রশ্নে চাপ দিলেই Practice","🔍 Search questions, categories and history, recent searches, tap a question to practice"),
    t("🔔 Notification — নতুন প্রশ্ন কয়টা যোগ হলো, App Update, আজকের Quiz/Streak reminder, Level/Streak/লক্ষ্যের progress ও Achievement, unread সংখ্যা icon-এ","🔔 Notifications — how many new questions were added, app updates, daily quiz/streak reminders, level/streak/goal progress and achievements, unread count on the icon"),
    t("🗞️ প্রতিদিনের আপডেট — serial নং ১ নিচে, নতুন তথ্য উপরে, প্রতিদিন সকাল ৯:০০ am ওই দিনের সব তথ্য একই serial ধরে বাড়ে, search/bookmark/পড়া mark, প্রতিটি তথ্য থেকে MCQ","🗞️ Daily Update — serial No. 1 at the bottom, newest on top, each 9:00 am batch (all of the day's info) continues the serial, search/bookmark/read marks, MCQ from every item"),
-   t("📝 Model Test — minimum ১০০ MCQ (১০০/১২০/১৫০/২০০/Custom), ১০০ MCQ = মোট ১ ঘণ্টা হিসাবে আনুপাতিক সময়, সব Category বা Category অনুযায়ী, সময় শেষে auto submit ও Result/Review","📝 Model Test — minimum 100 MCQs (100/120/150/200/custom), proportional total time at 100 MCQs = 1 hour, all categories or category-wise, auto-submit with result/review"),
+   t("📝 Model Test — minimum ১০০ MCQ (১০০/১২০/১৫০/২০০/Custom), ১০০ MCQ = মোট ১ ঘণ্টা হিসাবে আনুপাতিক সময়, সব Category, একটি বা একাধিক Category select (checkbox, Select All/Deselect All) — প্রশ্ন শুধু select করা Category থেকে, পছন্দ মনে থাকে, সময় শেষে auto submit ও Result/Review","📝 Model Test — minimum 100 MCQs (100/120/150/200/custom), proportional total time at 100 MCQs = 1 hour, All Categories or one/several selected categories (checkboxes, Select All/Deselect All) — questions only from selected categories, choice remembered, auto-submit with result/review"),
    t("📖 বিষয়ভিত্তিক পড়া (Study) — উত্তর লুকানো, চাপ দিলে দেখা যায়","📖 Subject-wise study — tap to reveal answers"),
    t("🔖 Bookmark ও ভুল প্রশ্ন অনুশীলন","🔖 Bookmarks and wrong-question practice"),
    t("💡 দুর্বল Category পরামর্শ","💡 Weak category suggestion"),
@@ -2446,7 +2519,7 @@ public class MainActivity extends Activity{
   TextView a=tv("DESIGNED & DEVELOPED BY",12,MUTED,true);a.setGravity(Gravity.CENTER);b.addView(a);
   TextView n=tv("Md. Mashrafe Fardoush",18,TEXT,true);n.setGravity(Gravity.CENTER);b.addView(n);
   TextView v=tv("My GK Master v"+UpdateChecker.currentVersion(this)+
-   "\nBuild 8 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
+   "\nBuild 9 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
  void bugReport(){String body=t("আসসালামু আলাইকুম,\n\nBug-টা কী: \nকোন screen-এ: \n\n---\nApp: My GK Master v",
    "Assalamu alaikum,\n\nBug: \nScreen: \n\n---\nApp: My GK Master v")+UpdateChecker.currentVersion(this);
