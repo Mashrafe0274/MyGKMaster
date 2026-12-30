@@ -2231,6 +2231,7 @@ public class MainActivity extends Activity{
   section(content,t("⬆️ App Update History","⬆️ App update history"));
   LinearLayout up=card();
   String[][] vers={
+   {"v2.1",t("সব ১৯ Category-তে বিশ্ব ও বাংলাদেশের নতুন তথ্য — Daily Update মোট ৪১৮টি, MCQ মোট ১,৭৫০টি","New world and Bangladesh info in all 19 categories — 418 Daily Updates, 1,750 MCQs")},
    {"v2.0",t("পরিসংখ্যান ও Profile-এর Category Graph-এ নাম vertical (উপর থেকে নিচে) ও পাশে scroll করা যায় — ১৯টি Category-র নাম আর overlap হবে না, Y-axis স্থির থাকবে",
      "Statistics and Profile category graphs have vertical top-to-bottom labels and scroll sideways — all 19 category names readable, no overlap, fixed Y axis")},
    {"v1.9",t("প্রতিদিনের আপডেটে +১২০টি তথ্য (মোট ৩০৩, নং ১৮৪–৩০৩), একদিনে অনেক ঘটনা; date-এর পাশে আরো দেখুন/কম দেখুন button-এ ওই দিনের বাকি তথ্য",
@@ -2541,7 +2542,7 @@ public class MainActivity extends Activity{
   TextView a=tv("DESIGNED & DEVELOPED BY",12,MUTED,true);a.setGravity(Gravity.CENTER);b.addView(a);
   TextView n=tv("Md. Mashrafe Fardoush",18,TEXT,true);n.setGravity(Gravity.CENTER);b.addView(n);
   TextView v=tv("My GK Master v"+UpdateChecker.currentVersion(this)+
-   "\nBuild 11 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
+   "\nBuild 12 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
  void bugReport(){String body=t("আসসালামু আলাইকুম,\n\nBug-টা কী: \nকোন screen-এ: \n\n---\nApp: My GK Master v",
    "Assalamu alaikum,\n\nBug: \nScreen: \n\n---\nApp: My GK Master v")+UpdateChecker.currentVersion(this);

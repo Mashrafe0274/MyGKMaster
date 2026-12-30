@@ -3,6 +3,3111 @@
  "updated": "2026-12-30",
  "items": [
   {
+   "id": "gk-c-009",
+   "serial": 418,
+   "aEn": "20, 50 and 1000 taka",
+   "bn": [
+    "২০, ৫০ ও ১০০০ টাকা",
+    "১০, ২০ ও ৫০ টাকা",
+    "১০০, ২০০ ও ৫০০ টাকা",
+    "৫, ১০ ও ২০ টাকা"
+   ],
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "date": "2025-06-01",
+   "detailBn": "১ জুন ২০২৫ বাংলাদেশ ব্যাংক প্রথম ধাপে ২০, ৫০ ও ১০০০ টাকার নতুন নকশার নোট বাজারে ছাড়ে।",
+   "detailEn": "On 1 June 2025, Bangladesh Bank released new-design 20, 50 and 1000 taka notes in the first phase.",
+   "en": [
+    "20, 50 and 1000 taka",
+    "10, 20 and 50 taka",
+    "100, 200 and 500 taka",
+    "5, 10 and 20 taka"
+   ],
+   "qBn": "২০২৫ সালের জুনে প্রথম ধাপে কোন তিন মূল্যমানের নতুন নকশার নোট বাজারে ছাড়া হয়?",
+   "qEn": "Which three denominations of new-design banknotes were first released in June 2025?",
+   "source": "Bangladesh Bank",
+   "titleBn": "নতুন নকশার ব্যাংক নোট",
+   "titleEn": "New-Design Banknotes"
+  },
+  {
+   "id": "pope-leo-xiv-elected-2025",
+   "serial": 417,
+   "aEn": "Pope Leo XIV",
+   "bn": [
+    "পোপ লিও চতুর্দশ",
+    "পোপ ফ্রান্সিস",
+    "পোপ বেনেডিক্ট ষোড়শ",
+    "পোপ জন পল দ্বিতীয়"
+   ],
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "date": "2025-05-08",
+   "detailBn": "২০২৫ সালের ৮ মে কার্ডিনাল রবার্ট ফ্রান্সিস প্রেভোস্ত পোপ লিও চতুর্দশ নাম নিয়ে নির্বাচিত হন; তিনি যুক্তরাষ্ট্রে জন্ম নেওয়া প্রথম পোপ।",
+   "detailEn": "Cardinal Robert Francis Prevost was elected on 8 May 2025, taking the name Pope Leo XIV; he is the first pope born in the United States.",
+   "en": [
+    "Pope Leo XIV",
+    "Pope Francis",
+    "Pope Benedict XVI",
+    "Pope John Paul II"
+   ],
+   "qBn": "২০২৫ সালে নির্বাচিত প্রথম মার্কিন বংশোদ্ভূত পোপ কে?",
+   "qEn": "Who became the first US-born pope when elected in 2025?",
+   "source": "Vatican News",
+   "titleBn": "পোপ লিও চতুর্দশ নির্বাচিত",
+   "titleEn": "Pope Leo XIV elected"
+  },
+  {
+   "id": "trump-47th-president-2025",
+   "serial": 416,
+   "aEn": "47th",
+   "bn": [
+    "৪৭তম",
+    "৪৫তম",
+    "৪৬তম",
+    "৪৮তম"
+   ],
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "date": "2025-01-20",
+   "detailBn": "২০২৫ সালের ২০ জানুয়ারি ডোনাল্ড ট্রাম্প ৪৭তম প্রেসিডেন্ট হিসেবে শপথ নেন; এর আগে তিনি ৪৫তম প্রেসিডেন্ট ছিলেন, ফলে তিনি অসংলগ্ন দুই মেয়াদে দায়িত্ব পালনকারী দ্বিতীয় প্রেসিডেন্ট।",
+   "detailEn": "Donald Trump was sworn in as the 47th President on 20 January 2025; having earlier served as the 45th, he became the second president to serve two non-consecutive terms.",
+   "en": [
+    "47th",
+    "45th",
+    "46th",
+    "48th"
+   ],
+   "qBn": "ডোনাল্ড ট্রাম্প যুক্তরাষ্ট্রের কততম প্রেসিডেন্ট হিসেবে ২০২৫ সালে শপথ নেন?",
+   "qEn": "As which numbered President of the United States was Donald Trump sworn in in 2025?",
+   "source": "The White House",
+   "titleBn": "ট্রাম্পের দ্বিতীয় মেয়াদ শুরু",
+   "titleEn": "Trump begins second term"
+  },
+  {
+   "id": "gk-c-029",
+   "serial": 415,
+   "aEn": "polarization",
+   "bn": [
+    "polarization",
+    "authentic",
+    "gaslighting",
+    "rizz"
+   ],
+   "catBn": "English",
+   "catEn": "English",
+   "date": "2024-12-09",
+   "detailBn": "Merriam-Webster ২০২৪ সালের বর্ষসেরা শব্দ হিসেবে 'polarization' ঘোষণা করে, যার অর্থ মতামতের তীব্র বিভাজন।",
+   "detailEn": "Merriam-Webster named 'polarization', meaning sharp division of opinion, its Word of the Year for 2024.",
+   "en": [
+    "polarization",
+    "authentic",
+    "gaslighting",
+    "rizz"
+   ],
+   "qBn": "২০২৪ সালে Merriam-Webster-এর বর্ষসেরা শব্দ কোনটি?",
+   "qEn": "What was Merriam-Webster's Word of the Year for 2024?",
+   "source": "Merriam-Webster",
+   "titleBn": "মেরিয়াম-ওয়েবস্টার বর্ষসেরা শব্দ ২০২৪",
+   "titleEn": "Merriam-Webster Word of the Year 2024"
+  },
+  {
+   "id": "gk-c-027",
+   "serial": 414,
+   "aEn": "brain rot",
+   "bn": [
+    "brain rot",
+    "rizz",
+    "polarization",
+    "authentic"
+   ],
+   "catBn": "English",
+   "catEn": "English",
+   "date": "2024-12-02",
+   "detailBn": "Oxford ২০২৪ সালের বর্ষসেরা শব্দ হিসেবে 'brain rot' বেছে নেয়, যা নিম্নমানের অনলাইন কনটেন্ট অতিরিক্ত দেখার মানসিক প্রভাব বোঝায়।",
+   "detailEn": "Oxford chose 'brain rot' as its 2024 Word of the Year, describing the mental effect of over-consuming low-quality online content.",
+   "en": [
+    "brain rot",
+    "rizz",
+    "polarization",
+    "authentic"
+   ],
+   "qBn": "২০২৪ সালে Oxford-এর বর্ষসেরা শব্দ কোনটি?",
+   "qEn": "What was Oxford's Word of the Year for 2024?",
+   "source": "Oxford University Press",
+   "titleBn": "অক্সফোর্ড বর্ষসেরা শব্দ ২০২৪",
+   "titleEn": "Oxford Word of the Year 2024"
+  },
+  {
+   "id": "gk-c-016",
+   "serial": 413,
+   "aEn": "Gitanjali",
+   "bn": [
+    "গীতাঞ্জলি",
+    "সোনার তরী",
+    "চিত্রা",
+    "বলাকা"
+   ],
+   "catBn": "সাহিত্য",
+   "catEn": "Literature",
+   "date": "2024-11-13",
+   "detailBn": "রবীন্দ্রনাথ ঠাকুর ১৯১৩ সালে গীতাঞ্জলির ইংরেজি অনুবাদের জন্য সাহিত্যে নোবেল পুরস্কার পান; তিনিই প্রথম অ-ইউরোপীয় নোবেলজয়ী।",
+   "detailEn": "Rabindranath Tagore won the Nobel Prize in Literature in 1913 for the English translation of Gitanjali, becoming the first non-European laureate.",
+   "en": [
+    "Gitanjali",
+    "Sonar Tari",
+    "Chitra",
+    "Balaka"
+   ],
+   "qBn": "রবীন্দ্রনাথ ঠাকুর কোন গ্রন্থের জন্য নোবেল পুরস্কার পান?",
+   "qEn": "For which work did Rabindranath Tagore receive the Nobel Prize?",
+   "source": "Nobel Prize Organisation",
+   "titleBn": "গীতাঞ্জলি ও নোবেল",
+   "titleEn": "Gitanjali and the Nobel Prize"
+  },
+  {
+   "id": "gk-c-008",
+   "serial": 412,
+   "aEn": "Nepal",
+   "bn": [
+    "নেপাল",
+    "ভারত",
+    "ভুটান",
+    "শ্রীলঙ্কা"
+   ],
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "date": "2024-10-30",
+   "detailBn": "৩০ অক্টোবর ২০২৪ কাঠমান্ডুতে ফাইনালে নেপালকে ২-১ গোলে হারিয়ে বাংলাদেশ টানা দ্বিতীয়বার সাফ নারী শিরোপা জেতে।",
+   "detailEn": "On 30 October 2024 in Kathmandu, Bangladesh beat Nepal 2-1 in the final to win a second consecutive SAFF Women's title.",
+   "en": [
+    "Nepal",
+    "India",
+    "Bhutan",
+    "Sri Lanka"
+   ],
+   "qBn": "২০২৪ সালের সাফ নারী চ্যাম্পিয়নশিপের ফাইনালে বাংলাদেশ কোন দলকে হারায়?",
+   "qEn": "Which team did Bangladesh beat in the 2024 SAFF Women's Championship final?",
+   "source": "South Asian Football Federation",
+   "titleBn": "সাফ নারী চ্যাম্পিয়নশিপ ২০২৪",
+   "titleEn": "SAFF Women's Championship 2024"
+  },
+  {
+   "id": "largest-known-prime-2024",
+   "serial": 411,
+   "aEn": "41,024,320",
+   "bn": [
+    "৪১,০২৪,৩২০টি",
+    "২৪,৮৬২,০৪৮টি",
+    "১৩৬,২৭৯,৮৪১টি",
+    "৮২,৫৮৯,৯৩৩টি"
+   ],
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "date": "2024-10-12",
+   "detailBn": "GIMPS প্রকল্পে লুক ডুরান্ট ২০২৪ সালের ১২ অক্টোবর এই মার্সেন মৌলিক সংখ্যাটি নিশ্চিত করেন।",
+   "detailEn": "Luke Durant confirmed this Mersenne prime through the GIMPS project on 12 October 2024.",
+   "en": [
+    "41,024,320",
+    "24,862,048",
+    "136,279,841",
+    "82,589,933"
+   ],
+   "qBn": "2^136,279,841 − 1 সংখ্যাটিতে দশমিক অঙ্ক কয়টি?",
+   "qEn": "How many decimal digits does 2^136,279,841 − 1 have?",
+   "source": "GIMPS — https://www.mersenne.org/primes/press/M136279841.html",
+   "titleBn": "সবচেয়ে বড় জানা মৌলিক সংখ্যা",
+   "titleEn": "Largest known prime number"
+  },
+  {
+   "id": "nobel-peace-nihon-hidankyo-2024",
+   "serial": 410,
+   "aEn": "Nihon Hidankyo",
+   "bn": [
+    "নিহন হিদানকিও",
+    "রেড ক্রস",
+    "জাতিসংঘ শরণার্থী সংস্থা",
+    "বিশ্ব খাদ্য কর্মসূচি"
+   ],
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "date": "2024-10-11",
+   "detailBn": "জাপানের পারমাণবিক বোমা হামলায় বেঁচে যাওয়া মানুষদের সংগঠন নিহন হিদানকিও পারমাণবিক অস্ত্রমুক্ত বিশ্বের প্রচেষ্টার জন্য ২০২৪ সালের নোবেল শান্তি পুরস্কার পায়।",
+   "detailEn": "Nihon Hidankyo, the Japanese organisation of atomic bomb survivors, won the 2024 Nobel Peace Prize for its efforts to achieve a world free of nuclear weapons.",
+   "en": [
+    "Nihon Hidankyo",
+    "Red Cross",
+    "UNHCR",
+    "World Food Programme"
+   ],
+   "qBn": "২০২৪ সালের নোবেল শান্তি পুরস্কার পায় কোন সংগঠন?",
+   "qEn": "Which organisation won the 2024 Nobel Peace Prize?",
+   "source": "Nobel Prize",
+   "titleBn": "২০২৪ সালের নোবেল শান্তি পুরস্কার",
+   "titleEn": "2024 Nobel Peace Prize"
+  },
+  {
+   "id": "gk-c-020",
+   "serial": 409,
+   "aEn": "Zahir Raihan",
+   "bn": [
+    "জহির রায়হান",
+    "মুনীর চৌধুরী",
+    "আলাউদ্দিন আল আজাদ",
+    "শহীদুল্লা কায়সার"
+   ],
+   "catBn": "সাহিত্য",
+   "catEn": "Literature",
+   "date": "2024-08-19",
+   "detailBn": "জহির রায়হানের 'হাজার বছর ধরে' ১৯৬৪ সালে প্রকাশিত হয় এবং আদমজী সাহিত্য পুরস্কার পায়।",
+   "detailEn": "Zahir Raihan's 'Hajar Bachhar Dhore' was published in 1964 and won the Adamjee Literary Award.",
+   "en": [
+    "Zahir Raihan",
+    "Munier Chowdhury",
+    "Alauddin Al Azad",
+    "Shahidulla Kaiser"
+   ],
+   "qBn": "'হাজার বছর ধরে' উপন্যাসের রচয়িতা কে?",
+   "qEn": "Who wrote the novel 'Hajar Bachhar Dhore'?",
+   "source": "Banglapedia, Asiatic Society of Bangladesh",
+   "titleBn": "হাজার বছর ধরে",
+   "titleEn": "Hajar Bachhar Dhore"
+  },
+  {
+   "id": "gk-c-010",
+   "serial": 408,
+   "aEn": "Dr Ahsan H. Mansur",
+   "bn": [
+    "ড. আহসান এইচ মনসুর",
+    "আব্দুর রউফ তালুকদার",
+    "ফজলে কবির",
+    "ড. আতিউর রহমান"
+   ],
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "date": "2024-08-14",
+   "detailBn": "অর্থনীতিবিদ ড. আহসান এইচ মনসুর ১৪ আগস্ট ২০২৪ বাংলাদেশ ব্যাংকের গভর্নর হিসেবে দায়িত্ব নেন।",
+   "detailEn": "Economist Dr Ahsan H. Mansur took charge as Governor of Bangladesh Bank on 14 August 2024.",
+   "en": [
+    "Dr Ahsan H. Mansur",
+    "Abdur Rouf Talukder",
+    "Fazle Kabir",
+    "Dr Atiur Rahman"
+   ],
+   "qBn": "২০২৪ সালের আগস্টে বাংলাদেশ ব্যাংকের গভর্নর হিসেবে দায়িত্ব নেন কে?",
+   "qEn": "Who took charge as Governor of Bangladesh Bank in August 2024?",
+   "source": "Bangladesh Bank",
+   "titleBn": "বাংলাদেশ ব্যাংকের গভর্নর",
+   "titleEn": "Governor of Bangladesh Bank"
+  },
+  {
+   "id": "paris-olympics-medals-2024",
+   "serial": 407,
+   "aEn": "United States",
+   "bn": [
+    "যুক্তরাষ্ট্র",
+    "চীন",
+    "জাপান",
+    "ফ্রান্স"
+   ],
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "date": "2024-08-11",
+   "detailBn": "২০২৪ সালের প্যারিস অলিম্পিকে যুক্তরাষ্ট্র ৪০টি স্বর্ণসহ মোট ১২৬টি পদক জিতে পদক তালিকার শীর্ষে থাকে; চীনও ৪০টি স্বর্ণ পেলেও মোট পদকে পিছিয়ে ছিল।",
+   "detailEn": "The United States topped the Paris 2024 medal table with 126 medals including 40 golds; China also won 40 golds but fewer medals overall.",
+   "en": [
+    "United States",
+    "China",
+    "Japan",
+    "France"
+   ],
+   "qBn": "২০২৪ সালের প্যারিস অলিম্পিকে সবচেয়ে বেশি মোট পদক জেতে কোন দেশ?",
+   "qEn": "Which country won the most total medals at the Paris 2024 Olympics?",
+   "source": "IOC",
+   "titleBn": "প্যারিস অলিম্পিকে পদক তালিকা",
+   "titleEn": "Paris Olympics medal table"
+  },
+  {
+   "id": "gk-c-007",
+   "serial": 406,
+   "aEn": "Dr Muhammad Yunus",
+   "bn": [
+    "ড. মুহাম্মদ ইউনূস",
+    "ড. আহসান এইচ মনসুর",
+    "ড. সালেহউদ্দিন আহমেদ",
+    "ড. আলী রীয়াজ"
+   ],
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "date": "2024-08-08",
+   "detailBn": "নোবেলজয়ী ড. মুহাম্মদ ইউনূস ৮ আগস্ট ২০২৪ অন্তর্বর্তী সরকারের প্রধান উপদেষ্টা হিসেবে শপথ নেন।",
+   "detailEn": "Nobel laureate Dr Muhammad Yunus took oath as Chief Adviser of the interim government on 8 August 2024.",
+   "en": [
+    "Dr Muhammad Yunus",
+    "Dr Ahsan H. Mansur",
+    "Dr Salehuddin Ahmed",
+    "Dr Ali Riaz"
+   ],
+   "qBn": "২০২৪ সালে গঠিত অন্তর্বর্তী সরকারের প্রধান উপদেষ্টা কে?",
+   "qEn": "Who became Chief Adviser of the interim government formed in 2024?",
+   "source": "Chief Adviser's Office, Bangladesh",
+   "titleBn": "অন্তর্বর্তী সরকারের প্রধান উপদেষ্টা",
+   "titleEn": "Chief Adviser of the Interim Government"
+  },
+  {
+   "id": "gk-c-006",
+   "serial": 405,
+   "aEn": "5 August 2024",
+   "bn": [
+    "৫ আগস্ট ২০২৪",
+    "৮ আগস্ট ২০২৪",
+    "১৬ জুলাই ২০২৪",
+    "৩৬ জুলাই ২০২৩"
+   ],
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "date": "2024-08-05",
+   "detailBn": "ছাত্র-জনতার গণঅভ্যুত্থানের মুখে ৫ আগস্ট ২০২৪ শেখ হাসিনা প্রধানমন্ত্রীর পদ থেকে পদত্যাগ করে দেশ ছাড়েন।",
+   "detailEn": "Amid a mass uprising, Sheikh Hasina resigned as Prime Minister and left the country on 5 August 2024.",
+   "en": [
+    "5 August 2024",
+    "8 August 2024",
+    "16 July 2024",
+    "36 July 2023"
+   ],
+   "qBn": "শেখ হাসিনা কবে প্রধানমন্ত্রীর পদ থেকে পদত্যাগ করেন?",
+   "qEn": "When did Sheikh Hasina resign as Prime Minister?",
+   "source": "BBC News",
+   "titleBn": "শেখ হাসিনার পদত্যাগ",
+   "titleEn": "Sheikh Hasina's Resignation"
+  },
+  {
+   "id": "gk-c-023",
+   "serial": 404,
+   "aEn": "Amit Ray",
+   "bn": [
+    "অমিত রায়",
+    "শোভনলাল",
+    "বিহারী",
+    "নিখিলেশ"
+   ],
+   "catBn": "কঠিন সাহিত্য",
+   "catEn": "Advanced Literature",
+   "date": "2024-06-18",
+   "detailBn": "রবীন্দ্রনাথ ঠাকুরের 'শেষের কবিতা' (১৯২৯) উপন্যাসে অমিত রায় ও লাবণ্যের প্রেম কাহিনির কেন্দ্রে রয়েছে।",
+   "detailEn": "The love between Amit Ray and Labanya is at the centre of Tagore's 'Shesher Kobita' (1929).",
+   "en": [
+    "Amit Ray",
+    "Shobhanlal",
+    "Bihari",
+    "Nikhilesh"
+   ],
+   "qBn": "'শেষের কবিতা' উপন্যাসে লাবণ্যের প্রেমিকের নাম কী?",
+   "qEn": "In 'Shesher Kobita', what is the name of Labanya's lover?",
+   "source": "Banglapedia, Asiatic Society of Bangladesh",
+   "titleBn": "শেষের কবিতা",
+   "titleEn": "Shesher Kobita"
+  },
+  {
+   "id": "gk-c-017",
+   "serial": 403,
+   "aEn": "Kazi Nazrul Islam",
+   "bn": [
+    "কাজী নজরুল ইসলাম",
+    "রবীন্দ্রনাথ ঠাকুর",
+    "জসীমউদ্দীন",
+    "সুকান্ত ভট্টাচার্য"
+   ],
+   "catBn": "সাহিত্য",
+   "catEn": "Literature",
+   "date": "2024-05-25",
+   "detailBn": "কাজী নজরুল ইসলামের বিখ্যাত কবিতা 'বিদ্রোহী' ১৯২২ সালের জানুয়ারিতে প্রকাশিত হয়।",
+   "detailEn": "Kazi Nazrul Islam's famous poem 'Bidrohi' was published in January 1922.",
+   "en": [
+    "Kazi Nazrul Islam",
+    "Rabindranath Tagore",
+    "Jasimuddin",
+    "Sukanta Bhattacharya"
+   ],
+   "qBn": "'বিদ্রোহী' কবিতাটি কার রচনা?",
+   "qEn": "Who wrote the poem 'Bidrohi'?",
+   "source": "Banglapedia, Asiatic Society of Bangladesh",
+   "titleBn": "বিদ্রোহী কবিতা",
+   "titleEn": "The Poem Bidrohi"
+  },
+  {
+   "id": "gk-c-022",
+   "serial": 402,
+   "aEn": "A widow drawn to Mahendra",
+   "bn": [
+    "বিধবা নারী, মহেন্দ্রের প্রতি আকৃষ্ট",
+    "মহেন্দ্রের বোন",
+    "আশালতার মা",
+    "বিহারীর স্ত্রী"
+   ],
+   "catBn": "কঠিন সাহিত্য",
+   "catEn": "Advanced Literature",
+   "date": "2024-04-08",
+   "detailBn": "১৯০৩ সালে প্রকাশিত 'চোখের বালি'তে বিধবা বিনোদিনী, মহেন্দ্র ও আশালতাকে ঘিরে মনস্তাত্ত্বিক জটিলতা তৈরি হয়।",
+   "detailEn": "In 'Chokher Bali' (1903), psychological tension centres on the widow Binodini, Mahendra and Ashalata.",
+   "en": [
+    "A widow drawn to Mahendra",
+    "Mahendra's sister",
+    "Ashalata's mother",
+    "Bihari's wife"
+   ],
+   "qBn": "রবীন্দ্রনাথ ঠাকুরের 'চোখের বালি' উপন্যাসে বিনোদিনী কোন সম্পর্কের চরিত্র?",
+   "qEn": "In Tagore's 'Chokher Bali', what is Binodini's role in the story?",
+   "source": "Banglapedia, Asiatic Society of Bangladesh",
+   "titleBn": "চোখের বালি",
+   "titleEn": "Chokher Bali"
+  },
+  {
+   "id": "gk-c-021",
+   "serial": 401,
+   "aEn": "Shashi",
+   "bn": [
+    "শশী",
+    "অপু",
+    "মজিদ",
+    "হরিহর"
+   ],
+   "catBn": "কঠিন সাহিত্য",
+   "catEn": "Advanced Literature",
+   "date": "2024-03-14",
+   "detailBn": "মানিক বন্দ্যোপাধ্যায়ের 'পুতুল নাচের ইতিকথা' (১৯৩৬) উপন্যাসের কেন্দ্রীয় চরিত্র গ্রাম্য ডাক্তার শশী।",
+   "detailEn": "Shashi, a village doctor, is the central character of Manik Bandopadhyay's 'Putul Nacher Itikatha' (1936).",
+   "en": [
+    "Shashi",
+    "Apu",
+    "Majid",
+    "Harihar"
+   ],
+   "qBn": "'পুতুল নাচের ইতিকথা' উপন্যাসের কেন্দ্রীয় চরিত্রের নাম কী?",
+   "qEn": "What is the name of the central character in 'Putul Nacher Itikatha'?",
+   "source": "Banglapedia, Asiatic Society of Bangladesh",
+   "titleBn": "পুতুল নাচের ইতিকথা",
+   "titleEn": "Putul Nacher Itikatha"
+  },
+  {
+   "id": "sweden-joins-nato-2024",
+   "serial": 400,
+   "aEn": "32nd",
+   "bn": [
+    "৩২তম",
+    "৩০তম",
+    "৩১তম",
+    "৩৩তম"
+   ],
+   "catBn": "বিশ্ব",
+   "catEn": "World",
+   "date": "2024-03-07",
+   "detailBn": "দীর্ঘদিনের জোটনিরপেক্ষ নীতি ছেড়ে ২০২৪ সালের ৭ মার্চ সুইডেন ন্যাটোর ৩২তম সদস্য হয়।",
+   "detailEn": "Ending its long-standing policy of military non-alignment, Sweden became NATO's 32nd member on 7 March 2024.",
+   "en": [
+    "32nd",
+    "30th",
+    "31st",
+    "33rd"
+   ],
+   "qBn": "সুইডেন কততম সদস্য হিসেবে ন্যাটোতে যোগ দেয়?",
+   "qEn": "As which numbered member did Sweden join NATO?",
+   "source": "NATO",
+   "titleBn": "ন্যাটোতে সুইডেন",
+   "titleEn": "Sweden joins NATO"
+  },
+  {
+   "id": "gk-c-012",
+   "serial": 399,
+   "aEn": "39",
+   "bn": [
+    "৩৯টি",
+    "৩৮টি",
+    "৪০টি",
+    "৩৫টি"
+   ],
+   "catBn": "বাংলা",
+   "catEn": "Bangla",
+   "date": "2024-02-22",
+   "detailBn": "বাংলা বর্ণমালায় ব্যঞ্জনবর্ণ ৩৯টি এবং স্বরবর্ণসহ মোট বর্ণ ৫০টি।",
+   "detailEn": "The Bangla alphabet has 39 consonants and 50 letters in total including vowels.",
+   "en": [
+    "39",
+    "38",
+    "40",
+    "35"
+   ],
+   "qBn": "বাংলা বর্ণমালায় ব্যঞ্জনবর্ণ কয়টি?",
+   "qEn": "How many consonants are there in the Bangla alphabet?",
+   "source": "Bangla Academy",
+   "titleBn": "বাংলা ব্যঞ্জনবর্ণ",
+   "titleEn": "Bangla Consonants"
+  },
+  {
+   "id": "gk-c-011",
+   "serial": 398,
+   "aEn": "11",
+   "bn": [
+    "১১টি",
+    "১০টি",
+    "১২টি",
+    "৯টি"
+   ],
+   "catBn": "বাংলা",
+   "catEn": "Bangla",
+   "date": "2024-02-21",
+   "detailBn": "বাংলা বর্ণমালায় স্বরবর্ণ ১১টি: অ, আ, ই, ঈ, উ, ঊ, ঋ, এ, ঐ, ও ও ঔ।",
+   "detailEn": "The Bangla alphabet has 11 vowels: অ, আ, ই, ঈ, উ, ঊ, ঋ, এ, ঐ, ও and ঔ.",
+   "en": [
+    "11",
+    "10",
+    "12",
+    "9"
+   ],
+   "qBn": "বাংলা বর্ণমালায় স্বরবর্ণ কয়টি?",
+   "qEn": "How many vowels are there in the Bangla alphabet?",
+   "source": "Bangla Academy",
+   "titleBn": "বাংলা স্বরবর্ণ",
+   "titleEn": "Bangla Vowels"
+  },
+  {
+   "id": "gk-c-025",
+   "serial": 397,
+   "aEn": "Michael Madhusudan Dutt",
+   "bn": [
+    "মাইকেল মধুসূদন দত্ত",
+    "রবীন্দ্রনাথ ঠাকুর",
+    "কাজী নজরুল ইসলাম",
+    "বিহারীলাল চক্রবর্তী"
+   ],
+   "catBn": "কঠিন সাহিত্য",
+   "catEn": "Advanced Literature",
+   "date": "2024-01-25",
+   "detailBn": "মাইকেল মধুসূদন দত্ত তাঁর 'মেঘনাদবধ কাব্য' (১৮৬১) দিয়ে বাংলা কাব্যে অমিত্রাক্ষর ছন্দের প্রবর্তন করেন।",
+   "detailEn": "Michael Madhusudan Dutt introduced blank verse in Bangla poetry through his epic 'Meghnad Badh Kabya' (1861).",
+   "en": [
+    "Michael Madhusudan Dutt",
+    "Rabindranath Tagore",
+    "Kazi Nazrul Islam",
+    "Biharilal Chakraborty"
+   ],
+   "qBn": "বাংলা কাব্যে অমিত্রাক্ষর ছন্দের প্রবর্তক কে?",
+   "qEn": "Who introduced blank verse (amitrakshar chhanda) in Bangla poetry?",
+   "source": "Banglapedia, Asiatic Society of Bangladesh",
+   "titleBn": "মেঘনাদবধ কাব্য ও অমিত্রাক্ষর ছন্দ",
+   "titleEn": "Meghnad Badh Kabya and Blank Verse"
+  },
+  {
+   "id": "brics-expansion-2024",
+   "serial": 396,
+   "aEn": "Four",
+   "bn": [
+    "৪টি",
+    "৩টি",
+    "৫টি",
+    "৬টি"
+   ],
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "date": "2024-01-01",
+   "detailBn": "২০২৪ সালের ১ জানুয়ারি মিসর, ইথিওপিয়া, ইরান ও সংযুক্ত আরব আমিরাত ব্রিকসে যোগ দেয়; আমন্ত্রিত সৌদি আরব তখন যোগ দেয়নি।",
+   "detailEn": "Egypt, Ethiopia, Iran and the United Arab Emirates joined BRICS on 1 January 2024; invited Saudi Arabia did not join at that time.",
+   "en": [
+    "Four",
+    "Three",
+    "Five",
+    "Six"
+   ],
+   "qBn": "২০২৪ সালের ১ জানুয়ারি কয়টি নতুন দেশ ব্রিকসে পূর্ণ সদস্য হিসেবে যোগ দেয়?",
+   "qEn": "How many new countries joined BRICS as full members on 1 January 2024?",
+   "source": "Reuters",
+   "titleBn": "ব্রিকসের সম্প্রসারণ",
+   "titleEn": "BRICS expansion"
+  },
+  {
+   "id": "gk-c-026",
+   "serial": 395,
+   "aEn": "rizz",
+   "bn": [
+    "rizz",
+    "brain rot",
+    "goblin mode",
+    "vax"
+   ],
+   "catBn": "English",
+   "catEn": "English",
+   "date": "2023-12-04",
+   "detailBn": "Oxford University Press ২০২৩ সালের বর্ষসেরা শব্দ হিসেবে 'rizz' ঘোষণা করে, যার অর্থ আকর্ষণ বা স্টাইল দিয়ে অন্যকে মুগ্ধ করার ক্ষমতা।",
+   "detailEn": "Oxford University Press named 'rizz' its Word of the Year for 2023, meaning charm or style used to attract someone.",
+   "en": [
+    "rizz",
+    "brain rot",
+    "goblin mode",
+    "vax"
+   ],
+   "qBn": "২০২৩ সালে Oxford-এর বর্ষসেরা শব্দ কোনটি?",
+   "qEn": "What was Oxford's Word of the Year for 2023?",
+   "source": "Oxford University Press",
+   "titleBn": "অক্সফোর্ড বর্ষসেরা শব্দ ২০২৩",
+   "titleEn": "Oxford Word of the Year 2023"
+  },
+  {
+   "id": "gk-c-024",
+   "serial": 394,
+   "aEn": "Bankim Chandra Chattopadhyay",
+   "bn": [
+    "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+    "রবীন্দ্রনাথ ঠাকুর",
+    "শরৎচন্দ্র চট্টোপাধ্যায়",
+    "প্রভাতকুমার মুখোপাধ্যায়"
+   ],
+   "catBn": "কঠিন সাহিত্য",
+   "catEn": "Advanced Literature",
+   "date": "2023-11-27",
+   "detailBn": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়ের 'কপালকুণ্ডলা' ১৮৬৬ সালে প্রকাশিত হয়; নবকুমার ও কপালকুণ্ডলা এর প্রধান চরিত্র।",
+   "detailEn": "Bankim Chandra Chattopadhyay's 'Kapalkundala' was published in 1866; Nabakumar and Kapalkundala are its main characters.",
+   "en": [
+    "Bankim Chandra Chattopadhyay",
+    "Rabindranath Tagore",
+    "Sarat Chandra Chattopadhyay",
+    "Prabhat Kumar Mukhopadhyay"
+   ],
+   "qBn": "'কপালকুণ্ডলা' উপন্যাসের রচয়িতা কে?",
+   "qEn": "Who wrote the novel 'Kapalkundala'?",
+   "source": "Banglapedia, Asiatic Society of Bangladesh",
+   "titleBn": "কপালকুণ্ডলা",
+   "titleEn": "Kapalkundala"
+  },
+  {
+   "id": "australia-cricket-world-cup-2023",
+   "serial": 393,
+   "aEn": "Australia",
+   "bn": [
+    "অস্ট্রেলিয়া",
+    "ভারত",
+    "নিউজিল্যান্ড",
+    "দক্ষিণ আফ্রিকা"
+   ],
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "date": "2023-11-19",
+   "detailBn": "২০২৩ সালের ১৯ নভেম্বর আহমেদাবাদে ফাইনালে স্বাগতিক ভারতকে ৬ উইকেটে হারিয়ে অস্ট্রেলিয়া ষষ্ঠবারের মতো ওয়ানডে বিশ্বকাপ জেতে।",
+   "detailEn": "Australia won the ODI World Cup for the sixth time on 19 November 2023, beating hosts India by six wickets in the final at Ahmedabad.",
+   "en": [
+    "Australia",
+    "India",
+    "New Zealand",
+    "South Africa"
+   ],
+   "qBn": "২০২৩ সালের আইসিসি ক্রিকেট বিশ্বকাপ জেতে কোন দল?",
+   "qEn": "Which team won the 2023 ICC Cricket World Cup?",
+   "source": "ICC",
+   "titleBn": "অস্ট্রেলিয়ার ষষ্ঠ ক্রিকেট বিশ্বকাপ",
+   "titleEn": "Australia's sixth Cricket World Cup"
+  },
+  {
+   "id": "gk-c-004",
+   "serial": 392,
+   "aEn": "Karnaphuli River",
+   "bn": [
+    "কর্ণফুলী নদী",
+    "পদ্মা নদী",
+    "যমুনা নদী",
+    "মেঘনা নদী"
+   ],
+   "catBn": "বাংলাদেশ",
+   "catEn": "Bangladesh",
+   "date": "2023-10-28",
+   "detailBn": "চট্টগ্রামে কর্ণফুলী নদীর নিচে নির্মিত দেশের প্রথম পানির নিচের সড়ক টানেলটি ২৮ অক্টোবর ২০২৩ উদ্বোধন করা হয়।",
+   "detailEn": "Bangladesh's first underwater road tunnel, under the Karnaphuli River in Chattogram, was inaugurated on 28 October 2023.",
+   "en": [
+    "Karnaphuli River",
+    "Padma River",
+    "Jamuna River",
+    "Meghna River"
+   ],
+   "qBn": "বঙ্গবন্ধু শেখ মুজিবুর রহমান টানেল কোন নদীর নিচ দিয়ে গেছে?",
+   "qEn": "Under which river does the Bangabandhu Sheikh Mujibur Rahman Tunnel pass?",
+   "source": "Bangladesh Bridge Authority",
+   "titleBn": "কর্ণফুলী টানেল উদ্বোধন",
+   "titleEn": "Karnaphuli Tunnel Opening"
+  },
+  {
+   "id": "karnaphuli-tunnel-opening-2023",
+   "serial": 391,
+   "aEn": "Karnaphuli River",
+   "bn": [
+    "কর্ণফুলী নদী",
+    "মেঘনা নদী",
+    "পদ্মা নদী",
+    "যমুনা নদী"
+   ],
+   "catBn": "কঠিন সাধারণ",
+   "catEn": "Hard General",
+   "date": "2023-10-28",
+   "detailBn": "প্রায় ৩.৩২ কিলোমিটার দীর্ঘ টানেলটি চট্টগ্রামের পতেঙ্গা ও আনোয়ারাকে যুক্ত করে এবং ২০২৩ সালের ২৮ অক্টোবর উদ্বোধন করা হয়।",
+   "detailEn": "The roughly 3.32-kilometre tunnel connects Patenga and Anwara in Chattogram and was inaugurated on 28 October 2023.",
+   "en": [
+    "Karnaphuli River",
+    "Meghna River",
+    "Padma River",
+    "Jamuna River"
+   ],
+   "qBn": "বাংলাদেশের প্রথম পানির নিচের সড়ক টানেলটি কোন নদীর নিচ দিয়ে গেছে?",
+   "qEn": "Bangladesh's first underwater road tunnel passes beneath which river?",
+   "source": "Dhaka Tribune — https://www.dhakatribune.com/bangladesh/nation/329337/bangladesh-enters-new-era-as-pm-opens-bangabandhu",
+   "titleBn": "কর্ণফুলী টানেল উদ্বোধন",
+   "titleEn": "Karnaphuli Tunnel inaugurated"
+  },
+  {
+   "id": "gk-c-019",
+   "serial": 390,
+   "aEn": "Syed Waliullah",
+   "bn": [
+    "সৈয়দ ওয়ালীউল্লাহ",
+    "শওকত ওসমান",
+    "আখতারুজ্জামান ইলিয়াস",
+    "হাসান আজিজুল হক"
+   ],
+   "catBn": "সাহিত্য",
+   "catEn": "Literature",
+   "date": "2023-10-05",
+   "detailBn": "সৈয়দ ওয়ালীউল্লাহর 'লালসালু' ১৯৪৮ সালে প্রকাশিত হয়; মজিদ এর কেন্দ্রীয় চরিত্র।",
+   "detailEn": "Syed Waliullah's 'Lalsalu' was published in 1948; Majid is its central character.",
+   "en": [
+    "Syed Waliullah",
+    "Shawkat Osman",
+    "Akhtaruzzaman Elias",
+    "Hasan Azizul Huq"
+   ],
+   "qBn": "'লালসালু' উপন্যাসের রচয়িতা কে?",
+   "qEn": "Who wrote the novel 'Lalsalu'?",
+   "source": "Banglapedia, Asiatic Society of Bangladesh",
+   "titleBn": "লালসালু উপন্যাস",
+   "titleEn": "The Novel Lalsalu"
+  },
+  {
+   "id": "gk-c-018",
+   "serial": 389,
+   "aEn": "Bibhutibhushan Bandyopadhyay",
+   "bn": [
+    "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+    "তারাশঙ্কর বন্দ্যোপাধ্যায়",
+    "মানিক বন্দ্যোপাধ্যায়",
+    "শরৎচন্দ্র চট্টোপাধ্যায়"
+   ],
+   "catBn": "সাহিত্য",
+   "catEn": "Literature",
+   "date": "2023-09-12",
+   "detailBn": "বিভূতিভূষণ বন্দ্যোপাধ্যায়ের 'পথের পাঁচালী' ১৯২৯ সালে গ্রন্থাকারে প্রকাশিত হয়; অপু ও দুর্গা এর প্রধান চরিত্র।",
+   "detailEn": "Bibhutibhushan Bandyopadhyay's 'Pather Panchali' was published as a book in 1929; Apu and Durga are its central characters.",
+   "en": [
+    "Bibhutibhushan Bandyopadhyay",
+    "Tarashankar Bandyopadhyay",
+    "Manik Bandopadhyay",
+    "Sarat Chandra Chattopadhyay"
+   ],
+   "qBn": "'পথের পাঁচালী' উপন্যাসের রচয়িতা কে?",
+   "qEn": "Who wrote the novel 'Pather Panchali'?",
+   "source": "Banglapedia, Asiatic Society of Bangladesh",
+   "titleBn": "পথের পাঁচালী",
+   "titleEn": "Pather Panchali"
+  },
+  {
+   "id": "iphone-15-usb-c-2023",
+   "serial": 388,
+   "aEn": "USB-C",
+   "bn": [
+    "USB-C",
+    "Micro-USB",
+    "Mini-USB",
+    "Thunderbolt 2"
+   ],
+   "catBn": "প্রযুক্তি",
+   "catEn": "Technology",
+   "date": "2023-09-12",
+   "detailBn": "Apple ২০২৩ সালের ১২ সেপ্টেম্বর iPhone 15 ও iPhone 15 Plus ঘোষণা করে, দুটিতেই USB-C সংযোগকারী ছিল।",
+   "detailEn": "Apple announced iPhone 15 and iPhone 15 Plus on 12 September 2023, both with a USB-C connector.",
+   "en": [
+    "USB-C",
+    "Micro-USB",
+    "Mini-USB",
+    "Thunderbolt 2"
+   ],
+   "qBn": "iPhone 15 সিরিজে Lightning পোর্টের বদলে কোন সংযোগকারী ব্যবহার করা হয়?",
+   "qEn": "Which connector replaced the Lightning port in the iPhone 15 series?",
+   "source": "Apple Newsroom — https://www.apple.com/newsroom/2023/09/apple-debuts-iphone-15-and-iphone-15-plus",
+   "titleBn": "iPhone-এ USB-C",
+   "titleEn": "USB-C comes to iPhone"
+  },
+  {
+   "id": "djokovic-24th-grand-slam-2023",
+   "serial": 387,
+   "aEn": "US Open",
+   "bn": [
+    "ইউএস ওপেন",
+    "উইম্বলডন",
+    "ফ্রেঞ্চ ওপেন",
+    "অস্ট্রেলিয়ান ওপেন"
+   ],
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "date": "2023-09-10",
+   "detailBn": "২০২৩ সালের ১০ সেপ্টেম্বর ইউএস ওপেনের ফাইনালে দানিল মেদভেদেভকে হারিয়ে নোভাক জকোভিচ ২৪তম গ্র্যান্ড স্ল্যাম একক শিরোপা জেতেন, যা পুরুষদের মধ্যে সর্বোচ্চ।",
+   "detailEn": "Novak Djokovic won his 24th Grand Slam singles title, a men's record, by beating Daniil Medvedev in the US Open final on 10 September 2023.",
+   "en": [
+    "US Open",
+    "Wimbledon",
+    "French Open",
+    "Australian Open"
+   ],
+   "qBn": "নোভাক জকোভিচ তাঁর ২৪তম গ্র্যান্ড স্ল্যাম একক শিরোপা জেতেন কোন টুর্নামেন্টে?",
+   "qEn": "At which tournament did Novak Djokovic win his 24th Grand Slam singles title?",
+   "source": "ATP Tour",
+   "titleBn": "জকোভিচের ২৪তম গ্র্যান্ড স্ল্যাম",
+   "titleEn": "Djokovic's 24th Grand Slam"
+  },
+  {
+   "id": "african-union-g20-2023",
+   "serial": 386,
+   "aEn": "African Union",
+   "bn": [
+    "আফ্রিকান ইউনিয়ন",
+    "আসিয়ান",
+    "আরব লীগ",
+    "সার্ক"
+   ],
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "date": "2023-09-09",
+   "detailBn": "২০২৩ সালের ৯ সেপ্টেম্বর নয়াদিল্লি জি-২০ শীর্ষ সম্মেলনে আফ্রিকান ইউনিয়নকে জোটটির স্থায়ী সদস্য হিসেবে অন্তর্ভুক্ত করা হয়।",
+   "detailEn": "The African Union was admitted as a permanent member of the G20 at the New Delhi summit on 9 September 2023.",
+   "en": [
+    "African Union",
+    "ASEAN",
+    "Arab League",
+    "SAARC"
+   ],
+   "qBn": "২০২৩ সালে জি-২০-এর স্থায়ী সদস্য হয় কোন সংস্থা?",
+   "qEn": "Which organisation became a permanent member of the G20 in 2023?",
+   "source": "G20 India",
+   "titleBn": "জি-২০-এ আফ্রিকান ইউনিয়ন",
+   "titleEn": "African Union joins the G20"
+  },
+  {
+   "id": "gk-c-005",
+   "serial": 385,
+   "aEn": "2 September 2023",
+   "bn": [
+    "২ সেপ্টেম্বর ২০২৩",
+    "২৫ জুন ২০২২",
+    "২৮ ডিসেম্বর ২০২২",
+    "১৬ ডিসেম্বর ২০২৩"
+   ],
+   "catBn": "বাংলাদেশ",
+   "catEn": "Bangladesh",
+   "date": "2023-09-02",
+   "detailBn": "বিমানবন্দর থেকে ফার্মগেট পর্যন্ত ঢাকা এলিভেটেড এক্সপ্রেসওয়ের প্রথম অংশ ২ সেপ্টেম্বর ২০২৩ উদ্বোধন করা হয়।",
+   "detailEn": "The first section of the Dhaka Elevated Expressway, from the airport to Farmgate, was inaugurated on 2 September 2023.",
+   "en": [
+    "2 September 2023",
+    "25 June 2022",
+    "28 December 2022",
+    "16 December 2023"
+   ],
+   "qBn": "ঢাকা এলিভেটেড এক্সপ্রেসওয়ের প্রথম অংশ কবে উদ্বোধন করা হয়?",
+   "qEn": "When was the first section of the Dhaka Elevated Expressway inaugurated?",
+   "source": "Bangladesh Bridge Authority",
+   "titleBn": "ঢাকা এলিভেটেড এক্সপ্রেসওয়ে",
+   "titleEn": "Dhaka Elevated Expressway"
+  },
+  {
+   "id": "chandrayaan-3-landing-2023",
+   "serial": 384,
+   "aEn": "India",
+   "bn": [
+    "ভারত",
+    "চীন",
+    "জাপান",
+    "রাশিয়া"
+   ],
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "date": "2023-08-23",
+   "detailBn": "২০২৩ সালের ২৩ আগস্ট ভারতের চন্দ্রযান-৩-এর বিক্রম ল্যান্ডার চাঁদের দক্ষিণ মেরু অঞ্চলের কাছে অবতরণ করে; ভারত চাঁদে সফল অবতরণকারী চতুর্থ দেশ হয়।",
+   "detailEn": "India's Chandrayaan-3 Vikram lander touched down near the lunar south pole on 23 August 2023, making India the fourth country to achieve a soft Moon landing.",
+   "en": [
+    "India",
+    "China",
+    "Japan",
+    "Russia"
+   ],
+   "qBn": "চাঁদের দক্ষিণ মেরু অঞ্চলের কাছে প্রথম সফল অবতরণ করে কোন দেশের মহাকাশযান?",
+   "qEn": "Which country's spacecraft first landed successfully near the Moon's south pole?",
+   "source": "ISRO",
+   "titleBn": "চন্দ্রযান-৩-এর সফল অবতরণ",
+   "titleEn": "Chandrayaan-3 successful landing"
+  },
+  {
+   "id": "gk-c-015",
+   "serial": 383,
+   "aEn": "Haraprasad Shastri",
+   "bn": [
+    "হরপ্রসাদ শাস্ত্রী",
+    "সুনীতিকুমার চট্টোপাধ্যায়",
+    "মুহম্মদ শহীদুল্লাহ",
+    "দীনেশচন্দ্র সেন"
+   ],
+   "catBn": "বাংলা",
+   "catEn": "Bangla",
+   "date": "2023-07-15",
+   "detailBn": "হরপ্রসাদ শাস্ত্রী ১৯০৭ সালে নেপালের রাজদরবারের গ্রন্থাগার থেকে চর্যাপদের পুঁথি আবিষ্কার করেন।",
+   "detailEn": "Haraprasad Shastri discovered the Charyapada manuscript in the Nepal royal court library in 1907.",
+   "en": [
+    "Haraprasad Shastri",
+    "Suniti Kumar Chatterji",
+    "Muhammad Shahidullah",
+    "Dinesh Chandra Sen"
+   ],
+   "qBn": "বাংলা সাহিত্যের প্রাচীনতম নিদর্শন চর্যাপদ কে আবিষ্কার করেন?",
+   "qEn": "Who discovered the Charyapada, the oldest specimen of Bangla literature?",
+   "source": "Banglapedia, Asiatic Society of Bangladesh",
+   "titleBn": "চর্যাপদ আবিষ্কার",
+   "titleEn": "Discovery of Charyapada"
+  },
+  {
+   "id": "d-islam-005",
+   "serial": 382,
+   "aEn": "1,845,045",
+   "bn": [
+    "১৮,৪৫,০৪৫ জন",
+    "৯,২৬,০০০ জন",
+    "২৫,০০,০০০ জন",
+    "১০,০০,০০০ জন"
+   ],
+   "catBn": "ইসলাম",
+   "catEn": "Islam",
+   "date": "2023-06-27",
+   "detailBn": "২০২৩ সালের ২৭ জুন আরাফাতের দিনে সৌদি আরবের জেনারেল অথরিটি ফর স্ট্যাটিস্টিকস জানায়, ওই বছর হজে মোট ১৮,৪৫,০৪৫ জন হাজি অংশ নেন। তাঁদের মধ্যে ১৬,৬০,৯১৫ জন ছিলেন সৌদি আরবের বাইরে থেকে আসা।",
+   "detailEn": "On 27 June 2023, the Day of Arafat, Saudi Arabia's General Authority for Statistics announced that 1,845,045 pilgrims performed Hajj that year, including 1,660,915 from outside the Kingdom.",
+   "en": [
+    "1,845,045",
+    "926,000",
+    "2,500,000",
+    "1,000,000"
+   ],
+   "qBn": "সৌদি আরবের সরকারি হিসাবে ২০২৩ সালের হজে মোট কতজন হাজি অংশ নেন?",
+   "qEn": "According to official Saudi figures, how many pilgrims performed Hajj in 2023?",
+   "source": "Saudi General Authority for Statistics (GASTAT)",
+   "titleBn": "২০২৩ সালের হজে ১৮ লাখের বেশি হাজি",
+   "titleEn": "More than 1.8 million pilgrims perform Hajj in 2023"
+  },
+  {
+   "id": "gk-c-014",
+   "serial": 381,
+   "aEn": "Nathaniel Brassey Halhed",
+   "bn": [
+    "ন্যাথানিয়েল ব্র্যাসি হ্যালহেড",
+    "উইলিয়াম কেরি",
+    "ঈশ্বরচন্দ্র বিদ্যাসাগর",
+    "রাজা রামমোহন রায়"
+   ],
+   "catBn": "বাংলা",
+   "catEn": "Bangla",
+   "date": "2023-06-10",
+   "detailBn": "ন্যাথানিয়েল ব্র্যাসি হ্যালহেডের 'A Grammar of the Bengal Language' ১৭৭৮ সালে প্রকাশিত হয়; এটিই বাংলা ভাষার প্রথম মুদ্রিত ব্যাকরণ।",
+   "detailEn": "Nathaniel Brassey Halhed's 'A Grammar of the Bengal Language', published in 1778, was the first printed grammar of Bangla.",
+   "en": [
+    "Nathaniel Brassey Halhed",
+    "William Carey",
+    "Ishwar Chandra Vidyasagar",
+    "Raja Ram Mohan Roy"
+   ],
+   "qBn": "বাংলা ভাষার প্রথম মুদ্রিত ব্যাকরণ কে রচনা করেন?",
+   "qEn": "Who wrote the first printed grammar of the Bangla language?",
+   "source": "Banglapedia, Asiatic Society of Bangladesh",
+   "titleBn": "প্রথম বাংলা ব্যাকরণ",
+   "titleEn": "First Bangla Grammar"
+  },
+  {
+   "id": "gk-c-013",
+   "serial": 380,
+   "aEn": "Samachar Darpan",
+   "bn": [
+    "সমাচার দর্পণ",
+    "বেঙ্গল গেজেট",
+    "সংবাদ প্রভাকর",
+    "তত্ত্ববোধিনী পত্রিকা"
+   ],
+   "catBn": "বাংলা",
+   "catEn": "Bangla",
+   "date": "2023-05-23",
+   "detailBn": "১৮১৮ সালে শ্রীরামপুর থেকে প্রকাশিত সমাচার দর্পণকে প্রথম বাংলা সংবাদপত্র ধরা হয়।",
+   "detailEn": "Samachar Darpan, published from Serampore in 1818, is regarded as the first Bangla newspaper.",
+   "en": [
+    "Samachar Darpan",
+    "Bengal Gazette",
+    "Sangbad Prabhakar",
+    "Tattwabodhini Patrika"
+   ],
+   "qBn": "প্রথম বাংলা সংবাদপত্রের নাম কী?",
+   "qEn": "What was the name of the first Bangla newspaper?",
+   "source": "Banglapedia, Asiatic Society of Bangladesh",
+   "titleBn": "প্রথম বাংলা সংবাদপত্র",
+   "titleEn": "First Bangla Newspaper"
+  },
+  {
+   "id": "finland-joins-nato-2023",
+   "serial": 379,
+   "aEn": "Finland",
+   "bn": [
+    "ফিনল্যান্ড",
+    "সুইডেন",
+    "ইউক্রেন",
+    "আয়ারল্যান্ড"
+   ],
+   "catBn": "বিশ্ব",
+   "catEn": "World",
+   "date": "2023-04-04",
+   "detailBn": "২০২৩ সালের ৪ এপ্রিল ফিনল্যান্ড আনুষ্ঠানিকভাবে ন্যাটোর ৩১তম সদস্য হয়; তারিখটি ছিল ন্যাটো প্রতিষ্ঠার ৭৪তম বার্ষিকী।",
+   "detailEn": "Finland formally became NATO's 31st member on 4 April 2023, the alliance's 74th anniversary.",
+   "en": [
+    "Finland",
+    "Sweden",
+    "Ukraine",
+    "Ireland"
+   ],
+   "qBn": "২০২৩ সালে ন্যাটোর ৩১তম সদস্য হয় কোন দেশ?",
+   "qEn": "Which country became NATO's 31st member in 2023?",
+   "source": "NATO",
+   "titleBn": "ন্যাটোতে ফিনল্যান্ড",
+   "titleEn": "Finland joins NATO"
+  },
+  {
+   "id": "aperiodic-monotile-hat-2023",
+   "serial": 378,
+   "aEn": "The hat",
+   "bn": [
+    "হ্যাট",
+    "কচ্ছপ",
+    "স্ফিংক্স",
+    "ডার্ট"
+   ],
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "date": "2023-03-20",
+   "detailBn": "‘হ্যাট’ আকৃতির কপি দিয়ে সমতল ঢাকা যায়, কিন্তু কোনো পুনরাবৃত্ত প্যাটার্ন তৈরি করা যায় না।",
+   "detailEn": "Copies of the 'hat' can tile the plane, but never in a repeating pattern.",
+   "en": [
+    "The hat",
+    "The turtle",
+    "The sphinx",
+    "The dart"
+   ],
+   "qBn": "২০২৩ সালে আবিষ্কৃত একক আকৃতির অ্যাপিরিয়ডিক টাইলটির ডাকনাম কী?",
+   "qEn": "What is the nickname of the single-shape aperiodic tile discovered in 2023?",
+   "source": "arXiv:2303.10798 — https://arxiv.org/pdf/2303.10798",
+   "titleBn": "অ্যাপিরিয়ডিক মনোটাইল ‘হ্যাট’",
+   "titleEn": "The aperiodic monotile 'hat'"
+  },
+  {
+   "id": "gk-c-002",
+   "serial": 377,
+   "aEn": "MRT Line-6",
+   "bn": [
+    "এমআরটি লাইন-৬",
+    "এমআরটি লাইন-১",
+    "এমআরটি লাইন-৫",
+    "এমআরটি লাইন-২"
+   ],
+   "catBn": "বাংলাদেশ",
+   "catEn": "Bangladesh",
+   "date": "2022-12-28",
+   "detailBn": "২৮ ডিসেম্বর ২০২২ উত্তরা থেকে আগারগাঁও পর্যন্ত এমআরটি লাইন-৬ উদ্বোধনের মাধ্যমে দেশে প্রথম মেট্রোরেল চালু হয়।",
+   "detailEn": "Bangladesh's first metro rail began on 28 December 2022 with MRT Line-6 from Uttara to Agargaon.",
+   "en": [
+    "MRT Line-6",
+    "MRT Line-1",
+    "MRT Line-5",
+    "MRT Line-2"
+   ],
+   "qBn": "বাংলাদেশের প্রথম মেট্রোরেল কোন লাইন দিয়ে চালু হয়?",
+   "qEn": "With which line did Bangladesh's first metro rail start?",
+   "source": "Dhaka Mass Transit Company Limited",
+   "titleBn": "ঢাকা মেট্রোরেল চালু",
+   "titleEn": "Dhaka Metro Rail Launch"
+  },
+  {
+   "id": "dhaka-metro-rail-opening-2022",
+   "serial": 376,
+   "aEn": "Uttara North to Agargaon",
+   "bn": [
+    "উত্তরা উত্তর থেকে আগারগাঁও",
+    "আগারগাঁও থেকে মতিঝিল",
+    "মতিঝিল থেকে কমলাপুর",
+    "উত্তরা উত্তর থেকে মতিঝিল"
+   ],
+   "catBn": "সাধারণ",
+   "catEn": "General",
+   "date": "2022-12-28",
+   "detailBn": "২০২২ সালের ২৮ ডিসেম্বর প্রায় ১১.৭৩ কিলোমিটার অংশ উদ্বোধন হয় এবং পরদিন যাত্রী চলাচল শুরু হয়।",
+   "detailEn": "The roughly 11.73-kilometre section was inaugurated on 28 December 2022, and passenger service began the next day.",
+   "en": [
+    "Uttara North to Agargaon",
+    "Agargaon to Motijheel",
+    "Motijheel to Kamalapur",
+    "Uttara North to Motijheel"
+   ],
+   "qBn": "MRT লাইন-৬-এর প্রথম পর্যায়ে কোন অংশ উদ্বোধন করা হয়?",
+   "qEn": "Which section was inaugurated in the first phase of MRT Line 6?",
+   "source": "The Business Standard — https://www.tbsnews.net/bangladesh/transport/bangladesh-launches-its-first-metro-rail-service-559018",
+   "titleBn": "ঢাকা মেট্রো রেল চালু",
+   "titleEn": "Dhaka Metro Rail launched"
+  },
+  {
+   "id": "d-sports-005",
+   "serial": 375,
+   "aEn": "3–3",
+   "bn": [
+    "৩–৩",
+    "২–২",
+    "১–১",
+    "৪–৪"
+   ],
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "date": "2022-12-18",
+   "detailBn": "২০২২ সালের ১৮ ডিসেম্বর কাতারে ফিফা বিশ্বকাপ ফাইনালে আর্জেন্টিনা ও ফ্রান্স অতিরিক্ত সময় শেষে ৩–৩ গোলে ড্র করে। এরপর টাইব্রেকারে ৪–২ ব্যবধানে জিতে আর্জেন্টিনা তৃতীয়বার বিশ্বকাপ জেতে।",
+   "detailEn": "On 18 December 2022 in Qatar, Argentina and France drew 3–3 after extra time in the FIFA World Cup final. Argentina then won the penalty shootout 4–2 to lift their third World Cup.",
+   "en": [
+    "3–3",
+    "2–2",
+    "1–1",
+    "4–4"
+   ],
+   "qBn": "২০২২ ফিফা বিশ্বকাপ ফাইনালে আর্জেন্টিনা ও ফ্রান্সের ম্যাচ নির্ধারিত ও অতিরিক্ত সময় শেষে কত গোলে ড্র ছিল?",
+   "qEn": "What was the score after extra time in the 2022 FIFA World Cup final between Argentina and France?",
+   "source": "FIFA",
+   "titleBn": "টাইব্রেকারে ফ্রান্সকে হারিয়ে আর্জেন্টিনার বিশ্বকাপ",
+   "titleEn": "Argentina beat France on penalties to win World Cup"
+  },
+  {
+   "id": "argentina-world-cup-2022",
+   "serial": 374,
+   "aEn": "France",
+   "bn": [
+    "ফ্রান্স",
+    "ক্রোয়েশিয়া",
+    "ব্রাজিল",
+    "ইংল্যান্ড"
+   ],
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "date": "2022-12-18",
+   "detailBn": "২০২২ সালের ১৮ ডিসেম্বর কাতারে ফাইনালে ৩-৩ গোলে ড্রয়ের পর টাইব্রেকারে ফ্রান্সকে হারিয়ে আর্জেন্টিনা তৃতীয়বারের মতো বিশ্বকাপ জেতে।",
+   "detailEn": "Argentina won the World Cup for the third time on 18 December 2022 in Qatar, beating France on penalties after a 3-3 draw in the final.",
+   "en": [
+    "France",
+    "Croatia",
+    "Brazil",
+    "England"
+   ],
+   "qBn": "২০২২ সালের ফিফা বিশ্বকাপের ফাইনালে আর্জেন্টিনা কোন দলকে হারায়?",
+   "qEn": "Which team did Argentina beat in the 2022 FIFA World Cup final?",
+   "source": "FIFA",
+   "titleBn": "আর্জেন্টিনার বিশ্বকাপ জয়",
+   "titleEn": "Argentina win the World Cup"
+  },
+  {
+   "id": "gk-c-028",
+   "serial": 373,
+   "aEn": "goblin mode",
+   "bn": [
+    "goblin mode",
+    "vax",
+    "rizz",
+    "brain rot"
+   ],
+   "catBn": "English",
+   "catEn": "English",
+   "date": "2022-12-05",
+   "detailBn": "Oxford-এর ২০২২ সালের বর্ষসেরা শব্দ 'goblin mode' বলতে সামাজিক নিয়ম উপেক্ষা করে অলস ও অগোছালো আচরণ বোঝায়।",
+   "detailEn": "Oxford's 2022 Word of the Year, 'goblin mode', describes unapologetically lazy, slovenly behaviour rejecting social norms.",
+   "en": [
+    "goblin mode",
+    "vax",
+    "rizz",
+    "brain rot"
+   ],
+   "qBn": "২০২২ সালে Oxford-এর বর্ষসেরা শব্দ কোনটি?",
+   "qEn": "What was Oxford's Word of the Year for 2022?",
+   "source": "Oxford University Press",
+   "titleBn": "অক্সফোর্ড বর্ষসেরা শব্দ ২০২২",
+   "titleEn": "Oxford Word of the Year 2022"
+  },
+  {
+   "id": "nif-fusion-ignition-2022",
+   "serial": 372,
+   "aEn": "3.15 megajoules",
+   "bn": [
+    "৩.১৫ মেগাজুল",
+    "১.৩৭ মেগাজুল",
+    "২.০৫ মেগাজুল",
+    "৫.২০ মেগাজুল"
+   ],
+   "catBn": "কঠিন বিজ্ঞান",
+   "catEn": "Hard Science",
+   "date": "2022-12-05",
+   "detailBn": "এটি ছিল নিয়ন্ত্রিত ফিউশনে প্রথমবার লক্ষ্যে দেওয়া লেজার শক্তির চেয়ে বেশি ফিউশন শক্তি পাওয়ার ঘটনা।",
+   "detailEn": "It was the first controlled-fusion experiment to produce more fusion energy than the laser energy delivered to the target.",
+   "en": [
+    "3.15 megajoules",
+    "1.37 megajoules",
+    "2.05 megajoules",
+    "5.20 megajoules"
+   ],
+   "qBn": "২০২২ সালের ৫ ডিসেম্বর National Ignition Facility-তে ২.০৫ মেগাজুল লেজার শক্তি থেকে কত ফিউশন শক্তি পাওয়া যায়?",
+   "qEn": "On 5 December 2022 at the National Ignition Facility, how much fusion energy was produced from 2.05 megajoules of laser energy?",
+   "source": "Lawrence Livermore National Laboratory — https://www.llnl.gov/news/lab-report/llnl-report-dec-16-2022",
+   "titleBn": "ফিউশন ইগনিশন অর্জন",
+   "titleEn": "Fusion ignition achieved"
+  },
+  {
+   "id": "d-tech-005",
+   "serial": 371,
+   "aEn": "OpenAI",
+   "bn": [
+    "ওপেনএআই (OpenAI)",
+    "গুগল",
+    "মাইক্রোসফট",
+    "মেটা"
+   ],
+   "catBn": "প্রযুক্তি",
+   "catEn": "Technology",
+   "date": "2022-11-30",
+   "detailBn": "২০২২ সালের ৩০ নভেম্বর ওপেনএআই তাদের কৃত্রিম বুদ্ধিমত্তার চ্যাটবট চ্যাটজিপিটি সাধারণ ব্যবহারকারীদের জন্য চালু করে। অল্প সময়েই এটি বিশ্বজুড়ে ব্যাপক জনপ্রিয়তা পায়।",
+   "detailEn": "On 30 November 2022 OpenAI released its AI chatbot ChatGPT to the public, and it quickly gained worldwide popularity.",
+   "en": [
+    "OpenAI",
+    "Google",
+    "Microsoft",
+    "Meta"
+   ],
+   "qBn": "কৃত্রিম বুদ্ধিমত্তার চ্যাটবট চ্যাটজিপিটি চালু করে কোন প্রতিষ্ঠান?",
+   "qEn": "Which company launched the AI chatbot ChatGPT?",
+   "source": "OpenAI",
+   "titleBn": "চ্যাটজিপিটি চালু করে ওপেনএআই",
+   "titleEn": "OpenAI launches ChatGPT"
+  },
+  {
+   "id": "chatgpt-launch-2022",
+   "serial": 370,
+   "aEn": "OpenAI",
+   "bn": [
+    "OpenAI",
+    "Google",
+    "Microsoft",
+    "Meta"
+   ],
+   "catBn": "প্রযুক্তি",
+   "catEn": "Technology",
+   "date": "2022-11-30",
+   "detailBn": "ChatGPT প্রথমে GPT-3.5 সিরিজের মডেলের ওপর ভিত্তি করে বিনামূল্যে গবেষণা-পূর্বরূপ হিসেবে চালু হয়েছিল।",
+   "detailEn": "ChatGPT was first released as a free research preview based on a model in the GPT-3.5 series.",
+   "en": [
+    "OpenAI",
+    "Google",
+    "Microsoft",
+    "Meta"
+   ],
+   "qBn": "২০২২ সালের ৩০ নভেম্বর ChatGPT কোন প্রতিষ্ঠান চালু করে?",
+   "qEn": "Which organisation launched ChatGPT on 30 November 2022?",
+   "source": "OpenAI, Introducing ChatGPT (30 November 2022)",
+   "titleBn": "ChatGPT চালু",
+   "titleEn": "ChatGPT launched"
+  },
+  {
+   "id": "d-islam-004",
+   "serial": 369,
+   "aEn": "Ghanim Al-Muftah",
+   "bn": [
+    "গানিম আল-মুফতাহ",
+    "মরগান ফ্রিম্যান",
+    "জিয়ান্নি ইনফান্তিনো",
+    "খলিল আল-বালুশি"
+   ],
+   "catBn": "ইসলাম",
+   "catEn": "Islam",
+   "date": "2022-11-20",
+   "detailBn": "২০২২ সালের ২০ নভেম্বর কাতারে ফিফা বিশ্বকাপের উদ্বোধনী অনুষ্ঠানে কাতারি তরুণ গানিম আল-মুফতাহ সূরা আল-হুজুরাতের আয়াত তিলাওয়াত করেন, যেখানে মানুষের পারস্পরিক পরিচিতি ও মর্যাদার কথা বলা হয়েছে।",
+   "detailEn": "At the FIFA World Cup opening ceremony in Qatar on 20 November 2022, Qatari youth Ghanim Al-Muftah recited a verse from Surah Al-Hujurat about peoples knowing one another and human dignity.",
+   "en": [
+    "Ghanim Al-Muftah",
+    "Morgan Freeman",
+    "Gianni Infantino",
+    "Khalil Al-Baloushi"
+   ],
+   "qBn": "২০২২ কাতার ফুটবল বিশ্বকাপের উদ্বোধনী অনুষ্ঠানে পবিত্র কুরআনের আয়াত তিলাওয়াত করেন কে?",
+   "qEn": "Who recited verses from the Holy Qur'an at the opening ceremony of the 2022 FIFA World Cup in Qatar?",
+   "source": "FIFA",
+   "titleBn": "কাতার বিশ্বকাপ উদ্বোধনে পবিত্র কুরআনের আয়াত তিলাওয়াত",
+   "titleEn": "Qur'an verses recited at Qatar World Cup opening"
+  },
+  {
+   "id": "d-world-005",
+   "serial": 368,
+   "aEn": "15 November 2022",
+   "bn": [
+    "১৫ নভেম্বর ২০২২",
+    "১১ জুলাই ২০২২",
+    "১ জানুয়ারি ২০২৩",
+    "১৫ নভেম্বর ২০২১"
+   ],
+   "catBn": "বিশ্ব",
+   "catEn": "World",
+   "date": "2022-11-15",
+   "detailBn": "জাতিসংঘের হিসাব অনুযায়ী ২০২২ সালের ১৫ নভেম্বর বিশ্বের জনসংখ্যা ৮০০ কোটি বা ৮ বিলিয়নে পৌঁছায়। ৭০০ কোটি থেকে ৮০০ কোটিতে পৌঁছাতে সময় লাগে প্রায় ১২ বছর।",
+   "detailEn": "According to the United Nations, the world population reached 8 billion on 15 November 2022, about 12 years after passing 7 billion.",
+   "en": [
+    "15 November 2022",
+    "11 July 2022",
+    "1 January 2023",
+    "15 November 2021"
+   ],
+   "qBn": "জাতিসংঘের হিসাবে বিশ্বের জনসংখ্যা ৮০০ কোটি (৮ বিলিয়ন) পৌঁছায় কোন তারিখে?",
+   "qEn": "According to the United Nations, on what date did the world population reach 8 billion?",
+   "source": "United Nations",
+   "titleBn": "বিশ্বের জনসংখ্যা পৌঁছায় ৮০০ কোটিতে",
+   "titleEn": "World population reaches 8 billion"
+  },
+  {
+   "id": "dart-dimorphos-impact-2022",
+   "serial": 367,
+   "aEn": "Dimorphos",
+   "bn": [
+    "ডিমরফোস",
+    "বেনু",
+    "রিউগু",
+    "ইতোকাওয়া"
+   ],
+   "catBn": "কঠিন বিজ্ঞান",
+   "catEn": "Hard Science",
+   "date": "2022-09-26",
+   "detailBn": "আঘাতের ফলে ডিডিমোসের চারদিকে ডিমরফোসের কক্ষপথের সময় প্রায় ৩৩ মিনিট কমে যায়।",
+   "detailEn": "The impact shortened Dimorphos's orbital period around Didymos by about 33 minutes.",
+   "en": [
+    "Dimorphos",
+    "Bennu",
+    "Ryugu",
+    "Itokawa"
+   ],
+   "qBn": "NASA-র DART মহাকাশযান কোন গ্রহাণু-চাঁদে ইচ্ছাকৃতভাবে আঘাত করে?",
+   "qEn": "Which asteroid moonlet did NASA's DART spacecraft intentionally impact?",
+   "source": "NASA — https://www.nasa.gov/science-research/planetary-science/from-impact-to-innovation-a-year-of-science-and-triumph-for-historic-dart-mission/",
+   "titleBn": "DART মহাকাশযানের গ্রহাণুতে আঘাত",
+   "titleEn": "DART spacecraft impacts an asteroid"
+  },
+  {
+   "id": "bangladesh-women-saff-2022",
+   "serial": 366,
+   "aEn": "Nepal",
+   "bn": [
+    "নেপাল",
+    "ভারত",
+    "ভুটান",
+    "শ্রীলঙ্কা"
+   ],
+   "catBn": "সাধারণ",
+   "catEn": "General",
+   "date": "2022-09-19",
+   "detailBn": "কাঠমান্ডুতে কৃষ্ণা রানী সরকারের দুটি ও শামসুন্নাহার জুনিয়রের একটি গোলে বাংলাদেশ প্রথম শিরোপা জেতে।",
+   "detailEn": "In Kathmandu, two goals from Krishna Rani Sarkar and one from Shamsunnahar Jr gave Bangladesh its first title.",
+   "en": [
+    "Nepal",
+    "India",
+    "Bhutan",
+    "Sri Lanka"
+   ],
+   "qBn": "২০২২ SAFF নারী চ্যাম্পিয়নশিপের ফাইনালে বাংলাদেশ কোন দলকে ৩-১ গোলে হারায়?",
+   "qEn": "Which team did Bangladesh beat 3–1 in the final of the 2022 SAFF Women's Championship?",
+   "source": "Dhaka Tribune — https://www.dhakatribune.com/sport/football/294382/bangladesh-women-create-history-clinch-saff",
+   "titleBn": "বাংলাদেশের প্রথম নারী SAFF শিরোপা",
+   "titleEn": "Bangladesh's first Women's SAFF title"
+  },
+  {
+   "id": "queen-elizabeth-ii-death-2022",
+   "serial": 365,
+   "aEn": "Queen Elizabeth II",
+   "bn": [
+    "রানি দ্বিতীয় এলিজাবেথ",
+    "রানি ভিক্টোরিয়া",
+    "রাজা তৃতীয় চার্লস",
+    "রাজা ষষ্ঠ জর্জ"
+   ],
+   "catBn": "ইতিহাস",
+   "catEn": "History",
+   "date": "2022-09-08",
+   "detailBn": "রানি দ্বিতীয় এলিজাবেথ ১৯৫২ থেকে ২০২২ সাল পর্যন্ত ৭০ বছর রাজত্ব করেন এবং ২০২২ সালের ৮ সেপ্টেম্বর ৯৬ বছর বয়সে মারা যান।",
+   "detailEn": "Queen Elizabeth II reigned for 70 years, from 1952 to 2022, and died on 8 September 2022 at the age of 96.",
+   "en": [
+    "Queen Elizabeth II",
+    "Queen Victoria",
+    "King Charles III",
+    "King George VI"
+   ],
+   "qBn": "যুক্তরাজ্যের সবচেয়ে দীর্ঘকাল রাজত্বকারী রাজা/রানি কে?",
+   "qEn": "Who is the longest-reigning monarch in British history?",
+   "source": "The Royal Family",
+   "titleBn": "রানি দ্বিতীয় এলিজাবেথের মৃত্যু",
+   "titleEn": "Death of Queen Elizabeth II"
+  },
+  {
+   "id": "jwst-first-images-2022",
+   "serial": 364,
+   "aEn": "James Webb Space Telescope",
+   "bn": [
+    "জেমস ওয়েব স্পেস টেলিস্কোপ",
+    "হাবল স্পেস টেলিস্কোপ",
+    "চন্দ্র এক্স-রে অবজারভেটরি",
+    "স্পিৎজার স্পেস টেলিস্কোপ"
+   ],
+   "catBn": "বিজ্ঞান",
+   "catEn": "Science",
+   "date": "2022-07-12",
+   "detailBn": "ছবিগুলোর মধ্যে ছিল SMACS 0723 গ্যালাক্সি-গুচ্ছের গভীর ক্ষেত্রের ছবি, যা তখন পর্যন্ত মহাবিশ্বের সবচেয়ে গভীর ইনফ্রারেড দৃশ্য ছিল।",
+   "detailEn": "The images included the deep field of galaxy cluster SMACS 0723, then the deepest infrared view of the universe.",
+   "en": [
+    "James Webb Space Telescope",
+    "Hubble Space Telescope",
+    "Chandra X-ray Observatory",
+    "Spitzer Space Telescope"
+   ],
+   "qBn": "২০২২ সালের ১২ জুলাই কোন মহাকাশ টেলিস্কোপের প্রথম পূর্ণ-রঙিন ছবি প্রকাশ করা হয়?",
+   "qEn": "Which space telescope's first full-colour images were released on 12 July 2022?",
+   "source": "Smithsonian Magazine — https://www.smithsonianmag.com/science-nature/nasa-releases-first-breathtaking-images-taken-by-james-webb-space-telescope-180980403/",
+   "titleBn": "জেমস ওয়েব টেলিস্কোপের প্রথম রঙিন ছবি",
+   "titleEn": "James Webb Telescope's first full-colour images"
+  },
+  {
+   "id": "gk-c-001",
+   "serial": 363,
+   "aEn": "25 June 2022",
+   "bn": [
+    "২৫ জুন ২০২২",
+    "২৬ মার্চ ২০২২",
+    "১৬ ডিসেম্বর ২০২১",
+    "১ জানুয়ারি ২০২৩"
+   ],
+   "catBn": "বাংলাদেশ",
+   "catEn": "Bangladesh",
+   "date": "2022-06-25",
+   "detailBn": "৬.১৫ কিলোমিটার দীর্ঘ পদ্মা সেতু ২৫ জুন ২০২২ উদ্বোধন করা হয় এবং পরদিন থেকে যান চলাচলের জন্য খুলে দেওয়া হয়।",
+   "detailEn": "The 6.15 km Padma Bridge was inaugurated on 25 June 2022 and opened to traffic the following day.",
+   "en": [
+    "25 June 2022",
+    "26 March 2022",
+    "16 December 2021",
+    "1 January 2023"
+   ],
+   "qBn": "পদ্মা সেতু কবে উদ্বোধন করা হয়?",
+   "qEn": "When was the Padma Bridge inaugurated?",
+   "source": "Bangladesh Bridge Authority",
+   "titleBn": "পদ্মা সেতু উদ্বোধন",
+   "titleEn": "Padma Bridge Inauguration"
+  },
+  {
+   "id": "padma-bridge-opening-2022",
+   "serial": 362,
+   "aEn": "6.15 kilometres",
+   "bn": [
+    "৬.১৫ কিলোমিটার",
+    "৪.৮ কিলোমিটার",
+    "৫.৫ কিলোমিটার",
+    "৭.২ কিলোমিটার"
+   ],
+   "catBn": "সাধারণ",
+   "catEn": "General",
+   "date": "2022-06-25",
+   "detailBn": "সেতুটি ২০২২ সালের ২৫ জুন উদ্বোধন করা হয়; উপরের স্তরে সড়ক ও নিচের স্তরে রেলপথ রয়েছে।",
+   "detailEn": "The bridge was inaugurated on 25 June 2022, with a highway on the upper level and a railway on the lower level.",
+   "en": [
+    "6.15 kilometres",
+    "4.8 kilometres",
+    "5.5 kilometres",
+    "7.2 kilometres"
+   ],
+   "qBn": "পদ্মা বহুমুখী সেতুর দৈর্ঘ্য কত?",
+   "qEn": "How long is the Padma Multipurpose Bridge?",
+   "source": "Al Jazeera — https://www.aljazeera.com/news/2022/6/25/bangladesh-unveils-its-longest-bridge-over-river-padma",
+   "titleBn": "পদ্মা সেতু উদ্বোধন",
+   "titleEn": "Padma Bridge inaugurated"
+  },
+  {
+   "id": "pi-100-trillion-digits-2022",
+   "serial": 361,
+   "aEn": "0",
+   "bn": [
+    "০",
+    "১",
+    "৫",
+    "৯"
+   ],
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "date": "2022-06-08",
+   "detailBn": "Google Cloud-এ এমা হারুকা ইওয়াও-এর দল ১৫৭ দিনে π-এর ১০০ ট্রিলিয়ন দশমিক অঙ্ক গণনা করে।",
+   "detailEn": "Emma Haruka Iwao's team calculated 100 trillion decimal places of π in 157 days using Google Cloud.",
+   "en": [
+    "0",
+    "1",
+    "5",
+    "9"
+   ],
+   "qBn": "২০২২ সালে গণনা করা π-এর ১০০ ট্রিলিয়নতম দশমিক অঙ্কটি কী?",
+   "qEn": "What is the 100-trillionth decimal digit of π, calculated in 2022?",
+   "source": "Google — https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/new-digit-pi-2022/",
+   "titleBn": "π-এর ১০০ ট্রিলিয়ন অঙ্ক",
+   "titleEn": "100 trillion digits of π"
+  },
+  {
+   "id": "http3-rfc9114-2022",
+   "serial": 360,
+   "aEn": "QUIC (over UDP)",
+   "bn": [
+    "QUIC (UDP-এর ওপর)",
+    "TCP",
+    "SMTP",
+    "FTP"
+   ],
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "date": "2022-06-06",
+   "detailBn": "IETF ২০২২ সালের জুনে RFC 9114 হিসেবে HTTP/3 প্রকাশ করে; আগের সংস্করণগুলোর মতো এটি TCP ব্যবহার করে না।",
+   "detailEn": "The IETF published HTTP/3 as RFC 9114 in June 2022; unlike earlier versions, it does not use TCP.",
+   "en": [
+    "QUIC (over UDP)",
+    "TCP",
+    "SMTP",
+    "FTP"
+   ],
+   "qBn": "HTTP/3 কোন পরিবহন প্রোটোকলের ওপর চলে?",
+   "qEn": "HTTP/3 runs over which transport protocol?",
+   "source": "IETF RFC 9114 — https://www.ietf.org/rfc/rfc9114.pdf",
+   "titleBn": "HTTP/3 মান RFC 9114",
+   "titleEn": "HTTP/3 standardised as RFC 9114"
+  },
+  {
+   "id": "indonesia-new-capital-2022",
+   "serial": 359,
+   "aEn": "Nusantara",
+   "bn": [
+    "নুসানতারা",
+    "সুরাবায়া",
+    "বান্দুং",
+    "মেদান"
+   ],
+   "catBn": "বিশ্ব ভূগোল",
+   "catEn": "World Geography",
+   "date": "2022-01-18",
+   "detailBn": "২০২২ সালের ১৮ জানুয়ারি ইন্দোনেশিয়ার পার্লামেন্ট বোর্নিও দ্বীপের পূর্ব কালিমান্তানে নতুন রাজধানী নুসানতারা প্রতিষ্ঠার আইন পাস করে; জাকার্তা থেকে রাজধানী সরানোর পরিকল্পনা চলমান।",
+   "detailEn": "On 18 January 2022, Indonesia's parliament passed a law to establish the new capital Nusantara in East Kalimantan on Borneo island, as part of the plan to move the capital from Jakarta.",
+   "en": [
+    "Nusantara",
+    "Surabaya",
+    "Bandung",
+    "Medan"
+   ],
+   "qBn": "ইন্দোনেশিয়ার নতুন রাজধানী হিসেবে নির্ধারিত শহরের নাম কী?",
+   "qEn": "What is the name of the city designated as Indonesia's new capital?",
+   "source": "Reuters",
+   "titleBn": "ইন্দোনেশিয়ার নতুন রাজধানী",
+   "titleEn": "Indonesia's new capital"
+  },
+  {
+   "id": "hunga-tonga-eruption-2022",
+   "serial": 358,
+   "aEn": "Tonga",
+   "bn": [
+    "টোঙ্গা",
+    "ফিজি",
+    "সামোয়া",
+    "ভানুয়াতু"
+   ],
+   "catBn": "বিশ্ব ভূগোল",
+   "catEn": "World Geography",
+   "date": "2022-01-15",
+   "detailBn": "২০২২ সালের ১৫ জানুয়ারি প্রশান্ত মহাসাগরীয় দেশ টোঙ্গার সমুদ্রতলীয় আগ্নেয়গিরি হুঙ্গা টোঙ্গা-হুঙ্গা হা'আপাইয়ের বিশাল বিস্ফোরণে সুনামি হয় এবং ছাই বায়ুমণ্ডলের স্ট্র্যাটোস্ফিয়ারে পৌঁছায়।",
+   "detailEn": "The huge eruption of Tonga's undersea Hunga Tonga-Hunga Ha'apai volcano on 15 January 2022 triggered a tsunami and sent ash into the stratosphere.",
+   "en": [
+    "Tonga",
+    "Fiji",
+    "Samoa",
+    "Vanuatu"
+   ],
+   "qBn": "২০২২ সালে বিস্ফোরিত হুঙ্গা টোঙ্গা-হুঙ্গা হা'আপাই আগ্নেয়গিরি কোন দেশে অবস্থিত?",
+   "qEn": "The Hunga Tonga-Hunga Ha'apai volcano that erupted in 2022 is in which country?",
+   "source": "NASA",
+   "titleBn": "হুঙ্গা টোঙ্গা আগ্নেয়গিরির বিস্ফোরণ",
+   "titleEn": "Hunga Tonga volcanic eruption"
+  },
+  {
+   "id": "d-science-005",
+   "serial": 357,
+   "aEn": "Ariane 5",
+   "bn": [
+    "আরিয়ান ৫",
+    "ফ্যালকন ৯",
+    "স্যাটার্ন ৫",
+    "সয়ুজ"
+   ],
+   "catBn": "বিজ্ঞান",
+   "catEn": "Science",
+   "date": "2021-12-25",
+   "detailBn": "২০২১ সালের ২৫ ডিসেম্বর ফরাসি গায়ানার কুরু থেকে আরিয়ান ৫ রকেটে জেমস ওয়েব মহাকাশ টেলিস্কোপ উৎক্ষেপণ করা হয়। এটি হাবল টেলিস্কোপের উত্তরসূরি হিসেবে মহাবিশ্বের প্রাচীনতম ছায়াপথ পর্যবেক্ষণের জন্য তৈরি।",
+   "detailEn": "The James Webb Space Telescope was launched on an Ariane 5 rocket from Kourou, French Guiana, on 25 December 2021, as the successor to Hubble for observing the earliest galaxies.",
+   "en": [
+    "Ariane 5",
+    "Falcon 9",
+    "Saturn V",
+    "Soyuz"
+   ],
+   "qBn": "জেমস ওয়েব মহাকাশ টেলিস্কোপ কোন রকেটে করে উৎক্ষেপণ করা হয়?",
+   "qEn": "On which rocket was the James Webb Space Telescope launched?",
+   "source": "NASA / ESA",
+   "titleBn": "জেমস ওয়েব মহাকাশ টেলিস্কোপের উৎক্ষেপণ",
+   "titleEn": "James Webb Space Telescope launched"
+  },
+  {
+   "id": "gk-c-030",
+   "serial": 356,
+   "aEn": "vax",
+   "bn": [
+    "vax",
+    "goblin mode",
+    "brain rot",
+    "polarization"
+   ],
+   "catBn": "English",
+   "catEn": "English",
+   "date": "2021-11-01",
+   "detailBn": "কোভিড-১৯ টিকাদানের প্রেক্ষাপটে Oxford ২০২১ সালের বর্ষসেরা শব্দ হিসেবে 'vax' বেছে নেয়।",
+   "detailEn": "Against the backdrop of COVID-19 vaccination, Oxford chose 'vax' as its Word of the Year for 2021.",
+   "en": [
+    "vax",
+    "goblin mode",
+    "brain rot",
+    "polarization"
+   ],
+   "qBn": "২০২১ সালে Oxford-এর বর্ষসেরা শব্দ কোনটি?",
+   "qEn": "What was Oxford's Word of the Year for 2021?",
+   "source": "Oxford University Press",
+   "titleBn": "অক্সফোর্ড বর্ষসেরা শব্দ ২০২১",
+   "titleEn": "Oxford Word of the Year 2021"
+  },
+  {
+   "id": "d-sports-004",
+   "serial": 355,
+   "aEn": "23 July 2021",
+   "bn": [
+    "২৩ জুলাই ২০২১",
+    "২৪ জুলাই ২০২০",
+    "৮ আগস্ট ২০২১",
+    "২৩ জুলাই ২০২২"
+   ],
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "date": "2021-07-23",
+   "detailBn": "টোকিও ২০২০ অলিম্পিক কোভিড-১৯ মহামারির কারণে এক বছর পিছিয়ে ২০২১ সালের ২৩ জুলাই উদ্বোধন হয়। নামের মধ্যে ‘২০২০’ থাকলেও খেলা অনুষ্ঠিত হয় ২০২১ সালে।",
+   "detailEn": "The Tokyo 2020 Olympics, postponed by one year because of the COVID-19 pandemic, opened on 23 July 2021, keeping '2020' in their name.",
+   "en": [
+    "23 July 2021",
+    "24 July 2020",
+    "8 August 2021",
+    "23 July 2022"
+   ],
+   "qBn": "কোভিড-১৯ মহামারির কারণে এক বছর পিছিয়ে টোকিও ২০২০ অলিম্পিকের উদ্বোধন হয় কবে?",
+   "qEn": "Postponed by one year because of the COVID-19 pandemic, when did the Tokyo 2020 Olympics open?",
+   "source": "Olympics.com",
+   "titleBn": "এক বছর পিছিয়ে টোকিও অলিম্পিকের উদ্বোধন",
+   "titleEn": "Delayed Tokyo Olympics finally open"
+  },
+  {
+   "id": "perseverance-lands-mars-2021",
+   "serial": 354,
+   "aEn": "Jezero Crater",
+   "bn": [
+    "জেজেরো গহ্বর",
+    "গেল গহ্বর",
+    "এন্ডেভার গহ্বর",
+    "ভিক্টোরিয়া গহ্বর"
+   ],
+   "catBn": "বিজ্ঞান",
+   "catEn": "Science",
+   "date": "2021-02-18",
+   "detailBn": "রোভারটি ২০২১ সালের ১৮ ফেব্রুয়ারি জেজেরো গহ্বরে অবতরণ করে প্রাচীন জীবনের চিহ্ন খোঁজা ও নমুনা সংগ্রহের কাজ শুরু করে।",
+   "detailEn": "The rover landed in Jezero Crater on 18 February 2021 to search for signs of ancient life and collect samples.",
+   "en": [
+    "Jezero Crater",
+    "Gale Crater",
+    "Endeavour Crater",
+    "Victoria Crater"
+   ],
+   "qBn": "NASA-র পারসিভিয়ারেন্স রোভার মঙ্গলের কোন গহ্বরে অবতরণ করে?",
+   "qEn": "In which Martian crater did NASA's Perseverance rover land?",
+   "source": "NASA — https://science.nasa.gov/blogs/perseverance-mars-rover/2021/02/18/blog-nasas-perseverance-has-landed/",
+   "titleBn": "পারসিভিয়ারেন্স রোভারের মঙ্গলে অবতরণ",
+   "titleEn": "Perseverance rover lands on Mars"
+  },
+  {
+   "id": "everest-height-2020",
+   "serial": 353,
+   "aEn": "8,848.86 metres",
+   "bn": [
+    "৮,৮৪৮.৮৬ মিটার",
+    "৮,৮৪৮ মিটার",
+    "৮,৮৫০ মিটার",
+    "৮,৮৪৪.৪৩ মিটার"
+   ],
+   "catBn": "বিশ্ব ভূগোল",
+   "catEn": "World Geography",
+   "date": "2020-12-08",
+   "detailBn": "২০২০ সালের ৮ ডিসেম্বর নেপাল ও চীন যৌথভাবে মাউন্ট এভারেস্টের উচ্চতা ৮,৮৪৮.৮৬ মিটার ঘোষণা করে, যা আগের ৮,৮৪৮ মিটারের চেয়ে বেশি।",
+   "detailEn": "On 8 December 2020, Nepal and China jointly announced Mount Everest's height as 8,848.86 metres, higher than the earlier 8,848 metres.",
+   "en": [
+    "8,848.86 metres",
+    "8,848 metres",
+    "8,850 metres",
+    "8,844.43 metres"
+   ],
+   "qBn": "নেপাল ও চীনের যৌথ ঘোষণায় মাউন্ট এভারেস্টের উচ্চতা কত নির্ধারণ করা হয়?",
+   "qEn": "What height for Mount Everest did Nepal and China jointly announce?",
+   "source": "Reuters",
+   "titleBn": "এভারেস্টের নতুন উচ্চতা",
+   "titleEn": "New height of Mount Everest"
+  },
+  {
+   "id": "alphafold2-casp14-2020",
+   "serial": 352,
+   "aEn": "Predicting a protein's 3D structure from its amino-acid sequence",
+   "bn": [
+    "অ্যামিনো অ্যাসিড ক্রম থেকে প্রোটিনের ত্রিমাত্রিক গঠন পূর্বাভাস",
+    "DNA ক্রম থেকে রোগ নির্ণয়",
+    "উপগ্রহ ছবি থেকে আবহাওয়া পূর্বাভাস",
+    "কণা সংঘর্ষ থেকে নতুন মৌল আবিষ্কার"
+   ],
+   "catBn": "কঠিন বিজ্ঞান",
+   "catEn": "Hard Science",
+   "date": "2020-11-30",
+   "detailBn": "AlphaFold2-এর মধ্যম GDT স্কোর ছিল ৯২.৪, যা আগের পদ্ধতিগুলোর চেয়ে অনেক বেশি।",
+   "detailEn": "AlphaFold2 reached a median GDT score of 92.4, far above earlier methods.",
+   "en": [
+    "Predicting a protein's 3D structure from its amino-acid sequence",
+    "Diagnosing disease from a DNA sequence",
+    "Forecasting weather from satellite images",
+    "Discovering new elements from particle collisions"
+   ],
+   "qBn": "CASP14 প্রতিযোগিতায় AlphaFold2 কোন সমস্যায় পরীক্ষামূলক নির্ভুলতার কাছাকাছি ফল দেখায়?",
+   "qEn": "At CASP14, AlphaFold2 achieved near-experimental accuracy on which problem?",
+   "source": "Proteins: Structure, Function, and Bioinformatics — http://onlinelibrary.wiley.com/doi/10.1002/prot.26257",
+   "titleBn": "AlphaFold2-এর প্রোটিন গঠন পূর্বাভাস",
+   "titleEn": "AlphaFold2 protein-structure prediction"
+  },
+  {
+   "id": "crispr-nobel-chemistry-2020",
+   "serial": 351,
+   "aEn": "Emmanuelle Charpentier and Jennifer A. Doudna",
+   "bn": [
+    "এমানুয়েল শারপঁতিয়ে ও জেনিফার ডাউডনা",
+    "কাতালিন কারিকো ও ড্রু ওয়াইসম্যান",
+    "ফ্রান্সেস আর্নল্ড ও জর্জ স্মিথ",
+    "জন গুডইনাফ ও আকিরা ইয়োশিনো"
+   ],
+   "catBn": "কঠিন বিজ্ঞান",
+   "catEn": "Hard Science",
+   "date": "2020-10-07",
+   "detailBn": "CRISPR/Cas9-কে ‘জিনগত কাঁচি’ বলা হয়, কারণ এটি DNA-কে নির্দিষ্ট স্থানে অত্যন্ত নির্ভুলভাবে কাটতে পারে।",
+   "detailEn": "CRISPR/Cas9 is called 'genetic scissors' because it can cut DNA at a specific site with very high precision.",
+   "en": [
+    "Emmanuelle Charpentier and Jennifer A. Doudna",
+    "Katalin Karikó and Drew Weissman",
+    "Frances Arnold and George Smith",
+    "John Goodenough and Akira Yoshino"
+   ],
+   "qBn": "জিনোম সম্পাদনার পদ্ধতি CRISPR/Cas9 উদ্ভাবনের জন্য ২০২০ সালে রসায়নে নোবেল পান কারা?",
+   "qEn": "Who received the 2020 Nobel Prize in Chemistry for developing the CRISPR/Cas9 genome-editing method?",
+   "source": "Nobel Prize — https://www.nobelprize.org/uploads/2020/10/press-chemistryprize2020.pdf",
+   "titleBn": "CRISPR-এর জন্য রসায়নে নোবেল",
+   "titleEn": "Nobel Prize in Chemistry for CRISPR"
+  },
+  {
+   "id": "d-islam-003",
+   "serial": 350,
+   "aEn": "Istanbul",
+   "bn": [
+    "ইস্তাম্বুল",
+    "আঙ্কারা",
+    "কায়রো",
+    "দামেস্ক"
+   ],
+   "catBn": "ইসলাম",
+   "catEn": "Islam",
+   "date": "2020-07-24",
+   "detailBn": "তুরস্কের ইস্তাম্বুলে অবস্থিত ঐতিহাসিক হাগিয়া সোফিয়া মসজিদ হিসেবে পুনরায় খোলার পর ২০২০ সালের ২৪ জুলাই সেখানে প্রথম জুমার নামাজ অনুষ্ঠিত হয়। এর আগে ভবনটি জাদুঘর হিসেবে ব্যবহৃত হতো।",
+   "detailEn": "After the historic Hagia Sophia in Istanbul, Türkiye, reopened as a mosque, its first Friday prayer was held on 24 July 2020. The building had previously been used as a museum.",
+   "en": [
+    "Istanbul",
+    "Ankara",
+    "Cairo",
+    "Damascus"
+   ],
+   "qBn": "২০২০ সালের ২৪ জুলাই হাগিয়া সোফিয়ায় মসজিদ হিসেবে আবার প্রথম জুমার নামাজ হয় কোন শহরে?",
+   "qEn": "In which city was the first Friday prayer held at Hagia Sophia as a mosque again on 24 July 2020?",
+   "source": "Reuters",
+   "titleBn": "হাগিয়া সোফিয়ায় মসজিদ হিসেবে প্রথম জুমার নামাজ",
+   "titleEn": "First Friday prayer at Hagia Sophia as a mosque again"
+  },
+  {
+   "id": "d-tech-004",
+   "serial": 349,
+   "aEn": "2",
+   "bn": [
+    "২ জন",
+    "৩ জন",
+    "৪ জন",
+    "১ জন"
+   ],
+   "catBn": "প্রযুক্তি",
+   "catEn": "Technology",
+   "date": "2020-05-30",
+   "detailBn": "২০২০ সালের ৩০ মে স্পেসএক্সের ক্রু ড্রাগন মহাকাশযানে NASA নভোচারী ডগ হার্লি ও বব বেহনকেন আন্তর্জাতিক মহাকাশ স্টেশনের উদ্দেশে যাত্রা করেন। এটি ছিল বেসরকারি কোম্পানির প্রথম মানববাহী কক্ষপথ যাত্রা।",
+   "detailEn": "On 30 May 2020 NASA astronauts Doug Hurley and Bob Behnken launched to the International Space Station aboard SpaceX's Crew Dragon, the first crewed orbital flight by a private company.",
+   "en": [
+    "2",
+    "3",
+    "4",
+    "1"
+   ],
+   "qBn": "২০২০ সালে স্পেসএক্সের ক্রু ড্রাগন ডেমো-২ মিশনে কয়জন নভোচারী আন্তর্জাতিক মহাকাশ স্টেশনে যান?",
+   "qEn": "How many astronauts flew to the International Space Station on SpaceX's Crew Dragon Demo-2 mission in 2020?",
+   "source": "NASA / SpaceX",
+   "titleBn": "স্পেসএক্সের প্রথম মানববাহী মহাকাশযাত্রা",
+   "titleEn": "SpaceX launches its first crewed mission"
+  },
+  {
+   "id": "d-world-004",
+   "serial": 348,
+   "aEn": "11 March 2020",
+   "bn": [
+    "১১ মার্চ ২০২০",
+    "৩০ জানুয়ারি ২০২০",
+    "৩১ ডিসেম্বর ২০১৯",
+    "৫ মে ২০২৩"
+   ],
+   "catBn": "বিশ্ব",
+   "catEn": "World",
+   "date": "2020-03-11",
+   "detailBn": "২০২০ সালের ১১ মার্চ বিশ্ব স্বাস্থ্য সংস্থা (WHO) কোভিড-১৯ প্রাদুর্ভাবকে মহামারি বা প্যানডেমিক হিসেবে চিহ্নিত করে, কারণ ভাইরাসটি তখন বহু দেশে ছড়িয়ে পড়েছিল।",
+   "detailEn": "On 11 March 2020 the World Health Organization (WHO) characterised the COVID-19 outbreak as a pandemic, as the virus had by then spread to many countries.",
+   "en": [
+    "11 March 2020",
+    "30 January 2020",
+    "31 December 2019",
+    "5 May 2023"
+   ],
+   "qBn": "বিশ্ব স্বাস্থ্য সংস্থা (WHO) কোভিড-১৯-কে মহামারি (প্যানডেমিক) হিসেবে চিহ্নিত করে কবে?",
+   "qEn": "When did the World Health Organization (WHO) characterise COVID-19 as a pandemic?",
+   "source": "World Health Organization (WHO)",
+   "titleBn": "কোভিড-১৯-কে মহামারি ঘোষণা বিশ্ব স্বাস্থ্য সংস্থার",
+   "titleEn": "WHO declares COVID-19 a pandemic"
+  },
+  {
+   "id": "bangladesh-u19-world-cup-2020",
+   "serial": 347,
+   "aEn": "India",
+   "bn": [
+    "ভারত",
+    "পাকিস্তান",
+    "নিউজিল্যান্ড",
+    "অস্ট্রেলিয়া"
+   ],
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "date": "2020-02-09",
+   "detailBn": "২০২০ সালের ৯ ফেব্রুয়ারি দক্ষিণ আফ্রিকার পচেফস্ট্রুমে ফাইনালে ভারতকে ৩ উইকেটে (ডিএলএস পদ্ধতিতে) হারিয়ে বাংলাদেশ প্রথমবার অনূর্ধ্ব-১৯ বিশ্বকাপ জেতে; অধিনায়ক ছিলেন আকবর আলী।",
+   "detailEn": "Bangladesh won the Under-19 World Cup for the first time on 9 February 2020 at Potchefstroom, South Africa, beating India by three wickets (DLS method) under captain Akbar Ali.",
+   "en": [
+    "India",
+    "Pakistan",
+    "New Zealand",
+    "Australia"
+   ],
+   "qBn": "২০২০ সালের অনূর্ধ্ব-১৯ ক্রিকেট বিশ্বকাপের ফাইনালে বাংলাদেশ কোন দলকে হারায়?",
+   "qEn": "Which team did Bangladesh beat in the 2020 Under-19 Cricket World Cup final?",
+   "source": "ICC",
+   "titleBn": "বাংলাদেশের অনূর্ধ্ব-১৯ বিশ্বকাপ জয়",
+   "titleEn": "Bangladesh win Under-19 World Cup"
+  },
+  {
+   "id": "uk-leaves-eu-2020",
+   "serial": 346,
+   "aEn": "31 January 2020",
+   "bn": [
+    "৩১ জানুয়ারি ২০২০",
+    "২৩ জুন ২০১৬",
+    "১ জানুয়ারি ২০২১",
+    "২৯ মার্চ ২০১৯"
+   ],
+   "catBn": "বিশ্ব",
+   "catEn": "World",
+   "date": "2020-01-31",
+   "detailBn": "ব্রেক্সিট গণভোটের প্রায় সাড়ে তিন বছর পর ২০২০ সালের ৩১ জানুয়ারি রাত ১১টায় (GMT) যুক্তরাজ্য আনুষ্ঠানিকভাবে ইউরোপীয় ইউনিয়নের সদস্যপদ ত্যাগ করে।",
+   "detailEn": "About three and a half years after the Brexit referendum, the United Kingdom formally left the European Union at 11:00 pm GMT on 31 January 2020.",
+   "en": [
+    "31 January 2020",
+    "23 June 2016",
+    "1 January 2021",
+    "29 March 2019"
+   ],
+   "qBn": "যুক্তরাজ্য আনুষ্ঠানিকভাবে কোন তারিখে ইউরোপীয় ইউনিয়ন ত্যাগ করে?",
+   "qEn": "On what date did the United Kingdom formally leave the European Union?",
+   "source": "UK Government",
+   "titleBn": "যুক্তরাজ্যের ইইউ ত্যাগ",
+   "titleEn": "United Kingdom leaves the EU"
+  },
+  {
+   "id": "england-cricket-world-cup-2019",
+   "serial": 345,
+   "aEn": "2019",
+   "bn": [
+    "২০১৯",
+    "২০১৫",
+    "২০২৩",
+    "২০১১"
+   ],
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "date": "2019-07-14",
+   "detailBn": "২০১৯ সালের ১৪ জুলাই লর্ডসে নিউজিল্যান্ডের সঙ্গে ম্যাচ ও সুপার ওভার টাই হওয়ার পর বাউন্ডারি সংখ্যায় এগিয়ে থেকে ইংল্যান্ড প্রথমবার বিশ্বকাপ জেতে।",
+   "detailEn": "England won the World Cup for the first time at Lord's on 14 July 2019, beating New Zealand on boundary count after both the match and Super Over were tied.",
+   "en": [
+    "2019",
+    "2015",
+    "2023",
+    "2011"
+   ],
+   "qBn": "ইংল্যান্ড প্রথমবার ক্রিকেট বিশ্বকাপ জেতে কোন সালে?",
+   "qEn": "In which year did England win the Cricket World Cup for the first time?",
+   "source": "ICC",
+   "titleBn": "ইংল্যান্ডের প্রথম ক্রিকেট বিশ্বকাপ",
+   "titleEn": "England's first Cricket World Cup"
+  },
+  {
+   "id": "first-starlink-batch-2019",
+   "serial": 344,
+   "aEn": "60",
+   "bn": [
+    "৬০টি",
+    "৩০টি",
+    "৪০টি",
+    "১০০টি"
+   ],
+   "catBn": "প্রযুক্তি",
+   "catEn": "Technology",
+   "date": "2019-05-24",
+   "detailBn": "Falcon 9 রকেটে ৬০টি Starlink উপগ্রহ পাঠানো হয়; ফ্লোরিডায় তখন ২৩ মে রাত, UTC অনুযায়ী ২৪ মে।",
+   "detailEn": "A Falcon 9 carried 60 Starlink satellites; it was the night of 23 May in Florida and 24 May in UTC.",
+   "en": [
+    "60",
+    "30",
+    "40",
+    "100"
+   ],
+   "qBn": "Starlink-এর প্রথম বড় ব্যাচে একসঙ্গে কয়টি উপগ্রহ উৎক্ষেপণ করা হয়েছিল?",
+   "qEn": "How many satellites were launched together in the first large Starlink batch?",
+   "source": "Spaceflight Now — https://spaceflightnow.com/2019/05/24/spacexs-first-60-starlink-broadband-satellites-deployed-in-orbit/",
+   "titleBn": "Starlink-এর প্রথম বড় ব্যাচ উৎক্ষেপণ",
+   "titleEn": "First large Starlink batch launched"
+  },
+  {
+   "id": "notre-dame-fire-2019",
+   "serial": 343,
+   "aEn": "Paris",
+   "bn": [
+    "প্যারিস",
+    "লন্ডন",
+    "রোম",
+    "ব্রাসেলস"
+   ],
+   "catBn": "ইতিহাস",
+   "catEn": "History",
+   "date": "2019-04-15",
+   "detailBn": "২০১৯ সালের ১৫ এপ্রিল প্যারিসের দ্বাদশ শতাব্দীর নটর ডেম ক্যাথেড্রালে আগুন লেগে এর ছাদ ও শিখর ধ্বংস হয়; পরে এটি সংস্কার করে ২০২৪ সালে পুনরায় খোলা হয়।",
+   "detailEn": "Fire on 15 April 2019 destroyed the roof and spire of Paris's 12th-century Notre-Dame Cathedral; it was restored and reopened in 2024.",
+   "en": [
+    "Paris",
+    "London",
+    "Rome",
+    "Brussels"
+   ],
+   "qBn": "২০১৯ সালে আগুনে ক্ষতিগ্রস্ত বিখ্যাত নটর ডেম ক্যাথেড্রাল কোন শহরে অবস্থিত?",
+   "qEn": "In which city is the famous Notre-Dame Cathedral, damaged by fire in 2019, located?",
+   "source": "UNESCO",
+   "titleBn": "নটর ডেম ক্যাথেড্রালে আগুন",
+   "titleEn": "Notre-Dame Cathedral fire"
+  },
+  {
+   "id": "d-science-004",
+   "serial": 342,
+   "aEn": "Messier 87 (M87)",
+   "bn": [
+    "মেসিয়ার ৮৭ (M87)",
+    "অ্যান্ড্রোমিডা",
+    "আকাশগঙ্গা",
+    "ট্রায়াঙ্গুলাম"
+   ],
+   "catBn": "বিজ্ঞান",
+   "catEn": "Science",
+   "date": "2019-04-10",
+   "detailBn": "২০১৯ সালের ১০ এপ্রিল ইভেন্ট হরাইজন টেলিস্কোপ দল মেসিয়ার ৮৭ ছায়াপথের কেন্দ্রে থাকা অতিভারী কৃষ্ণগহ্বর M87*-এর প্রথম ছবি প্রকাশ করে।",
+   "detailEn": "On 10 April 2019 the Event Horizon Telescope team released the first image of the supermassive black hole M87* at the centre of the Messier 87 galaxy.",
+   "en": [
+    "Messier 87 (M87)",
+    "Andromeda",
+    "Milky Way",
+    "Triangulum"
+   ],
+   "qBn": "২০১৯ সালে প্রকাশিত কৃষ্ণগহ্বরের প্রথম ছবিটি কোন ছায়াপথের কেন্দ্রের?",
+   "qEn": "The first black hole image released in 2019 was of the centre of which galaxy?",
+   "source": "Event Horizon Telescope",
+   "titleBn": "কৃষ্ণগহ্বরের প্রথম ছবি প্রকাশ",
+   "titleEn": "First image of a black hole released"
+  },
+  {
+   "id": "first-black-hole-image-m87",
+   "serial": 341,
+   "aEn": "Messier 87 (M87)",
+   "bn": [
+    "মেসিয়ার ৮৭ (M87)",
+    "অ্যান্ড্রোমিডা (M31)",
+    "ট্রায়াঙ্গুলাম (M33)",
+    "সোমব্রেরো (M104)"
+   ],
+   "catBn": "বিজ্ঞান",
+   "catEn": "Science",
+   "date": "2019-04-10",
+   "detailBn": "Event Horizon Telescope-এর ছবিতে প্রায় ৫.৫ কোটি আলোকবর্ষ দূরের M87 গ্যালাক্সির অতিভারী কৃষ্ণগহ্বরের ছায়া দেখা যায়।",
+   "detailEn": "The Event Horizon Telescope image showed the shadow of the supermassive black hole in M87, about 55 million light-years away.",
+   "en": [
+    "Messier 87 (M87)",
+    "Andromeda (M31)",
+    "Triangulum (M33)",
+    "Sombrero (M104)"
+   ],
+   "qBn": "২০১৯ সালে প্রকাশিত কৃষ্ণগহ্বরের প্রথম ছবিটি কোন গ্যালাক্সির কেন্দ্রের কৃষ্ণগহ্বরের?",
+   "qEn": "The first black-hole image released in 2019 showed the black hole at the centre of which galaxy?",
+   "source": "Event Horizon Telescope — https://eventhorizontelescope.org/press-release-april-10-2019-astronomers-capture-first-image-black-hole",
+   "titleBn": "কৃষ্ণগহ্বরের প্রথম ছবি",
+   "titleEn": "First image of a black hole"
+  },
+  {
+   "id": "d-tech-003",
+   "serial": 340,
+   "aEn": "South Korea",
+   "bn": [
+    "দক্ষিণ কোরিয়া",
+    "জাপান",
+    "চীন",
+    "যুক্তরাষ্ট্র"
+   ],
+   "catBn": "প্রযুক্তি",
+   "catEn": "Technology",
+   "date": "2019-04-03",
+   "detailBn": "২০১৯ সালের ৩ এপ্রিল রাতে দক্ষিণ কোরিয়ার তিনটি মোবাইল অপারেটর বিশ্বের প্রথম দেশব্যাপী 5G নেটওয়ার্ক চালু করে। পরিকল্পনার দুই দিন আগেই সেবাটি শুরু করা হয়।",
+   "detailEn": "On the night of 3 April 2019, South Korea's three mobile carriers launched the world's first nationwide 5G networks, two days ahead of the planned date.",
+   "en": [
+    "South Korea",
+    "Japan",
+    "China",
+    "United States"
+   ],
+   "qBn": "বিশ্বের প্রথম দেশব্যাপী 5G মোবাইল নেটওয়ার্ক চালু করে কোন দেশ?",
+   "qEn": "Which country launched the world's first nationwide 5G mobile networks?",
+   "source": "AFP",
+   "titleBn": "দক্ষিণ কোরিয়ায় বিশ্বের প্রথম দেশব্যাপী 5G",
+   "titleEn": "South Korea launches world's first nationwide 5G"
+  },
+  {
+   "id": "d-islam-002",
+   "serial": 339,
+   "aEn": "Grand Imam of Al-Azhar Ahmed el-Tayeb",
+   "bn": [
+    "আল-আজহারের গ্র্যান্ড ইমাম আহমদ আত-তাইয়েব",
+    "মক্কার ইমাম আবদুর রহমান আস-সুদাইস",
+    "জেরুজালেমের মুফতি মুহাম্মদ হুসাইন",
+    "ইস্তাম্বুলের মুফতি সাফি আরপাগুশ"
+   ],
+   "catBn": "ইসলাম",
+   "catEn": "Islam",
+   "date": "2019-02-04",
+   "detailBn": "২০১৯ সালের ৪ ফেব্রুয়ারি সংযুক্ত আরব আমিরাতের আবুধাবিতে পোপ ফ্রান্সিস ও আল-আজহারের গ্র্যান্ড ইমাম আহমদ আত-তাইয়েব ‘মানব ভ্রাতৃত্বের দলিল’-এ স্বাক্ষর করেন। দলিলটিতে শান্তি, সহাবস্থান ও ধর্মীয় সম্প্রীতির আহ্বান জানানো হয়।",
+   "detailEn": "On 4 February 2019 in Abu Dhabi, UAE, Pope Francis and Grand Imam of Al-Azhar Ahmed el-Tayeb signed the Document on Human Fraternity, calling for peace, coexistence and religious harmony.",
+   "en": [
+    "Grand Imam of Al-Azhar Ahmed el-Tayeb",
+    "Imam of Makkah Abdul Rahman Al-Sudais",
+    "Mufti of Jerusalem Muhammad Hussein",
+    "Mufti of Istanbul Safi Arpagus"
+   ],
+   "qBn": "২০১৯ সালে আবুধাবিতে ‘মানব ভ্রাতৃত্বের দলিল’-এ পোপ ফ্রান্সিসের সঙ্গে কে স্বাক্ষর করেন?",
+   "qEn": "Who signed the Document on Human Fraternity with Pope Francis in Abu Dhabi in 2019?",
+   "source": "Vatican News",
+   "titleBn": "আবুধাবিতে মানব ভ্রাতৃত্বের দলিল স্বাক্ষরিত",
+   "titleEn": "Document on Human Fraternity signed in Abu Dhabi"
+  },
+  {
+   "id": "d-sports-003",
+   "serial": 338,
+   "aEn": "4–2",
+   "bn": [
+    "৪–২",
+    "২–১",
+    "৩–০",
+    "১–০"
+   ],
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "date": "2018-07-15",
+   "detailBn": "২০১৮ সালের ১৫ জুলাই রাশিয়ার মস্কোতে ফিফা বিশ্বকাপ ফাইনালে ফ্রান্স ক্রোয়েশিয়াকে ৪–২ গোলে হারিয়ে দ্বিতীয়বার বিশ্বচ্যাম্পিয়ন হয়।",
+   "detailEn": "On 15 July 2018 in Moscow, Russia, France beat Croatia 4–2 in the FIFA World Cup final to become world champions for the second time.",
+   "en": [
+    "4–2",
+    "2–1",
+    "3–0",
+    "1–0"
+   ],
+   "qBn": "২০১৮ ফিফা বিশ্বকাপ ফাইনালে ফ্রান্স ক্রোয়েশিয়াকে কত গোলে হারায়?",
+   "qEn": "By what score did France beat Croatia in the 2018 FIFA World Cup final?",
+   "source": "FIFA",
+   "titleBn": "ক্রোয়েশিয়াকে হারিয়ে ফ্রান্সের বিশ্বকাপ জয়",
+   "titleEn": "France beat Croatia to win the World Cup"
+  },
+  {
+   "id": "gk-c-003",
+   "serial": 337,
+   "aEn": "Bangabandhu-1",
+   "bn": [
+    "বঙ্গবন্ধু-১",
+    "বাংলাদেশ-১",
+    "অন্বেষা",
+    "ব্র্যাক অন্বেষা"
+   ],
+   "catBn": "বাংলাদেশ",
+   "catEn": "Bangladesh",
+   "date": "2018-05-12",
+   "detailBn": "বাংলাদেশের প্রথম স্যাটেলাইট বঙ্গবন্ধু-১ যুক্তরাষ্ট্রের ফ্লোরিডা থেকে ১২ মে ২০১৮ (বাংলাদেশ সময়) উৎক্ষেপণ করা হয়।",
+   "detailEn": "Bangladesh's first satellite, Bangabandhu-1, was launched from Florida, USA, on 12 May 2018 Bangladesh time.",
+   "en": [
+    "Bangabandhu-1",
+    "Bangladesh-1",
+    "Onnesha",
+    "BRAC Onnesha"
+   ],
+   "qBn": "বাংলাদেশের প্রথম স্যাটেলাইটের নাম কী?",
+   "qEn": "What is the name of Bangladesh's first satellite?",
+   "source": "Bangladesh Satellite Company Limited",
+   "titleBn": "বঙ্গবন্ধু-১ স্যাটেলাইট",
+   "titleEn": "Bangabandhu-1 Satellite"
+  },
+  {
+   "id": "bangabandhu-1-satellite-launch-2018",
+   "serial": 336,
+   "aEn": "Bangabandhu-1",
+   "bn": [
+    "বঙ্গবন্ধু-১",
+    "ব্র্যাক অন্বেষা",
+    "বাংলাদেশ-২",
+    "ঢাকা-১"
+   ],
+   "catBn": "প্রযুক্তি",
+   "catEn": "Technology",
+   "date": "2018-05-12",
+   "detailBn": "SpaceX Falcon 9 রকেটে উপগ্রহটি ফ্লোরিডা থেকে ১১ মে উৎক্ষেপণ করা হয়, যা বাংলাদেশ সময় ১২ মে রাত ২:১৪।",
+   "detailEn": "The satellite was launched from Florida on 11 May on a SpaceX Falcon 9, which was 2:14 am on 12 May in Bangladesh time.",
+   "en": [
+    "Bangabandhu-1",
+    "BRAC Onnesha",
+    "Bangladesh-2",
+    "Dhaka-1"
+   ],
+   "qBn": "বাংলাদেশের প্রথম ভূস্থির যোগাযোগ ও সম্প্রচার উপগ্রহটি উৎক্ষেপণের সময় কী নামে পরিচিত ছিল?",
+   "qEn": "By what name was Bangladesh's first geostationary communications and broadcasting satellite known at launch?",
+   "source": "Banglapedia — https://en.banglapedia.org/index.php/Bangabandhu_Satellite-1",
+   "titleBn": "বাংলাদেশের প্রথম ভূস্থির যোগাযোগ উপগ্রহ",
+   "titleEn": "Bangladesh's first geostationary communications satellite"
+  },
+  {
+   "id": "bangladesh-4g-launch-2018",
+   "serial": 335,
+   "aEn": "4G/LTE",
+   "bn": [
+    "4G/LTE",
+    "3G",
+    "5G",
+    "EDGE"
+   ],
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "date": "2018-02-19",
+   "detailBn": "লাইসেন্স পাওয়ার পর Grameenphone, Robi ও Banglalink বড় শহরগুলোতে 4G সেবা চালু করে।",
+   "detailEn": "After receiving licences, Grameenphone, Robi and Banglalink launched 4G service in major cities.",
+   "en": [
+    "4G/LTE",
+    "3G",
+    "5G",
+    "EDGE"
+   ],
+   "qBn": "২০১৮ সালের ১৯ ফেব্রুয়ারি বাংলাদেশে কোন প্রজন্মের মোবাইল ইন্টারনেট সেবা চালু হয়?",
+   "qEn": "Which generation of mobile Internet service was launched in Bangladesh on 19 February 2018?",
+   "source": "Dhaka Tribune — https://www.dhakatribune.com/business/138615/bangladesh-steps-into-4g-era",
+   "titleBn": "বাংলাদেশে 4G সেবা চালু",
+   "titleEn": "4G service launched in Bangladesh"
+  },
+  {
+   "id": "unesco-7-march-speech-2017",
+   "serial": 334,
+   "aEn": "Memory of the World Register",
+   "bn": [
+    "Memory of the World Register",
+    "বিশ্ব ঐতিহ্য তালিকা",
+    "অধরা সাংস্কৃতিক ঐতিহ্য তালিকা",
+    "জীবমণ্ডল সংরক্ষণ তালিকা"
+   ],
+   "catBn": "সাধারণ",
+   "catEn": "General",
+   "date": "2017-10-30",
+   "detailBn": "UNESCO ২০১৭ সালের ৩০ অক্টোবর ভাষণটিকে বিশ্ব প্রামাণ্য ঐতিহ্য হিসেবে Memory of the World Register-এ অন্তর্ভুক্ত করে।",
+   "detailEn": "On 30 October 2017, UNESCO inscribed the speech in the Memory of the World Register as documentary heritage.",
+   "en": [
+    "Memory of the World Register",
+    "World Heritage List",
+    "Intangible Cultural Heritage List",
+    "Biosphere Reserves list"
+   ],
+   "qBn": "বঙ্গবন্ধু শেখ মুজিবুর রহমানের ৭ মার্চের ভাষণ UNESCO-র কোন তালিকায় অন্তর্ভুক্ত হয়?",
+   "qEn": "Sheikh Mujibur Rahman's 7 March speech was inscribed in which UNESCO register?",
+   "source": "Financial Express — https://old.thefinancialexpress.com.bd/public/print/bd-gets-5-unesco-certificates-over-bangabandhus-march-7-speech-1516792172",
+   "titleBn": "৭ মার্চের ভাষণ UNESCO তালিকায়",
+   "titleEn": "7 March speech inscribed by UNESCO"
+  },
+  {
+   "id": "bangladesh-first-test-win-australia-2017",
+   "serial": 333,
+   "aEn": "20 runs",
+   "bn": [
+    "২০ রানে",
+    "১০ রানে",
+    "৫০ রানে",
+    "১০৮ রানে"
+   ],
+   "catBn": "কঠিন সাধারণ",
+   "catEn": "Hard General",
+   "date": "2017-08-30",
+   "detailBn": "সাকিব আল হাসান ম্যাচে ১০ উইকেট নেন এবং প্রথম ইনিংসে ৮৪ রান করে ম্যাচসেরা হন।",
+   "detailEn": "Shakib Al Hasan took 10 wickets in the match and scored 84 in the first innings to be named player of the match.",
+   "en": [
+    "20 runs",
+    "10 runs",
+    "50 runs",
+    "108 runs"
+   ],
+   "qBn": "২০১৭ সালে ঢাকায় অস্ট্রেলিয়ার বিপক্ষে প্রথম টেস্ট জয়ে বাংলাদেশ কত রানে জিতেছিল?",
+   "qEn": "By how many runs did Bangladesh win its first Test against Australia in Dhaka in 2017?",
+   "source": "Cricbuzz — https://m.cricbuzz.com/cricket-news/96770/shakib-nullifies-warner-ton-as-bangladesh-record-historic-victory",
+   "titleBn": "অস্ট্রেলিয়ার বিপক্ষে প্রথম টেস্ট জয়",
+   "titleEn": "First Test win over Australia"
+  },
+  {
+   "id": "gw170817-neutron-star-merger",
+   "serial": 332,
+   "aEn": "A short gamma-ray burst",
+   "bn": [
+    "স্বল্পস্থায়ী গামা-রশ্মি বিস্ফোরণ",
+    "সৌর শিখা",
+    "উল্কাপাত",
+    "অরোরা"
+   ],
+   "catBn": "কঠিন বিজ্ঞান",
+   "catEn": "Hard Science",
+   "date": "2017-08-17",
+   "detailBn": "দুটি নিউট্রন তারার একীভবন থেকে মহাকর্ষীয় তরঙ্গ ও তড়িৎচুম্বকীয় বিকিরণ দুটোই পর্যবেক্ষণ করা হয়, যা বহু-বার্তাবাহক জ্যোতির্বিজ্ঞানের যুগ শুরু করে।",
+   "detailEn": "Both gravitational waves and electromagnetic radiation were observed from the merger of two neutron stars, beginning the era of multi-messenger astronomy.",
+   "en": [
+    "A short gamma-ray burst",
+    "A solar flare",
+    "A meteor shower",
+    "An aurora"
+   ],
+   "qBn": "GW170817 ঘটনায় মহাকর্ষীয় তরঙ্গের পাশাপাশি প্রায় ১.৭ সেকেন্ড পরে কী শনাক্ত হয়েছিল?",
+   "qEn": "In GW170817, what was detected about 1.7 seconds after the gravitational waves?",
+   "source": "LIGO Scientific Collaboration — https://ligo.org/science-summaries/gw170817mma/",
+   "titleBn": "নিউট্রন তারা একীভবন GW170817",
+   "titleEn": "Neutron-star merger GW170817"
+  },
+  {
+   "id": "paris-agreement-force-2016",
+   "serial": 331,
+   "aEn": "4 November 2016",
+   "bn": [
+    "৪ নভেম্বর ২০১৬",
+    "১২ ডিসেম্বর ২০১৫",
+    "২২ এপ্রিল ২০১৬",
+    "১ জানুয়ারি ২০২০"
+   ],
+   "catBn": "ইতিহাস",
+   "catEn": "History",
+   "date": "2016-11-04",
+   "detailBn": "২০১৫ সালে গৃহীত প্যারিস চুক্তি ২০১৬ সালের ৪ নভেম্বর কার্যকর হয়; এর লক্ষ্য বৈশ্বিক তাপমাত্রা বৃদ্ধি প্রাক-শিল্প যুগের তুলনায় ২ ডিগ্রি সেলসিয়াসের অনেক নিচে রাখা।",
+   "detailEn": "Adopted in 2015, the Paris Agreement entered into force on 4 November 2016, aiming to hold global warming well below 2°C above pre-industrial levels.",
+   "en": [
+    "4 November 2016",
+    "12 December 2015",
+    "22 April 2016",
+    "1 January 2020"
+   ],
+   "qBn": "জলবায়ু পরিবর্তন বিষয়ক প্যারিস চুক্তি কবে কার্যকর হয়?",
+   "qEn": "When did the Paris Agreement on climate change enter into force?",
+   "source": "UNFCCC",
+   "titleBn": "প্যারিস চুক্তি কার্যকর",
+   "titleEn": "Paris Agreement enters into force"
+  },
+  {
+   "id": "d-sports-002",
+   "serial": 330,
+   "aEn": "Rio de Janeiro",
+   "bn": [
+    "রিও ডি জেনেইরো",
+    "সাও পাওলো",
+    "বুয়েনস আইরেস",
+    "সান্তিয়াগো"
+   ],
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "date": "2016-08-05",
+   "detailBn": "২০১৬ সালের ৫ আগস্ট ব্রাজিলের রিও ডি জেনেইরোতে অলিম্পিক গেমসের উদ্বোধন হয়। এটি ছিল দক্ষিণ আমেরিকায় অনুষ্ঠিত প্রথম অলিম্পিক গেমস।",
+   "detailEn": "The Olympic Games opened in Rio de Janeiro, Brazil, on 5 August 2016. It was the first Olympic Games held in South America.",
+   "en": [
+    "Rio de Janeiro",
+    "São Paulo",
+    "Buenos Aires",
+    "Santiago"
+   ],
+   "qBn": "২০১৬ সালের অলিম্পিক গেমস কোন শহরে অনুষ্ঠিত হয়, যা দক্ষিণ আমেরিকায় প্রথম অলিম্পিক ছিল?",
+   "qEn": "Which city hosted the 2016 Olympic Games, the first Olympics held in South America?",
+   "source": "Olympics.com",
+   "titleBn": "দক্ষিণ আমেরিকায় প্রথম অলিম্পিক রিওতে",
+   "titleEn": "Rio hosts South America's first Olympic Games"
+  },
+  {
+   "id": "panama-canal-expansion-2016",
+   "serial": 329,
+   "aEn": "Atlantic and Pacific Oceans",
+   "bn": [
+    "আটলান্টিক ও প্রশান্ত মহাসাগর",
+    "আটলান্টিক ও ভারত মহাসাগর",
+    "প্রশান্ত ও ভারত মহাসাগর",
+    "আটলান্টিক ও আর্কটিক মহাসাগর"
+   ],
+   "catBn": "বিশ্ব ভূগোল",
+   "catEn": "World Geography",
+   "date": "2016-06-26",
+   "detailBn": "২০১৬ সালের ২৬ জুন পানামা খালের সম্প্রসারিত লক চালু হয়; আটলান্টিক ও প্রশান্ত মহাসাগরকে যুক্ত করা এই খাল দিয়ে এখন আরও বড় জাহাজ চলাচল করতে পারে।",
+   "detailEn": "The Panama Canal's expanded locks opened on 26 June 2016, allowing larger ships to pass between the Atlantic and Pacific Oceans.",
+   "en": [
+    "Atlantic and Pacific Oceans",
+    "Atlantic and Indian Oceans",
+    "Pacific and Indian Oceans",
+    "Atlantic and Arctic Oceans"
+   ],
+   "qBn": "পানামা খাল কোন দুটি মহাসাগরকে যুক্ত করে?",
+   "qEn": "Which two oceans does the Panama Canal connect?",
+   "source": "Panama Canal Authority",
+   "titleBn": "পানামা খালের সম্প্রসারণ",
+   "titleEn": "Panama Canal expansion"
+  },
+  {
+   "id": "brexit-referendum-2016",
+   "serial": 328,
+   "aEn": "To leave the European Union",
+   "bn": [
+    "ইউরোপীয় ইউনিয়ন ত্যাগ করা",
+    "ইউরোপীয় ইউনিয়নে যোগ দেওয়া",
+    "রাজতন্ত্র বিলুপ্ত করা",
+    "ন্যাটো ত্যাগ করা"
+   ],
+   "catBn": "বিশ্ব",
+   "catEn": "World",
+   "date": "2016-06-23",
+   "detailBn": "২০১৬ সালের ২৩ জুনের গণভোটে ৫১.৯ শতাংশ ভোটার ইউরোপীয় ইউনিয়ন ছাড়ার পক্ষে ভোট দেন; এই প্রক্রিয়াই ব্রেক্সিট নামে পরিচিত।",
+   "detailEn": "In the referendum of 23 June 2016, 51.9% of voters chose to leave the European Union, a process known as Brexit.",
+   "en": [
+    "To leave the European Union",
+    "To join the European Union",
+    "To abolish the monarchy",
+    "To leave NATO"
+   ],
+   "qBn": "২০১৬ সালের গণভোটে যুক্তরাজ্যের ভোটাররা কোন সিদ্ধান্ত নেন?",
+   "qEn": "What did voters in the United Kingdom decide in the 2016 referendum?",
+   "source": "UK Parliament",
+   "titleBn": "ব্রেক্সিট গণভোট",
+   "titleEn": "Brexit referendum"
+  },
+  {
+   "id": "d-tech-002",
+   "serial": 327,
+   "aEn": "Lee Sedol",
+   "bn": [
+    "লি সে-দল",
+    "কে জিয়ে",
+    "গ্যারি কাসপারভ",
+    "ম্যাগনাস কার্লসেন"
+   ],
+   "catBn": "প্রযুক্তি",
+   "catEn": "Technology",
+   "date": "2016-03-15",
+   "detailBn": "২০১৬ সালের ১৫ মার্চ দক্ষিণ কোরিয়ার সিউলে পাঁচ ম্যাচের সিরিজ শেষে গুগল ডিপমাইন্ডের আলফাগো গো খেলায় বিশ্বসেরা খেলোয়াড় লি সে-দলকে ৪–১ ব্যবধানে হারায়।",
+   "detailEn": "On 15 March 2016 in Seoul, South Korea, Google DeepMind's AlphaGo completed a 4–1 victory over Go champion Lee Sedol in a five-game match.",
+   "en": [
+    "Lee Sedol",
+    "Ke Jie",
+    "Garry Kasparov",
+    "Magnus Carlsen"
+   ],
+   "qBn": "২০১৬ সালে গো খেলায় কৃত্রিম বুদ্ধিমত্তা আলফাগো কাকে ৪–১ ব্যবধানে হারায়?",
+   "qEn": "Whom did the AI AlphaGo beat 4–1 at the game of Go in 2016?",
+   "source": "Google DeepMind",
+   "titleBn": "গো খেলায় লি সে-দলকে হারায় আলফাগো",
+   "titleEn": "AlphaGo beats Lee Sedol at Go"
+  },
+  {
+   "id": "viazovska-sphere-packing-2016",
+   "serial": 326,
+   "aEn": "8 dimensions",
+   "bn": [
+    "৮ মাত্রা",
+    "৩ মাত্রা",
+    "৪ মাত্রা",
+    "১২ মাত্রা"
+   ],
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "date": "2016-03-14",
+   "detailBn": "২০১৬ সালের মার্চে প্রকাশিত প্রমাণের জন্য তিনি ২০২২ সালে ফিল্ডস মেডেল পান।",
+   "detailEn": "She received the Fields Medal in 2022 for the proof published in March 2016.",
+   "en": [
+    "8 dimensions",
+    "3 dimensions",
+    "4 dimensions",
+    "12 dimensions"
+   ],
+   "qBn": "মারিনা ভিয়াজোভস্কা কোন মাত্রায় E₈ ল্যাটিস সবচেয়ে ঘন গোলক প্যাকিং দেয় বলে প্রমাণ করেন?",
+   "qEn": "In which dimension did Maryna Viazovska prove that the E₈ lattice gives the densest sphere packing?",
+   "source": "arXiv:1603.04246; Annals of Mathematics 185 (2017)",
+   "titleBn": "৮ মাত্রায় গোলক প্যাকিংয়ের সমাধান",
+   "titleEn": "Sphere packing solved in dimension 8"
+  },
+  {
+   "id": "d-science-003",
+   "serial": 325,
+   "aEn": "LIGO",
+   "bn": [
+    "LIGO",
+    "হাবল টেলিস্কোপ",
+    "ALMA",
+    "চন্দ্র এক্স-রে মানমন্দির"
+   ],
+   "catBn": "বিজ্ঞান",
+   "catEn": "Science",
+   "date": "2016-02-11",
+   "detailBn": "২০১৬ সালের ১১ ফেব্রুয়ারি বিজ্ঞানীরা ঘোষণা করেন, LIGO মানমন্দির ২০১৫ সালের সেপ্টেম্বরে দুটি কৃষ্ণগহ্বরের সংঘর্ষ থেকে সৃষ্ট মহাকর্ষীয় তরঙ্গ প্রথমবার সরাসরি শনাক্ত করেছে।",
+   "detailEn": "On 11 February 2016 scientists announced that the LIGO observatory had directly detected gravitational waves in September 2015 from the collision of two black holes, for the first time.",
+   "en": [
+    "LIGO",
+    "Hubble Telescope",
+    "ALMA",
+    "Chandra X-ray Observatory"
+   ],
+   "qBn": "মহাকর্ষীয় তরঙ্গ প্রথম সরাসরি শনাক্ত করে কোন মানমন্দির?",
+   "qEn": "Which observatory first directly detected gravitational waves?",
+   "source": "LIGO / National Science Foundation",
+   "titleBn": "মহাকর্ষীয় তরঙ্গের প্রথম সরাসরি শনাক্তকরণ ঘোষণা",
+   "titleEn": "First direct detection of gravitational waves announced"
+  },
+  {
+   "id": "d-world-003",
+   "serial": 324,
+   "aEn": "COP21",
+   "bn": [
+    "COP21",
+    "COP26",
+    "COP15",
+    "COP28"
+   ],
+   "catBn": "বিশ্ব",
+   "catEn": "World",
+   "date": "2015-12-12",
+   "detailBn": "২০১৫ সালের ১২ ডিসেম্বর ফ্রান্সের প্যারিসে জাতিসংঘ জলবায়ু সম্মেলন COP21-এ প্যারিস চুক্তি গৃহীত হয়। চুক্তির লক্ষ্য বৈশ্বিক তাপমাত্রা বৃদ্ধি শিল্পায়ন-পূর্ব যুগের তুলনায় ২ ডিগ্রি সেলসিয়াসের অনেক নিচে রাখা।",
+   "detailEn": "The Paris Agreement was adopted on 12 December 2015 at the UN climate conference COP21 in Paris, France, aiming to keep global warming well below 2°C above pre-industrial levels.",
+   "en": [
+    "COP21",
+    "COP26",
+    "COP15",
+    "COP28"
+   ],
+   "qBn": "২০১৫ সালের প্যারিস জলবায়ু চুক্তি কোন সম্মেলনে গৃহীত হয়?",
+   "qEn": "At which conference was the 2015 Paris climate agreement adopted?",
+   "source": "UNFCCC",
+   "titleBn": "প্যারিস জলবায়ু চুক্তি গৃহীত",
+   "titleEn": "Paris climate agreement adopted"
+  },
+  {
+   "id": "wasfia-nazreen-seven-summits-2015",
+   "serial": 323,
+   "aEn": "Carstensz Pyramid",
+   "bn": [
+    "কার্সটেন্স পিরামিড",
+    "ডেনালি",
+    "ভিনসন ম্যাসিফ",
+    "আকনকাগুয়া"
+   ],
+   "catBn": "কঠিন সাধারণ",
+   "catEn": "Hard General",
+   "date": "2015-11-18",
+   "detailBn": "২০১৫ সালের ১৮ নভেম্বর ওশেনিয়ার সর্বোচ্চ শৃঙ্গ কার্সটেন্স পিরামিডে উঠে তিনি প্রথম বাংলাদেশি হিসেবে সেভেন সামিটস সম্পূর্ণ করেন।",
+   "detailEn": "On 18 November 2015 she summited Carstensz Pyramid, Oceania's highest peak, becoming the first Bangladeshi to complete the Seven Summits.",
+   "en": [
+    "Carstensz Pyramid",
+    "Denali",
+    "Vinson Massif",
+    "Aconcagua"
+   ],
+   "qBn": "ওয়াসফিয়া নাজরীন কোন পর্বতশৃঙ্গে উঠে সেভেন সামিটস সম্পূর্ণ করেন?",
+   "qEn": "On which peak did Wasfia Nazreen complete the Seven Summits?",
+   "source": "Dhaka Tribune — https://www.dhakatribune.com/bangladesh/bangladesh-others/114440/wasfia-completes-seven-summits-record",
+   "titleBn": "ওয়াসফিয়া নাজরীনের সেভেন সামিটস",
+   "titleEn": "Wasfia Nazreen completes the Seven Summits"
+  },
+  {
+   "id": "d-world-002",
+   "serial": 322,
+   "aEn": "17",
+   "bn": [
+    "১৭টি",
+    "৮টি",
+    "১০টি",
+    "২১টি"
+   ],
+   "catBn": "বিশ্ব",
+   "catEn": "World",
+   "date": "2015-09-25",
+   "detailBn": "২০১৫ সালের ২৫ সেপ্টেম্বর জাতিসংঘ সাধারণ পরিষদ ২০৩০ সালের মধ্যে অর্জনের লক্ষ্যে ১৭টি টেকসই উন্নয়ন লক্ষ্যসহ ‘২০৩০ এজেন্ডা’ গ্রহণ করে। এর মধ্যে দারিদ্র্য দূরীকরণ ও জলবায়ু পদক্ষেপ অন্যতম।",
+   "detailEn": "On 25 September 2015 the UN General Assembly adopted the 2030 Agenda with 17 Sustainable Development Goals to be achieved by 2030, including ending poverty and climate action.",
+   "en": [
+    "17",
+    "8",
+    "10",
+    "21"
+   ],
+   "qBn": "জাতিসংঘের টেকসই উন্নয়ন লক্ষ্য (SDG) মোট কয়টি?",
+   "qEn": "How many Sustainable Development Goals (SDGs) does the United Nations have?",
+   "source": "United Nations",
+   "titleBn": "জাতিসংঘে ১৭টি টেকসই উন্নয়ন লক্ষ্য গৃহীত",
+   "titleEn": "UN adopts 17 Sustainable Development Goals"
+  },
+  {
+   "id": "un-sdg-adopted-2015",
+   "serial": 321,
+   "aEn": "17",
+   "bn": [
+    "১৭টি",
+    "১৫টি",
+    "১৯টি",
+    "২১টি"
+   ],
+   "catBn": "বিশ্ব",
+   "catEn": "World",
+   "date": "2015-09-25",
+   "detailBn": "২০১৫ সালের ২৫ সেপ্টেম্বর জাতিসংঘ সাধারণ পরিষদ ২০৩০ সালের মধ্যে অর্জনের জন্য ১৭টি টেকসই উন্নয়ন লক্ষ্য ও ১৬৯টি অভীষ্টসহ ২০৩০ এজেন্ডা গ্রহণ করে।",
+   "detailEn": "On 25 September 2015, the UN General Assembly adopted the 2030 Agenda with 17 Sustainable Development Goals and 169 targets to be achieved by 2030.",
+   "en": [
+    "17",
+    "15",
+    "19",
+    "21"
+   ],
+   "qBn": "জাতিসংঘের টেকসই উন্নয়ন লক্ষ্যমাত্রা (SDG)-তে মোট কয়টি লক্ষ্য রয়েছে?",
+   "qEn": "How many goals are there in the United Nations Sustainable Development Goals (SDGs)?",
+   "source": "United Nations",
+   "titleBn": "টেকসই উন্নয়ন লক্ষ্যমাত্রা গৃহীত",
+   "titleEn": "Sustainable Development Goals adopted"
+  },
+  {
+   "id": "first-gravitational-waves-gw150914",
+   "serial": 320,
+   "aEn": "The collision and merger of two black holes",
+   "bn": [
+    "দুটি কৃষ্ণগহ্বরের সংঘর্ষ ও একীভবন",
+    "দুটি নিউট্রন তারার সংঘর্ষ",
+    "সুপারনোভা বিস্ফোরণ",
+    "ধূমকেতুর সূর্যে আঘাত"
+   ],
+   "catBn": "বিজ্ঞান",
+   "catEn": "Science",
+   "date": "2015-09-14",
+   "detailBn": "LIGO ২০১৫ সালের ১৪ সেপ্টেম্বর সংকেতটি শনাক্ত করে; এটি ছিল মহাকর্ষীয় তরঙ্গের প্রথম প্রত্যক্ষ শনাক্তকরণ।",
+   "detailEn": "LIGO detected the signal on 14 September 2015; it was the first direct detection of gravitational waves.",
+   "en": [
+    "The collision and merger of two black holes",
+    "The collision of two neutron stars",
+    "A supernova explosion",
+    "A comet striking the Sun"
+   ],
+   "qBn": "GW150914 সংকেতটি কোন ঘটনা থেকে উৎপন্ন হয়েছিল?",
+   "qEn": "What event produced the GW150914 signal?",
+   "source": "LIGO Lab, Caltech — https://www.ligo.caltech.edu/WA/news/ligo20160211",
+   "titleBn": "প্রথম মহাকর্ষীয় তরঙ্গ শনাক্ত",
+   "titleEn": "First gravitational waves detected"
+  },
+  {
+   "id": "d-islam-001",
+   "serial": 319,
+   "aEn": "AD 568–645",
+   "bn": [
+    "খ্রিষ্টাব্দ ৫৬৮–৬৪৫",
+    "খ্রিষ্টাব্দ ৭৫০–৮৫০",
+    "খ্রিষ্টাব্দ ৯০০–১০০০",
+    "খ্রিষ্টাব্দ ১১০০–১২০০"
+   ],
+   "catBn": "ইসলাম",
+   "catEn": "Islam",
+   "date": "2015-07-22",
+   "detailBn": "২০১৫ সালের ২২ জুলাই বার্মিংহাম বিশ্ববিদ্যালয় জানায়, তাদের সংগ্রহে থাকা দুই পাতার পাণ্ডুলিপিতে সূরা ১৮ থেকে ২০-এর অংশ রয়েছে। অক্সফোর্ডে করা রেডিওকার্বন পরীক্ষায় পার্চমেন্টের সময়কাল খ্রিষ্টাব্দ ৫৬৮–৬৪৫ পাওয়া যায়, ফলে এটি বিশ্বের প্রাচীনতম কুরআন পাণ্ডুলিপিগুলোর একটি।",
+   "detailEn": "On 22 July 2015 the University of Birmingham announced that its two-leaf manuscript contains parts of Surahs 18 to 20. Radiocarbon testing at Oxford dated the parchment to AD 568–645, placing it among the oldest Qur'an manuscripts in the world.",
+   "en": [
+    "AD 568–645",
+    "AD 750–850",
+    "AD 900–1000",
+    "AD 1100–1200"
+   ],
+   "qBn": "বার্মিংহাম বিশ্ববিদ্যালয়ের কুরআন পাণ্ডুলিপির পার্চমেন্ট রেডিওকার্বন পরীক্ষায় কোন সময়কালের বলে জানা যায়?",
+   "qEn": "Radiocarbon analysis dated the parchment of the University of Birmingham Qur'an manuscript to which period?",
+   "source": "University of Birmingham",
+   "titleBn": "বার্মিংহাম কুরআন পাণ্ডুলিপি বিশ্বের প্রাচীনতমগুলোর একটি",
+   "titleEn": "Birmingham Qur'an manuscript among the world's oldest"
+  },
+  {
+   "id": "d-science-002",
+   "serial": 318,
+   "aEn": "New Horizons",
+   "bn": [
+    "নিউ হরাইজনস",
+    "ভয়েজার ১",
+    "ক্যাসিনি",
+    "জুনো"
+   ],
+   "catBn": "বিজ্ঞান",
+   "catEn": "Science",
+   "date": "2015-07-14",
+   "detailBn": "২০১৫ সালের ১৪ জুলাই NASA-এর নিউ হরাইজনস মহাকাশযান প্লুটোর সবচেয়ে কাছ দিয়ে অতিক্রম করে। প্রায় সাড়ে নয় বছরের যাত্রার পর এটি প্লুটো ও তার উপগ্রহগুলোর কাছ থেকে তথ্য ও ছবি পাঠায়।",
+   "detailEn": "On 14 July 2015 NASA's New Horizons spacecraft made its closest approach to Pluto after a journey of about nine and a half years, sending back data and images of Pluto and its moons.",
+   "en": [
+    "New Horizons",
+    "Voyager 1",
+    "Cassini",
+    "Juno"
+   ],
+   "qBn": "২০১৫ সালে কোন মহাকাশযান প্রথমবার প্লুটোর কাছ দিয়ে উড়ে যায়?",
+   "qEn": "Which spacecraft flew by Pluto for the first time in 2015?",
+   "source": "NASA",
+   "titleBn": "নিউ হরাইজনসের প্লুটো অতিক্রম",
+   "titleEn": "New Horizons flies by Pluto"
+  },
+  {
+   "id": "iran-nuclear-deal-2015",
+   "serial": 317,
+   "aEn": "Iran",
+   "bn": [
+    "ইরান",
+    "উত্তর কোরিয়া",
+    "পাকিস্তান",
+    "সিরিয়া"
+   ],
+   "catBn": "ইতিহাস",
+   "catEn": "History",
+   "date": "2015-07-14",
+   "detailBn": "২০১৫ সালের ১৪ জুলাই ইরান ও পি৫+১ দেশগুলো যৌথ সমন্বিত কর্মপরিকল্পনা (JCPOA) চুক্তিতে পৌঁছায়, যার মাধ্যমে নিষেধাজ্ঞা শিথিলের বিনিময়ে ইরানের পারমাণবিক কর্মসূচি সীমিত করা হয়।",
+   "detailEn": "On 14 July 2015, Iran and the P5+1 countries reached the Joint Comprehensive Plan of Action (JCPOA), limiting Iran's nuclear programme in exchange for sanctions relief.",
+   "en": [
+    "Iran",
+    "North Korea",
+    "Pakistan",
+    "Syria"
+   ],
+   "qBn": "২০১৫ সালের JCPOA পারমাণবিক চুক্তি কোন দেশের কর্মসূচি নিয়ে করা হয়?",
+   "qEn": "The 2015 JCPOA nuclear agreement concerned which country's programme?",
+   "source": "IAEA",
+   "titleBn": "ইরান পারমাণবিক চুক্তি",
+   "titleEn": "Iran nuclear deal"
+  },
+  {
+   "id": "nepal-earthquake-2015",
+   "serial": 316,
+   "aEn": "7.8",
+   "bn": [
+    "৭.৮",
+    "৬.৮",
+    "৮.৮",
+    "৭.২"
+   ],
+   "catBn": "বিশ্ব ভূগোল",
+   "catEn": "World Geography",
+   "date": "2015-04-25",
+   "detailBn": "২০১৫ সালের ২৫ এপ্রিল নেপালের গোর্খা জেলায় ৭.৮ মাত্রার ভূমিকম্পে প্রায় ৯ হাজার মানুষ মারা যান এবং কাঠমান্ডুর অনেক ঐতিহাসিক স্থাপনা ক্ষতিগ্রস্ত হয়।",
+   "detailEn": "The magnitude 7.8 earthquake in Nepal's Gorkha district on 25 April 2015 killed about 9,000 people and damaged many historic sites in Kathmandu.",
+   "en": [
+    "7.8",
+    "6.8",
+    "8.8",
+    "7.2"
+   ],
+   "qBn": "২০১৫ সালের ২৫ এপ্রিল নেপালে আঘাত হানা ভূমিকম্পের মাত্রা কত ছিল?",
+   "qEn": "What was the magnitude of the earthquake that struck Nepal on 25 April 2015?",
+   "source": "USGS",
+   "titleBn": "নেপালের গোর্খা ভূমিকম্প",
+   "titleEn": "Nepal's Gorkha earthquake"
+  },
+  {
+   "id": "html5-w3c-recommendation-2014",
+   "serial": 315,
+   "aEn": "HTML5",
+   "bn": [
+    "HTML5",
+    "HTML 4.01",
+    "XHTML 1.0",
+    "HTML 3.2"
+   ],
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "date": "2014-10-28",
+   "detailBn": "HTML5 ওয়েবে প্লাগইন ছাড়াই ভিডিও ও অডিও, canvas গ্রাফিক্স এবং SVG-এর মতো সুবিধা আনে।",
+   "detailEn": "HTML5 brought features such as plugin-free video and audio, canvas graphics and SVG to the web.",
+   "en": [
+    "HTML5",
+    "HTML 4.01",
+    "XHTML 1.0",
+    "HTML 3.2"
+   ],
+   "qBn": "HTML-এর কোন সংস্করণ ২০১৪ সালের ২৮ অক্টোবর W3C Recommendation হিসেবে প্রকাশিত হয়?",
+   "qEn": "Which version of HTML was published as a W3C Recommendation on 28 October 2014?",
+   "source": "W3C — https://www.w3.org/press-releases/2014/html5-rec/",
+   "titleBn": "HTML5 W3C Recommendation",
+   "titleEn": "HTML5 becomes a W3C Recommendation"
+  },
+  {
+   "id": "scotland-referendum-2014",
+   "serial": 314,
+   "aEn": "The 'No' side against independence won",
+   "bn": [
+    "স্বাধীনতার বিপক্ষে 'না' জয়ী হয়",
+    "স্বাধীনতার পক্ষে 'হ্যাঁ' জয়ী হয়",
+    "ভোট সমান হয়",
+    "গণভোট বাতিল হয়"
+   ],
+   "catBn": "ইতিহাস",
+   "catEn": "History",
+   "date": "2014-09-18",
+   "detailBn": "২০১৪ সালের ১৮ সেপ্টেম্বরের গণভোটে ৫৫.৩ শতাংশ ভোটার স্কটল্যান্ডের যুক্তরাজ্যে থাকার পক্ষে 'না' ভোট দেন।",
+   "detailEn": "In the referendum of 18 September 2014, 55.3% of voters voted 'No', keeping Scotland in the United Kingdom.",
+   "en": [
+    "The 'No' side against independence won",
+    "The 'Yes' side for independence won",
+    "The vote was tied",
+    "The referendum was cancelled"
+   ],
+   "qBn": "২০১৪ সালের স্কটল্যান্ড স্বাধীনতা গণভোটের ফল কী ছিল?",
+   "qEn": "What was the result of the 2014 Scottish independence referendum?",
+   "source": "UK Parliament",
+   "titleBn": "স্কটল্যান্ডের স্বাধীনতা গণভোট",
+   "titleEn": "Scottish independence referendum"
+  },
+  {
+   "id": "pope-francis-elected-2013",
+   "serial": 313,
+   "aEn": "Pope Francis",
+   "bn": [
+    "পোপ ফ্রান্সিস",
+    "পোপ লিও চতুর্দশ",
+    "পোপ বেনেডিক্ট ষোড়শ",
+    "পোপ পল ষষ্ঠ"
+   ],
+   "catBn": "ইতিহাস",
+   "catEn": "History",
+   "date": "2013-03-13",
+   "detailBn": "আর্জেন্টিনার কার্ডিনাল হোর্হে মারিও বেরগোগলিও ২০১৩ সালের ১৩ মার্চ পোপ ফ্রান্সিস নাম নিয়ে নির্বাচিত হন; তিনি আমেরিকা মহাদেশ থেকে প্রথম পোপ।",
+   "detailEn": "Argentine cardinal Jorge Mario Bergoglio was elected on 13 March 2013 as Pope Francis, the first pope from the Americas.",
+   "en": [
+    "Pope Francis",
+    "Pope Leo XIV",
+    "Pope Benedict XVI",
+    "Pope Paul VI"
+   ],
+   "qBn": "লাতিন আমেরিকা থেকে নির্বাচিত প্রথম পোপ কে?",
+   "qEn": "Who was the first pope elected from Latin America?",
+   "source": "Vatican News",
+   "titleBn": "পোপ ফ্রান্সিস নির্বাচিত",
+   "titleEn": "Pope Francis elected"
+  },
+  {
+   "id": "d-sports-001",
+   "serial": 312,
+   "aEn": "9.63 seconds",
+   "bn": [
+    "৯.৬৩ সেকেন্ড",
+    "৯.৫৮ সেকেন্ড",
+    "৯.৮৪ সেকেন্ড",
+    "১০.০১ সেকেন্ড"
+   ],
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "date": "2012-08-05",
+   "detailBn": "২০১২ সালের ৫ আগস্ট লন্ডন অলিম্পিকে জ্যামাইকার উসাইন বোল্ট ৯.৬৩ সেকেন্ডে পুরুষদের ১০০ মিটার ফাইনাল জিতে অলিম্পিক রেকর্ড গড়েন। ইয়োহান ব্লেক ৯.৭৫ সেকেন্ডে রুপা পান।",
+   "detailEn": "On 5 August 2012 at the London Olympics, Jamaica's Usain Bolt won the men's 100m final in 9.63 seconds, setting an Olympic record. Yohan Blake took silver in 9.75 seconds.",
+   "en": [
+    "9.63 seconds",
+    "9.58 seconds",
+    "9.84 seconds",
+    "10.01 seconds"
+   ],
+   "qBn": "২০১২ লন্ডন অলিম্পিকে পুরুষদের ১০০ মিটার ফাইনালে উসাইন বোল্ট কত সময়ে সোনা জেতেন?",
+   "qEn": "In what time did Usain Bolt win the men's 100m final at the London 2012 Olympics?",
+   "source": "World Athletics",
+   "titleBn": "লন্ডন অলিম্পিকে বোল্টের ৯.৬৩ সেকেন্ড",
+   "titleEn": "Bolt clocks 9.63 seconds at London Olympics"
+  },
+  {
+   "id": "d-science-001",
+   "serial": 311,
+   "aEn": "CERN",
+   "bn": [
+    "CERN",
+    "NASA",
+    "ESA",
+    "ISRO"
+   ],
+   "catBn": "বিজ্ঞান",
+   "catEn": "Science",
+   "date": "2012-07-04",
+   "detailBn": "২০১২ সালের ৪ জুলাই CERN-এর ATLAS ও CMS পরীক্ষার বিজ্ঞানীরা হিগস বোসনের সঙ্গে মিল থাকা নতুন একটি কণা পর্যবেক্ষণের ঘোষণা দেন। হিগস বোসন কণার ভর পাওয়ার প্রক্রিয়া বোঝার জন্য গুরুত্বপূর্ণ।",
+   "detailEn": "On 4 July 2012 scientists from CERN's ATLAS and CMS experiments announced the observation of a new particle consistent with the Higgs boson, key to understanding how particles gain mass.",
+   "en": [
+    "CERN",
+    "NASA",
+    "ESA",
+    "ISRO"
+   ],
+   "qBn": "২০১২ সালে হিগস বোসনের মতো নতুন কণা পর্যবেক্ষণের ঘোষণা দেয় কোন গবেষণা সংস্থা?",
+   "qEn": "Which research organisation announced the observation of a Higgs boson-like particle in 2012?",
+   "source": "CERN",
+   "titleBn": "হিগস বোসনের মতো কণা আবিষ্কারের ঘোষণা",
+   "titleEn": "Discovery of Higgs boson-like particle announced"
+  },
+  {
+   "id": "higgs-boson-discovery-2012",
+   "serial": 310,
+   "aEn": "Higgs boson",
+   "bn": [
+    "হিগস বোসন",
+    "W বোসন",
+    "Z বোসন",
+    "গ্লুয়ন"
+   ],
+   "catBn": "বিজ্ঞান",
+   "catEn": "Science",
+   "date": "2012-07-04",
+   "detailBn": "প্রায় ১২৫ GeV ভরের কণাটি মৌলিক কণার ভরের উৎস ব্যাখ্যা করা হিগস ক্ষেত্রের সঙ্গে যুক্ত।",
+   "detailEn": "The particle, with a mass of about 125 GeV, is associated with the Higgs field that explains the origin of elementary-particle mass.",
+   "en": [
+    "Higgs boson",
+    "W boson",
+    "Z boson",
+    "Gluon"
+   ],
+   "qBn": "২০১২ সালের ৪ জুলাই CERN-এর ATLAS ও CMS পরীক্ষায় কোন কণার সঙ্গে সামঞ্জস্যপূর্ণ নতুন কণা আবিষ্কারের ঘোষণা দেওয়া হয়?",
+   "qEn": "On 4 July 2012, CERN's ATLAS and CMS experiments announced a new particle consistent with which particle?",
+   "source": "CERN ATLAS — https://atlas.cern/discover/physics/higgs/",
+   "titleBn": "হিগস বোসন আবিষ্কার",
+   "titleEn": "Discovery of the Higgs boson"
+  },
+  {
+   "id": "world-ipv6-launch-2012",
+   "serial": 309,
+   "aEn": "IPv6",
+   "bn": [
+    "IPv6",
+    "IPv4",
+    "IPv5",
+    "IPX"
+   ],
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "date": "2012-06-06",
+   "detailBn": "২০১২ সালের ৬ জুন থেকে Google, Facebook, YouTube ও Yahoo!-সহ বহু ওয়েবসাইট স্থায়ীভাবে IPv6 চালু করে।",
+   "detailEn": "From 6 June 2012, many websites including Google, Facebook, YouTube and Yahoo! permanently enabled IPv6.",
+   "en": [
+    "IPv6",
+    "IPv4",
+    "IPv5",
+    "IPX"
+   ],
+   "qBn": "World IPv6 Launch-এর মাধ্যমে প্রধান ওয়েবসাইটগুলো স্থায়ীভাবে কোন ইন্টারনেট প্রোটোকল চালু করে?",
+   "qEn": "Through World IPv6 Launch, major websites permanently enabled which Internet Protocol?",
+   "source": "Internet Society — https://www.internetsociety.org/news/press-releases/2012/world-ipv6-launch-unites-industry-leaders-to-redefine-the-global-internet/",
+   "titleBn": "World IPv6 Launch",
+   "titleEn": "World IPv6 Launch"
+  },
+  {
+   "id": "nishat-majumder-everest-2012",
+   "serial": 308,
+   "aEn": "Nishat Majumder",
+   "bn": [
+    "নিশাত মজুমদার",
+    "ওয়াসফিয়া নাজরীন",
+    "মুসা ইব্রাহীম",
+    "এম এ মুহিত"
+   ],
+   "catBn": "কঠিন সাধারণ",
+   "catEn": "Hard General",
+   "date": "2012-05-19",
+   "detailBn": "তিনি ২০১২ সালের ১৯ মে এভারেস্টের চূড়ায় ওঠেন; ওয়াসফিয়া নাজরীন এক সপ্তাহ পরে দ্বিতীয় বাংলাদেশি নারী হিসেবে ওঠেন।",
+   "detailEn": "She summited Everest on 19 May 2012; Wasfia Nazreen followed a week later as the second Bangladeshi woman.",
+   "en": [
+    "Nishat Majumder",
+    "Wasfia Nazreen",
+    "Musa Ibrahim",
+    "MA Muhith"
+   ],
+   "qBn": "প্রথম বাংলাদেশি নারী হিসেবে এভারেস্টের চূড়ায় ওঠেন কে?",
+   "qEn": "Who became the first Bangladeshi woman to summit Mount Everest?",
+   "source": "bdnews24 — https://bdnews24.com/bangladesh/first-bangladeshi-woman-scales-everest",
+   "titleBn": "প্রথম বাংলাদেশি নারীর এভারেস্ট জয়",
+   "titleEn": "First Bangladeshi woman summits Everest"
+  },
+  {
+   "id": "south-sudan-independence-2011",
+   "serial": 307,
+   "aEn": "Sudan",
+   "bn": [
+    "সুদান",
+    "ইথিওপিয়া",
+    "কেনিয়া",
+    "উগান্ডা"
+   ],
+   "catBn": "বিশ্ব",
+   "catEn": "World",
+   "date": "2011-07-09",
+   "detailBn": "গণভোটের পর ২০১১ সালের ৯ জুলাই দক্ষিণ সুদান সুদান থেকে স্বাধীন হয়; দেশটির রাজধানী জুবা এবং এটি জাতিসংঘের ১৯৩তম সদস্য হয়।",
+   "detailEn": "After a referendum, South Sudan became independent from Sudan on 9 July 2011; its capital is Juba and it became the UN's 193rd member state.",
+   "en": [
+    "Sudan",
+    "Ethiopia",
+    "Kenya",
+    "Uganda"
+   ],
+   "qBn": "দক্ষিণ সুদান কোন দেশ থেকে স্বাধীনতা লাভ করে?",
+   "qEn": "From which country did South Sudan gain independence?",
+   "source": "United Nations",
+   "titleBn": "দক্ষিণ সুদানের স্বাধীনতা",
+   "titleEn": "Independence of South Sudan"
+  },
+  {
+   "id": "tohoku-earthquake-2011",
+   "serial": 306,
+   "aEn": "9.1",
+   "bn": [
+    "৯.১",
+    "৮.১",
+    "৭.৯",
+    "৯.৫"
+   ],
+   "catBn": "বিশ্ব ভূগোল",
+   "catEn": "World Geography",
+   "date": "2011-03-11",
+   "detailBn": "২০১১ সালের ১১ মার্চ জাপানের হোনশু উপকূলে ৯.১ মাত্রার ভূমিকম্প ও সুনামিতে ফুকুশিমা পারমাণবিক দুর্ঘটনা ঘটে; এটি জাপানের ইতিহাসে সবচেয়ে শক্তিশালী ভূমিকম্প।",
+   "detailEn": "The magnitude 9.1 earthquake and tsunami off Honshu on 11 March 2011 caused the Fukushima nuclear disaster; it is the strongest earthquake recorded in Japan.",
+   "en": [
+    "9.1",
+    "8.1",
+    "7.9",
+    "9.5"
+   ],
+   "qBn": "২০১১ সালের তোহোকু ভূমিকম্পের মাত্রা কত ছিল?",
+   "qEn": "What was the magnitude of the 2011 Tohoku earthquake?",
+   "source": "USGS",
+   "titleBn": "জাপানের তোহোকু ভূমিকম্প",
+   "titleEn": "Japan's Tohoku earthquake"
+  },
+  {
+   "id": "d-tech-001",
+   "serial": 305,
+   "aEn": "3 April 2010",
+   "bn": [
+    "৩ এপ্রিল ২০১০",
+    "২৭ জানুয়ারি ২০১০",
+    "৩ এপ্রিল ২০১১",
+    "৯ সেপ্টেম্বর ২০১০"
+   ],
+   "catBn": "প্রযুক্তি",
+   "catEn": "Technology",
+   "date": "2010-04-03",
+   "detailBn": "২০১০ সালের ৩ এপ্রিল যুক্তরাষ্ট্রে অ্যাপলের প্রথম আইপ্যাড বাজারে আসে। ট্যাবলেট কম্পিউটারটিকে জনপ্রিয় করতে এই ডিভাইসটি বড় ভূমিকা রাখে।",
+   "detailEn": "Apple's first iPad went on sale in the United States on 3 April 2010, playing a major role in popularising tablet computers.",
+   "en": [
+    "3 April 2010",
+    "27 January 2010",
+    "3 April 2011",
+    "9 September 2010"
+   ],
+   "qBn": "অ্যাপলের প্রথম আইপ্যাড যুক্তরাষ্ট্রে বাজারে আসে কবে?",
+   "qEn": "When did Apple's first iPad go on sale in the United States?",
+   "source": "Apple",
+   "titleBn": "প্রথম আইপ্যাড বাজারে আসে",
+   "titleEn": "First iPad goes on sale"
+  },
+  {
+   "id": "d-world-001",
+   "serial": 304,
+   "aEn": "7.0",
+   "bn": [
+    "৭.০",
+    "৫.৫",
+    "৬.১",
+    "৮.২"
+   ],
+   "catBn": "বিশ্ব",
+   "catEn": "World",
+   "date": "2010-01-12",
+   "detailBn": "২০১০ সালের ১২ জানুয়ারি ক্যারিবীয় দেশ হাইতিতে ৭.০ মাত্রার শক্তিশালী ভূমিকম্প আঘাত হানে। রাজধানী পোর্ট-অ-প্রিন্সসহ বিস্তীর্ণ এলাকায় ব্যাপক ক্ষয়ক্ষতি ও প্রাণহানি ঘটে।",
+   "detailEn": "On 12 January 2010 a powerful magnitude 7.0 earthquake struck the Caribbean country of Haiti, causing widespread destruction and loss of life, including in the capital Port-au-Prince.",
+   "en": [
+    "7.0",
+    "5.5",
+    "6.1",
+    "8.2"
+   ],
+   "qBn": "২০১০ সালের ১২ জানুয়ারি হাইতিতে আঘাত হানা ভূমিকম্পের মাত্রা কত ছিল?",
+   "qEn": "What was the magnitude of the earthquake that struck Haiti on 12 January 2010?",
+   "source": "US Geological Survey (USGS)",
+   "titleBn": "হাইতিতে ৭.০ মাত্রার ভূমিকম্প",
+   "titleEn": "Magnitude 7.0 earthquake strikes Haiti"
+  },
+  {
    "id": "wd-20241001-jimmy-carter-100th-birthday",
    "serial": 303,
    "date": "2024-10-01",
