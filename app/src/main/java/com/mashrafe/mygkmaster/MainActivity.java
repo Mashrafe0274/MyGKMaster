@@ -87,7 +87,7 @@ public class MainActivity extends Activity{
   b.setOnClickListener(v->r.run());p.addView(b);}
  LinearLayout row(){LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.HORIZONTAL);
   l.setGravity(Gravity.CENTER_VERTICAL);return l;}
- void section(LinearLayout p,String s){TextView v=tv(s,17,TEXT,true);
+ void section(LinearLayout p,String s){TextView v=tv(s,16,TEXT,true);
   v.setPadding(dp(16),dp(14),dp(16),dp(4));p.addView(v);}
  EditText input(String hint,boolean password){EditText e=new EditText(this);e.setHint(hint);
   e.setTextColor(TEXT);e.setHintTextColor(MUTED);e.setTextSize(15);
@@ -139,10 +139,10 @@ public class MainActivity extends Activity{
  void buildScaffold(){palette();root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);
   root.setBackgroundColor(BG);
   LinearLayout top=row();top.setPadding(dp(14),dp(10),dp(14),dp(6));
-  Views.Logo logo=new Views.Logo(this,ACCENT);logo.setLayoutParams(new LinearLayout.LayoutParams(dp(42),dp(42)));
+  Views.Logo logo=new Views.Logo(this,ACCENT);logo.setLayoutParams(new LinearLayout.LayoutParams(dp(36),dp(36)));
   top.addView(logo);
   LinearLayout tt=new LinearLayout(this);tt.setOrientation(LinearLayout.VERTICAL);
-  tt.setPadding(dp(10),0,0,0);tt.addView(tv("My GK Master",19,TEXT,true));
+  tt.setPadding(dp(10),0,0,0);tt.addView(tv("My GK Master",17,TEXT,true));
   tt.addView(tv(t("জ্ঞান বাড়ান, Master হোন","Grow knowledge, be a Master"),12,MUTED));
   top.addView(tt,new LinearLayout.LayoutParams(0,-2,1));
   TextView pts=tv("⭐ "+num(points()),15,ACCENT,true);pts.setBackground(gd(CARD,BORDER,20));
@@ -159,7 +159,7 @@ public class MainActivity extends Activity{
    c.setGravity(Gravity.CENTER);c.setPadding(dp(2),dp(4),dp(2),dp(4));
    boolean sel=screen.equals(it[0])||(it[0].equals("cats")&&screen.equals("quiz"));
    if(sel)c.setBackground(gd(ACCENT,0,14));
-   TextView ic=tv(it[1],18,sel?ONACC:TEXT);ic.setGravity(Gravity.CENTER);c.addView(ic);
+   TextView ic=tv(it[1],16,sel?ONACC:TEXT);ic.setGravity(Gravity.CENTER);c.addView(ic);
    TextView lb=tv(it[2],11,sel?ONACC:MUTED,true);lb.setGravity(Gravity.CENTER);c.addView(lb);
    c.setOnClickListener(v->show(it[0]));
    nav.addView(c,new LinearLayout.LayoutParams(0,-2,1));}
@@ -175,12 +175,12 @@ public class MainActivity extends Activity{
  void statCard(LinearLayout r,String icon,String label,String val){
   LinearLayout c=new LinearLayout(this);c.setOrientation(LinearLayout.VERTICAL);
   c.setGravity(Gravity.CENTER);c.setBackground(gd(CARD,BORDER,16));c.setPadding(dp(6),dp(10),dp(6),dp(10));
-  c.addView(tv(icon,20,TEXT));TextView v=tv(val,17,ACCENT,true);v.setGravity(Gravity.CENTER);c.addView(v);
+  c.addView(tv(icon,17,TEXT));TextView v=tv(val,15,ACCENT,true);v.setGravity(Gravity.CENTER);c.addView(v);
   TextView l=tv(label,12,MUTED);l.setGravity(Gravity.CENTER);c.addView(l);
   LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);
   lp.setMargins(dp(5),dp(4),dp(5),dp(4));r.addView(c,lp);}
  void screenHome(){String name=sp().getString("p_name","");
-  TextView g=tv(name.isEmpty()?t("স্বাগতম! 👋","Welcome! 👋"):t("স্বাগতম, ","Welcome, ")+name+" 👋",20,TEXT,true);
+  TextView g=tv(name.isEmpty()?t("স্বাগতম! 👋","Welcome! 👋"):t("স্বাগতম, ","Welcome, ")+name+" 👋",18,TEXT,true);
   g.setPadding(dp(16),dp(8),dp(16),dp(2));content.addView(g);
   LinearLayout r=row();r.setPadding(dp(10),0,dp(10),0);
   statCard(r,"⭐",t("Points","Points"),num(points()));
@@ -188,7 +188,7 @@ public class MainActivity extends Activity{
   statCard(r,"🔥",t("Streak (দিন)","Streak (days)"),num(sp().getInt("streak",0)));
   content.addView(r);
   LinearLayout daily=card();
-  daily.addView(tv(t("📅 আজকের Quiz","📅 Today's Quiz"),18,ACCENT,true));
+  daily.addView(tv(t("📅 আজকের Quiz","📅 Today's Quiz"),16,ACCENT,true));
   daily.addView(tv(t("প্রতিদিন নতুন ১০টি প্রশ্ন — সব category মিলিয়ে।","10 fresh questions daily — mixed categories."),14,MUTED));
   addBtn(daily,t("▶ আজকের Quiz খেলুন","▶ Play Today's Quiz"),true,()->startDaily());
   content.addView(daily);
@@ -209,8 +209,8 @@ public class MainActivity extends Activity{
    String[] c=CATS[i];LinearLayout cell=new LinearLayout(this);
    cell.setOrientation(LinearLayout.VERTICAL);cell.setBackground(gd(CARD,BORDER,16));
    cell.setPadding(dp(12),dp(10),dp(12),dp(10));
-   cell.addView(tv(c[2],22,TEXT));
-   cell.addView(tv(bn()?c[0]:c[1],15,TEXT,true));
+   cell.addView(tv(c[2],19,TEXT));
+   cell.addView(tv(bn()?c[0]:c[1],14,TEXT,true));
    cell.addView(tv(num(catQ(c[0]).size())+t("টি প্রশ্ন"," questions"),12,MUTED));
    cell.setOnClickListener(v->quizSetup(c));
    LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);
@@ -264,7 +264,7 @@ public class MainActivity extends Activity{
    " • ⭐ "+num(qScore),14,ACCENT,true));
   timerTv=tv("⏱️ "+num(30),15,TEXT,true);head.addView(timerTv);
   content.addView(head);
-  LinearLayout qc=card();qc.addView(tv(q.q(bn()),19,TEXT,true));content.addView(qc);
+  LinearLayout qc=card();qc.addView(tv(q.q(bn()),17,TEXT,true));content.addView(qc);
   List<Integer> order=new ArrayList<>(Arrays.asList(0,1,2,3));Collections.shuffle(order);
   correctPos=order.indexOf(0);
   String[] opts=q.opts(bn());
@@ -348,8 +348,8 @@ public class MainActivity extends Activity{
   e.apply();sound(1318,300);
   buildScaffold();content.removeAllViews();
   LinearLayout c=card();c.setGravity(Gravity.CENTER_HORIZONTAL);
-  TextView big=tv("🏆",44,TEXT);big.setGravity(Gravity.CENTER);c.addView(big);
-  TextView sc=tv(num(qCorrect)+"/"+num(quizQs.size())+t(" সঠিক"," correct"),24,ACCENT,true);
+  TextView big=tv("🏆",34,TEXT);big.setGravity(Gravity.CENTER);c.addView(big);
+  TextView sc=tv(num(qCorrect)+"/"+num(quizQs.size())+t(" সঠিক"," correct"),20,ACCENT,true);
   sc.setGravity(Gravity.CENTER);c.addView(sc);
   TextView pt=tv("⭐ +"+num(qScore)+" Points • Level "+num(level()),16,TEXT,true);
   pt.setGravity(Gravity.CENTER);c.addView(pt);content.addView(c);
@@ -418,7 +418,7 @@ public class MainActivity extends Activity{
    LinearLayout c=new LinearLayout(this);c.setOrientation(LinearLayout.VERTICAL);
    c.setGravity(Gravity.CENTER);c.setBackground(gd(got?ACCENT:CARD,got?0:BORDER,16));
    c.setPadding(dp(14),dp(10),dp(14),dp(10));
-   TextView ic=tv(got?"🏅":"🔒",22,got?ONACC:MUTED);ic.setGravity(Gravity.CENTER);c.addView(ic);
+   TextView ic=tv(got?"🏅":"🔒",18,got?ONACC:MUTED);ic.setGravity(Gravity.CENTER);c.addView(ic);
    TextView v=tv(num(th),15,got?ONACC:TEXT,true);v.setGravity(Gravity.CENTER);c.addView(v);
    LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(84),-2);
    lp.setMargins(dp(4),0,dp(4),0);r.addView(c,lp);}
@@ -434,13 +434,13 @@ public class MainActivity extends Activity{
  void screenProfile(){section(content,t("👤 প্রোফাইল","👤 Profile"));
   LinearLayout c=card();c.setGravity(Gravity.CENTER_HORIZONTAL);
   Bitmap bmp=profileBitmap();
-  ImageView iv=new ImageView(this);iv.setLayoutParams(new LinearLayout.LayoutParams(dp(96),dp(96)));
+  ImageView iv=new ImageView(this);iv.setLayoutParams(new LinearLayout.LayoutParams(dp(80),dp(80)));
   if(bmp!=null){iv.setImageBitmap(bmp);iv.setScaleType(ImageView.ScaleType.CENTER_CROP);}
   else iv.setImageResource(android.R.drawable.sym_def_app_icon);
   iv.setBackground(gd(CARD2,ACCENT,48));iv.setClipToOutline(true);
   iv.setOnClickListener(v->pickPhoto());c.addView(iv);
   String name=sp().getString("p_name",""),user=sp().getString("p_user",""),bio=sp().getString("p_bio","");
-  if(!name.isEmpty()){TextView n=tv(name,20,TEXT,true);n.setGravity(Gravity.CENTER);c.addView(n);}
+  if(!name.isEmpty()){TextView n=tv(name,18,TEXT,true);n.setGravity(Gravity.CENTER);c.addView(n);}
   if(!user.isEmpty()){TextView u=tv("@"+user,14,ACCENT,true);u.setGravity(Gravity.CENTER);c.addView(u);}
   if(!bio.isEmpty()){TextView b=tv(bio,14,MUTED);b.setGravity(Gravity.CENTER);c.addView(b);}
   if(name.isEmpty()&&user.isEmpty()&&bio.isEmpty())
@@ -461,7 +461,7 @@ public class MainActivity extends Activity{
   if(!cardFlipped){
    c.addView(tv("👑 MEMBER CARD",15,0xFFD4AF37,true));
    String name=sp().getString("p_name","");
-   c.addView(tv(name.isEmpty()?"My GK Master":name,22,0xFFFFF8E7,true));
+   c.addView(tv(name.isEmpty()?"My GK Master":name,19,0xFFFFF8E7,true));
    String user=sp().getString("p_user","");
    if(!user.isEmpty())c.addView(tv("@"+user,14,0xFFC9BFA3));
    c.addView(tv("⭐ "+num(points())+" Points • Level "+num(level())+" • 🔥 "+num(sp().getInt("streak",0)),14,0xFFFFF8E7,true));
@@ -498,16 +498,16 @@ public class MainActivity extends Activity{
  // ---------- settings ----------
  void menuRow(LinearLayout p,String icon,String label,String sub,Runnable r){
   LinearLayout row=row();row.setPadding(dp(4),dp(10),dp(4),dp(10));
-  row.addView(tv(icon,20,TEXT));
+  row.addView(tv(icon,17,TEXT));
   LinearLayout c=new LinearLayout(this);c.setOrientation(LinearLayout.VERTICAL);
-  c.setPadding(dp(12),0,0,0);c.addView(tv(label,16,TEXT,true));
+  c.setPadding(dp(12),0,0,0);c.addView(tv(label,15,TEXT,true));
   if(sub!=null&&!sub.isEmpty())c.addView(tv(sub,13,MUTED));
   row.addView(c,new LinearLayout.LayoutParams(0,-2,1));
-  row.addView(tv("›",20,MUTED));row.setOnClickListener(v->r.run());p.addView(row);}
+  row.addView(tv("›",17,MUTED));row.setOnClickListener(v->r.run());p.addView(row);}
  void toggleRow(LinearLayout p,String icon,String label,String key,boolean def){
   LinearLayout row=row();row.setPadding(dp(4),dp(10),dp(4),dp(10));
-  row.addView(tv(icon,20,TEXT));
-  TextView l=tv(label,16,TEXT,true);l.setPadding(dp(12),0,0,0);
+  row.addView(tv(icon,17,TEXT));
+  TextView l=tv(label,15,TEXT,true);l.setPadding(dp(12),0,0,0);
   row.addView(l,new LinearLayout.LayoutParams(0,-2,1));
   Switch sw=new Switch(this);sw.setChecked(sp().getBoolean(key,def));
   sw.setOnCheckedChangeListener((v,chk)->{sp().edit().putBoolean(key,chk).apply();
@@ -572,11 +572,11 @@ public class MainActivity extends Activity{
   info(t("🌟 সব Feature","🌟 All Features"),s.toString().trim());}
  void devInfo(){LinearLayout b=new LinearLayout(this);b.setOrientation(LinearLayout.VERTICAL);
   b.setGravity(Gravity.CENTER_HORIZONTAL);
-  ImageView iv=new ImageView(this);iv.setLayoutParams(new LinearLayout.LayoutParams(dp(110),dp(110)));
+  ImageView iv=new ImageView(this);iv.setLayoutParams(new LinearLayout.LayoutParams(dp(92),dp(92)));
   try{iv.setImageResource(R.drawable.dev_photo);}catch(Exception ignored){}
   iv.setScaleType(ImageView.ScaleType.CENTER_CROP);b.addView(iv);
   TextView a=tv("DESIGNED & DEVELOPED BY",12,MUTED,true);a.setGravity(Gravity.CENTER);b.addView(a);
-  TextView n=tv("Md. Mashrafe Fardoush",20,TEXT,true);n.setGravity(Gravity.CENTER);b.addView(n);
+  TextView n=tv("Md. Mashrafe Fardoush",18,TEXT,true);n.setGravity(Gravity.CENTER);b.addView(n);
   TextView v=tv("My GK Master v"+UpdateChecker.currentVersion(this)+
    "\nBuild 1 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
@@ -595,7 +595,7 @@ public class MainActivity extends Activity{
   return s.toString();}catch(Exception e){return "";}}
  void showLock(){content.removeAllViews();screen="lock";
   LinearLayout c=card();c.setGravity(Gravity.CENTER_HORIZONTAL);
-  c.addView(tv("🔐",40,TEXT));
+  c.addView(tv("🔐",32,TEXT));
   c.addView(tv(t("Password / PIN দিন","Enter Password / PIN"),18,TEXT,true));
   EditText pw=input(t("Password / PIN","Password / PIN"),true);c.addView(pw);
   addBtn(c,t("🔓 খুলুন","🔓 Unlock"),true,()->{
@@ -640,9 +640,9 @@ public class MainActivity extends Activity{
     t("সঠিক উত্তরে Points, Level বাড়ান, Streak ধরে রাখুন, Achievements জিতুন — সব feature সবার জন্য free।",
       "Earn points, level up, keep your streak, win achievements — every feature free for everyone.")}};
   LinearLayout c=card();c.setGravity(Gravity.CENTER_HORIZONTAL);
-  c.addView(tv(pages[page][0],56,TEXT));
-  TextView ti=tv(pages[page][1],22,ACCENT,true);ti.setGravity(Gravity.CENTER);c.addView(ti);
-  TextView de=tv(pages[page][2],16,TEXT);de.setGravity(Gravity.CENTER);c.addView(de);
+  c.addView(tv(pages[page][0],40,TEXT));
+  TextView ti=tv(pages[page][1],19,ACCENT,true);ti.setGravity(Gravity.CENTER);c.addView(ti);
+  TextView de=tv(pages[page][2],15,TEXT);de.setGravity(Gravity.CENTER);c.addView(de);
   StringBuilder dots=new StringBuilder();
   for(int i=0;i<pages.length;i++)dots.append(i==page?"● ":"○ ");
   TextView dt=tv(dots.toString(),16,ACCENT);dt.setGravity(Gravity.CENTER);c.addView(dt);
