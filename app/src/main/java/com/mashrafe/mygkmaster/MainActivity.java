@@ -1761,44 +1761,290 @@ public class MainActivity extends Activity{
    at.write(buf,0,n);at.play();Thread.sleep(ms+60);at.release();}catch(Exception ignored){}}).start();}
 
  // ---------- stats & achievements ----------
+ LinearLayout progressBar(float ratio,int color){
+  LinearLayout bar=row();bar.setBackground(gd(CARD2,BORDER,8));
+  bar.setLayoutParams(new LinearLayout.LayoutParams(-1,dp(10)));
+  float r=Math.max(0f,Math.min(1f,ratio));
+  View fill=new View(this);fill.setBackground(gd(color,0,8));
+  fill.setLayoutParams(new LinearLayout.LayoutParams(0,-1,Math.max(0.001f,r)));
+  View rest=new View(this);
+  rest.setLayoutParams(new LinearLayout.LayoutParams(0,-1,Math.max(0.001f,1-r)));
+  bar.addView(fill);bar.addView(rest);return bar;}
+ void statTile(LinearLayout r,String icon,String label,String val,String sub){
+  LinearLayout c=col();c.setGravity(Gravity.CENTER_HORIZONTAL);
+  c.setBackground(gd(CARD,BORDER,16));c.setPadding(dp(5),dp(11),dp(5),dp(11));
+  c.setElevation(dp(2));
+  TextView ic=tv(icon,18,TEXT);ic.setGravity(Gravity.CENTER);c.addView(ic);
+  TextView v=tv(val,17,ACCENT,true);v.setGravity(Gravity.CENTER);c.addView(v);
+  TextView l=tv(label,12,TEXT,true);l.setGravity(Gravity.CENTER);c.addView(l);
+  if(sub!=null&&!sub.isEmpty()){
+   TextView s=tv(sub,10.5f,MUTED);s.setGravity(Gravity.CENTER);c.addView(s);}
+  LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);
+  lp.setMargins(dp(5),dp(4),dp(5),dp(4));r.addView(c,lp);}
+ void legendRow(LinearLayout parent,int color,String label,String val){
+  LinearLayout r=row();r.setPadding(0,dp(4),0,dp(4));
+  TextView dot=tv("●",13,color,true);dot.setGravity(Gravity.CENTER);
+  dot.setLayoutParams(new LinearLayout.LayoutParams(dp(22),-2));r.addView(dot);
+  r.addView(tv(label,13.5f,TEXT),new LinearLayout.LayoutParams(0,-2,1));
+  r.addView(tv(val,13.5f,TEXT,true));parent.addView(r);}
+ boolean statsChartScore=false;
  void screenStats(){section(content,t("📊 পরিসংখ্যান","📊 Statistics"));
-  int played=sp().getInt("played",0),ans=sp().getInt("answered",0),cor=sp().getInt("correct_total",0);
-  LinearLayout r=row();r.setPadding(dp(10),0,dp(10),0);
-  statCard(r,"🎮",t("Quiz খেলা","Quizzes"),num(played));
-  statCard(r,"✅",t("সঠিক %","Accuracy %"),num(ans==0?0:cor*100/ans));
-  statCard(r,"🏆",t("সেরা Score","Best Score"),num(sp().getInt("best",0)));
-  content.addView(r);
-  section(content,t("📈 Category অনুযায়ী সেরা Score","📈 Best Score by Category"));
-  List<String> labels=new ArrayList<>();List<Integer> vals=new ArrayList<>();
+  final int played=sp().getInt("played",0),ans=sp().getInt("answered",0),
+   cor=sp().getInt("correct_total",0),wrong=Math.max(0,ans-cor);
+  final int acc=ans==0?0:Math.round(cor*100f/ans);
+  final int streak=sp().getInt("streak",0),perfect=sp().getInt("perfect",0);
+  // history-derived: model tests, last-7-days activity, today
+  int modelCount=0,todayCount=0;int[] last7=new int[7];
+  long todayStart=Calendar.getInstance().getTimeInMillis();
+  Calendar cal=Calendar.getInstance();
+  cal.set(Calendar.HOUR_OF_DAY,0);cal.set(Calendar.MINUTE,0);
+  cal.set(Calendar.SECOND,0);cal.set(Calendar.MILLISECOND,0);
+  todayStart=cal.getTimeInMillis();
+  try{JSONArray hist=quizHistory();
+   for(int i=0;i<hist.length();i++){JSONObject h=hist.optJSONObject(i);
+    if(h==null)continue;
+    if(h.optBoolean("model"))modelCount++;
+    long ts=h.optLong("ts");if(ts<=0)continue;
+    Calendar dc=Calendar.getInstance();dc.setTimeInMillis(ts);
+    dc.set(Calendar.HOUR_OF_DAY,0);dc.set(Calendar.MINUTE,0);
+    dc.set(Calendar.SECOND,0);dc.set(Calendar.MILLISECOND,0);
+    long dayDiff=Math.round((todayStart-dc.getTimeInMillis())/86400000.0);
+    if(dayDiff==0)todayCount++;
+    if(dayDiff>=0&&dayDiff<7)last7[6-(int)dayDiff]++;
+   }}catch(Exception ignored){}
+  // ---- hero: level, points, streak ----
+  LinearLayout hero=card();
+  GradientDrawable hg=new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+   new int[]{0xFF0B4229,0xFF052E1B,0xFF02140C});
+  hg.setCornerRadius(dp(18));hg.setStroke(dp(1),0xFFD4AF37);hero.setBackground(hg);
+  hero.setElevation(dp(6));
+  int cream=0xFFFFF8E7,soft=0xFFE8DCC0,amber=0xFFFFD700;
+  LinearLayout hr=row();
+  LinearLayout ht=col();
+  ht.addView(tv(levelTitle(),15,amber,true));
+  ht.addView(tv("⭐ "+num(points())+" Points",22,cream,true));
+  ht.addView(tv(t("Level ","Level ")+num(level())+"  •  🔥 "+num(streak)+
+   t(" দিনের Streak","-day streak"),13,soft,true));
+  hr.addView(ht,new LinearLayout.LayoutParams(0,-2,1));
+  TextView medal=tv(acc>=80?"🏆":acc>=60?"🥇":acc>=40?"🥈":"🎯",30,amber);
+  medal.setGravity(Gravity.CENTER);
+  medal.setLayoutParams(new LinearLayout.LayoutParams(dp(52),dp(52)));
+  GradientDrawable mg=new GradientDrawable();mg.setShape(GradientDrawable.OVAL);
+  mg.setColor(0x33000000);mg.setStroke(dp(1),0xFFD4AF37);medal.setBackground(mg);
+  hr.addView(medal);hero.addView(hr);gap(hero,8);
+  long into=points()%500;
+  LinearLayout lr=row();
+  lr.addView(tv(t("🎚️ Level ","🎚️ Level ")+num(level())+" → "+num(level()+1),
+   13,cream,true),new LinearLayout.LayoutParams(0,-2,1));
+  lr.addView(tv(num(into)+"/"+num(500),12.5f,soft,true));hero.addView(lr);gap(hero,5);
+  LinearLayout bar=row();bar.setBackground(gd(0xFF123524,0xFFD4AF37,8));
+  bar.setLayoutParams(new LinearLayout.LayoutParams(-1,dp(10)));
+  View fill=new View(this);fill.setBackground(gd(0xFFD4AF37,0,8));
+  fill.setLayoutParams(new LinearLayout.LayoutParams(0,-1,
+   Math.max(0.001f,into/500f)));
+  View rest=new View(this);
+  rest.setLayoutParams(new LinearLayout.LayoutParams(0,-1,
+   Math.max(0.001f,1-into/500f)));
+  bar.addView(fill);bar.addView(rest);hero.addView(bar);gap(hero,4);
+  hero.addView(tv(t("আর ","")+num(500-into)+
+   t(" Points হলেই Level "," more points to Level ")+num(level()+1),12,soft));
+  content.addView(hero);
+  // ---- summary tiles ----
+  LinearLayout r1=row();r1.setPadding(dp(10),0,dp(10),0);
+  statTile(r1,"🎮",t("Quiz খেলা","Quizzes"),num(played),
+   t("Model Test ","Model Tests ")+num(modelCount));
+  statTile(r1,"🎯",t("সঠিক হার","Accuracy"),num(acc)+"%",
+   num(cor)+"/"+num(ans)+t(" উত্তর"," answers"));
+  statTile(r1,"🏆",t("সেরা Score","Best Score"),num(sp().getInt("best",0)),
+   t("এক Quiz-এ","in one quiz"));
+  content.addView(r1);
+  LinearLayout r2=row();r2.setPadding(dp(10),0,dp(10),0);
+  statTile(r2,"✅",t("সঠিক উত্তর","Correct"),num(cor),
+   t("ভুল ","Wrong ")+num(wrong));
+  statTile(r2,"🔥",t("Streak","Streak"),num(streak)+t(" দিন"," days"),
+   todayCount>0?t("আজ খেলা হয়েছে ✓","Played today ✓")
+    :t("আজ এখনো খেলা হয়নি","Not played today yet"));
+  statTile(r2,"💯",t("Perfect Quiz","Perfect"),num(perfect),
+   t("সব উত্তর সঠিক","all answers correct"));
+  content.addView(r2);
+  if(played==0){LinearLayout c=card();
+   c.addView(tv(t("এখনো কোনো Quiz খেলা হয়নি — প্রথম Quiz খেললেই এখানে আপনার Accuracy, Category ফল ও Achievement দেখাবে ইনশাআল্লাহ।",
+    "No quiz played yet — play your first quiz and your accuracy, category results and achievements will show here, in sha Allah."),
+    14,MUTED));
+   addBtn(c,t("🎓 পরীক্ষা বিভাগে যান","🎓 Go to Exam Section"),true,
+    ()->show("exam"));
+   content.addView(c);}
+  // ---- accuracy ring + legend ----
+  section(content,t("🎯 সঠিক হারের হিসাব","🎯 Accuracy Breakdown"));
+  LinearLayout ac=card();LinearLayout ar=row();
+  ar.addView(new Views.Donut(this,acc,ACCENT,CARD2,TEXT,num(acc)+"%",
+   t("সঠিক","correct")));
+  LinearLayout legend=col();legend.setPadding(dp(14),0,0,0);
+  legendRow(legend,GOOD,t("সঠিক উত্তর","Correct answers"),num(cor));
+  legendRow(legend,BAD,t("ভুল / সময় শেষ","Wrong / timed out"),num(wrong));
+  legendRow(legend,ACCENT,t("মোট প্রশ্ন","Total questions"),num(ans));
+  legendRow(legend,MUTED,t("গড়ে প্রতি Quiz-এ সঠিক","Avg. correct per quiz"),
+   played==0?num(0):fmtMark(cor/(double)played));
+  ar.addView(legend,new LinearLayout.LayoutParams(0,-2,1));
+  ac.addView(ar);content.addView(ac);
+  // ---- last 7 days activity ----
+  section(content,t("📅 শেষ ৭ দিনের অনুশীলন","📅 Last 7 Days of Practice"));
+  LinearLayout lc=card();
+  String[] wdBn={"রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"};
+  String[] wdEn={"Sun","Mon","Tue","Wed","Thu","Fri","Sat"};
+  List<String> dayLabels=new ArrayList<>();List<Integer> dayVals=new ArrayList<>();
+  int weekTotal=0,activeDays=0;
+  for(int i=0;i<7;i++){Calendar d=Calendar.getInstance();
+   d.add(Calendar.DAY_OF_YEAR,i-6);
+   dayLabels.add((bn()?wdBn[d.get(Calendar.DAY_OF_WEEK)-1]
+     :wdEn[d.get(Calendar.DAY_OF_WEEK)-1])+" "+num(d.get(Calendar.DAY_OF_MONTH)));
+   dayVals.add(last7[i]);weekTotal+=last7[i];if(last7[i]>0)activeDays++;}
+  lc.addView(tv(t("এই সপ্তাহে ","This week: ")+num(weekTotal)+
+   t("টি Quiz • "," quizzes • ")+num(activeDays)+
+   t(" দিন অনুশীলন"," active days"),14,TEXT,true));
+  lc.addView(Views.scrollableBars(
+   new Views.Bars(this,dayLabels,dayVals,ACCENT,TEXT,MUTED,bn())));
+  content.addView(lc);
+  // ---- category chart (toggle) + breakdown ----
+  final List<String[]> playedCats=new ArrayList<>();
+  final List<int[]> playedVals=new ArrayList<>(); // acc, best, played, cor, ans
   try{JSONObject cs=new JSONObject(sp().getString("cat_stats","{}"));
-   for(String[] c:CATS){labels.add((bn()?c[0]:c[1]));
-    JSONObject one=cs.optJSONObject(c[0]);vals.add(one==null?0:one.optInt("best"));}
+   for(String[] cat:CATS){JSONObject one=cs.optJSONObject(cat[0]);
+    if(one!=null&&one.optInt("answered")>0){playedCats.add(cat);
+     playedVals.add(new int[]{
+      Math.round(one.optInt("correct")*100f/one.optInt("answered")),
+      one.optInt("best"),one.optInt("played"),one.optInt("correct"),
+      one.optInt("answered")});}}
   }catch(Exception ignored){}
+  section(content,t("📈 Category অনুযায়ী ফল","📈 Results by Category"));
   LinearLayout gc=card();
-  gc.addView(Views.scrollableBars(new Views.Bars(this,labels,vals,ACCENT,TEXT,MUTED,bn())));
+  if(playedCats.isEmpty()){
+   gc.addView(tv(t("কোনো Category-তে এখনো Quiz খেলা হয়নি।",
+    "No category played yet."),14,MUTED));
+  }else{
+   LinearLayout toggle=row();
+   Button bAcc=btn(t("🎯 সঠিক হার %","🎯 Accuracy %"),CARD,TEXT);
+   Button bScore=btn(t("🏆 সেরা Score","🏆 Best Score"),CARD,TEXT);
+   bAcc.setTextSize(13.5f);bScore.setTextSize(13.5f);
+   bAcc.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
+   bScore.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
+   toggle.addView(bAcc);toggle.addView(bScore);gc.addView(toggle);
+   LinearLayout chartBox=col();gc.addView(chartBox);
+   Runnable[] refresh=new Runnable[1];
+   refresh[0]=()->{chartBox.removeAllViews();
+    List<Integer> order=new ArrayList<>();
+    for(int i=0;i<playedCats.size();i++)order.add(i);
+    final int idx=statsChartScore?1:0;
+    Collections.sort(order,(a,b)->Integer.compare(playedVals.get(b)[idx],
+     playedVals.get(a)[idx]));
+    List<String> labels=new ArrayList<>();List<Integer> vals=new ArrayList<>();
+    for(int i:order){labels.add(bn()?playedCats.get(i)[0]:playedCats.get(i)[1]);
+     vals.add(playedVals.get(i)[idx]);}
+    chartBox.addView(Views.scrollableBars(statsChartScore
+     ?new Views.Bars(this,labels,vals,ACCENT,TEXT,MUTED,bn())
+     :new Views.Bars(this,labels,vals,ACCENT,TEXT,MUTED,bn(),100,"%")));
+    bAcc.setBackground(gd(statsChartScore?CARD:ACCENT,
+     statsChartScore?BORDER:0,14));
+    bAcc.setTextColor(statsChartScore?TEXT:ONACC);
+    bScore.setBackground(gd(statsChartScore?ACCENT:CARD,
+     statsChartScore?0:BORDER,14));
+    bScore.setTextColor(statsChartScore?ONACC:TEXT);};
+   bAcc.setOnClickListener(v->{statsChartScore=false;refresh[0].run();});
+   bScore.setOnClickListener(v->{statsChartScore=true;refresh[0].run();});
+   refresh[0].run();}
   content.addView(gc);
+  if(!playedCats.isEmpty()){
+   section(content,t("🗂️ Category Breakdown","🗂️ Category Breakdown"));
+   List<Integer> order=new ArrayList<>();
+   for(int i=0;i<playedCats.size();i++)order.add(i);
+   Collections.sort(order,(a,b)->{
+    int c=Integer.compare(playedVals.get(b)[0],playedVals.get(a)[0]);
+    return c!=0?c:Integer.compare(playedVals.get(b)[4],playedVals.get(a)[4]);});
+   LinearLayout bc=card();
+   for(int oi=0;oi<order.size();oi++){int i=order.get(oi);
+    final String[] cat=playedCats.get(i);int[] v=playedVals.get(i);
+    LinearLayout item=col();item.setPadding(0,dp(7),0,dp(7));
+    LinearLayout top=row();
+    top.addView(rowIcon(cat[2],16));
+    top.addView(tv(bn()?cat[0]:cat[1],14.5f,TEXT,true),
+     new LinearLayout.LayoutParams(0,-2,1));
+    top.addView(tv(num(v[0])+"%",15,
+     v[0]>=70?GOOD:v[0]>=40?ACCENT:BAD,true));
+    item.addView(top);gap(item,4);
+    item.addView(progressBar(v[0]/100f,v[0]>=70?GOOD:v[0]>=40?ACCENT:BAD));
+    gap(item,3);
+    item.addView(tv(t("সঠিক ","Correct ")+num(v[3])+"/"+num(v[4])+
+     t(" • খেলা "," • Played ")+num(v[2])+
+     t(" • সেরা Score "," • Best ")+num(v[1]),12,MUTED));
+    item.setOnClickListener(x->quizSetup(cat));
+    bc.addView(item);
+    if(oi<order.size()-1){View div=new View(this);
+     div.setBackgroundColor(BORDER);
+     div.setLayoutParams(new LinearLayout.LayoutParams(-1,dp(1)));
+     bc.addView(div);}}
+   int notPlayed=CATS.length-playedCats.size();
+   if(notPlayed>0){gap(bc,6);
+    bc.addView(tv(t("এখনো খেলা হয়নি: ","Not played yet: ")+num(notPlayed)+
+     t("টি Category — Category-তে চাপ দিলেই Quiz শুরু করা যাবে।",
+      " categories — tap a category to start its quiz."),12.5f,MUTED));}
+   content.addView(bc);}
   weakCard(content);
+  // ---- achievements ----
   section(content,t("🏅 Achievements","🏅 Achievements"));
-  achRow(t("🎮 Quiz খেলা","🎮 Quizzes Played"),played,new int[]{1,5,10,25,50,100,250});
-  achRow(t("✅ সঠিক উত্তর","✅ Correct Answers"),cor,new int[]{10,50,100,250,500,1000,2500});
-  achRow("⭐ Points",(int)Math.min(Integer.MAX_VALUE,points()),
-   new int[]{100,500,1000,5000,10000,50000,100000});
-  achRow(t("🔥 Streak (দিন)","🔥 Streak (days)"),sp().getInt("streak",0),
-   new int[]{2,3,7,14,30,90,365});
-  achRow(t("💯 Perfect Quiz","💯 Perfect Quizzes"),sp().getInt("perfect",0),
-   new int[]{1,3,5,10,25,50,100});}
+  String[][] groups={{"🎮",t("Quiz খেলা","Quizzes Played")},
+   {"✅",t("সঠিক উত্তর","Correct Answers")},{"⭐","Points"},
+   {"🔥",t("Streak (দিন)","Streak (days)")},
+   {"💯",t("Perfect Quiz","Perfect Quizzes")}};
+  int[] values={played,cor,(int)Math.min(Integer.MAX_VALUE,points()),streak,perfect};
+  int[][] ths={{1,5,10,25,50,100,250},{10,50,100,250,500,1000,2500},
+   {100,500,1000,5000,10000,50000,100000},{2,3,7,14,30,90,365},
+   {1,3,5,10,25,50,100}};
+  int unlocked=0,total=0;String nextText=null;double nextRatio=-1;
+  for(int i=0;i<groups.length;i++)for(int th:ths[i]){total++;
+   if(values[i]>=th)unlocked++;
+   else{double ratio=th==0?0:(double)values[i]/th;
+    if(ratio>nextRatio){nextRatio=ratio;
+     nextText=groups[i][0]+" "+groups[i][1]+" "+num(th)+
+      t(" (এখন "," (now ")+num(values[i])+")";}}}
+  LinearLayout sum=card();
+  LinearLayout sr=row();
+  sr.addView(tv(t("🏅 আনলক হয়েছে ","🏅 Unlocked ")+num(unlocked)+"/"+num(total),
+   15,TEXT,true),new LinearLayout.LayoutParams(0,-2,1));
+  sr.addView(tv(num(total==0?0:unlocked*100/total)+"%",15,ACCENT,true));
+  sum.addView(sr);gap(sum,6);
+  sum.addView(progressBar(total==0?0:(float)unlocked/total,ACCENT));gap(sum,4);
+  sum.addView(tv(nextText==null?t("🎉 সব Achievement আনলক হয়ে গেছে!",
+   "🎉 All achievements unlocked!")
+   :t("পরের Achievement: ","Next achievement: ")+nextText,12.5f,MUTED));
+  content.addView(sum);
+  for(int i=0;i<groups.length;i++)
+   achRow(groups[i][0]+" "+groups[i][1],values[i],ths[i]);}
  void achRow(String title,int value,int[] thresholds){
-  TextView h=tv(title+" • "+num(value),15,TEXT,true);
-  h.setPadding(dp(16),dp(10),dp(16),dp(2));content.addView(h);
-  HorizontalScrollView hs=new HorizontalScrollView(this);hs.setHorizontalScrollBarEnabled(false);
+  int nextTh=-1,got=0;
+  for(int th:thresholds){if(value>=th)got++;else if(nextTh<0)nextTh=th;}
+  LinearLayout head=row();head.setPadding(dp(16),dp(10),dp(16),dp(0));
+  head.addView(tv(title,15,TEXT,true),new LinearLayout.LayoutParams(0,-2,1));
+  head.addView(tv(num(value),15,ACCENT,true));content.addView(head);
+  TextView sub=tv(nextTh<0?t("🎉 এই সারির সব আনলক হয়েছে","🎉 All in this row unlocked")
+   :t("পরের লক্ষ্য ","Next goal ")+num(nextTh)+t(" — আর "," — ")+
+    num(nextTh-value)+t(" বাকি"," to go")+"  •  "+num(got)+"/"+num(thresholds.length),
+   12,MUTED);
+  sub.setPadding(dp(16),0,dp(16),dp(2));content.addView(sub);
+  HorizontalScrollView hs=new HorizontalScrollView(this);
+  hs.setHorizontalScrollBarEnabled(false);
   LinearLayout r=row();r.setPadding(dp(12),dp(4),dp(12),dp(8));
-  for(int th:thresholds){boolean got=value>=th;
-   LinearLayout c=new LinearLayout(this);c.setOrientation(LinearLayout.VERTICAL);
-   c.setGravity(Gravity.CENTER);c.setBackground(gd(got?ACCENT:CARD,got?0:BORDER,16));
-   c.setPadding(dp(14),dp(10),dp(14),dp(10));
-   TextView ic=tv(got?"🏅":"🔒",18,got?ONACC:MUTED);ic.setGravity(Gravity.CENTER);c.addView(ic);
-   TextView v=tv(num(th),15,got?ONACC:TEXT,true);v.setGravity(Gravity.CENTER);c.addView(v);
-   LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(84),-2);
+  for(int th:thresholds){boolean has=value>=th,isNext=th==nextTh;
+   LinearLayout c=col();c.setGravity(Gravity.CENTER_HORIZONTAL);
+   c.setBackground(gd(has?ACCENT:CARD2,has?0:isNext?ACCENT:BORDER,16));
+   c.setPadding(dp(8),dp(9),dp(8),dp(9));c.setElevation(has?dp(3):0);
+   TextView ic=tv(has?"🏅":isNext?"🎯":"🔒",17,has?ONACC:MUTED);
+   ic.setGravity(Gravity.CENTER);c.addView(ic);
+   TextView v=tv(num(th),14.5f,has?ONACC:TEXT,true);
+   v.setGravity(Gravity.CENTER);c.addView(v);
+   TextView l=tv(has?t("আনলক ✓","Unlocked ✓"):isNext?t("পরের লক্ষ্য","Next goal")
+    :t("বন্ধ","Locked"),10.5f,has?ONACC:MUTED,true);
+   l.setGravity(Gravity.CENTER);c.addView(l);
+   LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(80),-2);
    lp.setMargins(dp(4),0,dp(4),0);r.addView(c,lp);}
   hs.addView(r);content.addView(hs);}
 
@@ -2769,7 +3015,7 @@ public class MainActivity extends Activity{
    t("✂️ Cut Mark option — Quiz ও Model Test-এ Cut নেই/Half Mark (২ ভুলে −১)/Quarter Mark (৪ ভুলে −১)/Custom, Result-এ সঠিক/ভুল/Cut/মোট Mark","✂️ Cut mark option — in Quiz and Model Test: none / half mark (2 wrong = −1) / quarter mark (4 wrong = −1) / custom, result shows correct/wrong/cut/total mark"),
    t("✅ উত্তরেই সঠিক/ভুল ও সঠিক উত্তর","✅ Instant right/wrong with correct answer"),
    t("⭐ Points, Level, 🔥 Streak, 🏅 Achievements","⭐ Points, Level, 🔥 Streak, 🏅 Achievements"),
-   t("📊 Statistics ও proper Graph","📊 Statistics with proper graph"),
+   t("📊 পরিসংখ্যান — Level/Points hero, সঠিক হারের ring, শেষ ৭ দিনের Graph, Category chart ও breakdown, Achievements","📊 Statistics — level/points hero, accuracy ring, last-7-days graph, category chart & breakdown, achievements"),
    t("⏸ মাঝপথে ছাড়লে Continue / New Game","⏸ Continue / New Game if left mid-quiz"),
    t("👑 Member Card (flip হয়)","👑 Member Card (flips)"),
    t("🔥 সাম্প্রতিক GK সঙ্গে সঙ্গে যোগ, প্রশ্ন batch অনুযায়ী বাড়ে","🔥 Current GK added immediately, questions grow in batches"),
@@ -2799,7 +3045,7 @@ public class MainActivity extends Activity{
   TextView a=tv("DESIGNED & DEVELOPED BY",12,MUTED,true);a.setGravity(Gravity.CENTER);b.addView(a);
   TextView n=tv("Md. Mashrafe Fardoush",18,TEXT,true);n.setGravity(Gravity.CENTER);b.addView(n);
   TextView v=tv("My GK Master v"+UpdateChecker.currentVersion(this)+
-   "\nBuild 18 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
+   "\nBuild 19 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
  void bugReport(){String body=t("আসসালামু আলাইকুম,\n\nBug-টা কী: \nকোন screen-এ: \n\n---\nApp: My GK Master v",
    "Assalamu alaikum,\n\nBug: \nScreen: \n\n---\nApp: My GK Master v")+UpdateChecker.currentVersion(this);

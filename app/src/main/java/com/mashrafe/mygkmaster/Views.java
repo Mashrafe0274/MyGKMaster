@@ -160,6 +160,32 @@ public class Views{
    hint.setPadding(0,bars.dp(2),0,bars.dp(4));outer.addView(hint);}
   return outer;}
 
+ /** Accuracy ring: animated arc with the percentage in the centre. */
+ public static class Donut extends View{
+  int percent,accent,trackCol,textCol;String centre,sub;long startMs=0;
+  public Donut(Context c,int percent,int accent,int track,int text,String centre,String sub){
+   super(c);this.percent=Math.max(0,Math.min(100,percent));this.accent=accent;
+   trackCol=track;textCol=text;this.centre=centre;this.sub=sub;
+   setContentDescription(sub+" "+centre);}
+  int dp(float v){return (int)(v*getResources().getDisplayMetrics().density+0.5f);}
+  protected void onMeasure(int w,int h){setMeasuredDimension(dp(118),dp(118));}
+  protected void onDraw(Canvas cv){super.onDraw(cv);
+   if(startMs==0)startMs=System.currentTimeMillis();
+   float anim=Math.min(1f,(System.currentTimeMillis()-startMs)/700f);
+   anim=1f-(1f-anim)*(1f-anim);if(anim<1f)postInvalidateDelayed(16);
+   float cx=getWidth()/2f,cy=getHeight()/2f,r=Math.min(cx,cy)-dp(11);
+   Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
+   p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(dp(13));
+   p.setStrokeCap(Paint.Cap.ROUND);p.setColor(trackCol);
+   cv.drawCircle(cx,cy,r,p);
+   if(percent>0){p.setColor(accent);
+    cv.drawArc(new RectF(cx-r,cy-r,cx+r,cy+r),-90,360f*percent/100f*anim,false,p);}
+   p.setStyle(Paint.Style.FILL);p.setColor(textCol);
+   p.setTextAlign(Paint.Align.CENTER);p.setTypeface(Typeface.DEFAULT_BOLD);
+   p.setTextSize(dp(23));cv.drawText(centre,cx,cy+dp(3),p);
+   p.setTextSize(dp(10.5f));p.setTypeface(Typeface.DEFAULT);
+   cv.drawText(sub,cx,cy+dp(19),p);}}
+
  public static class Confetti extends View{
   java.util.Random r=new java.util.Random(42);float[][] parts=new float[150][5];long start=0;
   static final int[] COLS={0xFFD4AF37,0xFF10B981,0xFF38BDF8,0xFFFB7185,0xFFA78BFA,0xFFFFF8E7};
