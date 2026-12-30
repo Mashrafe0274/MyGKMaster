@@ -3,8 +3,14 @@
 Usage: python3 scripts/daily_updates.py counts|validate|sync
 - daily-updates.json (repo root, remote) + app/src/main/assets/daily-updates.json (bundled)
 - Every item also becomes an MCQ in quiz-bank.json (dedupe by qBn+qEn).
-Daily workflow: every day 9:00 am add verified job-exam info from previous
-day 9:00 am to today 9:00 am, date each item, run sync, push both JSON files.
+Daily workflow: every day 9:00 am add ALL verified job-exam-relevant
+events/info from previous day 9:00 am to today 9:00 am — NOT one per day,
+every exam-relevant event of that day, multiple per day. Date each item,
+run sync, push both JSON files.
+Serial system: oldest item = serial 1 at the bottom, newest on top; each
+new day's batch is added on top continuing the serial (sync assigns the
+next serials to items without one, in date order — never renumber old
+items, never reuse a serial). Display order is serial descending.
 Backfill 2010 -> 2026-12-30 9:00 am continues in verified batches."""
 import json, pathlib, sys, collections
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -36,6 +42,11 @@ def validate():
             errs.append(f"{d.get('id')}: correct answer must be first")
         if not ("2010-01-01" <= d.get("date","") <= "2099-12-31"):
             errs.append(f"{d.get('id')}: bad date {d.get('date')}")
+    serials=[d["serial"] for d in its if isinstance(d.get("serial"),int)]
+    if len(serials)!=len(set(serials)):
+        errs.append("duplicate serial")
+    if serials and sorted(serials)!=list(range(1,max(serials)+1)):
+        errs.append(f"serial gap: have {len(serials)} of 1..{max(serials)}")
     print(f"items={len(its)} invalid={len(errs)}")
     for e in errs[:30]:
         print(" ", e)
@@ -48,6 +59,9 @@ def counts():
     print("total", len(its))
     print("range", min((d["date"] for d in its), default="-"),
           "->", max((d["date"] for d in its), default="-"))
+    serials=[d["serial"] for d in its if isinstance(d.get("serial"),int)]
+    print("serial", (min(serials),max(serials)) if serials else None,
+          "with serial", len(serials), "of", len(its))
     print("by category", dict(by_cat))
     print("by year", dict(sorted(by_year.items())))
 
@@ -55,7 +69,20 @@ def sync():
     if validate():
         return 1
     data = load(DAILY)
-    data["items"] = sorted(data["items"], key=lambda d: d["date"], reverse=True)
+    # assign continuing serials to new items (oldest existing = 1)
+    nxt = max((d["serial"] for d in data["items"]
+               if isinstance(d.get("serial"), int)), default=0)
+    for d in sorted((d for d in data["items"]
+                     if not isinstance(d.get("serial"), int)),
+                    key=lambda d: d["date"]):
+        nxt += 1
+        # put serial right after id for readability
+        items = list(d.items())
+        d.clear(); d["id"] = items[0][1]; d["serial"] = nxt
+        for k, v in items[1:]:
+            d[k] = v
+    data["items"] = sorted(data["items"],
+                           key=lambda d: d["serial"], reverse=True)
     text = json.dumps(data, ensure_ascii=False, indent=1)
     DAILY.write_text(text + "\n", encoding="utf-8")
     ASSETS.write_text(text + "\n", encoding="utf-8")

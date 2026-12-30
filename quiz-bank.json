@@ -26116,6 +26116,1906 @@
     "Japan"
    ],
    "exp": "রাজধানী পোর্ট-অ-প্রিন্সের কাছে ভূমিকম্পে ব্যাপক ক্ষয়ক্ষতি হয়।\nSource: USGS"
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "বাংলা বর্ণমালায় ব্যঞ্জনবর্ণ কয়টি?",
+   "qEn": "How many consonants are there in the Bengali alphabet?",
+   "bn": [
+    "৩৯টি",
+    "১১টি",
+    "৩৫টি",
+    "৪০টি"
+   ],
+   "en": [
+    "39",
+    "11",
+    "35",
+    "40"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "‘অসমাপ্ত আত্মজীবনী’ গ্রন্থের লেখক কে?",
+   "qEn": "Who wrote 'The Unfinished Memoirs'?",
+   "bn": [
+    "বঙ্গবন্ধু শেখ মুজিবুর রহমান",
+    "কাজী নজরুল ইসলাম",
+    "রবীন্দ্রনাথ ঠাকুর",
+    "জসীমউদ্দীন"
+   ],
+   "en": [
+    "Bangabandhu Sheikh Mujibur Rahman",
+    "Kazi Nazrul Islam",
+    "Rabindranath Tagore",
+    "Jasimuddin"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "‘সোনার তরী’ কাব্যগ্রন্থের রচয়িতা কে?",
+   "qEn": "Who wrote the poetry book 'Sonar Tori'?",
+   "bn": [
+    "রবীন্দ্রনাথ ঠাকুর",
+    "কাজী নজরুল ইসলাম",
+    "জীবনানন্দ দাশ",
+    "আহসান হাবীব"
+   ],
+   "en": [
+    "Rabindranath Tagore",
+    "Kazi Nazrul Islam",
+    "Jibanananda Das",
+    "Ahsan Habib"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "আন্তর্জাতিক মাতৃভাষা দিবস কোন তারিখে পালিত হয়?",
+   "qEn": "On which date is International Mother Language Day observed?",
+   "bn": [
+    "২১ ফেব্রুয়ারি",
+    "১৬ ডিসেম্বর",
+    "২৬ মার্চ",
+    "১৪ এপ্রিল"
+   ],
+   "en": [
+    "21 February",
+    "16 December",
+    "26 March",
+    "14 April"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "‘বিদ্যালয়’ শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+   "qEn": "What is the sandhi split of 'বিদ্যালয়' (school)?",
+   "bn": [
+    "বিদ্যা + আলয়",
+    "বিদ্যা + লয়",
+    "বিদ + আলয়",
+    "বিদ্যাল + য়"
+   ],
+   "en": [
+    "Bidya + Aloy",
+    "Bidya + Loy",
+    "Bid + Aloy",
+    "Bidyal + Yo"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "‘আমার সোনার বাংলা’ গানের রচয়িতা কে?",
+   "qEn": "Who wrote 'Amar Sonar Bangla'?",
+   "bn": [
+    "রবীন্দ্রনাথ ঠাকুর",
+    "কাজী নজরুল ইসলাম",
+    "দ্বিজেন্দ্রলাল রায়",
+    "অতুলপ্রসাদ সেন"
+   ],
+   "en": [
+    "Rabindranath Tagore",
+    "Kazi Nazrul Islam",
+    "Dwijendralal Ray",
+    "Atulprasad Sen"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "‘চল্ চল্ চল্’ গানের রচয়িতা কে?",
+   "qEn": "Who wrote the song 'Chol Chol Chol'?",
+   "bn": [
+    "কাজী নজরুল ইসলাম",
+    "রবীন্দ্রনাথ ঠাকুর",
+    "সুকান্ত ভট্টাচার্য",
+    "জসীমউদ্দীন"
+   ],
+   "en": [
+    "Kazi Nazrul Islam",
+    "Rabindranath Tagore",
+    "Sukanta Bhattacharya",
+    "Jasimuddin"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "নিচের কোনটি উপসর্গ?",
+   "qEn": "Which of the following is a prefix (upasarga)?",
+   "bn": [
+    "প্র",
+    "কলম",
+    "বই",
+    "ঘর"
+   ],
+   "en": [
+    "Pra",
+    "Kolom (pen)",
+    "Boi (book)",
+    "Ghor (house)"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "‘ক’ কোন ধরনের বর্ণ?",
+   "qEn": "What type of letter is 'ক'?",
+   "bn": [
+    "কণ্ঠ্য বর্ণ",
+    "তালব্য বর্ণ",
+    "মূর্ধন্য বর্ণ",
+    "ওষ্ঠ্য বর্ণ"
+   ],
+   "en": [
+    "Guttural letter",
+    "Palatal letter",
+    "Cerebral letter",
+    "Labial letter"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "নিচের কোনটি তৎসম শব্দ?",
+   "qEn": "Which is a tatsama (Sanskrit-derived) word?",
+   "bn": [
+    "চন্দ্র",
+    "হাত",
+    "কাজ",
+    "চাঁদ"
+   ],
+   "en": [
+    "Chandra (moon)",
+    "Hat (hand)",
+    "Kaj (work)",
+    "Chand (moon)"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "‘আলো’ শব্দের বিপরীত শব্দ কোনটি?",
+   "qEn": "What is the antonym of 'আলো' (light)?",
+   "bn": [
+    "অন্ধকার",
+    "উজ্জ্বল",
+    "দিন",
+    "সূর্য"
+   ],
+   "en": [
+    "Darkness",
+    "Bright",
+    "Day",
+    "Sun"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "‘জল’ শব্দের সমার্থক শব্দ কোনটি?",
+   "qEn": "Which is a synonym of 'জল' (water)?",
+   "bn": [
+    "বারি",
+    "আগুন",
+    "বাতাস",
+    "মাটি"
+   ],
+   "en": [
+    "Bari (water)",
+    "Fire",
+    "Air",
+    "Soil"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "‘ছেলেটি বল খেলে’ — এখানে ‘বল’ কোন কারক?",
+   "qEn": "In 'ছেলেটি বল খেলে', what case is 'বল'?",
+   "bn": [
+    "কর্ম কারক",
+    "কর্তৃ কারক",
+    "করণ কারক",
+    "অপাদান কারক"
+   ],
+   "en": [
+    "Objective case",
+    "Nominative case",
+    "Instrumental case",
+    "Ablative case"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "‘সুন্দর ফুল’ — এখানে ‘সুন্দর’ কোন পদ?",
+   "qEn": "In 'সুন্দর ফুল', what part of speech is 'সুন্দর'?",
+   "bn": [
+    "বিশেষণ",
+    "বিশেষ্য",
+    "সর্বনাম",
+    "ক্রিয়া"
+   ],
+   "en": [
+    "Adjective",
+    "Noun",
+    "Pronoun",
+    "Verb"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "নিচের কোনটি সর্বনাম?",
+   "qEn": "Which of the following is a pronoun?",
+   "bn": [
+    "আমি",
+    "ঢাকা",
+    "বই",
+    "দৌড়ানো"
+   ],
+   "en": [
+    "Ami (I)",
+    "Dhaka",
+    "Book",
+    "Running"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "‘ঢাকা’ কোন ধরনের বিশেষ্য?",
+   "qEn": "What type of noun is 'ঢাকা' (Dhaka)?",
+   "bn": [
+    "সংজ্ঞাবাচক বিশেষ্য",
+    "জাতিবাচক বিশেষ্য",
+    "সমষ্টিবাচক বিশেষ্য",
+    "গুণবাচক বিশেষ্য"
+   ],
+   "en": [
+    "Proper noun",
+    "Common noun",
+    "Collective noun",
+    "Abstract noun"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "‘নকশী কাঁথার মাঠ’ কাব্যের রচয়িতা কে?",
+   "qEn": "Who wrote 'Nakshi Kanthar Math'?",
+   "bn": [
+    "জসীমউদ্দীন",
+    "কাজী নজরুল ইসলাম",
+    "রবীন্দ্রনাথ ঠাকুর",
+    "আল মাহমুদ"
+   ],
+   "en": [
+    "Jasimuddin",
+    "Kazi Nazrul Islam",
+    "Rabindranath Tagore",
+    "Al Mahmud"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "বাংলা ভাষায় মৌলিক স্বরধ্বনি কয়টি?",
+   "qEn": "How many basic vowel sounds are there in Bengali?",
+   "bn": [
+    "৭টি",
+    "১১টি",
+    "৯টি",
+    "৫টি"
+   ],
+   "en": [
+    "7",
+    "11",
+    "9",
+    "5"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "What is the synonym of 'Happy'?",
+   "qEn": "What is the synonym of 'Happy'?",
+   "bn": [
+    "Joyful",
+    "Sad",
+    "Angry",
+    "Tired"
+   ],
+   "en": [
+    "Joyful",
+    "Sad",
+    "Angry",
+    "Tired"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "What is the antonym of 'Brave'?",
+   "qEn": "What is the antonym of 'Brave'?",
+   "bn": [
+    "Cowardly",
+    "Bold",
+    "Strong",
+    "Fearless"
+   ],
+   "en": [
+    "Cowardly",
+    "Bold",
+    "Strong",
+    "Fearless"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "He ___ to school every day.",
+   "qEn": "He ___ to school every day.",
+   "bn": [
+    "goes",
+    "go",
+    "going",
+    "gone"
+   ],
+   "en": [
+    "goes",
+    "go",
+    "going",
+    "gone"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "What is the past form of 'Go'?",
+   "qEn": "What is the past form of 'Go'?",
+   "bn": [
+    "Went",
+    "Goed",
+    "Gone",
+    "Going"
+   ],
+   "en": [
+    "Went",
+    "Goed",
+    "Gone",
+    "Going"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "What is the plural of 'Child'?",
+   "qEn": "What is the plural of 'Child'?",
+   "bn": [
+    "Children",
+    "Childs",
+    "Childes",
+    "Childrens"
+   ],
+   "en": [
+    "Children",
+    "Childs",
+    "Childes",
+    "Childrens"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "I have lived here ___ 2020.",
+   "qEn": "I have lived here ___ 2020.",
+   "bn": [
+    "since",
+    "for",
+    "from",
+    "at"
+   ],
+   "en": [
+    "since",
+    "for",
+    "from",
+    "at"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "He is ___ honest man.",
+   "qEn": "He is ___ honest man.",
+   "bn": [
+    "an",
+    "a",
+    "the",
+    "no article"
+   ],
+   "en": [
+    "an",
+    "a",
+    "the",
+    "no article"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "What is the synonym of 'Begin'?",
+   "qEn": "What is the synonym of 'Begin'?",
+   "bn": [
+    "Start",
+    "End",
+    "Stop",
+    "Finish"
+   ],
+   "en": [
+    "Start",
+    "End",
+    "Stop",
+    "Finish"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "What is the antonym of 'Ancient'?",
+   "qEn": "What is the antonym of 'Ancient'?",
+   "bn": [
+    "Modern",
+    "Old",
+    "Antique",
+    "Past"
+   ],
+   "en": [
+    "Modern",
+    "Old",
+    "Antique",
+    "Past"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "She is good ___ English.",
+   "qEn": "She is good ___ English.",
+   "bn": [
+    "at",
+    "in",
+    "on",
+    "for"
+   ],
+   "en": [
+    "at",
+    "in",
+    "on",
+    "for"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "What is the comparative form of 'Good'?",
+   "qEn": "What is the comparative form of 'Good'?",
+   "bn": [
+    "Better",
+    "Gooder",
+    "Best",
+    "More good"
+   ],
+   "en": [
+    "Better",
+    "Gooder",
+    "Best",
+    "More good"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "What is the superlative form of 'Bad'?",
+   "qEn": "What is the superlative form of 'Bad'?",
+   "bn": [
+    "Worst",
+    "Baddest",
+    "Worse",
+    "Most bad"
+   ],
+   "en": [
+    "Worst",
+    "Baddest",
+    "Worse",
+    "Most bad"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "Passive form of 'He wrote a letter' is —",
+   "qEn": "Passive form of 'He wrote a letter' is —",
+   "bn": [
+    "A letter was written by him",
+    "A letter is written by him",
+    "A letter wrote by him",
+    "A letter has write by him"
+   ],
+   "en": [
+    "A letter was written by him",
+    "A letter is written by him",
+    "A letter wrote by him",
+    "A letter has write by him"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "Which word is a noun?",
+   "qEn": "Which word is a noun?",
+   "bn": [
+    "Beauty",
+    "Beautiful",
+    "Quickly",
+    "Run"
+   ],
+   "en": [
+    "Beauty",
+    "Beautiful",
+    "Quickly",
+    "Run"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "Which word is an adverb?",
+   "qEn": "Which word is an adverb?",
+   "bn": [
+    "Quickly",
+    "Quick",
+    "Speed",
+    "Fast car"
+   ],
+   "en": [
+    "Quickly",
+    "Quick",
+    "Speed",
+    "Fast car"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "He is afraid ___ dogs.",
+   "qEn": "He is afraid ___ dogs.",
+   "bn": [
+    "of",
+    "from",
+    "with",
+    "by"
+   ],
+   "en": [
+    "of",
+    "from",
+    "with",
+    "by"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "What is the synonym of 'Rapid'?",
+   "qEn": "What is the synonym of 'Rapid'?",
+   "bn": [
+    "Fast",
+    "Slow",
+    "Weak",
+    "Late"
+   ],
+   "en": [
+    "Fast",
+    "Slow",
+    "Weak",
+    "Late"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "What is the antonym of 'Expand'?",
+   "qEn": "What is the antonym of 'Expand'?",
+   "bn": [
+    "Contract",
+    "Extend",
+    "Enlarge",
+    "Spread"
+   ],
+   "en": [
+    "Contract",
+    "Extend",
+    "Enlarge",
+    "Spread"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "He is taller ___ me.",
+   "qEn": "He is taller ___ me.",
+   "bn": [
+    "than",
+    "then",
+    "from",
+    "to"
+   ],
+   "en": [
+    "than",
+    "then",
+    "from",
+    "to"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "Neither he ___ his brother came.",
+   "qEn": "Neither he ___ his brother came.",
+   "bn": [
+    "nor",
+    "or",
+    "and",
+    "but"
+   ],
+   "en": [
+    "nor",
+    "or",
+    "and",
+    "but"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "Which spelling is correct?",
+   "qEn": "Which spelling is correct?",
+   "bn": [
+    "Environment",
+    "Enviroment",
+    "Envirenment",
+    "Envaironment"
+   ],
+   "en": [
+    "Environment",
+    "Enviroment",
+    "Envirenment",
+    "Envaironment"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "'Water' is a/an —",
+   "qEn": "'Water' is a/an —",
+   "bn": [
+    "Uncountable noun",
+    "Countable noun",
+    "Proper noun",
+    "Collective noun"
+   ],
+   "en": [
+    "Uncountable noun",
+    "Countable noun",
+    "Proper noun",
+    "Collective noun"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "If I ___ rich, I would help the poor.",
+   "qEn": "If I ___ rich, I would help the poor.",
+   "bn": [
+    "were",
+    "am",
+    "was being",
+    "be"
+   ],
+   "en": [
+    "were",
+    "am",
+    "was being",
+    "be"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "What is the synonym of 'Candid'?",
+   "qEn": "What is the synonym of 'Candid'?",
+   "bn": [
+    "Frank",
+    "Dishonest",
+    "Rude",
+    "Silent"
+   ],
+   "en": [
+    "Frank",
+    "Dishonest",
+    "Rude",
+    "Silent"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "What is the antonym of 'Victory'?",
+   "qEn": "What is the antonym of 'Victory'?",
+   "bn": [
+    "Defeat",
+    "Success",
+    "Win",
+    "Glory"
+   ],
+   "en": [
+    "Defeat",
+    "Success",
+    "Win",
+    "Glory"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "√১৪৪ = কত?",
+   "qEn": "√144 = ?",
+   "bn": [
+    "১২",
+    "১৪",
+    "১৬",
+    "২৪"
+   ],
+   "en": [
+    "12",
+    "14",
+    "16",
+    "24"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "৭² = কত?",
+   "qEn": "7² = ?",
+   "bn": [
+    "৪৯",
+    "১৪",
+    "৪২",
+    "৫৬"
+   ],
+   "en": [
+    "49",
+    "14",
+    "42",
+    "56"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "১৩-এর পরের মৌলিক সংখ্যা কোনটি?",
+   "qEn": "What is the next prime number after 13?",
+   "bn": [
+    "১৭",
+    "১৫",
+    "১৯",
+    "২১"
+   ],
+   "en": [
+    "17",
+    "15",
+    "19",
+    "21"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "১০, ২০ ও ৩০-এর গড় কত?",
+   "qEn": "What is the average of 10, 20 and 30?",
+   "bn": [
+    "২০",
+    "১৫",
+    "২৫",
+    "৩০"
+   ],
+   "en": [
+    "20",
+    "15",
+    "25",
+    "30"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "x + ৫ = ১২ হলে x = কত?",
+   "qEn": "If x + 5 = 12, x = ?",
+   "bn": [
+    "৭",
+    "৫",
+    "৬",
+    "১৭"
+   ],
+   "en": [
+    "7",
+    "5",
+    "6",
+    "17"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "বর্গক্ষেত্রের এক বাহু ৬ মিটার হলে ক্ষেত্রফল কত?",
+   "qEn": "Area of a square with side 6 m?",
+   "bn": [
+    "৩৬ বর্গমিটার",
+    "২৪ বর্গমিটার",
+    "১২ বর্গমিটার",
+    "৩০ বর্গমিটার"
+   ],
+   "en": [
+    "36 sq m",
+    "24 sq m",
+    "12 sq m",
+    "30 sq m"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "৫ মিটার × ৩ মিটার আয়তক্ষেত্রের পরিসীমা কত?",
+   "qEn": "Perimeter of a 5 m × 3 m rectangle?",
+   "bn": [
+    "১৬ মিটার",
+    "১৫ মিটার",
+    "৮ মিটার",
+    "৩০ মিটার"
+   ],
+   "en": [
+    "16 m",
+    "15 m",
+    "8 m",
+    "30 m"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "১০০-এর ৩/৪ অংশ কত?",
+   "qEn": "What is 3/4 of 100?",
+   "bn": [
+    "৭৫",
+    "২৫",
+    "৫০",
+    "৮০"
+   ],
+   "en": [
+    "75",
+    "25",
+    "50",
+    "80"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "২⁵ = কত?",
+   "qEn": "2⁵ = ?",
+   "bn": [
+    "৩২",
+    "১০",
+    "১৬",
+    "৬৪"
+   ],
+   "en": [
+    "32",
+    "10",
+    "16",
+    "64"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "১২ ও ১৮-এর গ.সা.গু. কত?",
+   "qEn": "HCF of 12 and 18?",
+   "bn": [
+    "৬",
+    "৩",
+    "৯",
+    "৩৬"
+   ],
+   "en": [
+    "6",
+    "3",
+    "9",
+    "36"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "৪ ও ৬-এর ল.সা.গু. কত?",
+   "qEn": "LCM of 4 and 6?",
+   "bn": [
+    "১২",
+    "২৪",
+    "১০",
+    "৮"
+   ],
+   "en": [
+    "12",
+    "24",
+    "10",
+    "8"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "ত্রিভুজের তিন কোণের সমষ্টি কত?",
+   "qEn": "Sum of the three angles of a triangle?",
+   "bn": [
+    "১৮০°",
+    "৯০°",
+    "২৭০°",
+    "৩৬০°"
+   ],
+   "en": [
+    "180°",
+    "90°",
+    "270°",
+    "360°"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "০.৫-কে ভগ্নাংশে লিখলে কোনটি?",
+   "qEn": "0.5 as a fraction is —",
+   "bn": [
+    "১/২",
+    "১/৫",
+    "৫/১০০",
+    "২/১"
+   ],
+   "en": [
+    "1/2",
+    "1/5",
+    "5/100",
+    "2/1"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "২৫%-কে ভগ্নাংশে লিখলে কোনটি?",
+   "qEn": "25% as a fraction is —",
+   "bn": [
+    "১/৪",
+    "১/২৫",
+    "২৫/১০",
+    "১/৫"
+   ],
+   "en": [
+    "1/4",
+    "1/25",
+    "25/10",
+    "1/5"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "২ ঘণ্টায় ৬০ কিমি গেলে গতি কত?",
+   "qEn": "Speed if 60 km is covered in 2 hours?",
+   "bn": [
+    "৩০ কিমি/ঘণ্টা",
+    "২০ কিমি/ঘণ্টা",
+    "৪০ কিমি/ঘণ্টা",
+    "১২০ কিমি/ঘণ্টা"
+   ],
+   "en": [
+    "30 km/h",
+    "20 km/h",
+    "40 km/h",
+    "120 km/h"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "১০০০ টাকার ১০% হারে ১ বছরের সরল মুনাফা কত?",
+   "qEn": "Simple interest on 1000 taka at 10% for 1 year?",
+   "bn": [
+    "১০০ টাকা",
+    "৫০ টাকা",
+    "১১০ টাকা",
+    "১০ টাকা"
+   ],
+   "en": [
+    "100 taka",
+    "50 taka",
+    "110 taka",
+    "10 taka"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "২ : ৩ অনুপাতে ৫০ টাকা ভাগ করলে প্রথম জন পাবে কত?",
+   "qEn": "Splitting 50 taka in ratio 2:3, the first share is —",
+   "bn": [
+    "২০ টাকা",
+    "২৫ টাকা",
+    "৩০ টাকা",
+    "১০ টাকা"
+   ],
+   "en": [
+    "20 taka",
+    "25 taka",
+    "30 taka",
+    "10 taka"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "নিচের কোনটি বিজোড় সংখ্যা?",
+   "qEn": "Which is an odd number?",
+   "bn": [
+    "১৭",
+    "১৬",
+    "১৮",
+    "২০"
+   ],
+   "en": [
+    "17",
+    "16",
+    "18",
+    "20"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "নিচের কোন সংখ্যাটি ৩ দ্বারা বিভাজ্য?",
+   "qEn": "Which number is divisible by 3?",
+   "bn": [
+    "১২৩",
+    "১২৪",
+    "১২৫",
+    "১২৭"
+   ],
+   "en": [
+    "123",
+    "124",
+    "125",
+    "127"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "৯ × ৮ = কত?",
+   "qEn": "9 × 8 = ?",
+   "bn": [
+    "৭২",
+    "৬৪",
+    "৮১",
+    "৬৩"
+   ],
+   "en": [
+    "72",
+    "64",
+    "81",
+    "63"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "∛২৭ = কত?",
+   "qEn": "∛27 = ?",
+   "bn": [
+    "৩",
+    "৯",
+    "২৭",
+    "৬"
+   ],
+   "en": [
+    "3",
+    "9",
+    "27",
+    "6"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "বৃত্তের ব্যাস ১০ সেমি হলে ব্যাসার্ধ কত?",
+   "qEn": "Radius of a circle with diameter 10 cm?",
+   "bn": [
+    "৫ সেমি",
+    "১০ সেমি",
+    "২০ সেমি",
+    "২.৫ সেমি"
+   ],
+   "en": [
+    "5 cm",
+    "10 cm",
+    "20 cm",
+    "2.5 cm"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "৭০° কোণের সম্পূরক কোণ কত?",
+   "qEn": "Supplementary angle of 70°?",
+   "bn": [
+    "১১০°",
+    "২০°",
+    "৯০°",
+    "১৮০°"
+   ],
+   "en": [
+    "110°",
+    "20°",
+    "90°",
+    "180°"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "x² = ৮১ হলে ধনাত্মক x-এর মান কত?",
+   "qEn": "If x² = 81, positive x = ?",
+   "bn": [
+    "৯",
+    "৮",
+    "৪০.৫",
+    "৮১"
+   ],
+   "en": [
+    "9",
+    "8",
+    "40.5",
+    "81"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "RAM-এর পূর্ণরূপ কোনটি?",
+   "qEn": "Full form of RAM?",
+   "bn": [
+    "Random Access Memory",
+    "Read Access Memory",
+    "Random Application Memory",
+    "Rapid Access Machine"
+   ],
+   "en": [
+    "Random Access Memory",
+    "Read Access Memory",
+    "Random Application Memory",
+    "Rapid Access Machine"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "WWW-এর পূর্ণরূপ কোনটি?",
+   "qEn": "Full form of WWW?",
+   "bn": [
+    "World Wide Web",
+    "World Web Window",
+    "Wide World Web",
+    "World Wide Website"
+   ],
+   "en": [
+    "World Wide Web",
+    "World Web Window",
+    "Wide World Web",
+    "World Wide Website"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "১ Byte = কত Bit?",
+   "qEn": "1 byte = how many bits?",
+   "bn": [
+    "৮ Bit",
+    "৪ Bit",
+    "১০ Bit",
+    "১৬ Bit"
+   ],
+   "en": [
+    "8 bits",
+    "4 bits",
+    "10 bits",
+    "16 bits"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "১ KB = কত Byte (প্রায়)?",
+   "qEn": "1 KB is approximately how many bytes?",
+   "bn": [
+    "১০২৪ Byte",
+    "১০০০ Byte",
+    "৫১২ Byte",
+    "২০৪৮ Byte"
+   ],
+   "en": [
+    "1024 bytes",
+    "1000 bytes",
+    "512 bytes",
+    "2048 bytes"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "নিচের কোনটি Input device?",
+   "qEn": "Which is an input device?",
+   "bn": [
+    "Keyboard",
+    "Monitor",
+    "Printer",
+    "Speaker"
+   ],
+   "en": [
+    "Keyboard",
+    "Monitor",
+    "Printer",
+    "Speaker"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "নিচের কোনটি Output device?",
+   "qEn": "Which is an output device?",
+   "bn": [
+    "Monitor",
+    "Mouse",
+    "Keyboard",
+    "Scanner"
+   ],
+   "en": [
+    "Monitor",
+    "Mouse",
+    "Keyboard",
+    "Scanner"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "নিচের কোনটি Operating System?",
+   "qEn": "Which is an operating system?",
+   "bn": [
+    "Android",
+    "MS Word",
+    "Google Chrome",
+    "Photoshop"
+   ],
+   "en": [
+    "Android",
+    "MS Word",
+    "Google Chrome",
+    "Photoshop"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "HTTP-এর পূর্ণরূপ কোনটি?",
+   "qEn": "Full form of HTTP?",
+   "bn": [
+    "HyperText Transfer Protocol",
+    "HighText Transfer Protocol",
+    "HyperText Transmission Program",
+    "Host Transfer Protocol"
+   ],
+   "en": [
+    "HyperText Transfer Protocol",
+    "HighText Transfer Protocol",
+    "HyperText Transmission Program",
+    "Host Transfer Protocol"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "ই-মেইল ঠিকানায় কোন চিহ্নটি অবশ্যই থাকে?",
+   "qEn": "Which symbol must be in an email address?",
+   "bn": [
+    "@",
+    "#",
+    "$",
+    "%"
+   ],
+   "en": [
+    "@",
+    "#",
+    "$",
+    "%"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "Binary সংখ্যা পদ্ধতির ভিত্তি কত?",
+   "qEn": "Base of the binary number system?",
+   "bn": [
+    "২",
+    "৮",
+    "১০",
+    "১৬"
+   ],
+   "en": [
+    "2",
+    "8",
+    "10",
+    "16"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "Decimal সংখ্যা পদ্ধতির ভিত্তি কত?",
+   "qEn": "Base of the decimal number system?",
+   "bn": [
+    "১০",
+    "২",
+    "৮",
+    "১৬"
+   ],
+   "en": [
+    "10",
+    "2",
+    "8",
+    "16"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "URL-এর পূর্ণরূপ কোনটি?",
+   "qEn": "Full form of URL?",
+   "bn": [
+    "Uniform Resource Locator",
+    "Universal Resource Link",
+    "Uniform Record Locator",
+    "United Resource Locator"
+   ],
+   "en": [
+    "Uniform Resource Locator",
+    "Universal Resource Link",
+    "Uniform Record Locator",
+    "United Resource Locator"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "PDF-এর পূর্ণরূপ কোনটি?",
+   "qEn": "Full form of PDF?",
+   "bn": [
+    "Portable Document Format",
+    "Printed Document File",
+    "Portable Data File",
+    "Public Document Format"
+   ],
+   "en": [
+    "Portable Document Format",
+    "Printed Document File",
+    "Portable Data File",
+    "Public Document Format"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "Spreadsheet-এর কাজে কোন software ব্যবহৃত হয়?",
+   "qEn": "Which software is used for spreadsheets?",
+   "bn": [
+    "MS Excel",
+    "MS PowerPoint",
+    "MS Paint",
+    "Notepad"
+   ],
+   "en": [
+    "MS Excel",
+    "MS PowerPoint",
+    "MS Paint",
+    "Notepad"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "Presentation তৈরিতে কোন software ব্যবহৃত হয়?",
+   "qEn": "Which software is used for presentations?",
+   "bn": [
+    "MS PowerPoint",
+    "MS Excel",
+    "MS Access",
+    "Calculator"
+   ],
+   "en": [
+    "MS PowerPoint",
+    "MS Excel",
+    "MS Access",
+    "Calculator"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "নিচের কোনটি Web Browser?",
+   "qEn": "Which is a web browser?",
+   "bn": [
+    "Google Chrome",
+    "Windows",
+    "MS Word",
+    "Antivirus"
+   ],
+   "en": [
+    "Google Chrome",
+    "Windows",
+    "MS Word",
+    "Antivirus"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "LAN-এর পূর্ণরূপ কোনটি?",
+   "qEn": "Full form of LAN?",
+   "bn": [
+    "Local Area Network",
+    "Large Area Network",
+    "Local Access Node",
+    "Linked Area Network"
+   ],
+   "en": [
+    "Local Area Network",
+    "Large Area Network",
+    "Local Access Node",
+    "Linked Area Network"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "IP-এর পূর্ণরূপ কোনটি?",
+   "qEn": "Full form of IP?",
+   "bn": [
+    "Internet Protocol",
+    "Internal Program",
+    "Internet Program",
+    "Input Protocol"
+   ],
+   "en": [
+    "Internet Protocol",
+    "Internal Program",
+    "Internet Program",
+    "Input Protocol"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "নিচের কোনটি Storage device?",
+   "qEn": "Which is a storage device?",
+   "bn": [
+    "SSD",
+    "RAM",
+    "CPU",
+    "Monitor"
+   ],
+   "en": [
+    "SSD",
+    "RAM",
+    "CPU",
+    "Monitor"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "Copy করার Keyboard shortcut কোনটি?",
+   "qEn": "Keyboard shortcut for Copy?",
+   "bn": [
+    "Ctrl + C",
+    "Ctrl + V",
+    "Ctrl + X",
+    "Ctrl + Z"
+   ],
+   "en": [
+    "Ctrl + C",
+    "Ctrl + V",
+    "Ctrl + X",
+    "Ctrl + Z"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "Paste করার Keyboard shortcut কোনটি?",
+   "qEn": "Keyboard shortcut for Paste?",
+   "bn": [
+    "Ctrl + V",
+    "Ctrl + C",
+    "Ctrl + P",
+    "Ctrl + S"
+   ],
+   "en": [
+    "Ctrl + V",
+    "Ctrl + C",
+    "Ctrl + P",
+    "Ctrl + S"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "Undo করার Keyboard shortcut কোনটি?",
+   "qEn": "Keyboard shortcut for Undo?",
+   "bn": [
+    "Ctrl + Z",
+    "Ctrl + Y",
+    "Ctrl + U",
+    "Ctrl + A"
+   ],
+   "en": [
+    "Ctrl + Z",
+    "Ctrl + Y",
+    "Ctrl + U",
+    "Ctrl + A"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "Save করার Keyboard shortcut কোনটি?",
+   "qEn": "Keyboard shortcut for Save?",
+   "bn": [
+    "Ctrl + S",
+    "Ctrl + D",
+    "Ctrl + F",
+    "Ctrl + N"
+   ],
+   "en": [
+    "Ctrl + S",
+    "Ctrl + D",
+    "Ctrl + F",
+    "Ctrl + N"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "কম্পিউটারের জনক কে?",
+   "qEn": "Who is the father of the computer?",
+   "bn": [
+    "Charles Babbage",
+    "Bill Gates",
+    "Alan Turing",
+    "Steve Jobs"
+   ],
+   "en": [
+    "Charles Babbage",
+    "Bill Gates",
+    "Alan Turing",
+    "Steve Jobs"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "‘রূপসী বাংলা’ কাব্যগ্রন্থের রচয়িতা কে?",
+   "qEn": "Who wrote 'Rupasi Bangla'?",
+   "bn": [
+    "জীবনানন্দ দাশ",
+    "কাজী নজরুল ইসলাম",
+    "রবীন্দ্রনাথ ঠাকুর",
+    "জসীমউদ্দীন"
+   ],
+   "en": [
+    "Jibanananda Das",
+    "Kazi Nazrul Islam",
+    "Rabindranath Tagore",
+    "Jasimuddin"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "বাংলা সাহিত্যের প্রথম সার্থক উপন্যাস কোনটি?",
+   "qEn": "First successful Bengali novel?",
+   "bn": [
+    "দুর্গেশনন্দিনী",
+    "আলালের ঘরের দুলাল",
+    "কপালকুণ্ডলা",
+    "চোখের বালি"
+   ],
+   "en": [
+    "Durgeshnandini",
+    "Alaler Ghorer Dulal",
+    "Kapalkundala",
+    "Chokher Bali"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "‘আমি কিংবদন্তির কথা বলছি’ কবিতার রচয়িতা কে?",
+   "qEn": "Who wrote 'Ami Kingbodontir Kotha Bolchhi'?",
+   "bn": [
+    "আবু জাফর ওবায়দুল্লাহ",
+    "শামসুর রাহমান",
+    "আল মাহমুদ",
+    "নির্মলেন্দু গুণ"
+   ],
+   "en": [
+    "Abu Zafar Obaidullah",
+    "Shamsur Rahman",
+    "Al Mahmud",
+    "Nirmalendu Goon"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "১ থেকে ১০ পর্যন্ত সংখ্যার যোগফল কত?",
+   "qEn": "Sum of numbers 1 to 10?",
+   "bn": [
+    "৫৫",
+    "৪৫",
+    "৫০",
+    "৬০"
+   ],
+   "en": [
+    "55",
+    "45",
+    "50",
+    "60"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "Wi-Fi দিয়ে মূলত কী করা হয়?",
+   "qEn": "Wi-Fi is mainly used for —",
+   "bn": [
+    "তারবিহীন Internet সংযোগ",
+    "ছাপানো",
+    "ছবি তোলা",
+    "চার্জ দেওয়া"
+   ],
+   "en": [
+    "Wireless internet connection",
+    "Printing",
+    "Taking photos",
+    "Charging"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "‘সে বই পড়ছে’ — কোন কাল?",
+   "qEn": "'সে বই পড়ছে' — which tense?",
+   "bn": [
+    "ঘটমান বর্তমান",
+    "সাধারণ বর্তমান",
+    "ঘটমান অতীত",
+    "ভবিষ্যৎ"
+   ],
+   "en": [
+    "Present continuous",
+    "Simple present",
+    "Past continuous",
+    "Future"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "‘গাছে ফুল ফুটেছে’ — ‘গাছে’ কোন কারক?",
+   "qEn": "In 'গাছে ফুল ফুটেছে', case of 'গাছে'?",
+   "bn": [
+    "অধিকরণ কারক",
+    "কর্ম কারক",
+    "করণ কারক",
+    "সম্প্রদান কারক"
+   ],
+   "en": [
+    "Locative case",
+    "Objective",
+    "Instrumental",
+    "Dative"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "‘অতি’ কোন ধরনের উপসর্গ?",
+   "qEn": "'অতি' is which type of prefix?",
+   "bn": [
+    "বাংলা উপসর্গ",
+    "তৎসম উপসর্গ",
+    "বিদেশি উপসর্গ",
+    "কোনোটিই নয়"
+   ],
+   "en": [
+    "Bengali prefix",
+    "Tatsama prefix",
+    "Foreign prefix",
+    "None"
+   ],
+   "gold": false
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "‘হাত’ শব্দটি কোন ধরনের?",
+   "qEn": "The word 'হাত' is —",
+   "bn": [
+    "তদ্ভব শব্দ",
+    "তৎসম শব্দ",
+    "দেশি শব্দ",
+    "বিদেশি শব্দ"
+   ],
+   "en": [
+    "Tadbhava word",
+    "Tatsama word",
+    "Deshi word",
+    "Foreign word"
+   ],
+   "gold": false
   }
  ],
  "updated": "2026-12-30"

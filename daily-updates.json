@@ -4,6 +4,7 @@
  "items": [
   {
    "id": "bd-20260821-fakhrul-sworn-president",
+   "serial": 183,
    "date": "2026-08-21",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -31,6 +32,7 @@
   },
   {
    "id": "bd-20260820-fakhrul-elected-president",
+   "serial": 182,
    "date": "2026-08-20",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -58,6 +60,7 @@
   },
   {
    "id": "bd-20260724-shahabuddin-resigns",
+   "serial": 181,
    "date": "2026-07-24",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -85,6 +88,7 @@
   },
   {
    "id": "wd-20260723-glasgow-commonwealth-games-2026",
+   "serial": 180,
    "date": "2026-07-23",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -112,6 +116,7 @@
   },
   {
    "id": "wd-20260611-fifa-world-cup-2026-hosts",
+   "serial": 179,
    "date": "2026-06-11",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -139,6 +144,7 @@
   },
   {
    "id": "bd-20260217-tarique-rahman-prime-minister",
+   "serial": 178,
    "date": "2026-02-17",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -165,34 +171,8 @@
    ]
   },
   {
-   "id": "bd-20260212-july-charter-referendum",
-   "date": "2026-02-12",
-   "catBn": "সাম্প্রতিক বাংলাদেশ",
-   "catEn": "Recent Bangladesh",
-   "titleBn": "জুলাই সনদ নিয়ে গণভোট",
-   "titleEn": "Referendum on July Charter",
-   "qBn": "জুলাই জাতীয় সনদ বাস্তবায়নের গণভোটে কোন পক্ষ জেতে?",
-   "qEn": "Which side won the referendum on implementing the July National Charter?",
-   "aBn": "হ্যাঁ ভোট",
-   "aEn": "The 'Yes' vote",
-   "detailBn": "২০২৬ সালের ১২ ফেব্রুয়ারি সংসদ নির্বাচনের পাশাপাশি অনুষ্ঠিত গণভোটে ‘হ্যাঁ’ ভোট জেতে।",
-   "detailEn": "The 'Yes' vote won the referendum held alongside the parliamentary election on 12 February 2026.",
-   "source": "Election Commission of Bangladesh",
-   "bn": [
-    "হ্যাঁ ভোট",
-    "না ভোট",
-    "ভোট বাতিল হয়",
-    "ফল স্থগিত থাকে"
-   ],
-   "en": [
-    "The 'Yes' vote",
-    "The 'No' vote",
-    "The vote was cancelled",
-    "The result was suspended"
-   ]
-  },
-  {
    "id": "bd-20260212-thirteenth-parliamentary-election",
+   "serial": 177,
    "date": "2026-02-12",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -219,7 +199,36 @@
    ]
   },
   {
+   "id": "bd-20260212-july-charter-referendum",
+   "serial": 176,
+   "date": "2026-02-12",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "জুলাই সনদ নিয়ে গণভোট",
+   "titleEn": "Referendum on July Charter",
+   "qBn": "জুলাই জাতীয় সনদ বাস্তবায়নের গণভোটে কোন পক্ষ জেতে?",
+   "qEn": "Which side won the referendum on implementing the July National Charter?",
+   "aBn": "হ্যাঁ ভোট",
+   "aEn": "The 'Yes' vote",
+   "detailBn": "২০২৬ সালের ১২ ফেব্রুয়ারি সংসদ নির্বাচনের পাশাপাশি অনুষ্ঠিত গণভোটে ‘হ্যাঁ’ ভোট জেতে।",
+   "detailEn": "The 'Yes' vote won the referendum held alongside the parliamentary election on 12 February 2026.",
+   "source": "Election Commission of Bangladesh",
+   "bn": [
+    "হ্যাঁ ভোট",
+    "না ভোট",
+    "ভোট বাতিল হয়",
+    "ফল স্থগিত থাকে"
+   ],
+   "en": [
+    "The 'Yes' vote",
+    "The 'No' vote",
+    "The vote was cancelled",
+    "The result was suspended"
+   ]
+  },
+  {
    "id": "wd-20260206-milan-cortina-winter-olympics",
+   "serial": 175,
    "date": "2026-02-06",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -247,6 +256,7 @@
   },
   {
    "id": "bd-20251230-khaleda-zia-dies",
+   "serial": 174,
    "date": "2025-12-30",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -274,6 +284,7 @@
   },
   {
    "id": "bd-20251225-tarique-rahman-returns",
+   "serial": 173,
    "date": "2025-12-25",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -301,6 +312,7 @@
   },
   {
    "id": "bd-20251117-hasina-death-sentence-ict",
+   "serial": 172,
    "date": "2025-11-17",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -328,6 +340,7 @@
   },
   {
    "id": "bd-20251017-july-charter-signed",
+   "serial": 171,
    "date": "2025-10-17",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -355,6 +368,7 @@
   },
   {
    "id": "wd-20251010-maria-corina-machado-nobel",
+   "serial": 170,
    "date": "2025-10-10",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -382,6 +396,7 @@
   },
   {
    "id": "bd-20250721-milestone-jet-crash",
+   "serial": 169,
    "date": "2025-07-21",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -409,6 +424,7 @@
   },
   {
    "id": "wd-20250508-pope-leo-xiv-elected",
+   "serial": 168,
    "date": "2025-05-08",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -436,6 +452,7 @@
   },
   {
    "id": "wd-20250421-pope-francis-dies",
+   "serial": 167,
    "date": "2025-04-21",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -463,6 +480,7 @@
   },
   {
    "id": "wd-20250309-india-champions-trophy-2025",
+   "serial": 166,
    "date": "2025-03-09",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -490,6 +508,7 @@
   },
   {
    "id": "bd-20250228-ncp-launched",
+   "serial": 165,
    "date": "2025-02-28",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -517,6 +536,7 @@
   },
   {
    "id": "wd-20250120-trump-second-inauguration",
+   "serial": 164,
    "date": "2025-01-20",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -544,6 +564,7 @@
   },
   {
    "id": "bd-20241217-hc-scraps-part-fifteenth-amendment",
+   "serial": 163,
    "date": "2024-12-17",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -571,6 +592,7 @@
   },
   {
    "id": "wd-20241105-trump-elected-2024",
+   "serial": 162,
    "date": "2024-11-05",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -598,6 +620,7 @@
   },
   {
    "id": "wd-20241011-nihon-hidankyo-nobel",
+   "serial": 161,
    "date": "2024-10-11",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -625,6 +648,7 @@
   },
   {
    "id": "wd-20241010-han-kang-nobel-literature",
+   "serial": 160,
    "date": "2024-10-10",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -652,6 +676,7 @@
   },
   {
    "id": "bd-20240903-pakistan-test-series-whitewash",
+   "serial": 159,
    "date": "2024-09-03",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -679,6 +704,7 @@
   },
   {
    "id": "bd-20240825-first-test-win-pakistan",
+   "serial": 158,
    "date": "2024-08-25",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -706,6 +732,7 @@
   },
   {
    "id": "bd-20240808-yunus-chief-adviser",
+   "serial": 157,
    "date": "2024-08-08",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -733,6 +760,7 @@
   },
   {
    "id": "bd-20240805-hasina-resigns",
+   "serial": 156,
    "date": "2024-08-05",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -760,6 +788,7 @@
   },
   {
    "id": "wd-20240726-paris-olympics-begin",
+   "serial": 155,
    "date": "2024-07-26",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -787,6 +816,7 @@
   },
   {
    "id": "bd-20240716-abu-sayed-killed",
+   "serial": 154,
    "date": "2024-07-16",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -814,6 +844,7 @@
   },
   {
    "id": "wd-20240629-india-t20-world-cup-2024",
+   "serial": 153,
    "date": "2024-06-29",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -841,6 +872,7 @@
   },
   {
    "id": "bd-20240526-cyclone-remal-landfall",
+   "serial": 152,
    "date": "2024-05-26",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -868,6 +900,7 @@
   },
   {
    "id": "bd-20240229-bailey-road-fire",
+   "serial": 151,
    "date": "2024-02-29",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -895,6 +928,7 @@
   },
   {
    "id": "bd-20240111-hasina-fifth-term",
+   "serial": 150,
    "date": "2024-01-11",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -922,6 +956,7 @@
   },
   {
    "id": "bd-20240107-twelfth-parliamentary-election",
+   "serial": 149,
    "date": "2024-01-07",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -949,6 +984,7 @@
   },
   {
    "id": "wd-20231119-australia-cricket-world-cup-2023",
+   "serial": 148,
    "date": "2023-11-19",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -976,6 +1012,7 @@
   },
   {
    "id": "bd-20231111-dohazari-coxs-bazar-railway",
+   "serial": 147,
    "date": "2023-11-11",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1003,6 +1040,7 @@
   },
   {
    "id": "bd-20231104-metro-agargaon-motijheel",
+   "serial": 146,
    "date": "2023-11-04",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1030,6 +1068,7 @@
   },
   {
    "id": "bd-20231028-bangabandhu-tunnel-inaugurated",
+   "serial": 145,
    "date": "2023-10-28",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1057,6 +1096,7 @@
   },
   {
    "id": "bd-20231010-padma-rail-link-inaugurated",
+   "serial": 144,
    "date": "2023-10-10",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1084,6 +1124,7 @@
   },
   {
    "id": "wd-20231006-narges-mohammadi-nobel",
+   "serial": 143,
    "date": "2023-10-06",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -1111,6 +1152,7 @@
   },
   {
    "id": "wd-20230909-african-union-joins-g20",
+   "serial": 142,
    "date": "2023-09-09",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -1138,6 +1180,7 @@
   },
   {
    "id": "bd-20230902-elevated-expressway-inaugurated",
+   "serial": 141,
    "date": "2023-09-02",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1165,6 +1208,7 @@
   },
   {
    "id": "wd-20230823-chandrayaan-3-landing",
+   "serial": 140,
    "date": "2023-08-23",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -1192,6 +1236,7 @@
   },
   {
    "id": "bd-20230814-sayeedi-dies",
+   "serial": 139,
    "date": "2023-08-14",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1219,6 +1264,7 @@
   },
   {
    "id": "wd-20230506-charles-coronation",
+   "serial": 138,
    "date": "2023-05-06",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -1246,6 +1292,7 @@
   },
   {
    "id": "bd-20230424-shahabuddin-sworn-president",
+   "serial": 137,
    "date": "2023-04-24",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1273,6 +1320,7 @@
   },
   {
    "id": "bd-20230404-bangabazar-fire",
+   "serial": 136,
    "date": "2023-04-04",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1300,6 +1348,7 @@
   },
   {
    "id": "bd-20221228-metro-rail-inaugurated",
+   "serial": 135,
    "date": "2022-12-28",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1327,6 +1376,7 @@
   },
   {
    "id": "wd-20221218-argentina-fifa-world-cup",
+   "serial": 134,
    "date": "2022-12-18",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -1354,6 +1404,7 @@
   },
   {
    "id": "wd-20221115-world-population-8-billion",
+   "serial": 133,
    "date": "2022-11-15",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -1381,6 +1432,7 @@
   },
   {
    "id": "wd-20221007-bialiatski-nobel-peace",
+   "serial": 132,
    "date": "2022-10-07",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -1408,6 +1460,7 @@
   },
   {
    "id": "wd-20220926-dart-asteroid-impact",
+   "serial": 131,
    "date": "2022-09-26",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -1435,6 +1488,7 @@
   },
   {
    "id": "wd-20220908-queen-elizabeth-dies",
+   "serial": 130,
    "date": "2022-09-08",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -1462,6 +1516,7 @@
   },
   {
    "id": "bd-20220727-census-2022-preliminary-results",
+   "serial": 129,
    "date": "2022-07-27",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1489,6 +1544,7 @@
   },
   {
    "id": "bd-20220625-padma-bridge-inaugurated",
+   "serial": 128,
    "date": "2022-06-25",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1516,6 +1572,7 @@
   },
   {
    "id": "bd-20220615-census-2022-starts",
+   "serial": 127,
    "date": "2022-06-15",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1543,6 +1600,7 @@
   },
   {
    "id": "bd-20220323-south-africa-odi-series-win",
+   "serial": 126,
    "date": "2022-03-23",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1570,6 +1628,7 @@
   },
   {
    "id": "wd-20220204-beijing-winter-olympics",
+   "serial": 125,
    "date": "2022-02-04",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -1597,6 +1656,7 @@
   },
   {
    "id": "bd-20220105-first-test-win-new-zealand",
+   "serial": 124,
    "date": "2022-01-05",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1624,6 +1684,7 @@
   },
   {
    "id": "wd-20211225-james-webb-launch",
+   "serial": 123,
    "date": "2021-12-25",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -1651,6 +1712,7 @@
   },
   {
    "id": "bd-20211216-golden-jubilee-victory",
+   "serial": 122,
    "date": "2021-12-16",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1678,6 +1740,7 @@
   },
   {
    "id": "bd-20211013-cumilla-puja-incident",
+   "serial": 121,
    "date": "2021-10-13",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1705,6 +1768,7 @@
   },
   {
    "id": "wd-20211008-ressa-muratov-nobel",
+   "serial": 120,
    "date": "2021-10-08",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -1732,6 +1796,7 @@
   },
   {
    "id": "bd-20210806-australia-t20-series-win",
+   "serial": 119,
    "date": "2021-08-06",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1759,6 +1824,7 @@
   },
   {
    "id": "wd-20210723-tokyo-olympics-begin",
+   "serial": 118,
    "date": "2021-07-23",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -1786,6 +1852,7 @@
   },
   {
    "id": "wd-20210419-ingenuity-first-flight",
+   "serial": 117,
    "date": "2021-04-19",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -1813,6 +1880,7 @@
   },
   {
    "id": "bd-20210326-golden-jubilee-independence",
+   "serial": 116,
    "date": "2021-03-26",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1840,6 +1908,7 @@
   },
   {
    "id": "wd-20210218-perseverance-mars-landing",
+   "serial": 115,
    "date": "2021-02-18",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -1867,6 +1936,7 @@
   },
   {
    "id": "bd-20201210-padma-bridge-last-span",
+   "serial": 114,
    "date": "2020-12-10",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1894,6 +1964,7 @@
   },
   {
    "id": "wd-20201206-hayabusa2-sample-return",
+   "serial": 113,
    "date": "2020-12-06",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -1921,6 +1992,7 @@
   },
   {
    "id": "bd-20201204-first-rohingya-bhasan-char",
+   "serial": 112,
    "date": "2020-12-04",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -1948,6 +2020,7 @@
   },
   {
    "id": "wd-20201103-us-election-2020",
+   "serial": 111,
    "date": "2020-11-03",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -1975,6 +2048,7 @@
   },
   {
    "id": "wd-20201009-wfp-nobel-peace",
+   "serial": 110,
    "date": "2020-10-09",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -2002,6 +2076,7 @@
   },
   {
    "id": "wd-20200530-crew-dragon-demo2",
+   "serial": 109,
    "date": "2020-05-30",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -2029,6 +2104,7 @@
   },
   {
    "id": "bd-20200520-cyclone-amphan-landfall",
+   "serial": 108,
    "date": "2020-05-20",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2056,6 +2132,7 @@
   },
   {
    "id": "bd-20200318-first-covid-death",
+   "serial": 107,
    "date": "2020-03-18",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2083,6 +2160,7 @@
   },
   {
    "id": "wd-20200311-who-covid-pandemic",
+   "serial": 106,
    "date": "2020-03-11",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -2110,6 +2188,7 @@
   },
   {
    "id": "bd-20200308-first-covid-cases",
+   "serial": 105,
    "date": "2020-03-08",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2137,6 +2216,7 @@
   },
   {
    "id": "bd-20200209-u19-world-cup-win",
+   "serial": 104,
    "date": "2020-02-09",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2164,6 +2244,7 @@
   },
   {
    "id": "bd-20200122-e-passport-launched",
+   "serial": 103,
    "date": "2020-01-22",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2191,6 +2272,7 @@
   },
   {
    "id": "bd-20191109-cyclone-bulbul-landfall",
+   "serial": 102,
    "date": "2019-11-09",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2218,6 +2300,7 @@
   },
   {
    "id": "wd-20191011-abiy-ahmed-nobel",
+   "serial": 101,
    "date": "2019-10-11",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -2245,6 +2328,7 @@
   },
   {
    "id": "wd-20191010-tokarczuk-handke-nobel",
+   "serial": 100,
    "date": "2019-10-10",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -2272,6 +2356,7 @@
   },
   {
    "id": "bd-20191007-abrar-fahad-killed",
+   "serial": 99,
    "date": "2019-10-07",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2298,34 +2383,8 @@
    ]
   },
   {
-   "id": "bd-20190714-ershad-dies",
-   "date": "2019-07-14",
-   "catBn": "সাম্প্রতিক বাংলাদেশ",
-   "catEn": "Recent Bangladesh",
-   "titleBn": "হুসেইন মুহম্মদ এরশাদের মৃত্যু",
-   "titleEn": "Hussain Muhammad Ershad dies",
-   "qBn": "সাবেক রাষ্ট্রপতি হুসেইন মুহম্মদ এরশাদ কবে মারা যান?",
-   "qEn": "When did former president Hussain Muhammad Ershad die?",
-   "aBn": "১৪ জুলাই ২০১৯",
-   "aEn": "14 July 2019",
-   "detailBn": "২০১৯ সালের ১৪ জুলাই সাবেক রাষ্ট্রপতি হুসেইন মুহম্মদ এরশাদ মারা যান।",
-   "detailEn": "Former president Hussain Muhammad Ershad died on 14 July 2019.",
-   "source": "Reuters",
-   "bn": [
-    "১৪ জুলাই ২০১৯",
-    "১৪ জুলাই ২০১৮",
-    "১৪ জুলাই ২০২০",
-    "১৩ আগস্ট ২০১৯"
-   ],
-   "en": [
-    "14 July 2019",
-    "14 July 2018",
-    "14 July 2020",
-    "13 August 2019"
-   ]
-  },
-  {
    "id": "wd-20190714-england-cricket-world-cup",
+   "serial": 98,
    "date": "2019-07-14",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -2352,7 +2411,36 @@
    ]
   },
   {
+   "id": "bd-20190714-ershad-dies",
+   "serial": 97,
+   "date": "2019-07-14",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "হুসেইন মুহম্মদ এরশাদের মৃত্যু",
+   "titleEn": "Hussain Muhammad Ershad dies",
+   "qBn": "সাবেক রাষ্ট্রপতি হুসেইন মুহম্মদ এরশাদ কবে মারা যান?",
+   "qEn": "When did former president Hussain Muhammad Ershad die?",
+   "aBn": "১৪ জুলাই ২০১৯",
+   "aEn": "14 July 2019",
+   "detailBn": "২০১৯ সালের ১৪ জুলাই সাবেক রাষ্ট্রপতি হুসেইন মুহম্মদ এরশাদ মারা যান।",
+   "detailEn": "Former president Hussain Muhammad Ershad died on 14 July 2019.",
+   "source": "Reuters",
+   "bn": [
+    "১৪ জুলাই ২০১৯",
+    "১৪ জুলাই ২০১৮",
+    "১৪ জুলাই ২০২০",
+    "১৩ আগস্ট ২০১৯"
+   ],
+   "en": [
+    "14 July 2019",
+    "14 July 2018",
+    "14 July 2020",
+    "13 August 2019"
+   ]
+  },
+  {
    "id": "bd-20190602-beat-south-africa-world-cup-2019",
+   "serial": 96,
    "date": "2019-06-02",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2380,6 +2468,7 @@
   },
   {
    "id": "wd-20190530-modi-second-oath",
+   "serial": 95,
    "date": "2019-05-30",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -2407,6 +2496,7 @@
   },
   {
    "id": "bd-20190517-tri-series-trophy-win",
+   "serial": 94,
    "date": "2019-05-17",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2434,6 +2524,7 @@
   },
   {
    "id": "wd-20190410-first-black-hole-image",
+   "serial": 93,
    "date": "2019-04-10",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -2461,6 +2552,7 @@
   },
   {
    "id": "bd-20190220-chawkbazar-fire",
+   "serial": 92,
    "date": "2019-02-20",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2488,6 +2580,7 @@
   },
   {
    "id": "bd-20190107-hasina-fourth-term",
+   "serial": 91,
    "date": "2019-01-07",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2515,6 +2608,7 @@
   },
   {
    "id": "bd-20181230-eleventh-parliamentary-election",
+   "serial": 90,
    "date": "2018-12-30",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2542,6 +2636,7 @@
   },
   {
    "id": "wd-20181126-insight-mars-landing",
+   "serial": 89,
    "date": "2018-11-26",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -2569,6 +2664,7 @@
   },
   {
    "id": "wd-20181005-mukwege-murad-nobel",
+   "serial": 88,
    "date": "2018-10-05",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -2596,6 +2692,7 @@
   },
   {
    "id": "bd-20180928-asia-cup-final-2018",
+   "serial": 87,
    "date": "2018-09-28",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2623,6 +2720,7 @@
   },
   {
    "id": "bd-20180729-road-safety-protests",
+   "serial": 86,
    "date": "2018-07-29",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2650,6 +2748,7 @@
   },
   {
    "id": "wd-20180715-france-fifa-world-cup",
+   "serial": 85,
    "date": "2018-07-15",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -2677,6 +2776,7 @@
   },
   {
    "id": "bd-20180511-bangabandhu-1-launched",
+   "serial": 84,
    "date": "2018-05-11",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2704,6 +2804,7 @@
   },
   {
    "id": "bd-20180411-quota-abolition-announced",
+   "serial": 83,
    "date": "2018-04-11",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2731,6 +2832,7 @@
   },
   {
    "id": "wd-20180314-stephen-hawking-dies",
+   "serial": 82,
    "date": "2018-03-14",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -2758,6 +2860,7 @@
   },
   {
    "id": "wd-20180209-pyeongchang-winter-olympics",
+   "serial": 81,
    "date": "2018-02-09",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -2785,6 +2888,7 @@
   },
   {
    "id": "bd-20180208-khaleda-zia-jailed",
+   "serial": 80,
    "date": "2018-02-08",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2812,6 +2916,7 @@
   },
   {
    "id": "bd-20171111-chief-justice-sinha-resigns",
+   "serial": 79,
    "date": "2017-11-11",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2839,6 +2944,7 @@
   },
   {
    "id": "wd-20171006-ican-nobel-peace",
+   "serial": 78,
    "date": "2017-10-06",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -2866,6 +2972,7 @@
   },
   {
    "id": "wd-20171005-ishiguro-nobel-literature",
+   "serial": 77,
    "date": "2017-10-05",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -2893,6 +3000,7 @@
   },
   {
    "id": "wd-20170915-cassini-mission-ends",
+   "serial": 76,
    "date": "2017-09-15",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -2920,6 +3028,7 @@
   },
   {
    "id": "bd-20170825-rohingya-exodus-begins",
+   "serial": 75,
    "date": "2017-08-25",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -2947,6 +3056,7 @@
   },
   {
    "id": "wd-20170821-us-total-solar-eclipse",
+   "serial": 74,
    "date": "2017-08-21",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -2974,6 +3084,7 @@
   },
   {
    "id": "bd-20170703-sixteenth-amendment-verdict",
+   "serial": 73,
    "date": "2017-07-03",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -3001,6 +3112,7 @@
   },
   {
    "id": "bd-20170609-beat-nz-champions-trophy",
+   "serial": 72,
    "date": "2017-06-09",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -3028,6 +3140,7 @@
   },
   {
    "id": "bd-20170530-cyclone-mora-landfall",
+   "serial": 71,
    "date": "2017-05-30",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -3055,6 +3168,7 @@
   },
   {
    "id": "bd-20170319-hundredth-test-win",
+   "serial": 70,
    "date": "2017-03-19",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -3082,6 +3196,7 @@
   },
   {
    "id": "wd-20170101-guterres-takes-office",
+   "serial": 69,
    "date": "2017-01-01",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -3109,6 +3224,7 @@
   },
   {
    "id": "wd-20161108-trump-elected-2016",
+   "serial": 68,
    "date": "2016-11-08",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -3136,6 +3252,7 @@
   },
   {
    "id": "bd-20161030-first-test-win-england",
+   "serial": 67,
    "date": "2016-10-30",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -3162,34 +3279,8 @@
    ]
   },
   {
-   "id": "wd-20161013-bob-dylan-nobel-literature",
-   "date": "2016-10-13",
-   "catBn": "সাম্প্রতিক বিশ্ব",
-   "catEn": "Recent World",
-   "titleBn": "বব ডিলানের সাহিত্যে নোবেল",
-   "titleEn": "Bob Dylan Nobel Literature",
-   "qBn": "২০১৬ সালে সাহিত্যে নোবেল পুরস্কার কে পেয়েছিলেন?",
-   "qEn": "Who won the Nobel Prize in Literature in 2016?",
-   "aBn": "বব ডিলান",
-   "aEn": "Bob Dylan",
-   "detailBn": "গীতিকবিতায় নতুন ধারার জন্য বব ডিলান পুরস্কার পান।",
-   "detailEn": "Bob Dylan was honoured for new poetic expression in song.",
-   "source": "Nobel Prize",
-   "bn": [
-    "বব ডিলান",
-    "কাজুও ইশিগুরো",
-    "হান কাং",
-    "ওলগা তোকারচুক"
-   ],
-   "en": [
-    "Bob Dylan",
-    "Kazuo Ishiguro",
-    "Han Kang",
-    "Olga Tokarczuk"
-   ]
-  },
-  {
    "id": "wd-20161013-guterres-appointed-unsg",
+   "serial": 66,
    "date": "2016-10-13",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -3216,7 +3307,36 @@
    ]
   },
   {
+   "id": "wd-20161013-bob-dylan-nobel-literature",
+   "serial": 65,
+   "date": "2016-10-13",
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "titleBn": "বব ডিলানের সাহিত্যে নোবেল",
+   "titleEn": "Bob Dylan Nobel Literature",
+   "qBn": "২০১৬ সালে সাহিত্যে নোবেল পুরস্কার কে পেয়েছিলেন?",
+   "qEn": "Who won the Nobel Prize in Literature in 2016?",
+   "aBn": "বব ডিলান",
+   "aEn": "Bob Dylan",
+   "detailBn": "গীতিকবিতায় নতুন ধারার জন্য বব ডিলান পুরস্কার পান।",
+   "detailEn": "Bob Dylan was honoured for new poetic expression in song.",
+   "source": "Nobel Prize",
+   "bn": [
+    "বব ডিলান",
+    "কাজুও ইশিগুরো",
+    "হান কাং",
+    "ওলগা তোকারচুক"
+   ],
+   "en": [
+    "Bob Dylan",
+    "Kazuo Ishiguro",
+    "Han Kang",
+    "Olga Tokarczuk"
+   ]
+  },
+  {
    "id": "wd-20161007-santos-nobel-peace",
+   "serial": 64,
    "date": "2016-10-07",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -3244,6 +3364,7 @@
   },
   {
    "id": "wd-20160805-rio-olympics-begin",
+   "serial": 63,
    "date": "2016-08-05",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -3271,6 +3392,7 @@
   },
   {
    "id": "bd-20160701-holey-artisan-attack",
+   "serial": 62,
    "date": "2016-07-01",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -3298,6 +3420,7 @@
   },
   {
    "id": "wd-20160623-brexit-referendum",
+   "serial": 61,
    "date": "2016-06-23",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -3325,6 +3448,7 @@
   },
   {
    "id": "bd-20160511-nizami-executed",
+   "serial": 60,
    "date": "2016-05-11",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -3352,6 +3476,7 @@
   },
   {
    "id": "bd-20160204-bangladesh-bank-heist",
+   "serial": 59,
    "date": "2016-02-04",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -3378,34 +3503,8 @@
    ]
   },
   {
-   "id": "bd-20151212-padma-bridge-construction-start",
-   "date": "2015-12-12",
-   "catBn": "সাম্প্রতিক বাংলাদেশ",
-   "catEn": "Recent Bangladesh",
-   "titleBn": "পদ্মা সেতুর মূল নির্মাণকাজ উদ্বোধন",
-   "titleEn": "Padma Bridge main construction inaugurated",
-   "qBn": "পদ্মা সেতুর মূল নির্মাণকাজের উদ্বোধন কবে হয়?",
-   "qEn": "When was the main construction work of the Padma Bridge inaugurated?",
-   "aBn": "১২ ডিসেম্বর ২০১৫",
-   "aEn": "12 December 2015",
-   "detailBn": "২০১৫ সালের ১২ ডিসেম্বর প্রধানমন্ত্রী শেখ হাসিনা পদ্মা সেতুর মূল নির্মাণকাজ ও নদীশাসন কাজের উদ্বোধন করেন।",
-   "detailEn": "Prime Minister Sheikh Hasina inaugurated the Padma Bridge's main construction and river training work on 12 December 2015.",
-   "source": "Bangladesh Bridge Authority",
-   "bn": [
-    "১২ ডিসেম্বর ২০১৫",
-    "১২ ডিসেম্বর ২০১৪",
-    "১২ ডিসেম্বর ২০১৬",
-    "১১ জানুয়ারি ২০১৬"
-   ],
-   "en": [
-    "12 December 2015",
-    "12 December 2014",
-    "12 December 2016",
-    "11 January 2016"
-   ]
-  },
-  {
    "id": "wd-20151212-paris-agreement-adopted",
+   "serial": 58,
    "date": "2015-12-12",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -3432,7 +3531,36 @@
    ]
   },
   {
+   "id": "bd-20151212-padma-bridge-construction-start",
+   "serial": 57,
+   "date": "2015-12-12",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "পদ্মা সেতুর মূল নির্মাণকাজ উদ্বোধন",
+   "titleEn": "Padma Bridge main construction inaugurated",
+   "qBn": "পদ্মা সেতুর মূল নির্মাণকাজের উদ্বোধন কবে হয়?",
+   "qEn": "When was the main construction work of the Padma Bridge inaugurated?",
+   "aBn": "১২ ডিসেম্বর ২০১৫",
+   "aEn": "12 December 2015",
+   "detailBn": "২০১৫ সালের ১২ ডিসেম্বর প্রধানমন্ত্রী শেখ হাসিনা পদ্মা সেতুর মূল নির্মাণকাজ ও নদীশাসন কাজের উদ্বোধন করেন।",
+   "detailEn": "Prime Minister Sheikh Hasina inaugurated the Padma Bridge's main construction and river training work on 12 December 2015.",
+   "source": "Bangladesh Bridge Authority",
+   "bn": [
+    "১২ ডিসেম্বর ২০১৫",
+    "১২ ডিসেম্বর ২০১৪",
+    "১২ ডিসেম্বর ২০১৬",
+    "১১ জানুয়ারি ২০১৬"
+   ],
+   "en": [
+    "12 December 2015",
+    "12 December 2014",
+    "12 December 2016",
+    "11 January 2016"
+   ]
+  },
+  {
    "id": "bd-20151122-salauddin-mojaheed-executed",
+   "serial": 56,
    "date": "2015-11-22",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -3460,6 +3588,7 @@
   },
   {
    "id": "wd-20151009-tunisian-quartet-nobel",
+   "serial": 55,
    "date": "2015-10-09",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -3487,6 +3616,7 @@
   },
   {
    "id": "wd-20150925-sdgs-adopted",
+   "serial": 54,
    "date": "2015-09-25",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -3514,6 +3644,7 @@
   },
   {
    "id": "wd-20150714-new-horizons-pluto",
+   "serial": 53,
    "date": "2015-07-14",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -3541,6 +3672,7 @@
   },
   {
    "id": "bd-20150621-india-odi-series-win-2015",
+   "serial": 52,
    "date": "2015-06-21",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -3568,6 +3700,7 @@
   },
   {
    "id": "bd-20150411-kamaruzzaman-executed",
+   "serial": 51,
    "date": "2015-04-11",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -3595,6 +3728,7 @@
   },
   {
    "id": "wd-20150329-australia-cricket-world-cup-2015",
+   "serial": 50,
    "date": "2015-03-29",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -3622,6 +3756,7 @@
   },
   {
    "id": "bd-20150309-beat-england-world-cup-2015",
+   "serial": 49,
    "date": "2015-03-09",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -3649,6 +3784,7 @@
   },
   {
    "id": "bd-20150226-avijit-roy-killed",
+   "serial": 48,
    "date": "2015-02-26",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -3676,6 +3812,7 @@
   },
   {
    "id": "wd-20141112-philae-comet-landing",
+   "serial": 47,
    "date": "2014-11-12",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -3703,6 +3840,7 @@
   },
   {
    "id": "wd-20141010-malala-kailash-nobel",
+   "serial": 46,
    "date": "2014-10-10",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -3730,6 +3868,7 @@
   },
   {
    "id": "bd-20140922-sixteenth-amendment",
+   "serial": 45,
    "date": "2014-09-22",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -3757,6 +3896,7 @@
   },
   {
    "id": "wd-20140713-germany-fifa-world-cup",
+   "serial": 44,
    "date": "2014-07-13",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -3784,6 +3924,7 @@
   },
   {
    "id": "bd-20140707-pca-india-maritime-verdict",
+   "serial": 43,
    "date": "2014-07-07",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -3811,6 +3952,7 @@
   },
   {
    "id": "wd-20140526-modi-first-oath",
+   "serial": 42,
    "date": "2014-05-26",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -3838,6 +3980,7 @@
   },
   {
    "id": "bd-20140316-t20-world-cup-bangladesh",
+   "serial": 41,
    "date": "2014-03-16",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -3865,6 +4008,7 @@
   },
   {
    "id": "wd-20140207-sochi-winter-olympics",
+   "serial": 40,
    "date": "2014-02-07",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -3892,6 +4036,7 @@
   },
   {
    "id": "bd-20140112-hasina-cabinet-2014",
+   "serial": 39,
    "date": "2014-01-12",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -3919,6 +4064,7 @@
   },
   {
    "id": "bd-20140105-tenth-parliamentary-election",
+   "serial": 38,
    "date": "2014-01-05",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -3946,6 +4092,7 @@
   },
   {
    "id": "wd-20131214-change-3-moon-landing",
+   "serial": 37,
    "date": "2013-12-14",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -3973,6 +4120,7 @@
   },
   {
    "id": "bd-20131212-quader-mollah-executed",
+   "serial": 36,
    "date": "2013-12-12",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -4000,6 +4148,7 @@
   },
   {
    "id": "wd-20131105-mangalyaan-launch",
+   "serial": 35,
    "date": "2013-11-05",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -4027,6 +4176,7 @@
   },
   {
    "id": "bd-20131103-nz-odi-whitewash",
+   "serial": 34,
    "date": "2013-11-03",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -4054,6 +4204,7 @@
   },
   {
    "id": "wd-20131011-opcw-nobel-peace",
+   "serial": 33,
    "date": "2013-10-11",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -4081,6 +4232,7 @@
   },
   {
    "id": "bd-20130424-rana-plaza-collapse",
+   "serial": 32,
    "date": "2013-04-24",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -4108,6 +4260,7 @@
   },
   {
    "id": "wd-20130313-pope-francis-elected",
+   "serial": 31,
    "date": "2013-03-13",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -4135,6 +4288,7 @@
   },
   {
    "id": "wd-20130228-pope-benedict-resigns",
+   "serial": 30,
    "date": "2013-02-28",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -4162,6 +4316,7 @@
   },
   {
    "id": "bd-20130205-shahbag-protests-begin",
+   "serial": 29,
    "date": "2013-02-05",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -4189,6 +4344,7 @@
   },
   {
    "id": "bd-20121124-tazreen-fire",
+   "serial": 28,
    "date": "2012-11-24",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -4216,6 +4372,7 @@
   },
   {
    "id": "wd-20121012-eu-nobel-peace",
+   "serial": 27,
    "date": "2012-10-12",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -4243,6 +4400,7 @@
   },
   {
    "id": "wd-20121009-malala-shot",
+   "serial": 26,
    "date": "2012-10-09",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -4270,6 +4428,7 @@
   },
   {
    "id": "bd-20120929-ramu-violence",
+   "serial": 25,
    "date": "2012-09-29",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -4297,6 +4456,7 @@
   },
   {
    "id": "wd-20120806-curiosity-mars-landing",
+   "serial": 24,
    "date": "2012-08-06",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -4324,6 +4484,7 @@
   },
   {
    "id": "wd-20120727-london-olympics-begin",
+   "serial": 23,
    "date": "2012-07-27",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -4351,6 +4512,7 @@
   },
   {
    "id": "wd-20120704-higgs-boson-announcement",
+   "serial": 22,
    "date": "2012-07-04",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -4378,6 +4540,7 @@
   },
   {
    "id": "bd-20120629-world-bank-cancels-padma-loan",
+   "serial": 21,
    "date": "2012-06-29",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -4405,6 +4568,7 @@
   },
   {
    "id": "bd-20120322-asia-cup-final-2012",
+   "serial": 20,
    "date": "2012-03-22",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -4432,6 +4596,7 @@
   },
   {
    "id": "bd-20120314-itlos-myanmar-verdict",
+   "serial": 19,
    "date": "2012-03-14",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -4459,6 +4624,7 @@
   },
   {
    "id": "wd-20111031-world-population-7-billion",
+   "serial": 18,
    "date": "2011-10-31",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -4486,6 +4652,7 @@
   },
   {
    "id": "wd-20110721-atlantis-final-shuttle-landing",
+   "serial": 17,
    "date": "2011-07-21",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -4513,6 +4680,7 @@
   },
   {
    "id": "wd-20110709-south-sudan-independence",
+   "serial": 16,
    "date": "2011-07-09",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -4540,6 +4708,7 @@
   },
   {
    "id": "bd-20110630-fifteenth-amendment",
+   "serial": 15,
    "date": "2011-06-30",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -4567,6 +4736,7 @@
   },
   {
    "id": "wd-20110402-india-cricket-world-cup",
+   "serial": 14,
    "date": "2011-04-02",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -4594,6 +4764,7 @@
   },
   {
    "id": "bd-20110315-census-2011-starts",
+   "serial": 13,
    "date": "2011-03-15",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -4621,6 +4792,7 @@
   },
   {
    "id": "wd-20110311-japan-tohoku-earthquake",
+   "serial": 12,
    "date": "2011-03-11",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -4648,6 +4820,7 @@
   },
   {
    "id": "bd-20110302-yunus-removed-grameen",
+   "serial": 11,
    "date": "2011-03-02",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -4675,6 +4848,7 @@
   },
   {
    "id": "bd-20110219-cricket-world-cup-dhaka-opener",
+   "serial": 10,
    "date": "2011-02-19",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -4702,6 +4876,7 @@
   },
   {
    "id": "bd-20101126-asian-games-cricket-gold",
+   "serial": 9,
    "date": "2010-11-26",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -4729,6 +4904,7 @@
   },
   {
    "id": "wd-20101113-aung-san-suu-kyi-released",
+   "serial": 8,
    "date": "2010-11-13",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -4756,6 +4932,7 @@
   },
   {
    "id": "wd-20101008-liu-xiaobo-nobel-peace",
+   "serial": 7,
    "date": "2010-10-08",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -4783,6 +4960,7 @@
   },
   {
    "id": "bd-20100919-un-mdg-award",
+   "serial": 6,
    "date": "2010-09-19",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -4810,6 +4988,7 @@
   },
   {
    "id": "wd-20100711-spain-fifa-world-cup",
+   "serial": 5,
    "date": "2010-07-11",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -4837,6 +5016,7 @@
   },
   {
    "id": "bd-20100603-nimtoli-fire",
+   "serial": 4,
    "date": "2010-06-03",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -4864,6 +5044,7 @@
   },
   {
    "id": "wd-20100212-vancouver-winter-olympics",
+   "serial": 3,
    "date": "2010-02-12",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",
@@ -4891,6 +5072,7 @@
   },
   {
    "id": "bd-20100128-bangabandhu-killers-executed",
+   "serial": 2,
    "date": "2010-01-28",
    "catBn": "সাম্প্রতিক বাংলাদেশ",
    "catEn": "Recent Bangladesh",
@@ -4918,6 +5100,7 @@
   },
   {
    "id": "wd-20100112-haiti-earthquake",
+   "serial": 1,
    "date": "2010-01-12",
    "catBn": "সাম্প্রতিক বিশ্ব",
    "catEn": "Recent World",

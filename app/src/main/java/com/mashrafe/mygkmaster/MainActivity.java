@@ -36,7 +36,9 @@ public class MainActivity extends Activity{
   {"সাধারণ","General","🧠"},{"ইসলাম","Islam","🕌"},{"সাম্প্রতিক বাংলাদেশ","Recent Bangladesh","🔥"},
   {"সাম্প্রতিক বিশ্ব","Recent World","🌐"},{"প্রযুক্তি","Technology","💻"},
   {"কঠিন বিজ্ঞান","Hard Science","🧪"},{"বিশ্ব ভূগোল","World Geography","🗺️"},
-  {"কঠিন সাহিত্য","Hard Literature","📖"},{"কঠিন সাধারণ","Hard General","🏆"}};
+  {"কঠিন সাহিত্য","Hard Literature","📖"},{"কঠিন সাধারণ","Hard General","🏆"},
+  {"বাংলা","Bangla Language","অ"},{"English","English","🔤"},
+  {"গণিত","Mathematics","➗"},{"ICT","ICT","🖥️"}};
  List<Q> allQ=new ArrayList<>(); boolean bankLoaded=false; long lastBankFetch=0;
  void loadBank(){if(bankLoaded)return;bankLoaded=true;
   try{InputStream in=getAssets().open("quiz-bank.json");parseBank(readAll(in));}catch(Exception ignored){}
@@ -74,8 +76,9 @@ public class MainActivity extends Activity{
 
  // ---------- daily updates ----------
  static class DItem{String id,date,catBn,catEn,titleBn,titleEn,qBn,qEn,aBn,aEn,
-   detailBn,detailEn,source;String[] bn,en;
+   detailBn,detailEn,source;String[] bn,en;int serial;
   DItem(JSONObject o)throws Exception{id=o.getString("id");date=o.getString("date");
+   serial=o.optInt("serial",0);
    catBn=o.optString("catBn","সাম্প্রতিক বাংলাদেশ");catEn=o.optString("catEn","Recent Bangladesh");
    titleBn=o.optString("titleBn",o.optString("qBn",""));titleEn=o.optString("titleEn",titleBn);
    qBn=o.optString("qBn",titleBn);qEn=o.optString("qEn",qBn);
@@ -94,7 +97,17 @@ public class MainActivity extends Activity{
   try{File f=new File(getFilesDir(),"daily_cache.json");
    if(f.exists())parseDaily(readAll(new FileInputStream(f)));}catch(Exception ignored){}
   sortDaily();}
- void sortDaily(){Collections.sort(dailyItems,(a,b)->b.date.compareTo(a.date));}
+ void sortDaily(){assignSerials();
+  Collections.sort(dailyItems,(a,b)->a.serial!=b.serial
+   ?Integer.compare(b.serial,a.serial):b.date.compareTo(a.date));}
+ // Serial: oldest item = 1 at the bottom, newest on top; each new day's
+ // batch continues the serial. Items without a serial (older cache or a
+ // batch that forgot it) get the next serials in date order.
+ void assignSerials(){int max=0;List<DItem> missing=new ArrayList<>();
+  for(DItem d:dailyItems){if(d.serial>max)max=d.serial;if(d.serial<=0)missing.add(d);}
+  Collections.sort(missing,(a,b)->a.date.compareTo(b.date));
+  for(DItem d:missing)d.serial=++max;}
+ int dailyMaxSerial(){int m=0;for(DItem d:dailyItems)if(d.serial>m)m=d.serial;return m;}
  synchronized int parseDaily(String s){int added=0;try{
   JSONArray a=new JSONObject(s).getJSONArray("items");
   Set<String> seen=new HashSet<>();for(DItem d:dailyItems)seen.add(d.id);
@@ -122,13 +135,13 @@ public class MainActivity extends Activity{
     if(cb!=null)cb.done(fok,fadded);
     else if(fadded>0&&(screen.equals("home")||screen.equals("daily")))show(screen);});
   }).start();}
- void onNewDaily(int added){
+ void onNewDaily(int added){int top=dailyMaxSerial();
   addNotif("daily_update","daily:"+dailyItems.size(),
-   "🗞️ প্রতিদিনের আপডেটে নতুন তথ্য!","🗞️ New Daily Update info!",
-   "+"+added+"টি নতুন তথ্য যোগ হয়েছে। এখন মোট "+dailyItems.size()+
-    "টি তথ্য আছে। চাপ দিলে প্রতিদিনের আপডেট খুলবে।",
-   "+"+added+" new info items added. "+dailyItems.size()+
-    " items in total. Tap to open Daily Update.",true);}
+   "🗞️ +"+added+"টি নতুন তথ্য যোগ হয়েছে","🗞️ +"+added+" new info items added",
+   "নং "+Math.max(1,top-added+1)+"–"+top+" • মোট "+dailyItems.size()+
+    "টি তথ্য। চাপ দিলে নতুন তথ্যগুলো উপরে দেখাবে।",
+   "No. "+Math.max(1,top-added+1)+"–"+top+" • "+dailyItems.size()+
+    " items in total. Tap to see the new items on top.",true);}
  Set<String> prefSet(String key){Set<String> r=new HashSet<>();
   try{JSONArray a=new JSONArray(sp().getString(key,"[]"));
    for(int i=0;i<a.length();i++)r.add(a.getString(i));}catch(Exception ignored){}
@@ -201,9 +214,20 @@ public class MainActivity extends Activity{
     !=android.content.pm.PackageManager.PERMISSION_GRANTED)
    requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},7);
   buildScaffold();ensureDailyNotifications();
+  String open=getIntent()==null?null:getIntent().getStringExtra("open_screen");
+  if(open!=null&&!open.isEmpty())pendingOpen=open;
   if(!sp().getBoolean("intro_done",false))showIntro(0);
   else if(hasLock()&&!unlocked)showLock();
-  else show("home");}
+  else openPendingOrHome();}
+ String pendingOpen=null;
+ void openPendingOrHome(){String o=pendingOpen;pendingOpen=null;
+  if(o==null||o.isEmpty()){show("home");return;}
+  if(o.equals("daily")){dailyFilter="unread";dailyQuery="";}
+  show(o);}
+ protected void onNewIntent(android.content.Intent i){super.onNewIntent(i);setIntent(i);
+  String open=i==null?null:i.getStringExtra("open_screen");
+  if(open!=null&&!open.isEmpty()){pendingOpen=open;
+   if(sp().getBoolean("intro_done",false)&&(!hasLock()||unlocked))openPendingOrHome();}}
  protected void onResume(){super.onResume();fetchBank();fetchDaily();
   ensureDailyNotifications();
   String pend=UpdateChecker.pendingVersion(this);
@@ -302,6 +326,7 @@ public class MainActivity extends Activity{
    case "search":screenSearch();break;
    case "notifications":screenNotifications();break;
    case "daily":screenDaily();break;
+   case "history":screenHistory();break;
    case "study":screenStudy();break;
    case "saved":screenSaved();break;
    case "quiz":case "practice":break;default:screenHome();}}
@@ -348,7 +373,8 @@ public class MainActivity extends Activity{
   dut.addView(tv(t("প্রতিদিনের আপডেট","Daily Update"),16,TEXT,true));
   dut.addView(tv(dailyItems.isEmpty()?t("নতুন তথ্য আসছে…","New info coming…")
    :t("সর্বশেষ: ","Latest: ")+dailyDateLabel(dailyItems.get(0).date)+" • "+
-    num(dailyItems.size())+t("টি তথ্য"," items")+
+    num(dailyItems.size())+t("টি তথ্য (নং ১–"," items (No. 1–")+
+    num(dailyMaxSerial())+")"+
     (dailyUnread()>0?t(" • "," • ")+num(dailyUnread())+t("টি পড়া হয়নি"," unread"):""),12.5f,MUTED));
   dur.addView(dut,new LinearLayout.LayoutParams(0,-2,1));
   dur.addView(tv("›",18,MUTED));du.addView(dur);
@@ -369,6 +395,9 @@ public class MainActivity extends Activity{
   menuRow(feat,"🕌",t("ইসলামিক GK","Islamic GK"),
    num(catQ("ইসলাম").size())+t("টি প্রশ্ন"," questions"),
    ()->quizSetup(new String[]{"ইসলাম","Islam","🕌"}));
+  menuRow(feat,"🕘",t("History","History"),
+   t("কী কী যোগ হলো ও আপনার সম্পন্ন কাজ — date অনুযায়ী",
+     "What was added and what you completed — date-wise"),()->show("history"));
   menuRow(feat,"📄",t("PDF Note Download","Download PDF Notes"),
    t("প্রতিদিনের আপডেট / Bookmark থেকে PDF","PDF from Daily Update / bookmarks"),this::pdfMenu);
   content.addView(feat);
@@ -515,8 +544,8 @@ public class MainActivity extends Activity{
    return Prefs.num(this,out.format(in.parse(iso)));}catch(Exception e){return iso;}}
  void screenDaily(){fetchDaily();
   section(content,t("🗞️ প্রতিদিনের আপডেট","🗞️ Daily Update"));
-  TextView sub=tv(t("প্রতিদিন সকাল ৯:০০ am নতুন তথ্য — গ্রেড ১০–২০ চাকরির পরীক্ষায় আসার মতো সাম্প্রতিক GK। নতুন date উপরে।",
-   "New info every day at 9:00 am — recent GK for grade 10–20 job exams. Newest date on top."),
+  TextView sub=tv(t("প্রতিদিন সকাল ৯:০০ am আগের ২৪ ঘণ্টার সব পরীক্ষায় আসার মতো ঘটনা/তথ্য (একটা নয়, অনেকগুলো) উপরে যোগ হয়। নিচে নং ১ থেকে শুরু, সবচেয়ে নতুন তথ্য সবার উপরে — প্রতিদিনের batch একই serial ধরে বাড়ে।",
+   "ALL exam-relevant events/info of the last 24 hours (many per day, not just one) are added on top every day at 9:00 am. Serial starts at No. 1 at the bottom, newest on top — each day's batch continues the serial."),
    12.5f,MUTED);
   sub.setPadding(dp(16),0,dp(16),dp(2));content.addView(sub);
   LinearLayout sc=card();LinearLayout sr=row();
@@ -541,7 +570,8 @@ public class MainActivity extends Activity{
    clp.setMargins(dp(3),0,dp(3),0);chip.setLayoutParams(clp);
    chip.setOnClickListener(v->{dailyFilter=f[0];show("daily");});chips.addView(chip);}
   hs.addView(chips);sc.addView(hs);
-  sc.addView(tv(t("মোট ","Total ")+num(dailyItems.size())+t("টি তথ্য • "," items • ")+
+  sc.addView(tv(t("মোট ","Total ")+num(dailyItems.size())+
+   t("টি তথ্য (নং ১–"," items (No. 1–")+num(dailyMaxSerial())+") • "+
    num(dailyUnread())+t("টি পড়া হয়নি • ⬇ নিচে টেনে Refresh"," unread • ⬇ Pull down to refresh"),
    12,MUTED));
   content.addView(sc);
@@ -556,7 +586,8 @@ public class MainActivity extends Activity{
     if(!dailyFilter.equals("all")&&!dailyFilter.equals("unread")&&
       !dailyFilter.equals("bookmark")&&!dailyFilter.equals(d.catBn))continue;
     if(!q.isEmpty()&&!matches(q,d.titleBn,d.titleEn,d.qBn,d.qEn,d.aBn,d.aEn,
-      d.detailBn,d.detailEn,d.catBn,d.catEn,d.date))continue;
+      d.detailBn,d.detailEn,d.catBn,d.catEn,d.date,
+      String.valueOf(d.serial),"নং "+d.serial,"#"+d.serial))continue;
     if(!d.date.equals(lastDate)){lastDate=d.date;
      LinearLayout dhr=row();dhr.setPadding(dp(16),dp(14),dp(16),dp(2));
      TextView dot=tv("●",13,ACCENT,true);dhr.addView(dot);
@@ -583,7 +614,12 @@ public class MainActivity extends Activity{
   boolean expanded=dailyExpanded.contains(d.id);
   LinearLayout c=card();c.setPadding(dp(13),dp(10),dp(13),dp(10));
   LinearLayout top=row();
+  TextView ser=tv(t("নং ","No. ")+num(d.serial),12,0xFF1A1200,true);
+  ser.setBackground(gd(0xFFD4AF37,0,9));ser.setPadding(dp(8),dp(3),dp(8),dp(3));
+  top.addView(ser);
   TextView tag=tv(d.cat(bn()),11,ONACC,true);tag.setBackground(gd(ACCENT,0,9));
+  LinearLayout.LayoutParams tagLp=new LinearLayout.LayoutParams(-2,-2);
+  tagLp.setMargins(dp(6),0,0,0);tag.setLayoutParams(tagLp);
   tag.setPadding(dp(8),dp(3),dp(8),dp(3));top.addView(tag);
   TextView st=tv(isRead?t("✅ পড়া হয়েছে","✅ Read"):t("● নতুন","● New"),11.5f,
    isRead?MUTED:ACCENT,true);st.setPadding(dp(8),0,0,0);
@@ -1139,7 +1175,7 @@ public class MainActivity extends Activity{
   lp.setMargins(dp(14),dp(8),dp(14),dp(8));next.setLayoutParams(lp);
   next.setOnClickListener(v->{qIdx++;saveQuizState();showQuestion();});
   content.addView(next);saveQuizState();}
- void finishQuiz(){stopTimer();quizActive=false;modelMode=false;sp().edit().remove("saved_quiz").apply();
+ void finishQuiz(){stopTimer();quizActive=false;boolean wasModel=modelMode;modelMode=false;sp().edit().remove("saved_quiz").apply();
   int achBefore=achUnlocked(sp().getInt("played",0),sp().getInt("correct_total",0),
    points(),sp().getInt("streak",0),sp().getInt("perfect",0));
   int levelBefore=level(),streakBefore=sp().getInt("streak",0);
@@ -1166,8 +1202,9 @@ public class MainActivity extends Activity{
    JSONObject item=new JSONObject();item.put("ts",System.currentTimeMillis());
    item.put("cat",quizCat);item.put("correct",qCorrect);
    item.put("total",quizQs.size());item.put("score",qScore);
+   item.put("wrong",qWrong);item.put("model",wasModel);
    JSONArray nh=new JSONArray();nh.put(item);
-   for(int i=0;i<Math.min(19,hist.length());i++)nh.put(hist.get(i));
+   for(int i=0;i<Math.min(199,hist.length());i++)nh.put(hist.get(i));
    e.putString("quiz_history",nh.toString());}catch(Exception ignored){}
   e.apply();
   int achAfter=achUnlocked(sp().getInt("played",0),sp().getInt("correct_total",0),
@@ -1936,6 +1973,146 @@ public class MainActivity extends Activity{
   addBtn(bc,t("⬅ Search-এ ফিরুন","⬅ Back to Search"),false,()->show("search"));
   content.addView(bc);}
 
+ // ---------- history page ----------
+ String dayLabel(long ms){try{
+   java.text.SimpleDateFormat out=new java.text.SimpleDateFormat("d MMMM yyyy",
+    bn()?new Locale("bn","BD"):Locale.ENGLISH);
+   return Prefs.num(this,out.format(new Date(ms)));}catch(Exception e){return "";}}
+ void histRow(LinearLayout c,String icon,String title,String sub,String right){
+  LinearLayout r=row();r.setPadding(0,dp(5),0,dp(5));
+  r.addView(tv(icon,16,TEXT));
+  LinearLayout lt=col();lt.setPadding(dp(10),0,0,0);
+  lt.addView(tv(title,14,TEXT,true));
+  if(sub!=null&&!sub.isEmpty())lt.addView(tv(sub,12.5f,MUTED));
+  r.addView(lt,new LinearLayout.LayoutParams(0,-2,1));
+  if(right!=null&&!right.isEmpty()){TextView rv=tv(right,13.5f,ACCENT,true);
+   rv.setGravity(Gravity.END);r.addView(rv);}
+  c.addView(r);}
+ void screenHistory(){
+  section(content,t("🕘 History","🕘 History"));
+  TextView sub=tv(t("কী কী যোগ হয়েছে, কী যোগ হয়নি, আর আপনি কী সম্পন্ন করেছেন — সব date অনুযায়ী।",
+   "What was added, what is not added yet, and what you completed — all date-wise."),
+   12.5f,MUTED);
+  sub.setPadding(dp(16),0,dp(16),dp(2));content.addView(sub);
+  // summary
+  LinearLayout sum=card();
+  sum.addView(tv(t("📊 সারসংক্ষেপ","📊 Summary"),15,ACCENT,true));
+  histRow(sum,"🗞️",t("প্রতিদিনের আপডেট তথ্য","Daily Update items"),
+   t("নং ১–","No. 1–")+num(dailyMaxSerial())+
+   (dailyItems.isEmpty()?"":t(" • সর্বশেষ "," • latest ")+
+    dailyDateLabel(dailyItems.get(0).date)),num(dailyItems.size()));
+  histRow(sum,"🧠",t("মোট MCQ প্রশ্ন","Total MCQ questions"),
+   num(CATS.length)+t("টি category • লক্ষ্য প্রতি category ২,০০০ (মোট ",
+    " categories • goal 2,000 per category (total ")+num(CATS.length*2000)+")",
+   num(allQ.size()));
+  histRow(sum,"✅",t("আপনার পড়া তথ্য","Info you have read"),
+   num(dailyUnread())+t("টি এখনো পড়া হয়নি"," not read yet"),
+   num(dailyItems.size()-dailyUnread()));
+  histRow(sum,"🔖",t("Bookmark","Bookmarks"),
+   t("তথ্য ","Info ")+num(prefSet("daily_bookmarks").size())+
+   t("টি • প্রশ্ন "," • questions ")+num(prefSet("q_bookmarks").size()),
+   num(prefSet("daily_bookmarks").size()+prefSet("q_bookmarks").size()));
+  histRow(sum,"🎯",t("সম্পন্ন Quiz / Model Test","Completed quizzes / model tests"),
+   t("মোট Points ","Total points ")+num(points())+" • Level "+num(level()),
+   num(sp().getInt("played",0)));
+  content.addView(sum);
+  // additions log: daily items grouped by date, newest first
+  section(content,t("➕ যোগ হওয়ার History (date অনুযায়ী)",
+   "➕ Additions history (date-wise)"));
+  LinearLayout add=card();
+  if(dailyItems.isEmpty())add.addView(tv(
+   t("এখনো কোনো তথ্য যোগ হয়নি — Refresh করলে নতুন তথ্য এখানে date অনুযায়ী দেখাবে।",
+     "Nothing added yet — refresh and new info will appear here date-wise."),14,MUTED));
+  else{String lastDate=null;int cnt=0,lo=0,hi=0;StringBuilder cats=new StringBuilder();
+   List<String[]> groups=new ArrayList<>();
+   for(DItem d:dailyItems){
+    if(lastDate!=null&&!d.date.equals(lastDate)){
+     groups.add(new String[]{lastDate,String.valueOf(cnt),
+      String.valueOf(lo),String.valueOf(hi),cats.toString()});
+     cnt=0;cats=new StringBuilder();}
+    lastDate=d.date;cnt++;lo=lo==0?d.serial:Math.min(lo,d.serial);
+    hi=Math.max(hi,d.serial);
+    if(cats.indexOf(d.cat(bn()))<0){if(cats.length()>0)cats.append(", ");
+     cats.append(d.cat(bn()));}}
+   if(lastDate!=null)groups.add(new String[]{lastDate,String.valueOf(cnt),
+    String.valueOf(lo),String.valueOf(hi),cats.toString()});
+   int shownG=0;
+   for(String[] g:groups){if(++shownG>60)break;
+    histRow(add,"🗞️",dailyDateLabel(g[0]),
+     t("নং ","No. ")+num(Integer.parseInt(g[2]))+"–"+num(Integer.parseInt(g[3]))+
+     " • "+g[4],"+"+num(Integer.parseInt(g[1])));}
+   if(groups.size()>60)add.addView(tv(t("…আরো ","…and ")+
+    num(groups.size()-60)+t("টি date-এর তথ্য প্রতিদিনের আপডেট page-এ আছে।",
+     " more dates are on the Daily Update page."),12.5f,MUTED));}
+  content.addView(add);
+  // not added yet / remaining
+  section(content,t("⏳ এখনো যোগ হয়নি / বাকি","⏳ Not added yet / remaining"));
+  LinearLayout rem=card();
+  rem.addView(tv(t("প্রতি category-তে ২,০০০ প্রশ্নের লক্ষ্যে এখনো বাকি — batch অনুযায়ী যোগ হচ্ছে, প্রতিদিন সকাল ৯:০০ am ওই দিনের সব পরীক্ষায় আসার মতো তথ্য ও MCQ আসে।",
+   "Still short of 2,000 questions per category — added in batches, with ALL exam-relevant info and MCQs of the day added every day at 9:00 am."),
+   13,MUTED));
+  for(String[] c:CATS){int n=catQ(c[0]).size();
+   histRow(rem,c[2],bn()?c[0]:c[1],
+    num(n)+"/"+num(2000)+t("টি প্রশ্ন"," questions"),
+    n>=2000?t("✅ পূর্ণ","✅ Full"):t("বাকি ","Left ")+num(2000-n));}
+  content.addView(rem);
+  // app update history
+  section(content,t("⬆️ App Update History","⬆️ App update history"));
+  LinearLayout up=card();
+  String[][] vers={
+   {"v1.6",t("প্রতিদিনের আপডেট serial (নং ১ নিচে, নতুন উপরে), বাংলা/English/গণিত/ICT category, History page, Notification চাপ দিলে নতুন তথ্য খোলে",
+     "Daily Update serial (No. 1 at bottom, newest on top), Bangla/English/Math/ICT categories, History page, notification tap opens new items")},
+   {"v1.5",t("Model Test minimum ১০০ MCQ = ১ ঘণ্টা, Cut Mark Half/Quarter",
+     "Model Test minimum 100 MCQs = 1 hour, half/quarter cut mark")},
+   {"v1.4",t("Quiz Timer select, Model Test মোট সময়, Cut Mark",
+     "Selectable quiz timer, model test total time, cut mark")},
+   {"v1.3",t("প্রতিদিনের আপডেট page (২০১০ সাল থেকে), Model Test, Bookmark, PDF note, Profile Edit",
+     "Daily Update page (from 2010), model test, bookmarks, PDF notes, profile edit")},
+   {"v1.2",t("উপরে Search, Notification, Profile icon; progress/achievement notification",
+     "Top Search, Notifications, Profile icon; progress/achievement notifications")},
+   {"v1.1",t("প্রশ্ন batch, Member Card + graph, pull-to-refresh",
+     "Question batch, Member Card + graph, pull-to-refresh")},
+   {"v1.0",t("প্রথম version — Quiz, category, Points/Level/Streak",
+     "First version — quizzes, categories, points/level/streak")}};
+  for(String[] v:vers)histRow(up,"⬆️","My GK Master "+v[0],v[1],"");
+  content.addView(up);
+  // user completion history date-wise
+  section(content,t("🏆 আপনার সম্পন্ন কাজ (date অনুযায়ী)",
+   "🏆 What you completed (date-wise)"));
+  LinearLayout done=card();
+  JSONArray hist=quizHistory();
+  if(hist.length()==0&&dailyItems.size()-dailyUnread()==0)
+   done.addView(tv(t("এখনো কিছু সম্পন্ন হয়নি — Quiz খেললে বা তথ্য পড়লে এখানে date অনুযায়ী scoreসহ দেখাবে।",
+    "Nothing completed yet — play a quiz or read info and it will show here date-wise with scores."),
+    14,MUTED));
+  else{String lastDay=null;
+   for(int i=0;i<hist.length();i++){JSONObject h=hist.optJSONObject(i);
+    if(h==null)continue;
+    String day=dayLabel(h.optLong("ts"));
+    if(!day.equals(lastDay)){lastDay=day;
+     TextView dh=tv("📅 "+day,13.5f,ACCENT,true);dh.setPadding(0,dp(8),0,dp(2));
+     done.addView(dh);}
+    String cat=h.optString("cat","");String icon=h.optBoolean("model")?"📝":"🧠";
+    String label=cat;
+    for(String[] cc:CATS)if(cc[0].equals(cat)){icon=h.optBoolean("model")?"📝":cc[2];
+     label=bn()?cc[0]:cc[1];break;}
+    if(cat.contains("Quiz")&&!h.optBoolean("model"))icon="📅";
+    int cor=h.optInt("correct"),tot=h.optInt("total");
+    histRow(done,icon,(h.optBoolean("model")?t("Model Test — ","Model Test — "):"")+label,
+     Prefs.timeLabel(this,h.optLong("ts"))+" • "+num(cor)+"/"+num(tot)+
+     t(" সঠিক"," correct")+" • "+num(tot==0?0:cor*100/tot)+"%",
+     "⭐ "+num(h.optInt("score")));}
+   int readN=dailyItems.size()-dailyUnread();
+   if(readN>0){TextView dh=tv(t("🗞️ পড়া তথ্য","🗞️ Info read"),13.5f,ACCENT,true);
+    dh.setPadding(0,dp(8),0,dp(2));done.addView(dh);
+    histRow(done,"✅",t("প্রতিদিনের আপডেট পড়েছেন","Daily Update items read"),
+     num(dailyUnread())+t("টি বাকি"," remaining"),num(readN)+"/"+num(dailyItems.size()));
+    histRow(done,"🔖",t("Bookmark করেছেন","Bookmarked"),
+     t("তথ্য ","Info ")+num(prefSet("daily_bookmarks").size())+
+     t("টি • প্রশ্ন "," • questions ")+num(prefSet("q_bookmarks").size()),
+     num(prefSet("daily_bookmarks").size()+prefSet("q_bookmarks").size()));}}
+  content.addView(done);}
+
  // ---------- notifications ----------
  JSONArray notifArray(){try{return new JSONArray(sp().getString("notif_list","[]"));}
   catch(Exception e){return new JSONArray();}}
@@ -1959,17 +2136,16 @@ public class MainActivity extends Activity{
    for(int i=0;i<Math.min(99,a.length());i++)na.put(a.get(i));
    saveNotifArray(na);}catch(Exception e){return false;}
   if(systemNotify)Prefs.notify(this,Prefs.CH_UPDATES,
-   7500+Math.abs((type+"|"+action).hashCode()%400),bn()?titleBn:titleEn,bn()?bodyBn:bodyEn);
+   7500+Math.abs((type+"|"+action).hashCode()%400),bn()?titleBn:titleEn,
+   bn()?bodyBn:bodyEn,notifScreen(type));
   return true;}
  void onNewQuestions(int added,boolean systemNotify){
   addNotif("new_questions","bank:"+allQ.size(),
-   "🧠 নতুন প্রশ্ন যোগ হয়েছে!","🧠 New questions added!",
-   "+"+added+"টি নতুন প্রশ্ন/তথ্য যোগ হয়েছে। এখন মোট "+allQ.size()+
-    "টি প্রশ্ন — প্রতি category ২,০০০ করে মোট ৩০,০০০ প্রশ্নের লক্ষ্যের "+
-    (allQ.size()*100/30000)+"% হয়েছে। চাপ দিলে Category খুলবে।",
-   "+"+added+" new questions/info added. "+allQ.size()+
-    " questions in total now — "+(allQ.size()*100/30000)+
-    "% of the 30,000-question goal (2,000 per category). Tap to open categories.",
+   "🧠 +"+added+"টি নতুন প্রশ্ন যোগ হয়েছে","🧠 +"+added+" new questions added",
+   "মোট "+allQ.size()+"টি প্রশ্ন — প্রতি category ২,০০০ করে মোট ৩৮,০০০ লক্ষ্যের "+
+    (allQ.size()*100/38000)+"%। চাপ দিলে Quiz Category খুলবে।",
+   allQ.size()+" questions in total — "+(allQ.size()*100/38000)+
+    "% of the 38,000 goal (2,000 per category). Tap to open quiz categories.",
    systemNotify);}
  void onUpdateAvailable(String ver){
   // Real system notification is sent by UpdateChecker; this is the in-app entry.
@@ -2003,6 +2179,10 @@ public class MainActivity extends Activity{
    "🔥 নতুন করে Streak শুরু করুন","🔥 Restart your streak",
    "আগের Streak থেমে গেছে। আজ Quiz খেলে নতুন Streak শুরু করুন।",
    "Your previous streak ended. Play a quiz today to start a new one.",false);}
+ String notifScreen(String type){switch(type){
+   case "daily_update":return "daily";case "new_questions":return "cats";
+   case "achievement":return "stats";case "progress":return "profile";
+   case "daily":case "streak":return "home";default:return "notifications";}}
  String notifIcon(String type){
   switch(type){case "new_questions":return "🧠";case "update":return "⬆️";
    case "daily":return "📅";case "streak":return "🔥";
@@ -2077,7 +2257,7 @@ public class MainActivity extends Activity{
      case "update":show("notifications");showUpdate();break;
      case "daily":case "streak":startDaily();break;
      case "new_questions":show("cats");break;
-     case "daily_update":show("daily");break;
+     case "daily_update":dailyFilter="unread";dailyQuery="";show("daily");break;
      case "achievement":show("stats");break;
      case "progress":show("profile");break;
      default:show("notifications");}});
@@ -2144,7 +2324,7 @@ public class MainActivity extends Activity{
    addBtn(b,(i==sel?"✅ ":"")+opts[i],i==sel,()->{d.dismiss();p.on(idx);});}
   addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
  void allFeatures(){StringBuilder s=new StringBuilder();
-  String[] f={t("🧠 ১৫টি Category, সব প্রশ্ন সবার জন্য free","🧠 15 categories, all questions free for everyone"),
+  String[] f={t("🧠 ১৯টি Category (বাংলা, English, গণিত, ICTসহ), সব প্রশ্ন সবার জন্য free","🧠 19 categories (incl. Bangla, English, Math, ICT), all questions free for everyone"),
    t("📅 আজকের Quiz প্রতিদিন","📅 Daily Today's Quiz"),
    t("⏱️ প্রতি প্রশ্নে Timer বেছে নিন — ৫/১০/১৫/২০/৩০ সেকেন্ড, Custom বা Timer নেই; পছন্দ মনে রাখা হয়","⏱️ Choose timer per question — 5/10/15/20/30 seconds, custom or no timer; choice remembered"),
    t("💡 Hint (প্রতি Quiz ৩টি), 50/50 (২টি)","💡 3 hints & 2 fifty-fifty per quiz"),
@@ -2160,7 +2340,7 @@ public class MainActivity extends Activity{
    t("🌐 বাংলা/English, 🎨 Dark/Mid/Light/System Theme","🌐 Bangla/English, 🎨 Dark/Mid/Light/System themes"),
    t("🔍 Search — প্রশ্ন, category ও history খোঁজা, সাম্প্রতিক search, প্রশ্নে চাপ দিলেই Practice","🔍 Search questions, categories and history, recent searches, tap a question to practice"),
    t("🔔 Notification — নতুন প্রশ্ন কয়টা যোগ হলো, App Update, আজকের Quiz/Streak reminder, Level/Streak/লক্ষ্যের progress ও Achievement, unread সংখ্যা icon-এ","🔔 Notifications — how many new questions were added, app updates, daily quiz/streak reminders, level/streak/goal progress and achievements, unread count on the icon"),
-   t("🗞️ প্রতিদিনের আপডেট — প্রতিদিন সকাল ৯:০০ am গ্রেড ১০–২০ চাকরির পরীক্ষার সাম্প্রতিক তথ্য, date অনুযায়ী নতুন উপরে, search/bookmark/পড়া mark, প্রতিটি তথ্য থেকে MCQ","🗞️ Daily Update — recent info for grade 10–20 job exams every day at 9:00 am, newest date on top, search/bookmark/read marks, MCQ from every item"),
+   t("🗞️ প্রতিদিনের আপডেট — serial নং ১ নিচে, নতুন তথ্য উপরে, প্রতিদিন সকাল ৯:০০ am ওই দিনের সব তথ্য একই serial ধরে বাড়ে, search/bookmark/পড়া mark, প্রতিটি তথ্য থেকে MCQ","🗞️ Daily Update — serial No. 1 at the bottom, newest on top, each 9:00 am batch (all of the day's info) continues the serial, search/bookmark/read marks, MCQ from every item"),
    t("📝 Model Test — minimum ১০০ MCQ (১০০/১২০/১৫০/২০০/Custom), ১০০ MCQ = মোট ১ ঘণ্টা হিসাবে আনুপাতিক সময়, সব Category বা Category অনুযায়ী, সময় শেষে auto submit ও Result/Review","📝 Model Test — minimum 100 MCQs (100/120/150/200/custom), proportional total time at 100 MCQs = 1 hour, all categories or category-wise, auto-submit with result/review"),
    t("📖 বিষয়ভিত্তিক পড়া (Study) — উত্তর লুকানো, চাপ দিলে দেখা যায়","📖 Subject-wise study — tap to reveal answers"),
    t("🔖 Bookmark ও ভুল প্রশ্ন অনুশীলন","🔖 Bookmarks and wrong-question practice"),
@@ -2169,6 +2349,7 @@ public class MainActivity extends Activity{
    t("📄 PDF Note Download — প্রতিদিনের আপডেট/Bookmark থেকে","📄 PDF note download — from Daily Update/bookmarks"),
    t("🕌 ইসলামিক GK আলাদা করে সামনে","🕌 Islamic GK featured prominently"),
    t("🎯 গ্রেড ১০–২০ চাকরির MCQ প্রস্তুতি — হোম, আপডেট, MCQ, পরিসংখ্যান, প্রোফাইল","🎯 Grade 10–20 job MCQ preparation — Home, Update, MCQ, Stats, Profile"),
+   t("🕘 History — কী যোগ হলো, কী বাকি, App Update ও আপনার সম্পন্ন Quiz/Model Test date অনুযায়ী scoreসহ","🕘 History — what was added, what remains, app updates and your completed quizzes/model tests date-wise with scores"),
    t("👤 উপরে Profile icon (নিচের menu-তেও আছে)","👤 Profile icon on top (also in the bottom menu)")};
   for(String x:f)s.append(x).append("\n\n");
   info(t("🌟 সব Feature","🌟 All Features"),s.toString().trim());}
@@ -2180,7 +2361,7 @@ public class MainActivity extends Activity{
   TextView a=tv("DESIGNED & DEVELOPED BY",12,MUTED,true);a.setGravity(Gravity.CENTER);b.addView(a);
   TextView n=tv("Md. Mashrafe Fardoush",18,TEXT,true);n.setGravity(Gravity.CENTER);b.addView(n);
   TextView v=tv("My GK Master v"+UpdateChecker.currentVersion(this)+
-   "\nBuild 6 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
+   "\nBuild 7 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
  void bugReport(){String body=t("আসসালামু আলাইকুম,\n\nBug-টা কী: \nকোন screen-এ: \n\n---\nApp: My GK Master v",
    "Assalamu alaikum,\n\nBug: \nScreen: \n\n---\nApp: My GK Master v")+UpdateChecker.currentVersion(this);
@@ -2202,7 +2383,7 @@ public class MainActivity extends Activity{
   EditText pw=input(t("Password / PIN","Password / PIN"),true);c.addView(pw);
   addBtn(c,t("🔓 খুলুন","🔓 Unlock"),true,()->{
    if(hash(sp().getString("lock_salt",""),pw.getText().toString())
-     .equals(sp().getString("lock_hash",""))){unlocked=true;show("home");}
+     .equals(sp().getString("lock_hash",""))){unlocked=true;openPendingOrHome();}
    else toast(t("ভুল Password/PIN","Wrong password/PIN"));});
   content.addView(c);}
  void lockSettings(){LinearLayout b=new LinearLayout(this);b.setOrientation(LinearLayout.VERTICAL);
@@ -2233,11 +2414,11 @@ public class MainActivity extends Activity{
  void showIntro(int page){screen="intro";buildScaffold();content.removeAllViews();
   String[][] pages={
    {"🧠",t("My GK Master-এ স্বাগতম!","Welcome to My GK Master!"),
-    t("বাংলাদেশ, বিশ্ব, বিজ্ঞান, খেলা, ইসলামসহ ১৫টি category-তে Quiz খেলুন।",
-      "Play quizzes in 15 categories — Bangladesh, World, Science, Sports, Islam and more.")},
+    t("বাংলাদেশ, বিশ্ব, বিজ্ঞান, খেলা, ইসলাম, বাংলা, English, গণিত, ICTসহ ১৯টি category-তে Quiz খেলুন।",
+      "Play quizzes in 19 categories — Bangladesh, World, Science, Sports, Islam, Bangla, English, Math, ICT and more.")},
    {"🗞️",t("প্রতিদিনের আপডেট","Daily Update"),
-    t("প্রতিদিন সকাল ৯:০০ am গ্রেড ১০–২০ চাকরির পরীক্ষায় আসার মতো নতুন তথ্য, date অনুযায়ী সাজানো — প্রতিটি তথ্য থেকে MCQ-ও থাকবে।",
-      "New info for grade 10–20 job exams every day at 9:00 am, arranged by date — with an MCQ from every item.")},
+    t("প্রতিদিন সকাল ৯:০০ am গ্রেড ১০–২০ চাকরির পরীক্ষায় আসার মতো ওই দিনের সব ঘটনা/তথ্য (অনেকগুলো), serial অনুযায়ী সাজানো — প্রতিটি তথ্য থেকে MCQ-ও থাকবে।",
+      "ALL events/info of the day relevant to grade 10–20 job exams (many per day) every day at 9:00 am, arranged by serial — with an MCQ from every item.")},
    {"🔥",t("সাম্প্রতিক GK সঙ্গে সঙ্গে","Current GK immediately"),
     t("নতুন ঘটনা ঘটলেই প্রশ্ন যোগ হয়। প্রতি category-তে minimum ২,০০০ সঠিক প্রশ্নের লক্ষ্যে batch অনুযায়ী বাড়ছে।",
       "New events become questions right away. Growing in batches toward minimum 2,000 correct per category.")},
