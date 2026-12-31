@@ -1,6 +1,8 @@
 # Quiz Bank
-- File: `quiz-bank.json` (root = remote, `app/src/main/assets/quiz-bank.json` = bundled; keep both in sync on release).
-- Format per question: catBn, catEn, qBn, qEn, bn[4] + en[4] with correct answer FIRST, optional exp.
-- Categories (19): বাংলাদেশ, বিশ্ব, বিজ্ঞান, খেলা, ইতিহাস, সাহিত্য, সাধারণ, ইসলাম, সাম্প্রতিক বাংলাদেশ, সাম্প্রতিক বিশ্ব, প্রযুক্তি, কঠিন বিজ্ঞান, বিশ্ব ভূগোল, কঠিন সাহিত্য, কঠিন সাধারণ, বাংলা, English, গণিত, ICT. Current total 2,883 (v2.7).
-- Target: minimum 2,000 correct per category, verified batches only; current GK added immediately to root file.
+- File: `quiz-bank.json` (root = remote, `app/src/main/assets/quiz-bank.json` = bundled; keep both identical).
+- Format per question: catBn, catEn, qBn, qEn, bn[4] + en[4] with correct answer FIRST, optional exp/expEn. Optional exam/year/source ONLY when verified previous-year provenance exists (all three together); currently 0 such questions — never add fake exam/year labels.
+- Categories (19), total 54,168 (2026-12-31 data cleanup, uncommitted): বাংলা 2,726; বাংলাদেশ 2,784; English 2,779; সাধারণ 2,380; কঠিন সাধারণ 2,781; কঠিন সাহিত্য 3,105; কঠিন বিজ্ঞান 2,854; ইতিহাস 2,747; ICT 2,746; ইসলাম 2,872; সাহিত্য 3,159; গণিত 2,794; সাম্প্রতিক বাংলাদেশ 2,869; সাম্প্রতিক বিশ্ব 2,838; বিজ্ঞান 2,881; খেলা 3,096; প্রযুক্তি 2,809; বিশ্ব 3,087; বিশ্ব ভূগোল 2,861. Every category >2,000; সাধারণ is below the 2,700 stretch target after duplicate removal.
+- Target: more than 2,000 (2700+) correct per category, verified batches only; current GK added immediately to root file.
+- Banned sources: The Daily Star / প্রথম আলো never as source (19 daily + 19 bank source labels removed 2026-12-31; no replacement invented). Validator rejects them.
+- Cleanup 2026-12-31: 318 trivial answer-in-question templates removed, 624 same-fact near-duplicates + 53 commutative variants + 35 cross-category template duplicates + 11 exact qBn duplicates removed, slash-template wording and রর/possessive spelling fixed programmatically, proper-name mistranslations fixed (Arsenal=আর্সেনাল, Bayer Leverkusen=বায়ার লেভারকুসেন), >100% bounded-percentage and future-year distractors and negative-Kelvin options fixed, বর্তমান/সর্বশেষ reworded to dated/today's-map wording. bn==en options remain where they are proper nouns/numbers/acronyms.
 - Helper: `python3 scripts/quiz_bank.py counts|validate|add new.json`

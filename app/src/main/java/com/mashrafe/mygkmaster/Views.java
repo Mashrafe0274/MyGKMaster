@@ -4,9 +4,10 @@ import android.widget.*;
 import java.util.List;
 public class Views{
  public static class Logo extends View{
-  int accent; public Logo(Context c,int accent){super(c);this.accent=accent;}
+  int accent;final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
+  public Logo(Context c,int accent){super(c);this.accent=accent;}
   protected void onDraw(Canvas cv){super.onDraw(cv);float w=getWidth(),h=getHeight(),s=Math.min(w,h);
-   Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
+   p.reset();p.setFlags(Paint.ANTI_ALIAS_FLAG);
    p.setShader(new LinearGradient(0,0,w,h,new int[]{0xFF0B4229,0xFF032116,0xFF120B02},null,Shader.TileMode.CLAMP));
    cv.drawRoundRect(0,0,w,h,s*0.28f,s*0.28f,p);p.setShader(null);
    p.setColor(0x33FFD700);cv.drawCircle(w*0.84f,h*0.14f,s*0.2f,p);
@@ -52,12 +53,13 @@ public class Views{
    double raw=max/4.0,mag=Math.pow(10,Math.floor(Math.log10(raw))),norm=raw/mag;
    int step=(int)(mag*(norm<=1?1:norm<=2?2:norm<=5?5:10));
    return Math.max(1,step);}
+  final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
   protected void onDraw(Canvas cv){super.onDraw(cv);
    if(startMs==0)startMs=System.currentTimeMillis();
    float anim=Math.min(1f,(System.currentTimeMillis()-startMs)/650f);
    anim=1f-(1f-anim)*(1f-anim);
    if(anim<1f)postInvalidateDelayed(16);
-   Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
+   p.reset();p.setFlags(Paint.ANTI_ALIAS_FLAG);
    int max=0;for(int v:values)max=Math.max(max,v);
    int step=fixedMax>0?Math.max(1,fixedMax/4):axisStep(max);
    int axisMax=fixedMax>0?fixedMax:step*4;
@@ -167,6 +169,7 @@ public class Views{
    super(c);this.percent=Math.max(0,Math.min(100,percent));this.accent=accent;
    trackCol=track;textCol=text;this.centre=centre;this.sub=sub;
    setContentDescription(sub+" "+centre);}
+  final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
   int dp(float v){return (int)(v*getResources().getDisplayMetrics().density+0.5f);}
   protected void onMeasure(int w,int h){setMeasuredDimension(dp(118),dp(118));}
   protected void onDraw(Canvas cv){super.onDraw(cv);

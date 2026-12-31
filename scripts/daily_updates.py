@@ -10,7 +10,7 @@ run sync, push both JSON files.
 Serial system: oldest item = serial 1 at the bottom, newest on top; each
 new day's batch is added on top continuing the serial (sync assigns the
 next serials to items without one, in date order — never renumber old
-items, never reuse a serial). Display order is serial descending.
+items, never reuse a serial). Display order is DATE descending, then serial descending within the date (strict; serial alone must never reorder dates). Standing rule: every daily item automatically enters its own category MCQ pool (MCQ/Model Test/exam/search/statistics) via sync and in-app merge; never ask again.
 Backfill 2010 -> 2026-12-30 9:00 am continues in verified batches."""
 import json, pathlib, sys, collections
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -19,7 +19,8 @@ ASSETS = ROOT / "app/src/main/assets/daily-updates.json"
 BANK = ROOT / "quiz-bank.json"
 BANK_ASSETS = ROOT / "app/src/main/assets/quiz-bank.json"
 REQ = ["id","date","catBn","catEn","titleBn","titleEn","qBn","qEn","aBn","aEn",
-       "detailBn","detailEn","source","bn","en"]
+       "detailBn","detailEn","bn","en"]  # source optional; banned sources never allowed
+BANNED_SOURCES = ("the daily star", "প্রথম আলো", "prothom alo")
 
 def load(p):
     return json.loads(p.read_text(encoding="utf-8"))
@@ -29,6 +30,7 @@ def items():
 
 def validate():
     its, errs, seen = items(), [], set()
+    seen_qbn, seen_qen = set(), set()
     for i, d in enumerate(its):
         for k in REQ:
             if k not in d or d[k] in ("", None):
@@ -36,6 +38,14 @@ def validate():
         if d.get("id") in seen:
             errs.append(f"dup id {d.get('id')}")
         seen.add(d.get("id"))
+        if d.get("qBn", "").strip() in seen_qbn:
+            errs.append(f"dup qBn {d.get('id')}")
+        if d.get("qEn", "").strip().lower() in seen_qen:
+            errs.append(f"dup qEn {d.get('id')}")
+        seen_qbn.add(d.get("qBn", "").strip())
+        seen_qen.add(d.get("qEn", "").strip().lower())
+        if any(b in d.get("source", "").lower() for b in BANNED_SOURCES):
+            errs.append(f"{d.get('id')}: banned source (The Daily Star / Prothom Alo)")
         if len(d.get("bn", [])) != 4 or len(d.get("en", [])) != 4:
             errs.append(f"{d.get('id')}: options must be 4+4")
         elif d["bn"][0] != d["aBn"] or d["en"][0] != d["aEn"]:
@@ -47,6 +57,11 @@ def validate():
         errs.append("duplicate serial")
     if serials and sorted(serials)!=list(range(1,max(serials)+1)):
         errs.append(f"serial gap: have {len(serials)} of 1..{max(serials)}")
+    by_serial = sorted((d for d in its if isinstance(d.get("serial"), int)),
+                       key=lambda d: d["serial"])
+    for a, b in zip(by_serial, by_serial[1:]):
+        if b["date"] < a["date"]:
+            errs.append(f"serial-date inversion: {a['serial']}={a['date']} -> {b['serial']}={b['date']}")
     print(f"items={len(its)} invalid={len(errs)}")
     for e in errs[:30]:
         print(" ", e)
@@ -82,24 +97,29 @@ def sync():
         for k, v in items[1:]:
             d[k] = v
     data["items"] = sorted(data["items"],
-                           key=lambda d: d["serial"], reverse=True)
+                           key=lambda d: (d["date"], d["serial"], d["id"]),
+                           reverse=True)
     text = json.dumps(data, ensure_ascii=False, indent=1)
     DAILY.write_text(text + "\n", encoding="utf-8")
     ASSETS.write_text(text + "\n", encoding="utf-8")
     bank = load(BANK)
-    seen_bn = {q["qBn"].strip() for q in bank["questions"]}
-    seen_en = {q["qEn"].strip().lower() for q in bank["questions"]}
+    by_qbn = {q["qBn"].strip(): q for q in bank["questions"]}
+    by_qen = {q["qEn"].strip().lower(): q for q in bank["questions"]}
     added = 0
     for d in data["items"]:
-        if d["qBn"].strip() in seen_bn or d["qEn"].strip().lower() in seen_en:
-            continue
-        seen_bn.add(d["qBn"].strip()); seen_en.add(d["qEn"].strip().lower())
-        bank["questions"].append({
-            "catBn": d["catBn"], "catEn": d["catEn"],
-            "qBn": d["qBn"], "qEn": d["qEn"],
-            "bn": d["bn"], "en": d["en"],
-            "exp": d["detailBn"] + (f"\nSource: {d['source']}" if d["source"] else "")})
-        added += 1
+        q = {"catBn": d["catBn"], "catEn": d["catEn"],
+             "qBn": d["qBn"], "qEn": d["qEn"],
+             "bn": d["bn"], "en": d["en"],
+             "exp": d["detailBn"] + (f"\nSource: {d['source']}" if d.get("source") else ""),
+             "expEn": d["detailEn"]}
+        existing = by_qbn.get(d["qBn"].strip()) or by_qen.get(d["qEn"].strip().lower())
+        if existing is not None:
+            existing.update(q)  # category/correction always follows daily item
+            existing.pop("gold", None)
+        else:
+            bank["questions"].append(q); added += 1
+        by_qbn[d["qBn"].strip()] = existing or q
+        by_qen[d["qEn"].strip().lower()] = existing or q
     btext = json.dumps(bank, ensure_ascii=False, indent=1)
     BANK.write_text(btext + "\n", encoding="utf-8")
     BANK_ASSETS.write_text(btext + "\n", encoding="utf-8")

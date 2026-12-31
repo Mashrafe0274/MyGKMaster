@@ -17,13 +17,14 @@ Question object (correct answer FIRST in bn/en):
    "qBn":"...?","qEn":"...?",
    "bn":["সঠিক","ভুল১","ভুল২","ভুল৩"],
    "en":["Correct","Wrong1","Wrong2","Wrong3"],"gold":false}
-Target: 2000 questions per category (counts shows remaining).
+Target: more than 2000 (2700+) questions per category (counts shows remaining).
 """
 import json, pathlib, sys, collections, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BANK = ROOT / "quiz-bank.json"
-TARGET = 2000
+TARGET = 2700  # user: MORE than 2000 in every category
+BANNED_SOURCES = ("the daily star", "প্রথম আলো", "prothom alo")  # never as a source
 
 def load():
     return json.loads(BANK.read_text(encoding="utf-8"))
@@ -38,6 +39,14 @@ def check(q, seen_en, seen_bn):
         return "bn must be 4 unique options"
     if len(q["en"]) != 4 or len(set(q["en"])) != 4:
         return "en must be 4 unique options"
+    if any(not str(o).strip() for o in q["bn"] + q["en"]):
+        return "empty option"
+    src = (q.get("source", "") + " " + q.get("exp", "")).lower()
+    if any(b in src for b in BANNED_SOURCES):
+        return "banned source (The Daily Star / Prothom Alo)"
+    # previous-year labels only when verified: exam/year/source together
+    if any(q.get(k) for k in ("exam", "year")) and not all(q.get(k) for k in ("exam", "year", "source")):
+        return "exam/year/source must be set together (verified previous-year only)"
     if q["qEn"].strip().lower() in seen_en or q["qBn"].strip() in seen_bn:
         return "duplicate question"
     return None
@@ -78,7 +87,9 @@ def main():
             seen_en.add(q["qEn"].strip().lower()); seen_bn.add(q["qBn"].strip())
             added += 1
         bank["updated"] = datetime.date.today().isoformat()
-        BANK.write_text(json.dumps(bank, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        text = json.dumps(bank, ensure_ascii=False, indent=1) + "\n"
+        BANK.write_text(text, encoding="utf-8")
+        (ROOT / "app/src/main/assets/quiz-bank.json").write_text(text, encoding="utf-8")
         print(f"added {added} question(s). Now commit + push quiz-bank.json; "
               "installed apps pick it up on next check (open / 5 min).")
         counts(bank); return
