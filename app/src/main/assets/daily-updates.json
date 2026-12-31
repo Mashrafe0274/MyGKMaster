@@ -3,6 +3,118 @@
  "updated": "2026-12-31",
  "items": [
   {
+   "id": "pdf-mcq-2025",
+   "serial": 956,
+   "date": "2026-12-31",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "Yearly MCQ Job Solution 2025 থেকে বিগত বছরের প্রশ্ন",
+   "titleEn": "Previous-year questions from Yearly MCQ Job Solution 2025",
+   "qBn": "Yearly MCQ Job Solution 2025 থেকে বিগত বছরের প্রশ্ন কয়টি যোগ করা হয়েছে?",
+   "qEn": "How many questions were added from Yearly MCQ Job Solution 2025?",
+   "aBn": "৬৫টি",
+   "aEn": "65",
+   "detailBn": "সামরিক ভূমি ও ক্যান্টনমেন্ট অধিদপ্তরসহ বিভিন্ন নিয়োগ পরীক্ষার প্রশ্নোত্তর যাচাই করে যোগ করা হয়েছে।",
+   "detailEn": "Verified questions from recruitment exams including Military Lands and Cantonments Directorate.",
+   "source": "Job Solutions PDF (ব্যবহারকারীর দেওয়া)",
+   "bn": [
+    "৬৫টি",
+    "৫টি",
+    "১০০টি",
+    "২০০টি"
+   ],
+   "en": [
+    "65",
+    "5",
+    "100",
+    "200"
+   ]
+  },
+  {
+   "id": "pdf-mcq-2026",
+   "serial": 955,
+   "date": "2026-12-31",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "Yearly MCQ Job Solution 2026 থেকে বিগত বছরের প্রশ্ন",
+   "titleEn": "Previous-year questions from Yearly MCQ Job Solution 2026",
+   "qBn": "Yearly MCQ Job Solution 2026 থেকে বিগত বছরের প্রশ্ন কয়টি যোগ করা হয়েছে?",
+   "qEn": "How many questions were added from Yearly MCQ Job Solution 2026?",
+   "aBn": "৫০টি",
+   "aEn": "50",
+   "detailBn": "বাংলা, English, ICT, বাংলাদেশসহ বিভিন্ন বিষয়ের পরীক্ষার প্রশ্ন যোগ করা হয়েছে।",
+   "detailEn": "Exam questions across Bangla, English, ICT and Bangladesh added.",
+   "source": "Job Solutions PDF (ব্যবহারকারীর দেওয়া)",
+   "bn": [
+    "৫০টি",
+    "৫টি",
+    "১০০টি",
+    "২০০টি"
+   ],
+   "en": [
+    "50",
+    "5",
+    "100",
+    "200"
+   ]
+  },
+  {
+   "id": "pdf-written-2025",
+   "serial": 954,
+   "date": "2026-12-31",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "Yearly Written Job Solution 2025 থেকে প্রশ্ন",
+   "titleEn": "Questions from Yearly Written Job Solution 2025",
+   "qBn": "Yearly Written Job Solution 2025 থেকে প্রশ্ন কয়টি যোগ করা হয়েছে?",
+   "qEn": "How many questions were added from Yearly Written Job Solution 2025?",
+   "aBn": "১০টি",
+   "aEn": "10",
+   "detailBn": "One Bank Special Cadre Officer পরীক্ষার তথ্যভিত্তিক প্রশ্ন MCQ আকারে যোগ করা হয়েছে।",
+   "detailEn": "Factual One Bank Special Cadre Officer questions added as MCQ.",
+   "source": "Job Solutions PDF (ব্যবহারকারীর দেওয়া)",
+   "bn": [
+    "১০টি",
+    "৫টি",
+    "১০০টি",
+    "২০০টি"
+   ],
+   "en": [
+    "10",
+    "5",
+    "100",
+    "200"
+   ]
+  },
+  {
+   "id": "pdf-written-2026",
+   "serial": 953,
+   "date": "2026-12-31",
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "titleBn": "Yearly Written Job Solution 2026 থেকে প্রশ্ন",
+   "titleEn": "Questions from Yearly Written Job Solution 2026",
+   "qBn": "Yearly Written Job Solution 2026 থেকে প্রশ্ন কয়টি যোগ করা হয়েছে?",
+   "qEn": "How many questions were added from Yearly Written Job Solution 2026?",
+   "aBn": "৩৬টি",
+   "aEn": "36",
+   "detailBn": "বাংলা, English, গণিত ও সাধারণ জ্ঞানের লিখিত পরীক্ষার প্রশ্ন MCQ আকারে যোগ করা হয়েছে।",
+   "detailEn": "Written-exam Bangla, English, mathematics and general knowledge added as MCQ.",
+   "source": "Job Solutions PDF (ব্যবহারকারীর দেওয়া)",
+   "bn": [
+    "৩৬টি",
+    "৫টি",
+    "১০০টি",
+    "২০০টি"
+   ],
+   "en": [
+    "36",
+    "5",
+    "100",
+    "200"
+   ]
+  },
+  {
    "id": "yr26-udyog",
    "serial": 952,
    "date": "2026-12-31",
