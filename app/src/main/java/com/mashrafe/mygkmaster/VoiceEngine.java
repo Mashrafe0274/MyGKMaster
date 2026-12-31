@@ -3,6 +3,8 @@ package com.mashrafe.mygkmaster;
 import android.content.Context;
 import android.media.AudioAttributes;
 import android.media.AudioFormat;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
 import android.media.AudioTrack;
 import android.os.Handler;
 import android.os.Looper;
@@ -28,7 +30,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ExecutorService;
+import java.util.LinkedHashMap;
 import java.util.concurrent.Executors;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
@@ -177,12 +182,24 @@ public final class VoiceEngine {
     private final Context appContext;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final ExecutorService speechExecutor = Executors.newSingleThreadExecutor();
+    private final ExecutorService synthExecutor = Executors.newSingleThreadExecutor();
+    // Synthesised-audio cache: repeat Listen taps start instantly.
+    private final LinkedHashMap<String, float[]> audioCache =
+            new LinkedHashMap<String, float[]>(64, 0.75f, true) {
+                @Override protected boolean removeEldestEntry(Map.Entry<String, float[]> e) {
+                    return size() > 48;
+                }
+            };
+    private volatile int cachedSampleRate = 22050;
     private final ExecutorService downloadExecutor = Executors.newSingleThreadExecutor();
 
     private OfflineTts tts;
     private String ttsPackId;
 
     private volatile int speechGeneration = 0;
+    private volatile float liveSpeed = 1.0f;
+    /** Change speed live: applies from the next sentence onward. */
+    public void setLiveSpeed(float speed) { liveSpeed = clampSpeed(speed); }
     private volatile boolean speaking = false;
     private volatile boolean paused = false;
     private volatile AudioTrack currentTrack;
@@ -734,10 +751,46 @@ public final class VoiceEngine {
     public void speak(final String text, final Voice voice, float speed,
                       final Listener listener) {
         List<Chunk> chunks = new ArrayList<>();
-        for (String sentence : splitSentences(text == null ? "" : text)) {
+        for (String sentence : splitSentences(cleanText(text == null ? "" : text))) {
             chunks.add(new Chunk(sentence, 250));
         }
-        enqueue(chunks, voice, clampSpeed(speed), listener);
+        liveSpeed = clampSpeed(speed);
+        enqueue(chunks, voice, liveSpeed, listener);
+    }
+
+    /** One spoken segment with a natural pause after it. */
+    public static final class Segment {
+        public final String text;
+        public final int pauseAfterMs;
+        public Segment(String text, int pauseAfterMs) {
+            this.text = text; this.pauseAfterMs = pauseAfterMs;
+        }
+    }
+
+    /** Speak pre-segmented text, preserving each segment's pause. */
+    public void speakSegments(List<Segment> segments, Voice voice, float speed,
+                              Listener listener) {
+        List<Chunk> chunks = new ArrayList<>();
+        if (segments != null) {
+            for (Segment seg : segments) {
+                if (seg == null || seg.text == null) continue;
+                List<String> parts = splitSentences(cleanText(seg.text));
+                for (int i = 0; i < parts.size(); i++) {
+                    chunks.add(new Chunk(parts.get(i),
+                            i == parts.size() - 1 ? seg.pauseAfterMs : 260));
+                }
+            }
+        }
+        liveSpeed = clampSpeed(speed);
+        enqueue(chunks, voice, liveSpeed, listener);
+    }
+
+    /** Pre-load the model in the background so the first Listen is fast. */
+    public void warmUp(final Voice voice) {
+        if (voice == null || !isPackDownloaded(voice)) return;
+        synthExecutor.execute(() -> {
+            try { ttsFor(voice); } catch (Exception ignored) { }
+        });
     }
 
     /**
@@ -783,7 +836,8 @@ public final class VoiceEngine {
                 chunks.add(new Chunk(parts.get(i), i == parts.size() - 1 ? 0 : 250));
             }
         }
-        enqueue(chunks, voice, clampSpeed(speed), listener);
+        liveSpeed = clampSpeed(speed);
+        enqueue(chunks, voice, liveSpeed, listener);
     }
 
     public void preview(Voice voice, float speed) {
@@ -854,72 +908,130 @@ public final class VoiceEngine {
                          final float speed, final Listener listener) {
         final int generation = ++speechGeneration;
         paused = false;
+        speaking = true;
+        if (listener != null) mainHandler.post(listener::onStart);
         speechExecutor.execute(() -> runSpeech(chunks, voice, speed, listener, generation));
+    }
+
+    private static final class SynthResult {
+        final int index; final float[] samples; final int sampleRate;
+        SynthResult(int i, float[] s, int r) { index = i; samples = s; sampleRate = r; }
     }
 
     private void runSpeech(List<Chunk> chunks, Voice voice, float speed,
                            Listener listener, int generation) {
-        if (generation != speechGeneration) return;
+        if (generation != speechGeneration) { speaking = false; return; }
         if (chunks.isEmpty()) {
+            speaking = false;
             postError(listener, "empty_text");
             return;
         }
         if (!isPackDownloaded(voice)) {
+            speaking = false;
             postError(listener, "pack_not_downloaded:" + voice.packId);
             return;
         }
         speaking = true;
-        if (listener != null) mainHandler.post(listener::onStart);
+        AudioManager am = (AudioManager) appContext
+                .getSystemService(Context.AUDIO_SERVICE);
+        AudioFocusRequest focusReq = null;
+        try {
+            if (am != null) {
+                focusReq = new AudioFocusRequest.Builder(
+                        AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+                        .setAudioAttributes(new AudioAttributes.Builder()
+                                .setUsage(AudioAttributes.USAGE_MEDIA)
+                                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                                .build())
+                        .setOnAudioFocusChangeListener(change -> {
+                            if (change <= 0) pause();
+                        })
+                        .build();
+                am.requestAudioFocus(focusReq);
+            }
+        } catch (Exception ignored) { }
         AudioTrack track = null;
         long framesWritten = 0;
+        boolean anyAudio = false;
+        // Pipeline: synthesis of the next chunk runs while the current
+        // chunk plays, so there is no silent gap between sentences.
+        BlockingQueue<SynthResult> queue = new ArrayBlockingQueue<>(2);
+        synthExecutor.execute(() -> {
+            try {
+                OfflineTts engine = null;
+                for (int i = 0; i < chunks.size(); i++) {
+                    if (generation != speechGeneration) break;
+                    String text = chunks.get(i).text;
+                    float spd = liveSpeed;
+                    String key = voice.name() + "|" + spd + "|" + text;
+                    float[] samples;
+                    int rate;
+                    synchronized (audioCache) { samples = audioCache.get(key); }
+                    if (samples != null) {
+                        rate = cachedSampleRate;
+                    } else {
+                        if (engine == null) engine = ttsFor(voice);
+                        GeneratedAudio audio = engine.generate(text, voice.speakerId, spd);
+                        samples = audio.getSamples();
+                        rate = audio.getSampleRate();
+                        if (samples != null && samples.length > 0 && rate > 0) {
+                            cachedSampleRate = rate;
+                            synchronized (audioCache) { audioCache.put(key, samples); }
+                        }
+                    }
+                    queue.put(new SynthResult(i,
+                            samples == null ? new float[0] : samples, rate));
+                }
+            } catch (Exception ignored) {
+            } finally {
+                try { queue.put(new SynthResult(-1, new float[0], 0)); }
+                catch (InterruptedException ignored) { }
+            }
+        });
         try {
-            OfflineTts engine = ttsFor(voice);
-            for (int i = 0; i < chunks.size(); i++) {
+            while (true) {
                 if (generation != speechGeneration) {
                     postStopped(listener);
                     return;
                 }
-                Chunk chunk = chunks.get(i);
-                final int index = i;
+                SynthResult r = queue.take();
+                if (r.index < 0) break;
+                Chunk chunk = chunks.get(r.index);
                 if (listener != null) {
-                    mainHandler.post(() -> listener.onChunk(index, chunks.size(), chunk.text));
+                    final int idx = r.index;
+                    mainHandler.post(() -> listener.onChunk(idx, chunks.size(), chunk.text));
                 }
-                GeneratedAudio audio = engine.generate(chunk.text, voice.speakerId, speed);
-                float[] samples = audio.getSamples();
-                int sampleRate = audio.getSampleRate();
-                if (samples == null || samples.length == 0 || sampleRate <= 0) {
-                    continue;
-                }
-                if (generation != speechGeneration) {
-                    postStopped(listener);
-                    return;
-                }
+                if (r.samples.length == 0 || r.sampleRate <= 0) continue;
+                anyAudio = true;
                 if (track == null) {
-                    track = createTrack(sampleRate);
+                    track = createTrack(r.sampleRate);
                     currentTrack = track;
                     if (!paused) track.play();
                 }
-                framesWritten = writePcm(track, samples, generation, framesWritten);
+                framesWritten = writePcm(track, r.samples, generation, framesWritten);
                 if (generation != speechGeneration) {
                     postStopped(listener);
                     return;
                 }
                 sleepInterruptibly(chunk.pauseAfterMs, generation);
             }
-            if (generation == speechGeneration && listener != null) {
-                mainHandler.post(listener::onComplete);
+            if (generation == speechGeneration) {
+                if (anyAudio) {
+                    if (listener != null) mainHandler.post(listener::onComplete);
+                } else {
+                    postError(listener, "synthesis");
+                }
             }
         } catch (Exception e) {
-            if (generation == speechGeneration) {
-                postError(listener, "synthesis");
-            }
+            if (generation == speechGeneration) postError(listener, "synthesis");
         } finally {
-            speaking = false;
+            if (generation == speechGeneration) speaking = false;
             paused = false;
+            try {
+                if (am != null && focusReq != null) am.abandonAudioFocusRequest(focusReq);
+            } catch (Exception ignored) { }
             if (track != null) {
-                try {
-                    track.stop();
-                } catch (Exception ignored) { }
+                try { track.stop(); } catch (Exception ignored) { }
                 track.release();
                 if (currentTrack == track) currentTrack = null;
             }
@@ -1060,7 +1172,9 @@ public final class VoiceEngine {
             char c = cleaned.charAt(i);
             cur.append(c);
             boolean ender = c == '।' || c == '.' || c == '?' || c == '!' || c == ';';
-            if ((ender && cur.length() > 1) || cur.length() >= 180) {
+            // Keep option labels ("ক. ঢাকা" / "A. Dhaka") with their text.
+            if (c == '.' && cur.length() <= 3) ender = false;
+            if ((ender && cur.length() > 1) || cur.length() >= 140) {
                 String s = cur.toString().trim();
                 if (!s.isEmpty()) out.add(s);
                 cur.setLength(0);
@@ -1069,6 +1183,24 @@ public final class VoiceEngine {
         String s = cur.toString().trim();
         if (!s.isEmpty()) out.add(s);
         return out;
+    }
+
+    /** Strip emoji/symbols/URLs that make synthesis return silence. */
+    static String cleanText(String text) {
+        if (text == null) return "";
+        String t = text.replaceAll("https?://\\S+", " ");
+        StringBuilder sb = new StringBuilder(t.length());
+        for (int i = 0; i < t.length(); i++) {
+            char c = t.charAt(i);
+            if (Character.isHighSurrogate(c) || Character.isLowSurrogate(c)) continue;
+            int type = Character.getType(c);
+            if (type == Character.OTHER_SYMBOL || type == Character.MODIFIER_SYMBOL
+                    || type == Character.CONTROL || type == Character.FORMAT) continue;
+            if ("#*_~^|\\<>{}[]".indexOf(c) >= 0) { sb.append(' '); continue; }
+            if (c == '/' || c == '\u00b7' || c == '•') { sb.append(' '); continue; }
+            sb.append(c);
+        }
+        return sb.toString().replaceAll("\\s+", " ").trim();
     }
 
     private static void writeText(File file, String text) throws IOException {

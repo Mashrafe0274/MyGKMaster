@@ -1022,6 +1022,10 @@ public class MainActivity extends Activity{
   if(open!=null&&!open.isEmpty()){pendingOpen=open;
    if(sp().getBoolean("intro_done",false)&&(!hasLock()||unlocked))openPendingOrHome();}}
  protected void onResume(){super.onResume();Prefs.scheduleAll(this);
+  // Pre-load the selected (female by default) voice model so the
+  // first Listen tap starts without a long silent wait.
+  try{VoiceEngine.init(this).warmUp(
+   voiceFor(appLang(),voiceGender(appLang())));}catch(Exception ignored){}
   fetchBank();fetchDaily();
   ensureDailyNotifications();checkRevisionReminders();checkDailyNotifQueue();
   String pend=UpdateChecker.pendingVersion(this);
@@ -2392,7 +2396,16 @@ public class MainActivity extends Activity{
   b.setLineSpacing(0,1.05f);
   LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);
   lp.setMargins(dp(3),dp(3),dp(3),dp(3));b.setLayoutParams(lp);
-  b.setOnClickListener(v->r.run());return b;}
+  b.setOnClickListener(v->{
+   VoiceEngine eng=VoiceEngine.init(this);
+   if(voiceSpeaking&&label.equals(voiceBtnLabel)){
+    if(eng.isPaused()){eng.resume();b.setText(label);
+     toast(t("▶ আবার শুরু","▶ Resumed"));}
+    else{eng.pause();b.setText(t("⏸ Paused — আবার চাপ দিন","⏸ Paused — tap to resume"));
+     toast(t("⏸ Voice Pause — একই button-এ আবার চাপ দিলে চলবে",
+      "⏸ Paused — tap again to resume"));}}
+   else{voiceBtnLabel=label;r.run();}});
+  return b;}
  String cutChipLabel(int per){if(per<=0)return t("Cut নেই","No cut");
   if(per==2)return t("Half −০.৫","Half −0.5");
   if(per==4)return t("Quarter −০.২৫","Quarter −0.25");
@@ -3025,7 +3038,9 @@ public class MainActivity extends Activity{
   Button next=accentBtn(qIdx+1>=quizQs.size()?t("🏁 Result দেখুন","🏁 See Result"):t("▶ পরের প্রশ্ন","▶ Next Question"));
   LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);
   lp.setMargins(dp(14),dp(8),dp(14),dp(8));next.setLayoutParams(lp);
-  next.setOnClickListener(v->{stopVoice();qIdx++;saveQuizState();showQuestion();});
+  next.setOnClickListener(v->{stopVoice();qIdx++;saveQuizState();showQuestion();
+   if(sp().getBoolean("voice_autoplay",false)&&qIdx<quizQs.size())
+    handler.postDelayed(()->speakQuestion(quizQs.get(qIdx),false),400);});
   content.addView(next);saveQuizState();}
  void finishQuiz(){if(!quizActive)return;stopTimer();quizActive=false;
   boolean wasModel=modelMode;modelMode=false;
@@ -3625,8 +3640,12 @@ public class MainActivity extends Activity{
   tx.addView(tv(sub,11.5f,MUTED));
   h.addView(tx,new LinearLayout.LayoutParams(0,-2,1));
   c.addView(h);gap(c,4);content.addView(c);return c;}
+ String profileQuery="";
  void profileRow(LinearLayout group,String icon,String label,String sub,
    String badge,Runnable action){
+  if(!profileQuery.isEmpty()
+    &&!(label+" "+(sub==null?"":sub)).toLowerCase(Locale.US)
+      .contains(profileQuery))return;
   if(group.getChildCount()>1){View div=new View(this);
    div.setBackgroundColor((BORDER&0x00FFFFFF)|0x55000000);
    LinearLayout.LayoutParams dlp=new LinearLayout.LayoutParams(-1,dp(1));
@@ -3687,8 +3706,33 @@ public class MainActivity extends Activity{
   if(empty){TextView hint=tv(t("Profile এখনো খালি — উপরের Edit চাপ দিয়ে নিজের তথ্য দিন।",
     "Profile is empty — tap Edit above to add your info."),13,MUTED);
    hint.setPadding(0,dp(8),0,0);top.addView(hint);}
+  LinearLayout chips=row();chips.setPadding(0,dp(10),0,0);
+  chips.addView(cardCell("⭐",num(points()),t("Points","Points")));
+  View sp1=new View(this);sp1.setLayoutParams(
+   new LinearLayout.LayoutParams(dp(8),1));chips.addView(sp1);
+  chips.addView(cardCell("🏆","Level "+num(level()),levelTitle()));
+  View sp2=new View(this);sp2.setLayoutParams(
+   new LinearLayout.LayoutParams(dp(8),1));chips.addView(sp2);
+  chips.addView(cardCell("🔥",num(sp().getInt("streak",0)),
+   t("দিনের Streak","Day streak")));
+  top.addView(chips);
   content.addView(top);
-  content.addView(memberCard());
+  // Search on top of the grouped menu — type to filter every row.
+  EditText pin=input(t("🔍 Profile-এ খুঁজুন… (Bookmark, Voice, Backup)",
+   "🔍 Search profile… (Bookmark, Voice, Backup)"),false);
+  pin.setSingleLine(true);pin.setText(profileQuery);
+  pin.setSelection(pin.getText().length());
+  LinearLayout.LayoutParams plp=new LinearLayout.LayoutParams(-1,-2);
+  plp.setMargins(dp(14),dp(4),dp(14),dp(2));pin.setLayoutParams(plp);
+  pin.addTextChangedListener(new TextWatcher(){
+   public void beforeTextChanged(CharSequence a,int b,int c,int d){}
+   public void onTextChanged(CharSequence a,int b,int c,int d){}
+   public void afterTextChanged(Editable e){
+    String q=e.toString().trim().toLowerCase(Locale.US);
+    if(q.equals(profileQuery))return;profileQuery=q;
+    handler.postDelayed(()->{if(screen.equals("profile"))show("profile");},350);}});
+  content.addView(pin);
+  if(profileQuery.isEmpty())content.addView(memberCard());
   // Grouped options right after the card — nothing is buried.
   LinearLayout study=profileGroup("📚",t("আমার পড়াশোনা","My Study"),
    t("Daily Update • Bookmark • Notebook • PDF","Daily Update • Bookmarks • Notebook • PDF"));
@@ -3710,6 +3754,9 @@ public class MainActivity extends Activity{
    num(dueRevisionEntries().size())+t("টি এখন due"," due now"),
    dueRevisionEntries().size()>0?num(dueRevisionEntries().size()):"",
    ()->show("revision"));
+  profileRow(study,"📉",t("দুর্বল Category (Weak)","Weak Category"),
+   t("যে Category-তে ভুল বেশি, সেটা আগে practice করুন",
+     "Practise the category you miss most"),"",()->show("stats"));
   profileRow(study,"🏛️",t("আগের বছরের প্রশ্ন","Previous Year Questions"),
    t("Verified ","Verified ")+num(prevCountDisplay())+t("টি"," questions"),
    "",()->show("prevyear"));
@@ -3719,7 +3766,9 @@ public class MainActivity extends Activity{
   profileRow(study,"🕘",t("History","History"),
    t("কী যোগ হলো ও সম্পন্ন কাজ","Additions & completed work"),
    "",()->show("history"));
-  profileRow(study,"📊",t("পরিসংখ্যান ও Achievements","Statistics & Achievements"),
+  profileRow(study,"🏅",t("Achievements","Achievements"),
+   t("Badge ও অর্জন দেখুন","See badges & achievements"),"",()->show("stats"));
+  profileRow(study,"📊",t("পরিসংখ্যান (Statistics)","Statistics"),
    "⭐ "+num(points())+" • Level "+num(level())
     +" • 🔥 "+num(sp().getInt("streak",0)),"",()->show("stats"));
   LinearLayout account=profileGroup("👤",t("আমার অ্যাকাউন্ট","My Account"),
@@ -3733,6 +3782,22 @@ public class MainActivity extends Activity{
   profileRow(account,"👑",t("Member Card","Member Card"),
    t("কার্ডে চাপ দিলে Record উল্টে দেখাবে","Tap the card to flip to your record"),
    "",()->{cardFlipped=!cardFlipped;show("profile");});
+  profileRow(account,"🔐",t("Password / PIN","Password / PIN"),
+   hasLock()?t("চালু আছে","On"):t("No lock","No lock"),"",this::lockSettings);
+  profileRow(account,"💾",t("Backup / Restore","Backup / Restore"),
+   t("সব data file-এ সংরক্ষণ ও ফেরত","Save all data to a file & restore"),
+   "",this::backupMenu);
+  profileRow(account,"🌐",t("ভাষা ও Theme","Language & Theme"),
+   t("বাংলা/English • Dark/Light • Accent","Bangla/English • Dark/Light • Accent"),
+   "",()->show("settings"));
+  profileRow(account,"🔐",t("Password / PIN","Password / PIN"),
+   hasLock()?t("চালু আছে","On"):t("No lock","No lock"),"",this::lockSettings);
+  profileRow(account,"💾",t("Backup / Restore","Backup / Restore"),
+   t("সব data file-এ সংরক্ষণ ও ফেরত","Save all data to a file & restore"),
+   "",this::backupMenu);
+  profileRow(account,"🌐",t("ভাষা ও Theme","Language & Theme"),
+   t("বাংলা/English • Dark/Light • Accent","Bangla/English • Dark/Light • Accent"),
+   "",()->show("settings"));
   String pendingVer=UpdateChecker.pendingVersion(this);
   LinearLayout app=profileGroup("⚙️",t("অ্যাপ ও সেটিংস","App & Settings"),
    t("Settings • Voice • Update • Backup","Settings • Voice • Update • Backup"));
@@ -3752,11 +3817,6 @@ public class MainActivity extends Activity{
     +(pendingVer.isEmpty()?t(" • সর্বশেষ version"," • latest version")
       :t(" • নতুন v"," • new v")+pendingVer+t(" এসেছে!"," available!")),
    pendingVer.isEmpty()?"":t("নতুন","NEW"),this::showUpdate);
-  profileRow(app,"💾",t("Backup / Restore","Backup / Restore"),
-   t("সব data file-এ সংরক্ষণ ও ফেরত","Save all data to a file & restore"),
-   "",this::backupMenu);
-  profileRow(app,"🔐",t("Password / PIN","Password / PIN"),
-   hasLock()?t("চালু আছে","On"):t("No lock","No lock"),"",this::lockSettings);
   profileRow(app,"🌟",t("সব Feature","All Features"),
    t("App-এর সব feature এক নজরে","Every app feature at a glance"),
    "",this::allFeatures);
@@ -5068,7 +5128,7 @@ public class MainActivity extends Activity{
  static class VoiceSegment{String text;int pauseAfterMs;
   VoiceSegment(String text,int pauseAfterMs){
    this.text=text;this.pauseAfterMs=pauseAfterMs;}}
- boolean voiceSpeaking=false;
+ boolean voiceSpeaking=false;String voiceBtnLabel="";
  VoiceEngine.Voice voiceFor(String lang,String gender){
   boolean male="male".equals(gender);
   if("en".equals(lang))return male?VoiceEngine.Voice.EN_MALE:VoiceEngine.Voice.EN_FEMALE;
@@ -5087,7 +5147,9 @@ public class MainActivity extends Activity{
  String voiceSample(String lang){return "en".equals(lang)
   ?"Assalamu alaikum. This is a sample of the English voice. Let us practise together."
   :"আসসালামু আলাইকুম। এটি বাংলা কণ্ঠের নমুনা। চলুন একসঙ্গে অনুশীলন করি।";}
- void stopVoice(){voiceSpeaking=false;VoiceEngine.init(this).stop();}
+ void stopVoice(){voiceSpeaking=false;voiceBtnLabel="";VoiceEngine.init(this).stop();}
+ String pickText(String a,String b){
+  return a!=null&&!a.trim().isEmpty()?a:(b==null?"":b);}
  void speakText(String text,String lang){
   List<VoiceSegment> segs=new ArrayList<>();
   for(String s:splitSentences(text))segs.add(new VoiceSegment(s,280));
@@ -5107,15 +5169,22 @@ public class MainActivity extends Activity{
     "🔊 Voice is off — turn it on in Settings"));return;}
   VoiceEngine engine=VoiceEngine.init(this);
   VoiceEngine.Voice voice=voiceFor(lang,gender);
-  StringBuilder sb=new StringBuilder();
-  for(VoiceSegment seg:segs){if(sb.length()>0)sb.append(" ");
-   sb.append(seg.text);}
-  String text=sb.toString();
   if(!engine.isPackDownloaded(voice)){
+   // Instant feedback + download prompt with live progress; the
+   // tapped Listen resumes automatically once the pack is ready.
+   toast(t("🔊 Voice Pack Download হচ্ছে — শেষ হলেই শোনা যাবে",
+    "🔊 Downloading voice pack — listening starts when ready"));
    showVoiceDownloadDialog(voice,()->speakSegments(segs,lang,gender,preview));
    return;}
   voiceSpeaking=true;
-  engine.speak(text,voice,voiceSpeed(),new VoiceEngine.Listener(){
+  toast(t("🔊 শুনুন শুরু হচ্ছে…","🔊 Listening…"));
+  List<VoiceEngine.Segment> esegs=new ArrayList<>();
+  for(VoiceSegment seg:segs)
+   if(seg.text!=null&&!seg.text.trim().isEmpty())
+    esegs.add(new VoiceEngine.Segment(seg.text,seg.pauseAfterMs));
+  if(esegs.isEmpty()){voiceSpeaking=false;
+   toast(t("🔊 শোনার মতো লেখা নেই","🔊 Nothing to read"));return;}
+  engine.speakSegments(esegs,voice,voiceSpeed(),new VoiceEngine.Listener(){
    public void onStart(){}
    public void onChunk(int i,int total,String chunk){}
    public void onComplete(){voiceSpeaking=false;}
@@ -5132,8 +5201,9 @@ public class MainActivity extends Activity{
  void speakQuestion(Q q,boolean withAnswer){
   if(q==null)return;
   String lang=appLang();List<VoiceSegment> segs=new ArrayList<>();
-  segs.add(new VoiceSegment(q.q(bn()),650));
+  segs.add(new VoiceSegment(pickText(q.q(bn()),q.q(!bn())),650));
   String[] opts=q.opts(bn());
+  if(opts==null||opts.length==0)opts=q.opts(!bn());
   if(opts==null)opts=new String[0];
   String[] labels=bn()?new String[]{"ক","খ","গ","ঘ"}:new String[]{"A","B","C","D"};
   for(int i=0;i<Math.min(4,opts.length);i++)
@@ -5146,6 +5216,7 @@ public class MainActivity extends Activity{
  void speakAnswer(Q q){if(q==null)return;String lang=appLang();
   List<VoiceSegment> segs=new ArrayList<>();
   String[] opts=q.opts(bn());
+  if(opts==null||opts.length==0)opts=q.opts(!bn());
   if(opts!=null&&opts.length>0)segs.add(new VoiceSegment(
    t("সঠিক উত্তর: ","Correct answer: ")+opts[0],650));
   for(String s:splitSentences(q.exp(bn())))
@@ -5153,10 +5224,12 @@ public class MainActivity extends Activity{
   speakSegments(segs,lang);}
  void speakDaily(DItem d){String lang=appLang();
   List<VoiceSegment> segs=new ArrayList<>();
-  segs.add(new VoiceSegment(d.title(bn()),550));
-  segs.add(new VoiceSegment(t("প্রশ্ন: ","Question: ")+d.q(bn()),650));
-  segs.add(new VoiceSegment(t("উত্তর: ","Answer: ")+d.a(bn()),650));
-  for(String s:splitSentences(d.detail(bn())))
+  segs.add(new VoiceSegment(pickText(d.title(bn()),d.title(!bn())),550));
+  segs.add(new VoiceSegment(t("প্রশ্ন: ","Question: ")
+   +pickText(d.q(bn()),d.q(!bn())),650));
+  segs.add(new VoiceSegment(t("উত্তর: ","Answer: ")
+   +pickText(d.a(bn()),d.a(!bn())),650));
+  for(String s:splitSentences(pickText(d.detail(bn()),d.detail(!bn()))))
    segs.add(new VoiceSegment(s,300));
   speakSegments(segs,lang);}
  void previewVoice(String lang,String gender){
@@ -5181,7 +5254,16 @@ public class MainActivity extends Activity{
   LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,dp(40));
   lp.setMargins(0,dp(6),0,dp(2));b.setLayoutParams(lp);
   b.setContentDescription(label);
-  b.setOnClickListener(v->r.run());return b;}
+  b.setOnClickListener(v->{
+   VoiceEngine eng=VoiceEngine.init(this);
+   if(voiceSpeaking&&label.equals(voiceBtnLabel)){
+    if(eng.isPaused()){eng.resume();b.setText(label);
+     toast(t("▶ আবার শুরু","▶ Resumed"));}
+    else{eng.pause();b.setText(t("⏸ Paused — আবার চাপ দিন","⏸ Paused — tap to resume"));
+     toast(t("⏸ Voice Pause — একই button-এ আবার চাপ দিলে চলবে",
+      "⏸ Paused — tap again to resume"));}}
+   else{voiceBtnLabel=label;r.run();}});
+  return b;}
  // Settings voice card: Bn/En x male/female, each selectable with its
  // own Listen/Test preview; speed is a drag slider only (no presets),
  // value shown, preview on release with the selected voice sample.
@@ -5256,7 +5338,16 @@ public class MainActivity extends Activity{
   LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,dp(40));
   lp.setMargins(0,dp(6),dp(7),0);b.setLayoutParams(lp);
   b.setContentDescription(label);
-  b.setOnClickListener(v->r.run());return b;}
+  b.setOnClickListener(v->{
+   VoiceEngine eng=VoiceEngine.init(this);
+   if(voiceSpeaking&&label.equals(voiceBtnLabel)){
+    if(eng.isPaused()){eng.resume();b.setText(label);
+     toast(t("▶ আবার শুরু","▶ Resumed"));}
+    else{eng.pause();b.setText(t("⏸ Paused — আবার চাপ দিন","⏸ Paused — tap to resume"));
+     toast(t("⏸ Voice Pause — একই button-এ আবার চাপ দিলে চলবে",
+      "⏸ Paused — tap again to resume"));}}
+   else{voiceBtnLabel=label;r.run();}});
+  return b;}
  TextView voiceBadge(String label,int bg,int fg){
   TextView b=tv(label,11,fg,true);b.setGravity(Gravity.CENTER);
   b.setSingleLine(true);b.setBackground(gd(bg,0,999));
@@ -5453,6 +5544,9 @@ public class MainActivity extends Activity{
   LinearLayout b=col();
   b.addView(tv(t("🔊 Voice Pack Download","🔊 Download Voice Pack"),
    17,ACCENT,true));
+  b.addView(tv(t("📦 Size: ","📦 Size: ")+mbText(engine.packSizeBytes(voice))
+   +t(" • Wi-Fi-তে Download ভালো, storage-এ জায়গা লাগবে",
+      " • Wi-Fi recommended, needs free storage"),13,ACCENT,true));
   b.addView(tv(t(
    "একবার Download করলেই offline চলবে। Phone-এর voice নয়, app-এর নিজের bundled voice।",
    "Download once, then it works offline. Not the phone voice — the app's own bundled voice."),
@@ -5486,6 +5580,8 @@ public class MainActivity extends Activity{
   LinearLayout c=card();
   c.addView(tv(t("🔊 Voice শোনা","🔊 Voice Reading"),16,ACCENT,true));
   toggleRow(c,"🔊",t("Voice চালু","Voice on"),"voice_enabled",true);
+  toggleRow(c,"⏭️",t("পরের প্রশ্ন auto শুনুন","Autoplay next question"),
+   "voice_autoplay",false);
   c.addView(tv(t("প্রশ্ন, Option, উত্তর ও বিস্তারিত শোনা যাবে। এটি bundled offline synthetic voice — মানুষের কণ্ঠ নয়, phone-এর voice list নয়।",
    "Listen to questions, options, answers and details. This is a bundled offline synthetic voice — not a human voice, not your phone's voice list."),
    12.5f,MUTED));
@@ -5539,6 +5635,7 @@ public class MainActivity extends Activity{
    public void onStartTrackingTouch(SeekBar sb){}
    public void onStopTrackingTouch(SeekBar sb){
     // live preview on release, selected voice sample sentence
+    VoiceEngine.init(MainActivity.this).setLiveSpeed(voiceSpeed());
     String lang=appLang();previewVoice(lang,voiceGender(lang));}});
   c.addView(speed);
   LinearLayout ends=row();
