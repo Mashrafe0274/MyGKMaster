@@ -1,6 +1,6 @@
 package com.mashrafe.mygkmaster;
-import android.app.*;import android.content.*;import android.graphics.*;import android.graphics.drawable.*;
-import android.media.*;import android.net.Uri;import android.os.*;import android.provider.Settings;
+import android.animation.*;import android.app.*;import android.content.*;import android.database.Cursor;import android.graphics.*;import android.graphics.drawable.*;
+import android.media.*;import android.net.Uri;import android.os.*;import android.provider.DocumentsContract;import android.provider.OpenableColumns;import android.provider.Settings;
 import android.text.*;import android.util.JsonReader;import android.util.JsonToken;
 import android.view.*;import android.widget.*;
 import android.window.OnBackInvokedDispatcher;
@@ -954,7 +954,7 @@ public class MainActivity extends Activity{
 
  // ---------- lifecycle ----------
  Handler handler=new Handler(Looper.getMainLooper());
- Runnable bankTick=new Runnable(){public void run(){fetchBank();fetchDaily();checkRevisionReminders();checkDailyNotifQueue();handler.postDelayed(this,5*60*1000L);}};
+ Runnable bankTick=new Runnable(){public void run(){fetchBank();fetchDaily();checkRevisionReminders();checkDailyNotifQueue();autoBackup(false,null);handler.postDelayed(this,5*60*1000L);}};
  protected void onCreate(Bundle s){super.onCreate(s);palette();loadDataAsync();
   // Predictive back (Android 13+): route the system back gesture/button
   // through the same onBackPressed() history logic below.
@@ -1032,7 +1032,7 @@ public class MainActivity extends Activity{
   String open=i==null?null:i.getStringExtra("open_screen");
   if(open!=null&&!open.isEmpty()){pendingOpen=open;
    if(sp().getBoolean("intro_done",false)&&(!hasLock()||unlocked))openPendingOrHome();}}
- protected void onResume(){super.onResume();Prefs.scheduleAll(this);
+ protected void onResume(){super.onResume();Prefs.scheduleAll(this);autoBackup(false,null);
   fetchBank();fetchDaily();
   ensureDailyNotifications();checkRevisionReminders();checkDailyNotifQueue();
   String pend=UpdateChecker.pendingVersion(this);
@@ -1054,7 +1054,8 @@ public class MainActivity extends Activity{
   pausedAt=0;handler.removeCallbacks(bankTick);handler.postDelayed(bankTick,5*60*1000L);}
  long pausedAt=0;
  protected void onPause(){super.onPause();handler.removeCallbacks(bankTick);
-  pausedAt=System.currentTimeMillis();stopTimer();saveQuizState();}
+  pausedAt=System.currentTimeMillis();stopTimer();saveQuizState();
+  autoBackup(false,null);} // always-on automatic backup on leaving
  protected void onStart(){super.onStart();
   if(pausedAt>0&&hasLock()&&unlocked&&System.currentTimeMillis()-pausedAt>60000){
    unlocked=false;if(sp().getBoolean("intro_done",false))showLock();}}
@@ -1602,8 +1603,8 @@ public class MainActivity extends Activity{
   drawerItem(app,"🔒",t("Privacy","Privacy"),
    t("সব তথ্য শুধু এই ফোনেই থাকে","All data stays on this phone"),
    "",false,false,()->info(t("🔒 Privacy","🔒 Privacy"),
-    t("আপনার সব তথ্য (Profile, Points, Record) শুধু এই ফোনেই থাকে। App শুধু GitHub থেকে নতুন প্রশ্ন (quiz-bank.json), প্রতিদিনের আপডেট (daily-updates.json) ও App Update যাচাই করে — কোনো ব্যক্তিগত তথ্য পাঠানো হয় না।",
-      "All your data (profile, points, records) stays on this phone. The app only checks GitHub for new questions (quiz-bank.json), Daily Update (daily-updates.json) and app updates — no personal data is sent.")));
+    t("আপনার সব তথ্য (Profile, Points, Record) শুধু এই ফোনেই থাকে। App শুধু GitHub থেকে নতুন প্রশ্ন (quiz-bank.json), প্রতিদিনের আপডেট (daily-updates.json) ও App Update যাচাই করে — কোনো ব্যক্তিগত তথ্য পাঠানো হয় না। Automatic Backup শুধু আপনার বেছে নেওয়া folder-এই (File Manager/Drive) লেখে।",
+      "All your data (profile, points, records) stays on this phone. The app only checks GitHub for new questions (quiz-bank.json), Daily Update (daily-updates.json) and app updates — no personal data is sent. Automatic backup writes only to the folder you chose (file manager/Drive).")));
   drawerItem(app,"👨‍💻",t("Developer Info","Developer Info"),
    "Md. Mashrafe Fardoush","",false,false,this::devInfo);
   drawerItem(app,"🐞",t("Bug Report","Bug Report"),
@@ -1613,7 +1614,7 @@ public class MainActivity extends Activity{
   prog.setElevation(dp(2));prog.setPadding(dp(14),dp(12),dp(14),dp(12));
   LinearLayout.LayoutParams prlp=new LinearLayout.LayoutParams(-1,-2);
   prlp.setMargins(dp(12),dp(9),dp(12),dp(5));prog.setLayoutParams(prlp);
-  LinearLayout pr=row();pr.addView(drawerTile("🏆",42,20));
+  LinearLayout pr=row();pr.addView(drawerTile(levelEmoji(level()),42,20));
   LinearLayout ptx=col();ptx.setPadding(dp(11),0,dp(2),0);
   TextView pt=tv(levelTitle()+" • Level "+num(level()),14.5f,TEXT,true);
   pt.setSingleLine(true);pt.setEllipsize(TextUtils.TruncateAt.END);ptx.addView(pt);
@@ -1622,10 +1623,10 @@ public class MainActivity extends Activity{
   pr.addView(ptx,new LinearLayout.LayoutParams(0,-2,1));
   pr.addView(drawerBadge("⭐ "+num(points()),false));
   prog.addView(pr,fullRow());gap(prog,8);
-  prog.addView(progressBar((points()%500)/500f,ACCENT));
+  prog.addView(progressBar((points()%500)/500f,levelColor(level())));
   prog.setClickable(true);prog.setFocusable(true);
-  prog.setContentDescription(t("পরিসংখ্যান খুলুন","Open statistics"));
-  prog.setOnClickListener(v->{closeDrawer();show("stats");});
+  prog.setContentDescription(t("সব Level দেখুন","See all levels"));
+  prog.setOnClickListener(v->{closeDrawer();showLevels();});
   list.addView(prog);
   TextView foot=tv("My GK Master v"+UpdateChecker.currentVersion(this)
    +" • "+t("জ্ঞান বাড়ান, Master হোন","Grow knowledge, be a Master"),11.5f,MUTED);
@@ -1713,15 +1714,117 @@ public class MainActivity extends Activity{
   if(s.equals("home"))handler.postDelayed(this::maybeUpdatePopup,350);}
  long points(){Object v=sp().getAll().get("points");return v instanceof Number?((Number)v).longValue():0;}
  int level(){return (int)(points()/500)+1;}
+ // Every level has its own emoji + colour; titles step up at
+ // 3 / 7 / 12 / 20. Level N needs (N-1)*500 total points.
+ static final String[] LEVEL_EMOJI={"🌱","🌿","📚","📖","✏️","🎯",
+  "🧠","🔍","💡","🚀","⭐","🏆","🎖️","🥈","🥇","💎","🔥","⚡",
+  "🌟","👑"};
+ static final int[] LEVEL_COLORS={0xFF22C55E,0xFF16A34A,0xFF0D9488,
+  0xFF0891B2,0xFF0284C7,0xFF2563EB,0xFF4F46E5,0xFF7C3AED,
+  0xFF9333EA,0xFFC026D3,0xFFDB2777,0xFFE11D48,0xFFEA580C,
+  0xFFF59E0B,0xFFD97706,0xFF0EA5E9,0xFFDC2626,0xFFF97316,
+  0xFFEAB308,0xFFD4AF37};
+ String levelEmoji(int lv){
+  return LEVEL_EMOJI[Math.min(LEVEL_EMOJI.length-1,Math.max(0,lv-1))];}
+ int levelColor(int lv){
+  return LEVEL_COLORS[Math.min(LEVEL_COLORS.length-1,Math.max(0,lv-1))];}
+ String levelTitleFor(int lv){
+  if(lv>=20)return "GK Master";
+  if(lv>=12)return "GK Expert";
+  if(lv>=7)return "GK Explorer";
+  if(lv>=3)return t("জ্ঞানপিপাসু","Knowledge Seeker");
+  return t("নতুন শিক্ষার্থী","Beginner");}
+ long levelPointsRequired(int lv){return Math.max(0,lv-1)*500L;}
+ long pointsToNextLevel(){return 500-(points()%500);}
+ TextView levelBadge(int lv){
+  TextView b=tv(levelEmoji(lv)+" Level "+num(lv),13,0xFFFFFFFF,true);
+  b.setGravity(Gravity.CENTER);b.setSingleLine(true);
+  b.setBackground(gd(levelColor(lv),0,999));
+  b.setPadding(dp(12),dp(6),dp(12),dp(6));return b;}
+ // Tap any Level -> full list: emoji, colour, title and the exact
+ // total points each level needs, with current/next marked.
+ void showLevels(){
+  int cur=level();long pts=points();
+  LinearLayout b=col();
+  b.addView(tv(t("🎚️ সব Level","🎚️ All Levels"),19,TEXT,true));
+  LinearLayout head=row();head.setPadding(0,dp(8),0,dp(2));
+  head.addView(levelBadge(cur));
+  TextView ht=tv("  "+levelTitleFor(cur)+" • ⭐ "+num(pts)+" Points",
+   14,TEXT,true);head.addView(ht,new LinearLayout.LayoutParams(0,-2,1));
+  b.addView(head);
+  b.addView(progressBar((pts%500)/500f,levelColor(cur)));
+  b.addView(tv(t("পরের Level ","Next: Level ")+num(cur+1)
+   +t("-এর জন্য আর "," needs ")+num(pointsToNextLevel())
+   +t(" Points লাগবে (মোট "," more points (")
+   +num(levelPointsRequired(cur+1))+t(" Points)"," points total)"),
+   13,MUTED));
+  gap(b,6);
+  int maxLv=Math.max(25,cur+3);
+  for(int lv=1;lv<=maxLv;lv++){
+   LinearLayout r=row();r.setPadding(dp(8),dp(7),dp(8),dp(7));
+   boolean isCur=lv==cur,done=lv<cur;
+   r.setBackground(gd(isCur?CARD2:CARD,
+    isCur?levelColor(lv):BORDER,14));
+   LinearLayout.LayoutParams rlp=new LinearLayout.LayoutParams(-1,-2);
+   rlp.setMargins(0,dp(3),0,dp(3));r.setLayoutParams(rlp);
+   TextView em=tv(levelEmoji(lv),18,0xFFFFFFFF,true);
+   em.setGravity(Gravity.CENTER);em.setIncludeFontPadding(false);
+   GradientDrawable eg=new GradientDrawable();
+   eg.setShape(GradientDrawable.OVAL);eg.setColor(levelColor(lv));
+   em.setBackground(eg);
+   em.setLayoutParams(new LinearLayout.LayoutParams(dp(42),dp(42)));
+   r.addView(em);
+   LinearLayout tx=col();tx.setPadding(dp(10),0,dp(6),0);
+   tx.addView(tv("Level "+num(lv)+" • "+levelTitleFor(lv),
+    14.5f,TEXT,true));
+   tx.addView(tv(t("মোট ","")+num(levelPointsRequired(lv))
+    +t(" Points লাগবে"," points required"),12,MUTED));
+   r.addView(tx,new LinearLayout.LayoutParams(0,-2,1));
+   TextView st=tv(isCur?t("▶ এখন এখানে","▶ You are here")
+     :done?t("✅ হয়ে গেছে","✅ Done")
+     :t("আর ","")+num(levelPointsRequired(lv)-pts)
+      +t(" Points বাকি"," points to go"),
+    12,isCur?levelColor(lv):done?GOOD:MUTED,true);
+   st.setGravity(Gravity.END);r.addView(st);
+   r.setContentDescription("Level "+lv+" "+levelTitleFor(lv)+" "
+    +levelPointsRequired(lv)+" points");
+   b.addView(r);}
+  b.addView(tv(t("প্রতি Level-এ ৫০০ Points করে বাড়ে — Level ২৫-এর পরেও একইভাবে চলতে থাকবে।",
+   "Each level is 500 points — it keeps going the same way past Level 25."),
+   12,MUTED));
+  Dialog d=dialog(b);
+  addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
+ // Level progress card (Home + Profile): coloured badge, bar to the
+ // next level, exact points still needed; tap opens all levels.
+ LinearLayout levelProgressCard(){
+  int cur=level();long pts=points();
+  LinearLayout c=card();c.setPadding(dp(13),dp(11),dp(13),dp(11));
+  c.setBackground(gd(CARD,levelColor(cur),16));
+  LinearLayout r=row();
+  r.addView(levelBadge(cur));
+  TextView tx=tv("  "+levelTitleFor(cur),15,TEXT,true);
+  tx.setSingleLine(true);tx.setEllipsize(TextUtils.TruncateAt.END);
+  r.addView(tx,new LinearLayout.LayoutParams(0,-2,1));
+  r.addView(tv("⭐ "+num(pts),14,ACCENT,true));
+  r.addView(arrowView());c.addView(r);gap(c,7);
+  c.addView(progressBar((pts%500)/500f,levelColor(cur)));gap(c,4);
+  c.addView(tv(levelEmoji(cur+1)+" Level "+num(cur+1)
+   +t("-এর জন্য আর "," needs ")+num(pointsToNextLevel())
+   +t(" Points লাগবে"," more points"),12.5f,MUTED,true));
+  c.setClickable(true);c.setFocusable(true);
+  c.setContentDescription(t("Level ","Level ")+cur+" "+levelTitleFor(cur)
+   +t(" — সব Level দেখতে চাপ দিন"," — tap to see all levels"));
+  c.setOnClickListener(v->showLevels());
+  return c;}
 
  // ---------- home ----------
- void statCard(LinearLayout r,String icon,String label,String val){
+ LinearLayout statCard(LinearLayout r,String icon,String label,String val){
   LinearLayout c=new LinearLayout(this);c.setOrientation(LinearLayout.VERTICAL);
   c.setGravity(Gravity.CENTER);c.setBackground(gd(CARD,BORDER,16));c.setPadding(dp(6),dp(10),dp(6),dp(10));
   c.addView(tv(icon,21,TEXT));TextView v=tv(val,15,ACCENT,true);v.setGravity(Gravity.CENTER);c.addView(v);
   TextView l=tv(label,12,MUTED);l.setGravity(Gravity.CENTER);c.addView(l);
   LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);
-  lp.setMargins(dp(5),dp(4),dp(5),dp(4));r.addView(c,lp);}
+  lp.setMargins(dp(5),dp(4),dp(5),dp(4));r.addView(c,lp);return c;}
  void screenHome(){String name=sp().getString("p_name","");
   LinearLayout grow=row();grow.setPadding(dp(16),dp(8),dp(14),dp(2));
   TextView g=tv(name.isEmpty()?t("স্বাগতম! 👋","Welcome! 👋"):t("স্বাগতম, ","Welcome, ")+name+" 👋",18,TEXT,true);
@@ -1736,9 +1839,15 @@ public class MainActivity extends Activity{
   pullHint.setPadding(dp(16),0,dp(16),dp(2));content.addView(pullHint);
   LinearLayout r=row();r.setPadding(dp(10),0,dp(10),0);
   statCard(r,"⭐",t("Points","Points"),num(points()));
-  statCard(r,"🎚️",t("Level","Level"),num(level()));
+  LinearLayout lvCard=statCard(r,levelEmoji(level()),
+   t("Level","Level"),num(level()));
+  lvCard.setBackground(gd(CARD,levelColor(level()),16));
+  lvCard.setClickable(true);lvCard.setFocusable(true);
+  lvCard.setContentDescription(t("সব Level দেখুন","See all levels"));
+  lvCard.setOnClickListener(v->showLevels());
   statCard(r,"🔥",t("Streak (দিন)","Streak (days)"),num(sp().getInt("streak",0)));
   content.addView(r);
+  content.addView(levelProgressCard());
   LinearLayout hero=card();
   GradientDrawable hg=new GradientDrawable(GradientDrawable.Orientation.TL_BR,
    new int[]{0xFF0B4229,0xFF052E1B,0xFF02140C});
@@ -3048,7 +3157,7 @@ public class MainActivity extends Activity{
    +(q.exp(bn()).isEmpty()?"":"\n"+q.exp(bn())));
   reviewCodes.append(ok?'C':pos==-2?'B':pos<0?'T':'W');
   review.add((ok?"✅ ":pos==-2?"⏭ ":pos<0?"⏰ ":"❌ ")+q.q(bn())+"\n"+t("সঠিক উত্তর: ","Correct answer: ")+correct);
-  sound(modelMode?660:ok?1046:220,modelMode?80:ok?160:220);
+  if(modelMode)sound(660,80);else if(ok)correctSound();else wrongSound();
   if(sp().getBoolean("vibrate",true))try{((Vibrator)getSystemService(VIBRATOR_SERVICE))
    .vibrate(modelMode?40:ok?40:120);}catch(Exception ignored){}
   Button next=accentBtn(qIdx+1>=quizQs.size()?t("🏁 Result দেখুন","🏁 See Result"):t("▶ পরের প্রশ্ন","▶ Next Question"));
@@ -3153,7 +3262,8 @@ public class MainActivity extends Activity{
   TextView big=tv("🏆",34,TEXT);big.setGravity(Gravity.CENTER);c.addView(big);
   TextView sc=tv(num(resCorrect)+"/"+num(resTotal)+t(" সঠিক"," correct"),20,ACCENT,true);
   sc.setGravity(Gravity.CENTER);c.addView(sc);
-  TextView pt=tv("⭐ +"+num(resScore)+" Points • Level "+num(resLevel),16,TEXT,true);
+  TextView pt=tv("⭐ +"+num(resScore)+" Points • "
+   +levelEmoji(resLevel)+" Level "+num(resLevel),16,TEXT,true);
   pt.setGravity(Gravity.CENTER);c.addView(pt);
   double cut=resCutPer>0?resWrong/(double)resCutPer:0;
   double totalMark=resCorrect-cut;
@@ -3262,13 +3372,28 @@ public class MainActivity extends Activity{
   resumedQuestion=!o.optBoolean("answered");
   screen="quiz";buildScaffold();showQuestion();
  }catch(Exception e){show("home");}}
- void sound(int freq,int ms){if(!sp().getBoolean("sound",true)||!quizActive)return;
-  new Thread(()->{try{int rate=44100;int n=rate*ms/1000;short[] buf=new short[n];
-   for(int i=0;i<n;i++)buf[i]=(short)(Math.sin(2*Math.PI*freq*i/rate)*12000*(1.0-i/(double)n));
+ void sound(int freq,int ms){playTones(new int[]{freq},new int[]{ms});}
+ void correctSound(){playTones(new int[]{880,1318},new int[]{90,150});}
+ void wrongSound(){playTones(new int[]{220,165},new int[]{140,190});}
+ // Short two-tone feedback: correct rises, wrong falls. Always
+ // respects the Sound setting; generated on a background thread.
+ void playTones(int[] freqs,int[] mss){
+  if(!sp().getBoolean("sound",true))return;
+  new Thread(()->{try{int rate=44100,total=0;
+   for(int ms:mss)total+=rate*ms/1000;
+   short[] buf=new short[total];int pos=0;
+   for(int t=0;t<freqs.length;t++){int n=rate*mss[t]/1000;
+    for(int i=0;i<n&&pos<total;i++,pos++){
+     double env=Math.min(1.0,i/(rate*0.012))
+      *Math.min(1.0,(n-i)/(rate*0.03));
+     buf[pos]=(short)(Math.sin(2*Math.PI*freqs[t]*i/rate)
+      *11000*Math.max(0,env));}}
    AudioTrack at=new AudioTrack(AudioManager.STREAM_MUSIC,rate,
-    AudioFormat.CHANNEL_OUT_MONO,AudioFormat.ENCODING_PCM_16BIT,n*2,AudioTrack.MODE_STATIC);
-   at.write(buf,0,n);at.play();Thread.sleep(ms+60);at.release();}catch(Exception ignored){}}).start();}
-
+    AudioFormat.CHANNEL_OUT_MONO,AudioFormat.ENCODING_PCM_16BIT,
+    total*2,AudioTrack.MODE_STATIC);
+   at.write(buf,0,total);at.play();
+   Thread.sleep(total*1000L/rate+80);at.release();}
+  catch(Exception ignored){}}).start();}
  // ---------- stats & achievements ----------
  LinearLayout progressBar(float ratio,int color){
   LinearLayout bar=row();bar.setBackground(gd(CARD2,BORDER,8));
@@ -3348,15 +3473,19 @@ public class MainActivity extends Activity{
   lr.addView(tv(num(into)+"/"+num(500),12.5f,soft,true));hero.addView(lr);gap(hero,5);
   LinearLayout bar=row();bar.setBackground(gd(0xFF123524,0xFFD4AF37,8));
   bar.setLayoutParams(new LinearLayout.LayoutParams(-1,dp(10)));
-  View fill=new View(this);fill.setBackground(gd(0xFFD4AF37,0,8));
+  View fill=new View(this);fill.setBackground(gd(levelColor(level()),0,8));
   fill.setLayoutParams(new LinearLayout.LayoutParams(0,-1,
    Math.max(0.001f,into/500f)));
   View rest=new View(this);
   rest.setLayoutParams(new LinearLayout.LayoutParams(0,-1,
    Math.max(0.001f,1-into/500f)));
   bar.addView(fill);bar.addView(rest);hero.addView(bar);gap(hero,4);
-  hero.addView(tv(t("আর ","")+num(500-into)+
-   t(" Points হলেই Level "," more points to Level ")+num(level()+1),12,soft));
+  hero.addView(tv(levelEmoji(level()+1)+t(" আর "," ")+num(500-into)+
+   t(" Points হলেই Level "," more points to Level ")+num(level()+1)
+   +t(" • Level-এ চাপ দিলে সব Level"," • tap for all levels"),12,soft));
+  hero.setClickable(true);hero.setFocusable(true);
+  hero.setContentDescription(t("সব Level দেখুন","See all levels"));
+  hero.setOnClickListener(v->showLevels());
   content.addView(hero);
   // ---- summary tiles ----
   LinearLayout r1=row();r1.setPadding(dp(10),0,dp(10),0);
@@ -3640,6 +3769,8 @@ public class MainActivity extends Activity{
 
  // ---------- profile ----------
  boolean cardFlipped=false,cardAnimating=false;
+ float cardFlipAngle=0f;int cardFlipGen=0;ValueAnimator cardFlipAnim=null;
+ Bitmap cachedQr=null;String cachedQrKey="";
  Bitmap cachedProfile=null;String cachedProfileUri="";
  Bitmap profileBitmap(){String uri=sp().getString("p_photo","");
   if(uri.isEmpty()){cachedProfile=null;cachedProfileUri="";return null;}
@@ -3673,11 +3804,7 @@ public class MainActivity extends Activity{
    id=String.format(Locale.US,"%04d %04d",1000+r.nextInt(9000),1000+r.nextInt(9000));
    sp().edit().putString("member_id",id).apply();}return id;}
  String levelTitle(){int lv=level();
-  if(lv>=20)return t("👑 GK Master","👑 GK Master");
-  if(lv>=12)return t("🏆 GK Expert","🏆 GK Expert");
-  if(lv>=7)return t("🧠 GK Explorer","🧠 GK Explorer");
-  if(lv>=3)return t("📚 জ্ঞানপিপাসু","📚 Knowledge Seeker");
-  return t("🌱 নতুন শিক্ষার্থী","🌱 Beginner");}
+  return levelEmoji(lv)+" "+levelTitleFor(lv);}
  FrameLayout avatarView(int size,int bgCol,int fgCol){
   FrameLayout f=new FrameLayout(this);
   f.setLayoutParams(new LinearLayout.LayoutParams(dp(size),dp(size)));
@@ -3705,13 +3832,13 @@ public class MainActivity extends Activity{
   cell.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));return cell;}
  // ---- Profile (matches approved design) ----
  boolean reducedMotion(){
-  try{return Settings.Global.getFloat(getContentResolver(),
-   Settings.Global.ANIMATOR_DURATION_SCALE,1f)==0f;}
+  try{if(!ValueAnimator.areAnimatorsEnabled())return true;
+   return Settings.Global.getFloat(getContentResolver(),
+     Settings.Global.ANIMATOR_DURATION_SCALE,1f)==0f
+    ||Settings.Global.getFloat(getContentResolver(),
+     Settings.Global.TRANSITION_ANIMATION_SCALE,1f)==0f;}
   catch(Exception e){return false;}}
- int levelRingColor(){int lv=level();
-  if(lv>=20)return 0xFFFFE9A8;if(lv>=12)return 0xFFFFD700;
-  if(lv>=7)return 0xFFF5C542;if(lv>=3)return 0xFFD4AF37;
-  return 0xFFC9A227;}
+ int levelRingColor(){return levelColor(level());}
  String plainLevelTitle(){String s=levelTitle();
   int i=s.indexOf(' ');return i>0?s.substring(i+1):s;}
  long joinDateMs(){long ms=sp().getLong("member_since",0);
@@ -3740,6 +3867,8 @@ public class MainActivity extends Activity{
   if(best==null)return new String[]{t("এখনো নেই","None yet"),""};
   return new String[]{(bn()?best[0]:best[1]),num(bestAcc)+"%" };}
  Bitmap qrBitmap(String text,int size){
+  String key=size+"\n"+text;
+  if(cachedQr!=null&&key.equals(cachedQrKey))return cachedQr;
   try{Map<com.google.zxing.EncodeHintType,Object> hints=new HashMap<>();
    hints.put(com.google.zxing.EncodeHintType.CHARACTER_SET,"UTF-8");
    hints.put(com.google.zxing.EncodeHintType.MARGIN,1);
@@ -3747,12 +3876,14 @@ public class MainActivity extends Activity{
     com.google.zxing.qrcode.decoder.ErrorCorrectionLevel.M);
    com.google.zxing.common.BitMatrix m=new com.google.zxing.qrcode.QRCodeWriter()
     .encode(text,com.google.zxing.BarcodeFormat.QR_CODE,size,size,hints);
-   Bitmap b=Bitmap.createBitmap(size,size,Bitmap.Config.ARGB_8888);
-   for(int y=0;y<size;y++)for(int x=0;x<size;x++)
-    b.setPixel(x,y,m.get(x,y)?0xFF052E1B:0xFFFFFFFF);
-   return b;}catch(Exception e){return null;}}
+   int[] px=new int[size*size];
+   for(int y=0;y<size;y++){int row=y*size;
+    for(int x=0;x<size;x++)px[row+x]=m.get(x,y)?0xFF052E1B:0xFFFFFFFF;}
+   Bitmap b=Bitmap.createBitmap(px,size,size,Bitmap.Config.ARGB_8888);
+   cachedQr=b;cachedQrKey=key;return b;}catch(Exception e){return null;}}
  void screenProfile(){
-  cardFlipped=false;cardAnimating=false;
+  cardFlipGen++;if(cardFlipAnim!=null){cardFlipAnim.cancel();cardFlipAnim=null;}
+  cardFlipped=false;cardAnimating=false;cardFlipAngle=0f;
   LinearLayout head=row();head.setPadding(dp(16),dp(12),dp(14),dp(4));
   LinearLayout ht=col();
   ht.addView(tv(t("প্রোফাইল","Profile"),24,TEXT,true));
@@ -3765,6 +3896,7 @@ public class MainActivity extends Activity{
   edit.setOnClickListener(v->editProfile());head.addView(edit);
   content.addView(head);
   content.addView(memberCard());
+  content.addView(levelProgressCard());
   // goal: one line only
   String goal=sp().getString("p_goal","").trim();
   LinearLayout goalCard=card();goalCard.setPadding(dp(13),dp(11),dp(13),dp(11));
@@ -3818,7 +3950,7 @@ public class MainActivity extends Activity{
   LinearLayout dr=row();
   dr.addView(drawerTile("⚙️",40,19));
   LinearLayout dt=col();dt.setPadding(dp(11),0,dp(4),0);
-  dt.addView(tv(t("সেটিংস খুলুন","Open Settings"),16,ACCENT,true));
+  dt.addView(tv(t("সেটিংস","Settings"),16,ACCENT,true));
   TextView dsub=tv(t("ভাষা, Theme, Notification, Backup",
    "Language, Theme, Notification, Backup"),12,MUTED);
   dsub.setSingleLine(true);dsub.setEllipsize(TextUtils.TruncateAt.END);
@@ -3826,7 +3958,7 @@ public class MainActivity extends Activity{
   dr.addView(dt,new LinearLayout.LayoutParams(0,-2,1));
   dr.addView(arrowView());door.addView(dr);
   door.setClickable(true);door.setFocusable(true);
-  door.setContentDescription(t("সেটিংস খুলুন","Open Settings"));
+  door.setContentDescription(t("সেটিংস","Settings"));
   door.setOnClickListener(v->show("settings"));
   content.addView(door);
   gap(content,18);}
@@ -3953,37 +4085,12 @@ public class MainActivity extends Activity{
      .start();}
    r.addView(cell,new LinearLayout.LayoutParams(0,-2,1));}
   c.addView(r);content.addView(c);}
- LinearLayout memberCard(){
-  int cream=0xFFFFF8E7,soft=0xFFE8DCC0,amber=0xFFFFD700,gold=0xFFD4AF37;
-  FrameLayout wrap=new FrameLayout(this);
-  LinearLayout.LayoutParams wlp=new LinearLayout.LayoutParams(-1,-2);
-  wlp.setMargins(dp(14),dp(6),dp(14),dp(8));wrap.setLayoutParams(wlp);
-  wrap.setClipChildren(true);
-  LinearLayout c=col();c.setPadding(dp(15),dp(12),dp(15),dp(11));
-  c.setElevation(dp(8));
+ LinearLayout memberCardFace(int cream,int amber,int gold){
+  LinearLayout face=col();face.setPadding(dp(15),dp(12),dp(15),dp(11));
+  face.setElevation(dp(8));
   GradientDrawable g=new GradientDrawable(GradientDrawable.Orientation.TL_BR,
    new int[]{0xFF0B4229,0xFF052E1B,0xFF02140C});
-  g.setCornerRadius(dp(20));g.setStroke(dp(2),gold);c.setBackground(g);
-  wrap.addView(c,new FrameLayout.LayoutParams(-1,-2));
-  // subtle shine sweep (skipped with reduced motion)
-  if(!reducedMotion()){
-   View shine=new View(this);
-   GradientDrawable sg=new GradientDrawable(
-    GradientDrawable.Orientation.LEFT_RIGHT,
-    new int[]{0x00FFFFFF,0x22FFFFFF,0x00FFFFFF});
-   shine.setBackground(sg);
-   FrameLayout.LayoutParams slp=new FrameLayout.LayoutParams(dp(90),-1);
-   shine.setLayoutParams(slp);shine.setTranslationX(-dp(120));
-   shine.setClickable(false);shine.setFocusable(false);
-   wrap.addView(shine);
-   Runnable[] sweep=new Runnable[1];
-   sweep[0]=()->{if(!wrap.isAttachedToWindow()||!"profile".equals(screen))return;
-    shine.setTranslationX(-dp(120));
-    shine.animate().translationX(wrap.getWidth()+dp(40))
-     .setDuration(1600)
-     .setInterpolator(new android.view.animation.DecelerateInterpolator())
-     .withEndAction(()->handler.postDelayed(sweep[0],4200)).start();};
-   wrap.postDelayed(sweep[0],700);}
+  g.setCornerRadius(dp(20));g.setStroke(dp(2),gold);face.setBackground(g);
   LinearLayout top=row();
   Views.Logo logo=new Views.Logo(this,gold);
   logo.setLayoutParams(new LinearLayout.LayoutParams(dp(30),dp(30)));
@@ -3999,12 +4106,69 @@ public class MainActivity extends Activity{
   sealBg.setShape(GradientDrawable.OVAL);sealBg.setColor(0x33000000);
   sealBg.setStroke(dp(1),gold);seal.setBackground(sealBg);
   seal.setLayoutParams(new LinearLayout.LayoutParams(dp(40),dp(40)));
-  top.addView(seal);c.addView(top);
+  top.addView(seal);face.addView(top);
   View divider=new View(this);divider.setBackgroundColor(0x88D4AF37);
   LinearLayout.LayoutParams dlp=new LinearLayout.LayoutParams(-1,dp(1));
   dlp.setMargins(0,dp(9),0,dp(10));divider.setLayoutParams(dlp);
-  c.addView(divider);
-  FrameLayout flipBox=new FrameLayout(this);
+  face.addView(divider);return face;}
+ LinearLayout memberCard(){
+  int cream=0xFFFFF8E7,soft=0xFFE8DCC0,amber=0xFFFFD700,gold=0xFFD4AF37;
+  // The WHOLE card flips: two full faces (back pre-rotated 180
+  // degrees) inside one rotating wrap, driven by ONE animator
+  // 0<->180. The old two-step 0->90 / -90->0 animators stalled a
+  // frame at edge-on, mismatched velocity at the join, and the
+  // camera distance multiplied density twice (dp(1400)*density),
+  // so perspective was almost flat and it looked like a squash.
+  final int gen=cardFlipGen;
+  FrameLayout wrap=new FrameLayout(this);
+  // Padding gives the elevation shadow + lift room inside the
+  // hardware layer used during the flip (no shadow pop at the
+  // ends); margins shrink by the same amount, layout unchanged.
+  wrap.setPadding(dp(12),dp(12),dp(12),dp(12));
+  LinearLayout.LayoutParams wlp=new LinearLayout.LayoutParams(-1,-2);
+  wlp.setMargins(dp(2),dp(-6),dp(2),dp(-4));wrap.setLayoutParams(wlp);
+  wrap.setClipChildren(false);wrap.setClipToPadding(false);
+  LinearLayout frontFace=memberCardFace(cream,amber,gold);
+  LinearLayout backFace=memberCardFace(cream,amber,gold);
+  backFace.setRotationY(180f); // text reads correctly at 180
+  FrameLayout.LayoutParams faceLp=new FrameLayout.LayoutParams(-1,-2);
+  faceLp.gravity=Gravity.FILL; // both faces exactly the same height
+  wrap.addView(frontFace,faceLp);
+  FrameLayout.LayoutParams faceLp2=new FrameLayout.LayoutParams(-1,-2);
+  faceLp2.gravity=Gravity.FILL;wrap.addView(backFace,faceLp2);
+  // Shine sweep clipped to the rounded card, fully paused during
+  // a flip (it used to keep redrawing across the rotating card).
+  // Skipped entirely with reduced motion.
+  final View[] shineBox=new View[1];final Runnable[] sweep=new Runnable[1];
+  if(!reducedMotion()){
+   FrameLayout shineClip=new FrameLayout(this);
+   shineClip.setClipToOutline(true);shineClip.setClickable(false);
+   shineClip.setFocusable(false);
+   shineClip.setImportantForAccessibility(
+    View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+   shineClip.setOutlineProvider(new ViewOutlineProvider(){
+    public void getOutline(View v,Outline o){
+     o.setRoundRect(0,0,v.getWidth(),v.getHeight(),dp(20));}});
+   View shine=new View(this);
+   GradientDrawable sg=new GradientDrawable(
+    GradientDrawable.Orientation.LEFT_RIGHT,
+    new int[]{0x00FFFFFF,0x22FFFFFF,0x00FFFFFF});
+   shine.setBackground(sg);shine.setClickable(false);
+   shine.setFocusable(false);shine.setTranslationX(-dp(120));
+   shineClip.addView(shine,new FrameLayout.LayoutParams(dp(90),-1));
+   FrameLayout.LayoutParams sclp=new FrameLayout.LayoutParams(-1,-1);
+   sclp.setMargins(dp(12),dp(12),dp(12),dp(12));
+   wrap.addView(shineClip,sclp);shineBox[0]=shineClip;
+   sweep[0]=()->{if(gen!=cardFlipGen||cardAnimating
+      ||!wrap.isAttachedToWindow()||!"profile".equals(screen))return;
+    shine.setTranslationX(-dp(120));
+    shine.animate().translationX(wrap.getWidth()+dp(40))
+     .setDuration(1600)
+     .setInterpolator(new android.view.animation.DecelerateInterpolator())
+     .withEndAction(()->{if(gen==cardFlipGen&&!cardAnimating
+       &&wrap.isAttachedToWindow())
+       handler.postDelayed(sweep[0],4200);}).start();};
+   wrap.postDelayed(sweep[0],700);}
   // ---- front: name / username / level / points / streak ----
   LinearLayout front=col();
   LinearLayout mid=row();
@@ -4021,8 +4185,8 @@ public class MainActivity extends Activity{
   TextView userTv=tv(user.isEmpty()?"@username":"@"+user,13.5f,amber,true);
   userTv.setSingleLine(true);userTv.setEllipsize(TextUtils.TruncateAt.END);
   who.addView(userTv);
-  TextView levelTv=tv(plainLevelTitle()+"  •  Level "+num(level()),
-   12.5f,soft,true);
+  TextView levelTv=tv(levelEmoji(level())+" "+plainLevelTitle()
+   +"  •  Level "+num(level()),12.5f,soft,true);
   levelTv.setSingleLine(true);levelTv.setEllipsize(TextUtils.TruncateAt.END);
   who.addView(levelTv);
   mid.addView(who,new LinearLayout.LayoutParams(0,-2,1));
@@ -4037,6 +4201,9 @@ public class MainActivity extends Activity{
   stats.addView(cardCell("",num(sp().getInt("streak",0)),
    t("Streak (দিন)","Streak (days)")));
   front.addView(stats);gap(front,8);
+  View fSpace=new View(this);
+  fSpace.setLayoutParams(new LinearLayout.LayoutParams(-1,0,1));
+  front.addView(fSpace);
   LinearLayout foot=row();
   TextView join=tv(joinDateLabel(),10.5f,soft);
   join.setSingleLine(true);join.setEllipsize(TextUtils.TruncateAt.END);
@@ -4078,6 +4245,9 @@ public class MainActivity extends Activity{
    qlp.setMargins(dp(10),0,0,0);qrView.setLayoutParams(qlp);
    backRow.addView(qrView);}
   back.addView(backRow);gap(back,9);
+  View bSpace=new View(this);
+  bSpace.setLayoutParams(new LinearLayout.LayoutParams(-1,0,1));
+  back.addView(bSpace);
   LinearLayout backFoot=row();
   TextView idTv=tv("Member ID  "+Prefs.num(this,memberId()),12.5f,cream,true);
   idTv.setSingleLine(true);
@@ -4086,33 +4256,87 @@ public class MainActivity extends Activity{
   tapFront.setBackground(gd(0x33000000,gold,12));
   tapFront.setPadding(dp(9),dp(4),dp(9),dp(4));backFoot.addView(tapFront);
   back.addView(backFoot);
-  front.setVisibility(View.VISIBLE);back.setVisibility(View.INVISIBLE);
-  flipBox.addView(front);flipBox.addView(back);c.addView(flipBox);
+  frontFace.addView(front);backFace.addView(back);
+  frontFace.setVisibility(View.VISIBLE);
+  backFace.setVisibility(View.INVISIBLE); // front is the default
   wrap.setClickable(true);wrap.setFocusable(true);
-  wrap.setContentDescription(
-   t("Member Card — চাপ দিলে উল্টে যাবে","Member Card — tap to flip"));
-  wrap.setCameraDistance(dp(1400)*getResources().getDisplayMetrics().density);
-  wrap.setOnClickListener(v->{if(cardAnimating)return;
-   if(reducedMotion()){cardFlipped=!cardFlipped;
-    front.setVisibility(cardFlipped?View.INVISIBLE:View.VISIBLE);
-    back.setVisibility(cardFlipped?View.VISIBLE:View.INVISIBLE);return;}
+  wrap.setContentDescription(t(
+   "Member Card সামনের দিক — চাপ দিলে পেছনের দিক দেখাবে",
+   "Member Card front — tap to flip to the back"));
+  // Real perspective: camera ~3.1x the card width away (dp()
+  // already includes density — never multiply by it again), pivot
+  // dead centre, recomputed on resize (fold/rotate/split-screen).
+  wrap.setCameraDistance(dp(1200));
+  frontFace.setCameraDistance(dp(1200));
+  backFace.setCameraDistance(dp(1200));
+  wrap.addOnLayoutChangeListener((v,l,tp,r,bt,ol,ot,orr,ob)->{
+   int w=r-l,h=bt-tp;if(w<=0||h<=0)return;
+   float dist=Math.max(dp(900),(w-dp(24))*3.1f);
+   wrap.setCameraDistance(dist);
+   frontFace.setCameraDistance(dist);backFace.setCameraDistance(dist);
+   wrap.setPivotX(w/2f);wrap.setPivotY(h/2f);});
+  wrap.addOnAttachStateChangeListener(
+   new View.OnAttachStateChangeListener(){
+    public void onViewAttachedToWindow(View v){}
+    public void onViewDetachedFromWindow(View v){
+     if(sweep[0]!=null)handler.removeCallbacks(sweep[0]);
+     if(gen==cardFlipGen&&cardFlipAnim!=null)cardFlipAnim.cancel();}});
+  wrap.setOnClickListener(v->{if(cardAnimating||gen!=cardFlipGen)return;
+   final boolean toBack=!cardFlipped;
+   // One place applies an angle: rotation, the face swap exactly
+   // at edge-on (90 degrees, zero width — the swap is invisible),
+   // and a continuous lift/scale that is 0 at both ends, so there
+   // is no jump, kink or flicker anywhere in the turn.
+   java.util.function.Consumer<Float> apply=angle->{
+    cardFlipAngle=angle;wrap.setRotationY(angle);
+    boolean showBack=angle>90f&&angle<270f;
+    frontFace.setVisibility(showBack?View.INVISIBLE:View.VISIBLE);
+    backFace.setVisibility(showBack?View.VISIBLE:View.INVISIBLE);
+    float lift=(float)Math.sin(Math.toRadians(angle));
+    wrap.setTranslationY(-dp(5)*lift);
+    float sc=1f-0.018f*lift;wrap.setScaleX(sc);wrap.setScaleY(sc);};
+   final boolean[] finished={false};
+   Runnable finish=()->{if(finished[0])return;finished[0]=true;
+    cardFlipped=toBack;cardAnimating=false;cardFlipAnim=null;
+    apply.accept(toBack?180f:0f);
+    wrap.setTranslationY(0f);wrap.setScaleX(1f);wrap.setScaleY(1f);
+    wrap.setLayerType(View.LAYER_TYPE_NONE,null);
+    wrap.setContentDescription(toBack?t(
+      "Member Card পেছনের দিক — চাপ দিলে সামনের দিক দেখাবে",
+      "Member Card back — tap to flip to the front"):t(
+      "Member Card সামনের দিক — চাপ দিলে পেছনের দিক দেখাবে",
+      "Member Card front — tap to flip to the back"));
+    if(shineBox[0]!=null){shineBox[0].setVisibility(View.VISIBLE);
+     if(sweep[0]!=null&&wrap.isAttachedToWindow())
+      handler.postDelayed(sweep[0],900);}};
+   if(reducedMotion()){finish.run();return;} // instant, no motion
    cardAnimating=true;
+   if(sweep[0]!=null)handler.removeCallbacks(sweep[0]);
+   if(shineBox[0]!=null){shineBox[0].animate().cancel();
+    shineBox[0].setVisibility(View.INVISIBLE);}
    if(sp().getBoolean("vibrate",true))try{
     ((Vibrator)getSystemService(VIBRATOR_SERVICE)).vibrate(15);}
    catch(Exception ignored){}
-   wrap.animate().rotationY(90f).scaleX(0.96f).scaleY(0.98f)
-    .translationY(-dp(6)).setDuration(230)
-    .setInterpolator(new android.view.animation.AccelerateInterpolator(1.4f))
-    .withEndAction(()->{cardFlipped=!cardFlipped;
-     front.setVisibility(cardFlipped?View.INVISIBLE:View.VISIBLE);
-     back.setVisibility(cardFlipped?View.VISIBLE:View.INVISIBLE);
-     wrap.setRotationY(-90f);
-     wrap.animate().rotationY(0f).scaleX(1f).scaleY(1f).translationY(0f)
-      .setDuration(300)
-      .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f))
-      .withEndAction(()->cardAnimating=false).start();}).start();});
+   // One hardware layer for the turn: text/gradient/shadow are
+   // rasterised once, each frame is a single textured quad.
+   wrap.setLayerType(View.LAYER_TYPE_HARDWARE,null);wrap.buildLayer();
+   ValueAnimator anim=ValueAnimator.ofFloat(cardFlipAngle,toBack?180f:0f);
+   cardFlipAnim=anim;
+   anim.setDuration(620); // system animator scale still applies
+   anim.setInterpolator(
+    new android.view.animation.AccelerateDecelerateInterpolator());
+   anim.addUpdateListener(x->apply.accept((Float)x.getAnimatedValue()));
+   anim.addListener(new AnimatorListenerAdapter(){
+    public void onAnimationEnd(Animator x){
+     if(gen==cardFlipGen)finish.run();}
+    public void onAnimationCancel(Animator x){
+     // Detached mid-flip: settle on the target face so flag, angle
+     // and visible face can never disagree.
+     if(gen==cardFlipGen)finish.run();}});
+   anim.start();});
   // return type kept LinearLayout-compatible via wrapper holder
-  LinearLayout holder=col();holder.addView(wrap);
+  LinearLayout holder=col();holder.setClipChildren(false);
+  holder.setClipToPadding(false);holder.addView(wrap);
   LinearLayout.LayoutParams hlp=new LinearLayout.LayoutParams(-1,-2);
   holder.setLayoutParams(hlp);
   return holder;}
@@ -4448,6 +4672,7 @@ public class MainActivity extends Activity{
     fb.setText((ok?t("✅ সঠিক!","✅ Correct!")
       :t("❌ ভুল। সঠিক উত্তর: ","❌ Wrong. Correct answer: ")+opts[0])
      +(q.exp(bn()).isEmpty()?"":"\n"+q.exp(bn())));
+    if(ok)correctSound();else wrongSound();
     if(sp().getBoolean("vibrate",true))try{((Vibrator)getSystemService(VIBRATOR_SERVICE))
      .vibrate(ok?40:120);}catch(Exception ignored){}});
    btns.add(b);content.addView(b);}
@@ -5669,7 +5894,7 @@ public class MainActivity extends Activity{
   menuRow(c,"🖌️",t("Accent রঙ","Accent Color"),ACCENT_NAMES[Prefs.accent(this)],
    ()->choice(t("Accent রঙ","Accent Color"),ACCENT_NAMES,Prefs.accent(this),i->{
     sp().edit().putInt("accent",i).apply();show("settings");}));
-  toggleRow(c,"🔊",t("Quiz Sound","Quiz Sound"),"sound",true);
+  toggleRow(c,"🔊",t("Sound (সঠিক/ভুল)","Sound (correct/wrong)"),"sound",true);
   toggleRow(c,"📳",t("Vibration","Vibration"),"vibrate",true);
   toggleRow(c,"🔔",t("Notification","Notifications"),"notifications",true);
   toggleRow(c,"🔔",t("Revision Reminder (৩/৭ দিন)","Revision Reminder (3/7 days)"),
@@ -5683,7 +5908,11 @@ public class MainActivity extends Activity{
     UpdateChecker.pendingVersion(this)+t(" এসেছে!"," available!")),this::showUpdate);
   menuRow(c2,"🔐",t("Password / PIN","Password / PIN"),
    hasLock()?t("চালু আছে","On"):t("No lock","No lock"),this::lockSettings);
-  menuRow(c2,"💾",t("Backup / Restore","Backup / Restore"),"",this::backupMenu);
+  menuRow(c2,"💾",t("Backup / Restore","Backup / Restore"),
+   backupFolderUri().isEmpty()
+    ?t("Automatic Backup-এর folder বেছে নিন","Choose the automatic backup folder")
+    :"📁 "+backupFolderName()+t(" • Automatic Backup চালু"," • Automatic backup on"),
+   this::backupMenu);
   menuRow(c2,"🌟",t("সব Feature","All Features"),"",this::allFeatures);
   menuRow(c2,"🔒",t("Privacy","Privacy"),"",()->info(t("🔒 Privacy","🔒 Privacy"),
    t("আপনার সব তথ্য (Profile, Points, Record) শুধু এই ফোনেই থাকে। App শুধু GitHub থেকে নতুন প্রশ্ন (quiz-bank.json), প্রতিদিনের আপডেট (daily-updates.json) ও App Update যাচাই করে — কোনো ব্যক্তিগত তথ্য পাঠানো হয় না।",
@@ -5715,7 +5944,7 @@ public class MainActivity extends Activity{
    t("👑 Member Card — tap করলে flip, পেছনে QR ও Member ID","👑 Member Card — tap to flip, QR and Member ID on the back"),
    t("🔥 সাম্প্রতিক GK সঙ্গে সঙ্গে যোগ, প্রশ্ন batch অনুযায়ী বাড়ে","🔥 Current GK added immediately, questions grow in batches"),
    t("⬆️ Update popup + notification, app-এর ভেতরে download/install","⬆️ Update popup + notification, in-app download/install"),
-   t("🔐 Password/PIN/No lock, 💾 Backup/Restore","🔐 Password/PIN/No lock, 💾 Backup/Restore"),
+   t("🔐 Password/PIN/No lock, 💾 Backup/Restore — File Manager/Drive-এর যেকোনো folder-এ Automatic Backup সবসময় চালু, Change Folder ও Refresh button","🔐 Password/PIN/No lock, 💾 Backup/Restore — automatic backup always on in any file manager/Drive folder, with Change Folder and Refresh"),
    t("🌐 বাংলা/English, 🎨 Dark/Mid/Light/System Theme","🌐 Bangla/English, 🎨 Dark/Mid/Light/System themes"),
    t("🔍 Search — প্রশ্ন, category ও history খোঁজা, সাম্প্রতিক search, প্রশ্নে চাপ দিলেই Practice","🔍 Search questions, categories and history, recent searches, tap a question to practice"),
    t("🔔 Notification — নতুন প্রশ্ন কয়টা যোগ হলো, App Update, আজকের Quiz/Streak reminder, Level/Streak/লক্ষ্যের progress ও Achievement, unread সংখ্যা icon-এ","🔔 Notifications — how many new questions were added, app updates, daily quiz/streak reminders, level/streak/goal progress and achievements, unread count on the icon"),
@@ -5742,20 +5971,19 @@ public class MainActivity extends Activity{
  void openPromo(String url){try{
    startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));
   }catch(Exception e){toast(t("Download link খোলা যায়নি","Could not open download link"));}}
+ // Compact vertical card for the two-column More Apps grid.
  LinearLayout promoCard(String serial,String name,String line,String button,
     int logoRes,String url,boolean play){
   LinearLayout cardBox=new LinearLayout(this);cardBox.setOrientation(LinearLayout.VERTICAL);
+  cardBox.setGravity(Gravity.CENTER_HORIZONTAL);
   GradientDrawable bg=new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
    new int[]{0xFF07301E,0xFF02140C});
-  bg.setCornerRadius(dp(18));bg.setStroke(dp(1),0xFF1E5C3F);
-  cardBox.setBackground(bg);cardBox.setPadding(dp(14),dp(14),dp(14),dp(13));
-  LinearLayout.LayoutParams clp=new LinearLayout.LayoutParams(-1,-2);
-  clp.setMargins(0,dp(6),0,dp(6));cardBox.setLayoutParams(clp);
+  bg.setCornerRadius(dp(16));bg.setStroke(dp(1),0xFF1E5C3F);
+  cardBox.setBackground(bg);cardBox.setPadding(dp(10),dp(12),dp(10),dp(10));
   cardBox.setContentDescription(name+" — "+line+" — "+button);
-  LinearLayout top=row();top.setGravity(Gravity.CENTER_VERTICAL);
   FrameLayout logoWrap=new FrameLayout(this);
-  LinearLayout.LayoutParams llp=new LinearLayout.LayoutParams(dp(58),dp(58));
-  llp.setMargins(0,0,dp(13),0);logoWrap.setLayoutParams(llp);
+  LinearLayout.LayoutParams llp=new LinearLayout.LayoutParams(dp(54),dp(54));
+  llp.gravity=Gravity.CENTER_HORIZONTAL;logoWrap.setLayoutParams(llp);
   ImageView logo=new ImageView(this);
   logo.setScaleType(ImageView.ScaleType.CENTER_CROP);
   logo.setBackground(gd(0xFF02140C,0xFF1E5C3F,14));logo.setClipToOutline(true);
@@ -5767,19 +5995,36 @@ public class MainActivity extends Activity{
   badgeBg.setColor(0xFFD4AF37);badgeBg.setStroke(dp(1),0xFF02140C);ser.setBackground(badgeBg);
   FrameLayout.LayoutParams blp2=new FrameLayout.LayoutParams(dp(20),dp(20));
   blp2.gravity=Gravity.TOP|Gravity.START;blp2.setMargins(dp(-4),dp(-4),0,0);
-  logoWrap.setClipChildren(false);logoWrap.addView(ser,blp2);top.setClipChildren(false);cardBox.setClipChildren(false);top.addView(logoWrap);
-  LinearLayout texts=new LinearLayout(this);texts.setOrientation(LinearLayout.VERTICAL);
-  TextView nm=tv(name,18,0xFFF5FAF7,true);nm.setSingleLine(false);texts.addView(nm);
-  TextView ln=tv(line,13.5f,0xFF5ED6B2);ln.setSingleLine(false);texts.addView(ln);
-  top.addView(texts,new LinearLayout.LayoutParams(0,-2,1));
-  cardBox.addView(top);
+  logoWrap.setClipChildren(false);logoWrap.addView(ser,blp2);
+  cardBox.setClipChildren(false);cardBox.addView(logoWrap);
+  TextView nm=tv(name,15,0xFFF5FAF7,true);nm.setGravity(Gravity.CENTER);
+  nm.setMaxLines(2);nm.setEllipsize(TextUtils.TruncateAt.END);
+  nm.setPadding(0,dp(8),0,0);cardBox.addView(nm);
+  TextView ln=tv(line,11.5f,0xFF5ED6B2);ln.setGravity(Gravity.CENTER);
+  ln.setMaxLines(3);ln.setEllipsize(TextUtils.TruncateAt.END);
+  ln.setPadding(0,dp(2),0,0);cardBox.addView(ln);
+  View spacer=new View(this);
+  spacer.setLayoutParams(new LinearLayout.LayoutParams(-1,0,1));
+  cardBox.addView(spacer); // buttons align across the two columns
   Button open=btn(button,play?0xFFD4AF37:0xFF16A34A,play?0xFF032316:0xFFFFFFFF);
+  open.setTextSize(13);
   open.setBackground(gd(play?0xFFD4AF37:0xFF16A34A,0,999));
-  LinearLayout.LayoutParams blp=new LinearLayout.LayoutParams(-1,dp(48));
-  blp.setMargins(0,dp(12),0,0);open.setLayoutParams(blp);
+  LinearLayout.LayoutParams blp=new LinearLayout.LayoutParams(-1,dp(44));
+  blp.setMargins(0,dp(10),0,0);open.setLayoutParams(blp);
   open.setOnClickListener(v->openPromo(url));cardBox.addView(open);
   cardBox.setOnClickListener(v->openPromo(url));
   return cardBox;}
+ void promoRow(LinearLayout parent,LinearLayout left,LinearLayout right){
+  LinearLayout r=row();r.setGravity(Gravity.TOP);
+  LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);
+  lp.setMargins(0,dp(4),dp(4),dp(4));lp.gravity=Gravity.FILL_VERTICAL;
+  parent.addView(r);
+  r.addView(left,lp);
+  if(right!=null){LinearLayout.LayoutParams rp=
+    new LinearLayout.LayoutParams(0,-2,1);
+   rp.setMargins(dp(4),dp(4),0,dp(4));rp.gravity=Gravity.FILL_VERTICAL;
+   r.addView(right,rp);}
+  else r.addView(new View(this),new LinearLayout.LayoutParams(0,-2,1));}
  void devInfo(){LinearLayout b=new LinearLayout(this);b.setOrientation(LinearLayout.VERTICAL);
   b.setGravity(Gravity.CENTER_HORIZONTAL);
   ImageView iv=new ImageView(this);iv.setLayoutParams(new LinearLayout.LayoutParams(dp(92),dp(92)));
@@ -5794,28 +6039,24 @@ public class MainActivity extends Activity{
   TextView promoSub=tv(t("Serial অনুযায়ী — button চাপলেই latest download খুলবে",
    "In serial order — tap a button for the latest download"),12.5f,MUTED);
   promoSub.setGravity(Gravity.CENTER);promoSub.setPadding(0,0,0,dp(4));b.addView(promoSub);
-  b.addView(promoCard("1","My Strength Builder","You are stronger than the urge.",
+  promoRow(b,promoCard("1","My Strength Builder","You are stronger than the urge.",
    "Open Now",R.drawable.promo_strength_builder,
-   "https://github.com/Mashrafe0274/my-strength-builder-updates/releases/latest/download/My-Strength-Builder.apk",false));
-  b.addView(promoCard("2","My Step Counter","Walk daily, stay healthy.",
+   "https://github.com/Mashrafe0274/my-strength-builder-updates/releases/latest/download/My-Strength-Builder.apk",false),promoCard("2","My Step Counter","Walk daily, stay healthy.",
    "Open Now",R.drawable.promo_step_counter,
    "https://github.com/Mashrafe0274/MyStepCounter/releases/latest/download/MyStepCounter.apk",false));
-  b.addView(promoCard("3","My Expense","Track easily, spend wisely.",
+  promoRow(b,promoCard("3","My Expense","Track easily, spend wisely.",
    "Open Now",R.drawable.promo_expense,
-   "https://github.com/Mashrafe0274/MyExpense/releases/latest/download/MyExpense.apk",false));
-  b.addView(promoCard("4","My Social Tracker","All your social followers in one place.",
+   "https://github.com/Mashrafe0274/MyExpense/releases/latest/download/MyExpense.apk",false),promoCard("4","My Social Tracker","All your social followers in one place.",
    "Open Now",R.drawable.promo_social_tracker,
    "https://github.com/Mashrafe0274/MySocialTracker/releases/latest/download/MySocialTracker.apk",false));
-  b.addView(promoCard("5","My Gaming App","Play, win, level up.",
+  promoRow(b,promoCard("5","My Gaming App","Play, win, level up.",
    "Play Now",R.drawable.promo_gaming_app,
-   "https://github.com/Mashrafe0274/MyGamingApp/releases/latest/download/MyGamingApp.apk",true));
-  b.addView(promoCard("7","My Weather App","Weather, alerts and disasters.",
+   "https://github.com/Mashrafe0274/MyGamingApp/releases/latest/download/MyGamingApp.apk",true),promoCard("7","My Weather App","Weather, alerts and disasters.",
    "Open Now",R.drawable.promo_weather_app,
    "https://github.com/Mashrafe0274/MyWeatherApp/releases/latest/download/MyWeatherApp.apk",false));
-  b.addView(promoCard("8","My Calculator Pro","Fast, exact, professional.",
+  promoRow(b,promoCard("8","My Calculator Pro","Fast, exact, professional.",
    "Open Now",R.drawable.promo_calculator_pro,
-   "https://github.com/Mashrafe0274/MyCalculatorPro/releases/latest/download/MyCalculatorPro.apk",false));
-  b.addView(promoCard("9","My Theme","Dark wallpapers, themes and fonts.",
+   "https://github.com/Mashrafe0274/MyCalculatorPro/releases/latest/download/MyCalculatorPro.apk",false),promoCard("9","My Theme","Dark wallpapers, themes and fonts.",
    "Open Now",R.drawable.promo_theme,
    "https://github.com/Mashrafe0274/MyTheme/releases/latest/download/MyTheme.apk",false));
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
@@ -5981,10 +6222,161 @@ public class MainActivity extends Activity{
     else toast(error==null?t("Download ব্যর্থ — আবার চেষ্টা করুন","Download failed — try again"):error);});}});}
 
  // ---------- backup ----------
+ // Automatic backup is ALWAYS on once a folder is chosen (no
+ // toggle): the user picks any folder in File Manager / Drive via
+ // SAF, the grant is persisted, and MyGKMaster-backup.json in that
+ // folder is rewritten on resume/pause, every 5 minutes while open,
+ // and whenever the small Refresh button is tapped. Writes run on a
+ // background thread and are skipped when nothing changed.
+ final java.util.concurrent.atomic.AtomicBoolean backupWriting=
+  new java.util.concurrent.atomic.AtomicBoolean(false);
+ String backupFolderUri(){return sp().getString("backup_folder_uri","");}
+ String backupFolderName(){
+  String u=backupFolderUri();if(u.isEmpty())return "";
+  try{Uri tree=Uri.parse(u);
+   Uri doc=DocumentsContract.buildDocumentUriUsingTree(tree,
+    DocumentsContract.getTreeDocumentId(tree));
+   try(Cursor c=getContentResolver().query(doc,
+     new String[]{OpenableColumns.DISPLAY_NAME},null,null,null)){
+    if(c!=null&&c.moveToFirst()){String n=c.getString(0);
+     if(n!=null&&!n.isEmpty())return n;}}}
+  catch(Exception ignored){}
+  String seg=Uri.decode(Uri.parse(u).getLastPathSegment());
+  int i=seg==null?-1:seg.lastIndexOf(':');
+  return i>=0&&i+1<seg.length()?seg.substring(i+1):(seg==null?"":seg);}
+ boolean backupFolderWritable(){
+  String u=backupFolderUri();if(u.isEmpty())return false;
+  for(android.content.UriPermission perm:
+      getContentResolver().getPersistedUriPermissions())
+   if(perm.getUri().toString().equals(u)&&perm.isWritePermission())
+    return true;
+  return false;}
+ void pickBackupFolder(){
+  Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+  i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+   |Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+   |Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
+   |Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
+  try{i.putExtra("android.provider.extra.INITIAL_URI",
+   DocumentsContract.buildDocumentUri(
+    "com.android.externalstorage.documents","primary:Download"));}
+  catch(Exception ignored){}
+  try{startActivityForResult(i,54);}
+  catch(Exception e){toast(t("File Manager খোলা যায়নি",
+   "Could not open the file manager"));}}
+ // Find (or create) MyGKMaster-backup.json inside the chosen tree.
+ Uri backupFileInFolder(Uri tree)throws Exception{
+  String treeId=DocumentsContract.getTreeDocumentId(tree);
+  Uri children=DocumentsContract.buildChildDocumentsUriUsingTree(
+   tree,treeId);
+  try(Cursor c=getContentResolver().query(children,new String[]{
+    DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+    OpenableColumns.DISPLAY_NAME},null,null,null)){
+   if(c!=null)while(c.moveToNext())
+    if("MyGKMaster-backup.json".equals(c.getString(1)))
+     return DocumentsContract.buildDocumentUriUsingTree(
+      tree,c.getString(0));}
+  Uri parent=DocumentsContract.buildDocumentUriUsingTree(tree,treeId);
+  return DocumentsContract.createDocument(getContentResolver(),parent,
+   "application/json","MyGKMaster-backup.json");}
+ interface BackupCb{void done(boolean ok);}
+ void autoBackup(boolean force,BackupCb cb){
+  String folder=backupFolderUri();
+  if(folder.isEmpty()){if(cb!=null)cb.done(false);return;}
+  if(!backupWriting.compareAndSet(false,true)){
+   if(cb!=null)runOnUiThread(()->cb.done(false));return;}
+  new Thread(()->{
+   boolean ok=false;
+   try{
+    String json=backupJson();
+    StringBuilder hb=new StringBuilder();
+    for(byte x:MessageDigest.getInstance("SHA-256")
+        .digest(json.getBytes(StandardCharsets.UTF_8)))
+     hb.append(String.format(Locale.US,"%02x",x));
+    String hash=hb.toString();
+    if(!force&&hash.equals(sp().getString("backup_last_hash",""))
+      &&sp().getLong("backup_last_ms",0)>0){ok=true;}
+    else{
+     Uri tree=Uri.parse(folder);
+     Uri file=null;
+     String savedFile=sp().getString("backup_file_uri","");
+     if(!savedFile.isEmpty()){
+      try{file=Uri.parse(savedFile);
+       // probe: a deleted/renamed file must not silently "succeed"
+       try(Cursor c=getContentResolver().query(file,
+         new String[]{OpenableColumns.DISPLAY_NAME},null,null,null)){
+        if(c==null||!c.moveToFirst())file=null;}}
+      catch(Exception e){file=null;}}
+     if(file==null)file=backupFileInFolder(tree);
+     if(file==null)throw new Exception("no backup file");
+     OutputStream o=null;
+     try{o=getContentResolver().openOutputStream(file,"wt");}
+     catch(Exception e){o=null;}
+     if(o==null)o=getContentResolver().openOutputStream(file,"w");
+     if(o==null)throw new Exception("cannot open backup file");
+     try{o.write(json.getBytes(StandardCharsets.UTF_8));o.flush();}
+     finally{o.close();}
+     sp().edit().putString("backup_file_uri",file.toString())
+      .putString("backup_last_hash",hash)
+      .putLong("backup_last_ms",System.currentTimeMillis())
+      .remove("backup_last_error_ms").apply();
+     ok=true;}
+   }catch(Exception e){
+    sp().edit().putLong("backup_last_error_ms",
+     System.currentTimeMillis()).apply();}
+   backupWriting.set(false);
+   final boolean fok=ok;
+   if(cb!=null)runOnUiThread(()->cb.done(fok));
+  },"auto-backup").start();}
  void backupMenu(){LinearLayout b=new LinearLayout(this);b.setOrientation(LinearLayout.VERTICAL);
   b.addView(tv(t("💾 Backup / Restore","💾 Backup / Restore"),18,TEXT,true));
+  boolean hasFolder=!backupFolderUri().isEmpty();
+  TextView status=tv("",13.5f,MUTED);status.setPadding(0,dp(6),0,dp(2));
+  Runnable[] refreshStatus=new Runnable[1];
+  refreshStatus[0]=()->{
+   if(backupFolderUri().isEmpty())
+    status.setText(t("📁 Backup Folder বেছে নিন — File Manager বা Google Drive-এর যেকোনো folder। Folder বেছে নিলেই Automatic Backup সবসময় চালু থাকবে, MyGKMaster-backup.json ওই folder-এ নিজে নিজে update হবে।",
+     "📁 Choose a backup folder — any folder in your file manager or Google Drive. Once chosen, automatic backup is always on and MyGKMaster-backup.json in that folder updates by itself."));
+   else{
+    long last=sp().getLong("backup_last_ms",0);
+    long err=sp().getLong("backup_last_error_ms",0);
+    status.setText(t("📁 Folder: ","📁 Folder: ")+backupFolderName()
+     +"\n"+t("✅ Automatic Backup: সবসময় চালু",
+       "✅ Automatic backup: always on")
+     +"\n"+(last>0?t("শেষ Backup: ","Last backup: ")
+        +Prefs.timeLabel(this,last)
+       :t("এখনো Backup হয়নি","No backup yet"))
+     +(!backupFolderWritable()
+        ?t("\n⚠️ Folder-এর permission নেই — Change Folder দিয়ে আবার বেছে নিন।",
+          "\n⚠️ Folder permission lost — choose it again with Change Folder.")
+       :err>last?t("\n⚠️ শেষ চেষ্টা ব্যর্থ হয়েছে — Refresh চাপুন বা Change Folder করুন।",
+          "\n⚠️ Last attempt failed — tap Refresh or Change Folder."):""));}};
+  refreshStatus[0].run();b.addView(status);
   Dialog d=dialog(b);
-  addBtn(b,t("⬆️ Backup Export","⬆️ Export Backup"),true,()->{d.dismiss();
+  if(!hasFolder){
+   addBtn(b,t("📁 Backup Folder বেছে নিন","📁 Choose Backup Folder"),true,
+    ()->{d.dismiss();pickBackupFolder();});
+  }else{
+   LinearLayout r=row();
+   Button change=accentBtn(t("📁 Change Folder","📁 Change Folder"));
+   change.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
+   change.setOnClickListener(v->{d.dismiss();pickBackupFolder();});
+   r.addView(change);
+   Button refresh=ghostBtn("🔄");
+   refresh.setTextSize(17);
+   LinearLayout.LayoutParams rlp=new LinearLayout.LayoutParams(dp(64),-2);
+   rlp.setMargins(dp(8),dp(4),0,dp(4));refresh.setLayoutParams(rlp);
+   refresh.setContentDescription(t("Backup Refresh করুন",
+    "Refresh backup now"));
+   refresh.setOnClickListener(v->{refresh.setEnabled(false);
+    refresh.setText("⏳");
+    autoBackup(true,ok->{refresh.setEnabled(true);refresh.setText("🔄");
+     refreshStatus[0].run();
+     toast(ok?t("✅ Backup update হয়েছে","✅ Backup updated")
+      :t("⚠️ Backup হয়নি — folder permission দেখুন বা Change Folder করুন",
+        "⚠️ Backup failed — check folder permission or Change Folder"));});});
+   r.addView(refresh);b.addView(r);}
+  addBtn(b,t("⬆️ Backup Export (একবারের File)","⬆️ Export Backup (one-time file)"),false,()->{d.dismiss();
    Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);
    i.setType("application/json");i.putExtra(Intent.EXTRA_TITLE,"MyGKMaster-backup.json");
    try{startActivityForResult(i,51);}catch(Exception e){toast("Export failed");}});
@@ -5994,6 +6386,7 @@ public class MainActivity extends Activity{
   addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
  boolean isTransientKey(String k){
   return k.startsWith("lock_")||k.startsWith("pending_")
+   ||k.startsWith("backup_")
    ||k.startsWith("update_snooze")||k.equals("notified_version")
    ||k.equals("last_update_attempt")||k.equals("last_update_check")
    ||k.equals("next_update_alarm")||k.equals("bank_etag")
@@ -6103,6 +6496,27 @@ public class MainActivity extends Activity{
      while((n=in.read(buf))>0)o.write(buf,0,n);}
     pendingPdfFile=null;cleanupPdfCache();bumpCounter("pdf_exports");
     toast(t("✅ PDF Note Download হয়েছে","✅ PDF notes downloaded"));}
+   else if(req==54&&data.getData()!=null){
+    Uri tree=data.getData();
+    int flags=Intent.FLAG_GRANT_READ_URI_PERMISSION
+     |Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+    try{getContentResolver().takePersistableUriPermission(tree,flags);}
+    catch(Exception e){toast(t("Folder-এর স্থায়ী permission পাওয়া যায়নি",
+     "Could not keep folder permission"));return;}
+    String old=backupFolderUri();
+    if(!old.isEmpty()&&!old.equals(tree.toString()))
+     try{getContentResolver().releasePersistableUriPermission(
+      Uri.parse(old),flags);}catch(Exception ignored){}
+    sp().edit().putString("backup_folder_uri",tree.toString())
+     .remove("backup_file_uri").remove("backup_last_hash")
+     .remove("backup_last_error_ms").apply();
+    toast(t("📁 Folder বেছে নেওয়া হয়েছে — Automatic Backup চালু ✅",
+     "📁 Folder chosen — automatic backup is on ✅"));
+    autoBackup(true,ok->{toast(ok
+      ?t("✅ প্রথম Backup হয়ে গেছে","✅ First backup done")
+      :t("⚠️ Backup হয়নি — অন্য folder বেছে নিন",
+        "⚠️ Backup failed — choose another folder"));
+     backupMenu();});}
    else if(req==52&&data.getData()!=null){
     // Size-capped read: a huge/hostile file cannot OOM the restore.
     restoreJson(readAllCapped(
