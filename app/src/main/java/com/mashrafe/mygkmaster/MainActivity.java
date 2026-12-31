@@ -2,6 +2,7 @@ package com.mashrafe.mygkmaster;
 import android.app.*;import android.content.*;import android.graphics.*;import android.graphics.drawable.*;
 import android.media.*;import android.net.Uri;import android.os.*;import android.provider.Settings;
 import android.text.*;import android.view.*;import android.widget.*;
+import android.window.OnBackInvokedDispatcher;
 import org.json.*;import java.io.*;import java.net.*;import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;import java.text.SimpleDateFormat;import java.util.*;
 
@@ -228,7 +229,8 @@ public class MainActivity extends Activity{
  // ---------- ui helpers ----------
  LinearLayout root,content;FrameLayout frame;String screen="home";boolean unlocked=false;
  // Back navigation: history of previous screens. Back always returns to
- // the previous screen; the app exits only from Home (back on Home).
+ // the exact previous screen (tabs and Home included); the app exits
+ // only when Back is pressed on Home with an empty history.
  ArrayDeque<String> backStack=new ArrayDeque<>();boolean backNav=false;int introPage=0;
  int resCorrect=0,resTotal=0,resScore=0,resWrong=0,resBlank=0,resCutPer=0,resLevel=1;
  List<String> resReview=new ArrayList<>();boolean hasResult=false;
@@ -307,6 +309,11 @@ public class MainActivity extends Activity{
  Handler handler=new Handler(Looper.getMainLooper());
  Runnable bankTick=new Runnable(){public void run(){fetchBank();fetchDaily();handler.postDelayed(this,5*60*1000L);}};
  protected void onCreate(Bundle s){super.onCreate(s);palette();loadBank();loadDaily();
+  // Predictive back (Android 13+): route the system back gesture/button
+  // through the same onBackPressed() history logic below.
+  if(Build.VERSION.SDK_INT>=33)getOnBackInvokedDispatcher()
+   .registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+    ()->onBackPressed());
   Prefs.ensureChannels(this);Prefs.scheduleAll(this);
   if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
     !=android.content.pm.PackageManager.PERMISSION_GRANTED)
@@ -384,13 +391,17 @@ public class MainActivity extends Activity{
  protected void onStart(){super.onStart();
   if(pausedAt>0&&hasLock()&&unlocked&&System.currentTimeMillis()-pausedAt>60000){
    unlocked=false;if(sp().getBoolean("intro_done",false))showLock();}}
- // Record where we came from so Back can return to the previous screen.
- // Home is the root: going Home clears history, so Back on Home exits.
+ // Record where we came from so Back can return to the exact previous
+ // screen — for every destination, Home and bottom tabs included.
+ // Going Home never clears history; only Back on Home with an empty
+ // history exits. Lock/intro are never a previous screen: they map to
+ // Home only when the destination is not Home itself (deep link after
+ // unlock backs to Home, then exits).
  void pushBack(String from,String to){
   if(backNav||from==null||to==null)return;
-  if(to.equals("home")){backStack.clear();return;}
   String f=(from.equals("lock")||from.equals("intro"))?"home":from;
   if(f.equals(to))return; // refresh / filter / same-screen re-render
+  if(!backStack.isEmpty()&&backStack.peek().equals(f))return; // dedupe
   backStack.push(f);
   while(backStack.size()>50)backStack.removeLast();}
  void goBackScreen(String s){backNav=true;try{show(s);}finally{backNav=false;}}
@@ -399,7 +410,6 @@ public class MainActivity extends Activity{
   if(drawerOpen){closeDrawer();return;}
   if(screen.equals("lock"))return; // lock cannot be bypassed, never exits
   if(screen.equals("intro")){if(introPage>0)showIntro(introPage-1);return;}
-  if(screen.equals("home")){backStack.clear();super.onBackPressed();return;}
   if(screen.equals("quiz")){saveQuizState();stopTimer();}
   while(!backStack.isEmpty()){
    String prev=backStack.pop();
@@ -408,7 +418,10 @@ public class MainActivity extends Activity{
    if(prev.equals("practice")&&practiceQ==null)continue;
    if(prev.equals("result")&&!hasResult)continue;
    goBackScreen(prev);return;}
-  goBackScreen("home");} // no history left: Home first, exit only from Home
+  // History empty: exit only from Home; from any other screen go
+  // straight Home (no history pushed), so the next Back exits.
+  if(screen.equals("home"))super.onBackPressed();
+  else goBackScreen("home");}
 
  void buildScaffold(){palette();root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);
   root.setBackgroundColor(BG);
@@ -606,7 +619,7 @@ public class MainActivity extends Activity{
   frame.addView(overlay,new FrameLayout.LayoutParams(-1,-1));
   panel.setTranslationX(-w);panel.animate().translationX(0f).setDuration(220).start();}
  void show(String s){if(hasLock()&&!unlocked&&!s.equals("lock")){showLock();return;}if(quizActive&&!s.equals("quiz")){saveQuizState();stopTimer();}
-  if(s.equals("home"))backStack.clear();else pushBack(screen,s);
+  pushBack(screen,s); // Home/tab destinations record previous too
   screen=s;buildScaffold();content.removeAllViews();
   content.setAlpha(0f);content.setTranslationY(dp(10));
   content.animate().alpha(1f).translationY(0f).setDuration(220)
@@ -3257,7 +3270,7 @@ public class MainActivity extends Activity{
   TextView a=tv("DESIGNED & DEVELOPED BY",12,MUTED,true);a.setGravity(Gravity.CENTER);b.addView(a);
   TextView n=tv("Md. Mashrafe Fardoush",18,TEXT,true);n.setGravity(Gravity.CENTER);b.addView(n);
   TextView v=tv("My GK Master v"+UpdateChecker.currentVersion(this)+
-   "\nBuild 23 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
+   "\nBuild 24 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
   TextView promoTitle=tv(t("📱 আমার অন্য App","📱 My Other Apps"),18,TEXT,true);
   promoTitle.setGravity(Gravity.CENTER);promoTitle.setPadding(0,dp(18),0,dp(2));b.addView(promoTitle);
   TextView promoSub=tv(t("Serial অনুযায়ী — button চাপলেই latest download খুলবে",
