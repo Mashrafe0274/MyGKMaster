@@ -977910,6 +977910,726 @@
     "11111101000",
     "11111111001"
    ]
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "বাংলাদেশ ব্যাংকের ‘উদ্যোগ’ কর্মসূচিতে নির্বাচিত তরুণ উদ্যোক্তারা সর্বোচ্চ কত অর্থসহায়তা পাবেন?",
+   "qEn": "What maximum support will selected young entrepreneurs get under Bangladesh Bank's 'Udyog' programme?",
+   "bn": [
+    "২০ লাখ টাকা",
+    "১০ লাখ টাকা",
+    "১৫ লাখ টাকা",
+    "২৫ লাখ টাকা"
+   ],
+   "en": [
+    "Tk 20 lakh",
+    "Tk 10 lakh",
+    "Tk 15 lakh",
+    "Tk 25 lakh"
+   ],
+   "exp": "উপজেলা পর্যায়ে সম্ভাবনাময় তরুণ উদ্যোক্তা তৈরির জন্য কর্মসূচিটি চালু করে বাংলাদেশ ব্যাংক।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Bangladesh Bank launched it to create promising young entrepreneurs at upazila level."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "প্রথমবার বাণিজ্যিকভাবে খাদ্যপণ্য হিসেবে বাংলাদেশ কোন দেশে ডিম রপ্তানি শুরু করে?",
+   "qEn": "To which country did Bangladesh first commercially export eggs as food?",
+   "bn": [
+    "ভুটান",
+    "নেপাল",
+    "ভারত",
+    "মিয়ানমার"
+   ],
+   "en": [
+    "Bhutan",
+    "Nepal",
+    "India",
+    "Myanmar"
+   ],
+   "exp": "২৪ ডিসেম্বর বুড়িমারী স্থলবন্দর দিয়ে ভুটানে ১৫ হাজার ডিম রপ্তানি করে প্রাণ গ্রুপের প্রতিষ্ঠান হবিগঞ্জ অ্যাগ্রো।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Habiganj Agro of PRAN Group exported 15,000 eggs to Bhutan via Burimari on 24 December."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "২৯ জানুয়ারি দেশের ইতিহাসে সোনার দাম সর্বোচ্চ পর্যায়ে ভরি কত হয়?",
+   "qEn": "What record price per bhori did gold reach on 29 January?",
+   "bn": [
+    "২ লাখ ৮৬ হাজার টাকা",
+    "২ লাখ ৬৮ হাজার টাকা",
+    "২ লাখ ৮০ হাজার টাকা",
+    "৩ লাখ টাকা"
+   ],
+   "en": [
+    "Tk 286,000",
+    "Tk 268,000",
+    "Tk 280,000",
+    "Tk 300,000"
+   ],
+   "exp": "পরে দাম কমে ২ লাখ টাকার নিচে নেমেছে।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Later the price fell below Tk 200,000."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "ডিসেম্বরের শুরুতে দেশের মোট কতটি ব্যাংক ও আর্থিক প্রতিষ্ঠানে সাইবার হামলার ঘটনা ঘটে?",
+   "qEn": "How many banks and financial institutions faced cyber attacks in early December?",
+   "bn": [
+    "১৪টি",
+    "১০টি",
+    "১২টি",
+    "১৮টি"
+   ],
+   "en": [
+    "14",
+    "10",
+    "12",
+    "18"
+   ],
+   "exp": "কিছু গ্রাহকের টাকা চুরি হয়; ২১ ডিসেম্বর রাত থেকে প্রায় সব ব্যাংক অনলাইন লেনদেন সেবা বন্ধ করে দেয়।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Some customers lost money; from 21 December night almost all banks stopped online transactions."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "১ ডিসেম্বর রাজধানীর মানি চেঞ্জারে প্রতি ডলার কত টাকায় বিক্রি হয়?",
+   "qEn": "At what price was a dollar sold at capital money changers on 1 December?",
+   "bn": [
+    "১৩০ টাকা",
+    "১২০ টাকা",
+    "১২৫ টাকা",
+    "১৩৫ টাকা"
+   ],
+   "en": [
+    "Tk 130",
+    "Tk 120",
+    "Tk 125",
+    "Tk 135"
+   ],
+   "exp": "নভেম্বরের মাঝামাঝি থেকে ডলারের দাম বাড়তে শুরু করে; ১ ডিসেম্বর প্রতি ডলার ১৩০ টাকায় বিক্রি হয়।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "The dollar rose from mid-November and sold at Tk 130 on 1 December."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "খোলাবাজারে ডলারের সংকট কাটাতে কোন ব্যাংককে এক কোটি মার্কিন ডলারের নোট আমদানির অনুমতি দেওয়া হয়?",
+   "qEn": "Which bank was permitted to import $10 million in cash notes?",
+   "bn": [
+    "স্ট্যান্ডার্ড চার্টার্ড ব্যাংক",
+    "এইচএসবিসি",
+    "সিটি ব্যাংক",
+    "ব্র্যাক ব্যাংক"
+   ],
+   "en": [
+    "Standard Chartered Bank",
+    "HSBC",
+    "City Bank",
+    "BRAC Bank"
+   ],
+   "exp": "বাণিজ্য মন্ত্রণালয় অনুমতি দেয় এবং এনবিআর শুল্ক-কর মওকুফের সুবিধা দেয়।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "The commerce ministry permitted it and NBR gave duty-tax waiver."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "সরকার বিভিন্ন কলকারখানার কত জমির তালিকা প্রকাশ করে?",
+   "qEn": "How much unused factory land did the government list?",
+   "bn": [
+    "১০ হাজার একরের বেশি",
+    "৫ হাজার একরের বেশি",
+    "৮ হাজার একরের বেশি",
+    "২০ হাজার একরের বেশি"
+   ],
+   "en": [
+    "Over 10,000 acres",
+    "Over 5,000 acres",
+    "Over 8,000 acres",
+    "Over 20,000 acres"
+   ],
+   "exp": "রাষ্ট্রায়ত্ত বন্ধ, রুগণ ও অলাভজনক শিল্পপ্রতিষ্ঠান পুনরুজ্জীবিত করতে ১০ হাজার একরের বেশি অব্যবহৃত জমির তালিকা প্রকাশ করা হয়।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Over 10,000 acres of unused land of closed, sick and loss-making state industries were listed."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "বিদেশে চিকিৎসার জন্য এখন কত ডলার পর্যন্ত খরচ পাঠানো যাচ্ছে?",
+   "qEn": "Up to how much can now be sent for medical treatment abroad?",
+   "bn": [
+    "১৫ হাজার ডলার",
+    "১২ হাজার ডলার",
+    "১৮ হাজার ডলার",
+    "২০ হাজার ডলার"
+   ],
+   "en": [
+    "$15,000",
+    "$12,000",
+    "$18,000",
+    "$20,000"
+   ],
+   "exp": "আগে ১০ হাজার ডলার পাঠানো যেত; এখন ১৫ হাজার ডলার পর্যন্ত, বেশি প্রয়োজনে বাংলাদেশ ব্যাংকের অনুমতি লাগবে।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "The limit rose from $10,000 to $15,000; more needs Bangladesh Bank permission."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "বিদেশ ভ্রমণে বার্ষিক বৈদেশিক মুদ্রা ব্যবহারের সীমা বাড়িয়ে কত করা হয়েছে?",
+   "qEn": "To what was the annual foreign-currency travel limit raised?",
+   "bn": [
+    "১৮ হাজার ডলার",
+    "১৫ হাজার ডলার",
+    "২০ হাজার ডলার",
+    "২৫ হাজার ডলার"
+   ],
+   "en": [
+    "$18,000",
+    "$15,000",
+    "$20,000",
+    "$25,000"
+   ],
+   "exp": "সীমা ১২ হাজার থেকে ১৮ হাজার ডলার করা হয়েছে; প্রতিবার ভ্রমণে সর্বোচ্চ ৫ হাজার ডলার নগদে ও বাকি কার্ডে খরচ করা যাবে।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "The limit rose from $12,000 to $18,000, with up to $5,000 cash per trip."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "পোশাকশ্রমিকদের ন্যূনতম মজুরি বাড়িয়ে কত করা হয়?",
+   "qEn": "To what was garment workers' minimum wage raised?",
+   "bn": [
+    "১৭ হাজার টাকা",
+    "১৫ হাজার টাকা",
+    "১৬ হাজার টাকা",
+    "১৮ হাজার টাকা"
+   ],
+   "en": [
+    "Tk 17,000",
+    "Tk 15,000",
+    "Tk 16,000",
+    "Tk 18,000"
+   ],
+   "exp": "নভেম্বরে শ্রমিক আন্দোলনের পর ন্যূনতম মজুরি ১২ হাজার ৫০০ টাকা থেকে বাড়িয়ে ১৭ হাজার টাকা করা হয়।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "After November protests, minimum wage rose from Tk 12,500 to Tk 17,000."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "কয়টি সংকটে থাকা ব্যাংক নিয়ে গঠিত সম্মিলিত ইসলামী ব্যাংকের গ্রাহকদের আমানত ফেরত দেওয়া শুরু হয়?",
+   "qEn": "The combined Islamic bank formed from how many troubled banks began returning deposits?",
+   "bn": [
+    "৫টি",
+    "৩টি",
+    "৪টি",
+    "৬টি"
+   ],
+   "en": [
+    "5",
+    "3",
+    "4",
+    "6"
+   ],
+   "exp": "ফার্স্ট সিকিউরিটি ইসলামী, সোশ্যাল ইসলামী, ইউনিয়ন, গ্লোবাল ইসলামী ও এক্সিম ব্যাংক নিয়ে গঠিত সম্মিলিত ইসলামী ব্যাংকের আমানত ফেরত শুরু হয় সেপ্টেম্বরে।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Deposits of the combined bank of five troubled Islamic banks began returning in September."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "পদ্মা ব্যাংককে কবে অকার্যকর ঘোষণা করে ব্যাংক রেজোল্যুশন আইনের আওতায় আনা হয়?",
+   "qEn": "When was Padma Bank declared non-viable under the Bank Resolution Act?",
+   "bn": [
+    "২৪ নভেম্বর ২০২৬",
+    "২৪ অক্টোবর ২০২৬",
+    "২৪ ডিসেম্বর ২০২৬",
+    "৩১ আগস্ট ২০২৬"
+   ],
+   "en": [
+    "24 November 2026",
+    "24 October 2026",
+    "24 December 2026",
+    "31 August 2026"
+   ],
+   "exp": "পরে ডিসেম্বরে পরিচালনা পর্ষদ বিলুপ্ত করে প্রশাসক নিয়োগ দেয় কেন্দ্রীয় ব্যাংক।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "The central bank later dissolved its board and appointed an administrator in December."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "২০২৬ সালের ২৩ ডিসেম্বর নীতি সুদহার কত করার সিদ্ধান্ত হয়?",
+   "qEn": "What policy rate was decided on 23 December 2026?",
+   "bn": [
+    "৯ শতাংশ",
+    "সাড়ে ৯ শতাংশ",
+    "১০ শতাংশ",
+    "৮ শতাংশ"
+   ],
+   "en": [
+    "9%",
+    "9.5%",
+    "10%",
+    "8%"
+   ],
+   "exp": "৩১ জুলাই নীতি সুদহার ১০ শতাংশ থেকে সাড়ে ৯ শতাংশ এবং ২৩ ডিসেম্বর আরও কমিয়ে ৯ শতাংশ করা হয়।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "The rate went from 10% to 9.5% on 31 July, then 9% on 23 December."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "বাংলাদেশের এলডিসি উত্তরণের নতুন সময় কবে নির্ধারিত হয়েছে?",
+   "qEn": "What is Bangladesh's new LDC graduation time?",
+   "bn": [
+    "২০২৯ সালের নভেম্বর",
+    "২০২৮ সালের নভেম্বর",
+    "২০২৯ সালের জানুয়ারি",
+    "২০৩০ সালের নভেম্বর"
+   ],
+   "en": [
+    "November 2029",
+    "November 2028",
+    "January 2029",
+    "November 2030"
+   ],
+   "exp": "২৯ অক্টোবর জাতিসংঘের সাধারণ পরিষদে প্রস্তাব অনুমোদিত হয়; ২০২৬ সালের ২৪ নভেম্বরের পরিবর্তে ২০২৯ সালের নভেম্বর নির্ধারিত হয়।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "The UN General Assembly approved deferral on 29 October, to November 2029."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "চট্টগ্রাম বন্দরের নিউমুরিং কনটেইনার টার্মিনাল পরিচালনায় ডিপি ওয়ার্ল্ডের সঙ্গে কত বছরের চুক্তি হয়?",
+   "qEn": "For how many years was DP World contracted to operate Chattogram port's New Mooring Container Terminal?",
+   "bn": [
+    "১৫ বছর",
+    "১০ বছর",
+    "২০ বছর",
+    "২৫ বছর"
+   ],
+   "en": [
+    "15 years",
+    "10 years",
+    "20 years",
+    "25 years"
+   ],
+   "exp": "৮ অক্টোবর দুবাইভিত্তিক ডিপি ওয়ার্ল্ডের সঙ্গে ১৫ বছরের চুক্তি হয়।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "The 15-year deal with Dubai-based DP World was signed on 8 October."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "বাংলাদেশ ব্যাংক কবে চারটি ডিজিটাল ব্যাংককে প্রাথমিক অনুমোদন দেয়?",
+   "qEn": "When did Bangladesh Bank give preliminary approval to four digital banks?",
+   "bn": [
+    "২৪ সেপ্টেম্বর ২০২৬",
+    "২৪ আগস্ট ২০২৬",
+    "২৪ অক্টোবর ২০২৬",
+    "৮ অক্টোবর ২০২৬"
+   ],
+   "en": [
+    "24 September 2026",
+    "24 August 2026",
+    "24 October 2026",
+    "8 October 2026"
+   ],
+   "exp": "বিকাশ ডিজিটাল ব্যাংক, ডিজিটাল ব্যাংকিং অব ভুটান, নোভা ডিজিটাল ব্যাংক ও বুস্ট ডিজিটাল ব্যাংক প্রাথমিক অনুমোদন পায়।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "bKash, Digital Banking of Bhutan, Nova and Boost digital banks got preliminary approval."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "পাচার হওয়া সম্পদ উদ্ধারে দেশে-বিদেশে প্রায় কত টাকার সম্পদ জব্দ বা অবরুদ্ধ করার আদেশ দিয়েছেন আদালত?",
+   "qEn": "About how much in assets did courts order frozen or blocked at home and abroad?",
+   "bn": [
+    "৭৬ হাজার ৯৮৪ কোটি টাকা",
+    "৬৬ হাজার ৯৮৪ কোটি টাকা",
+    "৭৬ হাজার ৪৮৪ কোটি টাকা",
+    "৮৬ হাজার ৯৮৪ কোটি টাকা"
+   ],
+   "en": [
+    "Tk 76,984 crore",
+    "Tk 66,984 crore",
+    "Tk 76,484 crore",
+    "Tk 86,984 crore"
+   ],
+   "exp": "১ অক্টোবর জাতীয় সংসদের কাছে এ তথ্য জানায় বাংলাদেশ ব্যাংক।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Bangladesh Bank informed parliament of this on 1 October."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "২০২৫-২৬ অর্থবছরে দেশে প্রবাসী আয় কত এসেছে?",
+   "qEn": "How much remittance came in FY2025-26?",
+   "bn": [
+    "৩ হাজার ৫৫৯ কোটি মার্কিন ডলার",
+    "৩ হাজার ৫৯ কোটি মার্কিন ডলার",
+    "৩ হাজার ৫৫৯ কোটি টাকা",
+    "৪ হাজার ৫৫৯ কোটি মার্কিন ডলার"
+   ],
+   "en": [
+    "$35.59 billion",
+    "$30.59 billion",
+    "Tk 35,590 crore",
+    "$45.59 billion"
+   ],
+   "exp": "২০২৫-২৬ অর্থবছরে প্রবাসী আয় ৩ হাজার ৫৫৯ কোটি ডলার, দেশের ইতিহাসে সর্বোচ্চ; ২০২৪-২৫ অর্থবছরে প্রথমবার তিন হাজার কোটি ডলার ছাড়িয়েছিল।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Remittance reached a record $35.59 billion in FY2025-26."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "২০২৬ সালের মে মাসে বাংলাদেশ ব্যাংক কত টাকার প্রণোদনা তহবিল ঘোষণা করে?",
+   "qEn": "How large was the stimulus fund Bangladesh Bank announced in May 2026?",
+   "bn": [
+    "৬০ হাজার কোটি টাকা",
+    "৫০ হাজার কোটি টাকা",
+    "৭০ হাজার কোটি টাকা",
+    "১ লাখ কোটি টাকা"
+   ],
+   "en": [
+    "Tk 60,000 crore",
+    "Tk 50,000 crore",
+    "Tk 70,000 crore",
+    "Tk 100,000 crore"
+   ],
+   "exp": "তহবিলের আওতায় ১৫টি প্রণোদনা কর্মসূচি চালু করা হয়; ঋণখেলাপিদেরও এই তহবিল থেকে ঋণের সুযোগ দেওয়া হয়।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Fifteen programmes were launched under the fund, including loans for defaulters."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "২০২৬-২৭ অর্থবছরের বাজেটে খুচরা বিক্রেতাদের পণ্য সরবরাহের ওপর কত শতাংশ অগ্রিম কর আরোপ করা হয়?",
+   "qEn": "What advance tax was imposed on retail supplies in the FY2026-27 budget?",
+   "bn": [
+    "০.২ শতাংশ",
+    "০.৫ শতাংশ",
+    "১ শতাংশ",
+    "২ শতাংশ"
+   ],
+   "en": [
+    "0.2%",
+    "0.5%",
+    "1%",
+    "2%"
+   ],
+   "exp": "দেশে প্রায় ৭০ লাখ খুচরা বিক্রেতা রয়েছেন; তাদের সরবরাহের ওপর ০.২ শতাংশ অগ্রিম কর আরোপ করা হয়।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "A 0.2% advance tax was imposed on supplies by about 7 million retailers."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "নতুন জাতীয় বেতনকাঠামোয় মূল বেতন সর্বোচ্চ কত শতাংশ পর্যন্ত বাড়ানোর সিদ্ধান্ত হয়?",
+   "qEn": "By up to what percent may basic pay rise under the new national pay structure?",
+   "bn": [
+    "১৪২ শতাংশ",
+    "১০০ শতাংশ",
+    "১২০ শতাংশ",
+    "১৫০ শতাংশ"
+   ],
+   "en": [
+    "142%",
+    "100%",
+    "120%",
+    "150%"
+   ],
+   "exp": "৩১ আগস্ট মন্ত্রিসভা সরকারি কর্মচারীদের জাতীয় বেতনকাঠামো অনুমোদন করে; মূল বেতন সর্বোচ্চ ১৪২ শতাংশ পর্যন্ত বাড়বে।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "The cabinet approved the pay structure on 31 August, with basic pay up to 142% higher."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "২০২৬ সালের কোন সময়ে দেশব্যাপী গ্যাস-সংকট তীব্র আকার ধারণ করে?",
+   "qEn": "When did the nationwide gas crisis become severe in 2026?",
+   "bn": [
+    "জুলাই-আগস্ট",
+    "জানুয়ারি-ফেব্রুয়ারি",
+    "মার্চ-এপ্রিল",
+    "নভেম্বর-ডিসেম্বর"
+   ],
+   "en": [
+    "July-August",
+    "January-February",
+    "March-April",
+    "November-December"
+   ],
+   "exp": "জুলাই-আগস্টে গ্যাসের সরবরাহ ও চাপ কম থাকায় অনেক কারখানা দীর্ঘ সময় বন্ধ রাখতে হয়।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Low gas supply and pressure in July-August forced many factories to stay closed."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "২০২৬ সালে দুই দফায় ডিজেলের দাম মোট কত টাকা বাড়ানো হয়?",
+   "qEn": "By how much in total was diesel price raised in two rounds in 2026?",
+   "bn": [
+    "৩৫ টাকা",
+    "২৫ টাকা",
+    "৩০ টাকা",
+    "৪৫ টাকা"
+   ],
+   "en": [
+    "Tk 35",
+    "Tk 25",
+    "Tk 30",
+    "Tk 45"
+   ],
+   "exp": "ইরান-ইসরায়েল-যুক্তরাষ্ট্রের যুদ্ধের প্রভাবে জ্বালানি সংকটে দুই দফায় ডিজেলের দাম ৩৫ টাকা বাড়ানো হয়।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Fuel crisis amid the Iran-Israel-US war led to a Tk 35 diesel rise in two rounds."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "২০২৬ সালের ২৫ ফেব্রুয়ারি বাংলাদেশ ব্যাংকের গভর্নর পদে কাকে নিয়োগ দেওয়া হয়?",
+   "qEn": "Who was appointed Bangladesh Bank governor on 25 February 2026?",
+   "bn": [
+    "মো. মোস্তাকুর রহমান",
+    "আহসান এইচ মনসুর",
+    "ফজলে কবির",
+    "আতিউর রহমান"
+   ],
+   "en": [
+    "Md. Mostakur Rahman",
+    "Ahsan H. Mansur",
+    "Fazle Kabir",
+    "Atiur Rahman"
+   ],
+   "exp": "মো. মোস্তাকুর রহমান নারায়ণগঞ্জের পোশাক কারখানা হেরা সোয়েটার্সের ব্যবস্থাপনা পরিচালক ছিলেন।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Md. Mostakur Rahman had been managing director of Hera Sweaters in Narayanganj."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "বাংলাদেশ কবে যুক্তরাষ্ট্রের সঙ্গে পারস্পরিক বাণিজ্যচুক্তি সই করে?",
+   "qEn": "When did Bangladesh sign the reciprocal trade agreement with the US?",
+   "bn": [
+    "৯ ফেব্রুয়ারি ২০২৬",
+    "৬ ফেব্রুয়ারি ২০২৬",
+    "৯ মার্চ ২০২৬",
+    "২৫ ফেব্রুয়ারি ২০২৬"
+   ],
+   "en": [
+    "9 February 2026",
+    "6 February 2026",
+    "9 March 2026",
+    "25 February 2026"
+   ],
+   "exp": "৯ ফেব্রুয়ারি যুক্তরাষ্ট্রের সঙ্গে পারস্পরিক বাণিজ্যচুক্তি সই করে বাংলাদেশ; পরে মার্কিন সুপ্রিম কোর্ট পাল্টা শুল্ক অবৈধ ঘোষণা করেন।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Bangladesh signed the reciprocal trade deal with the US on 9 February."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "বাংলাদেশ কোন দেশের সঙ্গে প্রথম অর্থনৈতিক অংশীদারত্ব চুক্তি (ইপিএ) স্বাক্ষর করে?",
+   "qEn": "With which country did Bangladesh sign its first Economic Partnership Agreement (EPA)?",
+   "bn": [
+    "জাপান",
+    "চীন",
+    "দক্ষিণ কোরিয়া",
+    "ভারত"
+   ],
+   "en": [
+    "Japan",
+    "China",
+    "South Korea",
+    "India"
+   ],
+   "exp": "২০২৬ সালের ৬ ফেব্রুয়ারি টোকিওতে বাংলাদেশ ও জাপান ইপিএ স্বাক্ষর করে; এটি কোনো দেশের সঙ্গে বাংলাদেশের প্রথম ইপিএ।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Bangladesh signed its first EPA with Japan in Tokyo on 6 February 2026."
+  },
+  {
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "qBn": "বিশ্লেষকদের একাংশ এআই খাত ঘিরে কোন আগের বুদবুদের ঝুঁকির সঙ্গে তুলনা করেছেন?",
+   "qEn": "Analysts compared AI investment risk with which earlier bubble?",
+   "bn": [
+    "ডটকম বুদবুদ",
+    "আবাসন বুদবুদ",
+    "টিউলিপ বুদবুদ",
+    "ক্রিপ্টো বুদবুদ"
+   ],
+   "en": [
+    "Dot-com bubble",
+    "Housing bubble",
+    "Tulip bubble",
+    "Crypto bubble"
+   ],
+   "exp": "অতিমূল্যায়নের আশঙ্কায় এআই খাত ঘিরে নতুন ডটকম বুদবুদের ঝুঁকি দেখছেন বিশ্লেষকদের একাংশ।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Some analysts see a new dot-com bubble risk in AI."
+  },
+  {
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "qBn": "২০২৬ সালে ডলারের সূচক প্রায় কত শতাংশ বেড়ে ২০১৫ সালের পর সেরা বার্ষিক অবস্থানের পথে রয়েছে?",
+   "qEn": "By about what percent did the dollar index rise in 2026, heading for its best year since 2015?",
+   "bn": [
+    "৮ শতাংশ",
+    "৫ শতাংশ",
+    "১০ শতাংশ",
+    "১২ শতাংশ"
+   ],
+   "en": [
+    "8%",
+    "5%",
+    "10%",
+    "12%"
+   ],
+   "exp": "যুক্তরাষ্ট্রের প্রবৃদ্ধি, ফেডারেল রিজার্ভের কঠোর মুদ্রানীতি ও বৈশ্বিক অনিশ্চয়তায় ডলারের সূচক প্রায় ৮ শতাংশ বাড়ে।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "US growth, tight Fed policy and global uncertainty lifted the dollar index about 8%."
+  },
+  {
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "qBn": "আন্তর্জাতিক বাজারে স্বর্ণের দাম প্রতি আউন্স কত ছাড়িয়ে নতুন রেকর্ড গড়ে?",
+   "qEn": "Above what price per ounce did gold set a new international record?",
+   "bn": [
+    "৫ হাজার ৫৯৮ ডলার",
+    "৪ হাজার ৫৯৮ ডলার",
+    "৫ হাজার ৯৮ ডলার",
+    "৬ হাজার ৫৯৮ ডলার"
+   ],
+   "en": [
+    "$5,598",
+    "$4,598",
+    "$5,098",
+    "$6,598"
+   ],
+   "exp": "স্বর্ণ প্রতি আউন্স ৫ হাজার ৫৯৮ ডলার ছাড়িয়ে রেকর্ড গড়ে; পরে কমে চলতি মাসে ৩ হাজার ৬৯৭ ডলারে দাঁড়ায়।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Gold passed $5,598 per ounce before easing to $3,697."
+  },
+  {
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "qBn": "কিংবদন্তি বিনিয়োগকারী ওয়ারেন বাফেট কত বছর বয়সে মারা যান?",
+   "qEn": "At what age did legendary investor Warren Buffett die?",
+   "bn": [
+    "৯৬ বছর",
+    "৯০ বছর",
+    "৯৪ বছর",
+    "৯৮ বছর"
+   ],
+   "en": [
+    "96",
+    "90",
+    "94",
+    "98"
+   ],
+   "exp": "বার্কশায়ার হ্যাথাওয়ের চেয়ারম্যান ইমেরিটাস ওয়ারেন বাফেট ৯৬ বছর বয়সে মারা যান; সম্পদ ছিল ১৬ হাজার ৮৪০ কোটি ডলার, বিশ্বের শীর্ষ ধনীদের তালিকায় সপ্তম।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Berkshire Hathaway chairman emeritus Warren Buffett died at 96, with $168.4 billion, ranked seventh richest."
+  },
+  {
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "qBn": "শেয়ারপ্রতি ৮৩ ডলারের আইপিওতে অ্যানথ্রপিকের বাজারমূল্য প্রায় কত দাঁড়ায়?",
+   "qEn": "At $83 per share, what was Anthropic's approximate IPO valuation?",
+   "bn": [
+    "১.৫ ট্রিলিয়ন ডলার",
+    "১ ট্রিলিয়ন ডলার",
+    "২ ট্রিলিয়ন ডলার",
+    "৫০০ বিলিয়ন ডলার"
+   ],
+   "en": [
+    "$1.5 trillion",
+    "$1 trillion",
+    "$2 trillion",
+    "$500 billion"
+   ],
+   "exp": "অ্যানথ্রপিক শেয়ারপ্রতি ৮৩ ডলারে ৯৮ কোটি শেয়ার বিক্রির সিদ্ধান্ত নেয়; বাজারমূল্য দাঁড়ায় প্রায় ১.৫ ট্রিলিয়ন ডলার।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Anthropic priced 980 million shares at $83, valuing it near $1.5 trillion."
+  },
+  {
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "qBn": "২০২৬ সালে কোন মাসে শীর্ষে পৌঁছানোর পর এনভিডিয়ার শেয়ারে বড় পতন ঘটে?",
+   "qEn": "After peaking in which month of 2026 did Nvidia shares fall sharply?",
+   "bn": [
+    "অক্টোবর",
+    "জুলাই",
+    "সেপ্টেম্বর",
+    "নভেম্বর"
+   ],
+   "en": [
+    "October",
+    "July",
+    "September",
+    "November"
+   ],
+   "exp": "এআই চিপের চাহিদায় আয় ও শেয়ারদর রেকর্ড উচ্চতায় উঠলেও অক্টোবরে শীর্ষে পৌঁছানোর পর নেতৃত্বসংকট, চীনমুখী চিপ রপ্তানি তদন্ত ও প্রতিযোগিতায় বড় পতন ঘটে।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "After an October peak, leadership crisis, China chip-export probe and competition hit Nvidia shares."
+  },
+  {
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "qBn": "২০২৬ সালের ডিসেম্বরের শুরুতে বিটকয়েনের দাম এক পর্যায়ে কততে নেমে আসে?",
+   "qEn": "To what level did Bitcoin fall in early December 2026?",
+   "bn": [
+    "৪০ হাজার ৯০০ ডলার",
+    "৩০ হাজার ৯০০ ডলার",
+    "৫০ হাজার ৯০০ ডলার",
+    "৬০ হাজার ৯০০ ডলার"
+   ],
+   "en": [
+    "$40,900",
+    "$30,900",
+    "$50,900",
+    "$60,900"
+   ],
+   "exp": "কোয়ান্টাম কম্পিউটিং নিয়ে আশঙ্কার প্রভাবে ডিসেম্বরের শুরুতে বিটকয়েন ৪০ হাজার ৯০০ ডলারে নেমে আসে।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "Quantum-computing fears pushed Bitcoin down to $40,900 in early December."
+  },
+  {
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "qBn": "আইপিওতে শেয়ারপ্রতি ১৩৫ ডলার মূল্যে স্পেসএক্স কত অর্থ সংগ্রহ করে?",
+   "qEn": "How much did SpaceX raise in its IPO at $135 per share?",
+   "bn": [
+    "৭৫ বিলিয়ন ডলার",
+    "৫০ বিলিয়ন ডলার",
+    "৬০ বিলিয়ন ডলার",
+    "১০০ বিলিয়ন ডলার"
+   ],
+   "en": [
+    "$75 billion",
+    "$50 billion",
+    "$60 billion",
+    "$100 billion"
+   ],
+   "exp": "শেয়ারবাজারে তালিকাভুক্ত হয়ে ৭৫ বিলিয়ন ডলার সংগ্রহ করে স্পেসএক্স; শেয়ারপ্রতি মূল্য ছিল ১৩৫ ডলার।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "SpaceX raised $75 billion at $135 per share."
+  },
+  {
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "qBn": "২০২৬ সালে যুক্তরাষ্ট্র বাংলাদেশসহ কতটি বাণিজ্য অংশীদারের বিরুদ্ধে তদন্ত চালিয়ে নতুন শুল্কের প্রস্তাব দেয়?",
+   "qEn": "Against how many trade partners, including Bangladesh, did the US propose new tariffs after investigation in 2026?",
+   "bn": [
+    "১৪টি",
+    "১০টি",
+    "১২টি",
+    "২০টি"
+   ],
+   "en": [
+    "14",
+    "10",
+    "12",
+    "20"
+   ],
+   "exp": "অন্যায় বাণিজ্যচর্চার অভিযোগে বাংলাদেশসহ ১৪ বাণিজ্য অংশীদারের বিরুদ্ধে তদন্ত চালিয়ে নতুন শুল্কের প্রস্তাব দেয় যুক্তরাষ্ট্র।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "The US investigated 14 partners including Bangladesh over alleged unfair trade practices."
+  },
+  {
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "qBn": "২০২৬ সালে মধ্যপ্রাচ্যে যুদ্ধ ছড়িয়ে পড়লে কোন প্রণালির নৌপথে জাহাজ চলাচল ব্যাহত হয়?",
+   "qEn": "Which strait's shipping was disrupted as war spread in the Middle East in 2026?",
+   "bn": [
+    "হরমুজ প্রণালি",
+    "মালাক্কা প্রণালি",
+    "বাব-এল-মান্দেব",
+    "সুয়েজ খাল"
+   ],
+   "en": [
+    "Strait of Hormuz",
+    "Strait of Malacca",
+    "Bab el-Mandeb",
+    "Suez Canal"
+   ],
+   "exp": "ইরানে যুক্তরাষ্ট্র ও ইসরায়েলের হামলার পর যুদ্ধ ছড়িয়ে পড়ে; হরমুজ প্রণালির নৌপথ ব্যাহত হলে তেল, এলএনজি, পরিবহন ভাড়া ও বীমা ব্যয় বাড়ে।\nSource: বছর শেষের অর্থনীতি পর্যালোচনা ২০২৬ (ব্যবহারকারীর দেওয়া ছবি)",
+   "expEn": "After US-Israeli attacks on Iran, Hormuz shipping disruption raised oil, LNG, freight and insurance costs."
   }
  ],
  "updated": "2026-12-31"
