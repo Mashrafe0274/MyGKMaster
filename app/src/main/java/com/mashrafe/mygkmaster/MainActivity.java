@@ -3165,9 +3165,44 @@ public class MainActivity extends Activity{
    t("🕌 ইসলামিক GK আলাদা করে সামনে","🕌 Islamic GK featured prominently"),
    t("🎯 গ্রেড ১০–২০ চাকরির MCQ প্রস্তুতি — হোম, আপডেট, পরীক্ষা (MCQসহ), পরিসংখ্যান, প্রোফাইল","🎯 Grade 10–20 job MCQ preparation — Home, Update, Exam (incl. MCQ), Stats, Profile"),
    t("🕘 History — কী যোগ হলো, কী বাকি, App Update ও আপনার সম্পন্ন Quiz/Model Test date অনুযায়ী scoreসহ","🕘 History — what was added, what remains, app updates and your completed quizzes/model tests date-wise with scores"),
-   t("👤 উপরে Profile icon (নিচের menu-তেও আছে)","👤 Profile icon on top (also in the bottom menu)")};
+   t("👤 উপরে Profile icon (নিচের menu-তেও আছে)","👤 Profile icon on top (also in the bottom menu)"),
+   t("📱 Developer Info-তে আমার অন্য ৫টি App — logo, নাম ও ছোট lineসহ serial অনুযায়ী; Open Now/Play Now চাপলেই GitHub-এর latest download খুলবে","📱 Developer Info shows my other 5 apps in serial order with logo, name and a short line; Open Now/Play Now opens the latest GitHub download")};
   for(String x:f)s.append(x).append("\n\n");
   info(t("🌟 সব Feature","🌟 All Features"),s.toString().trim());}
+ void openPromo(String url){try{
+   startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));
+  }catch(Exception e){toast(t("Download link খোলা যায়নি","Could not open download link"));}}
+ LinearLayout promoCard(String serial,String name,String line,String button,
+    int logoRes,String url,boolean play){
+  LinearLayout cardBox=new LinearLayout(this);cardBox.setOrientation(LinearLayout.VERTICAL);
+  GradientDrawable bg=new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+   new int[]{0xFF07301E,0xFF02140C});
+  bg.setCornerRadius(dp(18));bg.setStroke(dp(1),0xFF1E5C3F);
+  cardBox.setBackground(bg);cardBox.setPadding(dp(14),dp(14),dp(14),dp(13));
+  LinearLayout.LayoutParams clp=new LinearLayout.LayoutParams(-1,-2);
+  clp.setMargins(0,dp(6),0,dp(6));cardBox.setLayoutParams(clp);
+  cardBox.setContentDescription(name+" — "+line+" — "+button);
+  LinearLayout top=row();top.setGravity(Gravity.CENTER_VERTICAL);
+  ImageView logo=new ImageView(this);
+  LinearLayout.LayoutParams llp=new LinearLayout.LayoutParams(dp(76),dp(76));
+  llp.setMargins(0,0,dp(13),0);logo.setLayoutParams(llp);
+  logo.setScaleType(ImageView.ScaleType.CENTER_CROP);
+  logo.setBackground(gd(0xFF02140C,0xFF1E5C3F,18));logo.setClipToOutline(true);
+  try{logo.setImageResource(logoRes);}catch(Exception ignored){}
+  logo.setContentDescription(name+" logo");top.addView(logo);
+  LinearLayout texts=new LinearLayout(this);texts.setOrientation(LinearLayout.VERTICAL);
+  TextView ser=tv(serial,11,0xFFD4AF37,true);texts.addView(ser);
+  TextView nm=tv(name,18,0xFFF5FAF7,true);nm.setSingleLine(false);texts.addView(nm);
+  TextView ln=tv(line,13.5f,0xFF5ED6B2);ln.setSingleLine(false);texts.addView(ln);
+  top.addView(texts,new LinearLayout.LayoutParams(0,-2,1));
+  cardBox.addView(top);
+  Button open=btn(button,play?0xFFD4AF37:0xFF16A34A,play?0xFF032316:0xFFFFFFFF);
+  open.setBackground(gd(play?0xFFD4AF37:0xFF16A34A,0,999));
+  LinearLayout.LayoutParams blp=new LinearLayout.LayoutParams(-1,dp(48));
+  blp.setMargins(0,dp(12),0,0);open.setLayoutParams(blp);
+  open.setOnClickListener(v->openPromo(url));cardBox.addView(open);
+  cardBox.setOnClickListener(v->openPromo(url));
+  return cardBox;}
  void devInfo(){LinearLayout b=new LinearLayout(this);b.setOrientation(LinearLayout.VERTICAL);
   b.setGravity(Gravity.CENTER_HORIZONTAL);
   ImageView iv=new ImageView(this);iv.setLayoutParams(new LinearLayout.LayoutParams(dp(92),dp(92)));
@@ -3176,7 +3211,27 @@ public class MainActivity extends Activity{
   TextView a=tv("DESIGNED & DEVELOPED BY",12,MUTED,true);a.setGravity(Gravity.CENTER);b.addView(a);
   TextView n=tv("Md. Mashrafe Fardoush",18,TEXT,true);n.setGravity(Gravity.CENTER);b.addView(n);
   TextView v=tv("My GK Master v"+UpdateChecker.currentVersion(this)+
-   "\nBuild 20 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
+   "\nBuild 21 • Platform Android\n© 2026",14,MUTED);v.setGravity(Gravity.CENTER);b.addView(v);
+  TextView promoTitle=tv(t("📱 আমার অন্য App","📱 My Other Apps"),18,TEXT,true);
+  promoTitle.setGravity(Gravity.CENTER);promoTitle.setPadding(0,dp(18),0,dp(2));b.addView(promoTitle);
+  TextView promoSub=tv(t("Serial অনুযায়ী — button চাপলেই latest download খুলবে",
+   "In serial order — tap a button for the latest download"),12.5f,MUTED);
+  promoSub.setGravity(Gravity.CENTER);promoSub.setPadding(0,0,0,dp(4));b.addView(promoSub);
+  b.addView(promoCard("01","My Strength Builder","You are stronger than the urge.",
+   "Open Now",R.drawable.promo_strength_builder,
+   "https://github.com/Mashrafe0274/my-strength-builder-updates/releases/latest/download/My-Strength-Builder.apk",false));
+  b.addView(promoCard("02","My Step Counter","Walk daily, stay healthy.",
+   "Open Now",R.drawable.promo_step_counter,
+   "https://github.com/Mashrafe0274/MyStepCounter/releases/latest/download/MyStepCounter.apk",false));
+  b.addView(promoCard("03","My Expense","Track easily, spend wisely.",
+   "Open Now",R.drawable.promo_expense,
+   "https://github.com/Mashrafe0274/MyExpense/releases/latest/download/MyExpense.apk",false));
+  b.addView(promoCard("04","My Social Tracker","All your social followers in one place.",
+   "Open Now",R.drawable.promo_social_tracker,
+   "https://github.com/Mashrafe0274/MySocialTracker/releases/latest/download/MySocialTracker.apk",false));
+  b.addView(promoCard("05","My Gaming App","Play, win, level up.",
+   "Play Now",R.drawable.promo_gaming_app,
+   "https://github.com/Mashrafe0274/MyGamingApp/releases/latest/download/MyGamingApp.apk",true));
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
  void bugReport(){String body=t("আসসালামু আলাইকুম,\n\nBug-টা কী: \nকোন screen-এ: \n\n---\nApp: My GK Master v",
    "Assalamu alaikum,\n\nBug: \nScreen: \n\n---\nApp: My GK Master v")+UpdateChecker.currentVersion(this);
