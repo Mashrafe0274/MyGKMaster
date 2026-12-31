@@ -27,8 +27,8 @@ find app/src/main/res -type f > "$OUT/res-files.txt"
   --min-sdk-version 26 --target-sdk-version 34 "$OUT/res.zip"
 echo "== javac =="
 find app/src/main/java "$OUT/gen" -name '*.java' > "$OUT/sources.txt"
-# Voice engine (sherpa-onnx): classes jar + Kotlin stdlib in app/libs are
-# compile classpath and get dexed into the APK below. See VOICE_TTS_RESEARCH.md.
+# Bundled jars in app/libs (ZXing core for the Member Card QR) are on the
+# compile classpath and get dexed into the APK below.
 shopt -s nullglob; LIB_JARS=( app/libs/*.jar ); shopt -u nullglob
 JAVAC_CP="$PLATFORM"
 for j in "${LIB_JARS[@]}"; do JAVAC_CP="$JAVAC_CP:$j"; done
@@ -44,35 +44,10 @@ shopt -s nullglob; DEX_FILES=( "$OUT"/dex/classes*.dex ); shopt -u nullglob
 echo "dex files: ${DEX_FILES[*]##*/}"
 cp "$OUT/unsigned.apk" "$OUT/app.apk"
 ( cd "$OUT/dex" && zip -q ../app.apk classes*.dex )
-# Voice engine native libs under lib/<abi>/. Default: stored uncompressed so
-# Android can load them straight from the APK (zipalign -p page-aligns them
-# below); APK grows ~40.6MB. If AndroidManifest gets
-# android:extractNativeLibs="true", build with COMPRESS_NATIVE_LIBS=1 to
-# deflate them instead (APK grows only ~17.1MB; extracted at install).
-if [ -d app/src/main/jniLibs ]; then
-  rm -rf "$OUT/lib"; mkdir -p "$OUT/lib"
-  for abi_dir in app/src/main/jniLibs/*/; do
-    abi="$(basename "$abi_dir")"
-    mkdir -p "$OUT/lib/$abi"
-    cp "$abi_dir"/*.so "$OUT/lib/$abi/"
-  done
-  if [ "${COMPRESS_NATIVE_LIBS:-0}" = "1" ]; then
-    ( cd "$OUT" && zip -q -6 -r app.apk lib )
-  else
-    ( cd "$OUT" && zip -q -0 -r app.apk lib )
-  fi
-  echo "native libs: $(find "$OUT/lib" -name '*.so' | sort | tr '\n' ' ')"
-fi
 APK_ENTRIES="$(jar tf "$OUT/app.apk")"
 for d in "${DEX_FILES[@]}"; do
   grep -qx "${d##*/}" <<<"$APK_ENTRIES" || { echo "ERROR: ${d##*/} missing from APK"; exit 1; }
 done
-if [ -d app/src/main/jniLibs ]; then
-  for so in app/src/main/jniLibs/*/*.so; do
-    entry="lib/${so#app/src/main/jniLibs/}"
-    grep -qx "$entry" <<<"$APK_ENTRIES" || { echo "ERROR: $entry missing from APK"; exit 1; }
-  done
-fi
 echo "== sign (existing keystore only — signature continuity) =="
 # debug.keystore is LOCAL ONLY (gitignored, never committed).
 # Same key = installed copies can update. Never silently swap keys.
@@ -87,8 +62,7 @@ if [ ! -f "$KS" ]; then
     -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000 \
     -dname "CN=Android Debug,O=My GK Master,C=BD"
 fi
-# -p page-aligns stored .so files (voice engine native libs)
-"$BT/zipalign" -f -p 4 "$OUT/app.apk" "$OUT/aligned.apk"
+"$BT/zipalign" -f 4 "$OUT/app.apk" "$OUT/aligned.apk"
 "$BT/apksigner" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android \
   --out MyGKMaster.apk "$OUT/aligned.apk"
 "$BT/apksigner" verify --verbose MyGKMaster.apk | head -5

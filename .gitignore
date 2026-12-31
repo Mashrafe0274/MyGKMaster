@@ -3,7 +3,4 @@ build/
 *.idsig
 debug.keystore
 tools/
-voice-packs/*.zip
-voice-packs/.work/
-voice-packs/samples/
 generated/
