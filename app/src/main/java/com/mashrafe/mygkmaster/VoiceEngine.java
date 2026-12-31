@@ -25,7 +25,9 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.MessageDigest;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.zip.ZipEntry;
@@ -80,6 +82,36 @@ public final class VoiceEngine {
         void onComplete(Voice voice);
         /** errorCode: network / http_&lt;code&gt; / sha256_mismatch / unzip / cancelled / io */
         void onError(Voice voice, String errorCode);
+    }
+
+    /** Download lifecycle of one pack (Settings download manager). */
+    public enum PackState {
+        NOT_DOWNLOADED, QUEUED, DOWNLOADING, PAUSED,
+        VERIFYING, UNPACKING, INSTALLED, ERROR, CANCELLED
+    }
+
+    public static final class PackStatus {
+        public final PackState state;
+        public final long downloadedBytes;
+        public final long totalBytes;
+        public final int percent; // 0..100 (99 while verifying/unpacking)
+        public final String errorCode; // null unless ERROR/CANCELLED
+        public final long installedBytes; // -1 until known
+
+        PackStatus(PackState state, long downloadedBytes, long totalBytes,
+                   int percent, String errorCode, long installedBytes) {
+            this.state = state;
+            this.downloadedBytes = downloadedBytes;
+            this.totalBytes = totalBytes;
+            this.percent = percent;
+            this.errorCode = errorCode;
+            this.installedBytes = installedBytes;
+        }
+    }
+
+    /** Live status observer; survives leaving/returning to Settings. */
+    public interface PackObserver {
+        void onPackStatus(Voice voice, PackStatus status);
     }
 
     public interface Listener {
@@ -157,6 +189,160 @@ public final class VoiceEngine {
 
     private volatile String downloadingPackId;
     private volatile boolean downloadCancelled = false;
+    private volatile boolean downloadPaused = false;
+
+    // Per-pack download-manager state. The engine is a process-wide
+    // singleton, so a download keeps running when the user leaves the
+    // Settings screen; observers re-attach and read the live status.
+    private static final class PackJob {
+        volatile PackState state = PackState.NOT_DOWNLOADED;
+        int generation = 0;
+        boolean measuringSize = false;
+        long downloaded = 0;
+        String errorCode = null;
+        long installedBytes = -1;
+        final List<ProgressCallback> callbacks = new ArrayList<>();
+    }
+
+    private final Map<String, PackJob> jobs = new HashMap<>();
+    private final List<PackObserver> observers = new ArrayList<>();
+
+    private PackJob job(String packId) {
+        synchronized (jobs) {
+            PackJob j = jobs.get(packId);
+            if (j == null) {
+                j = new PackJob();
+                jobs.put(packId, j);
+            }
+            return j;
+        }
+    }
+
+    public void addPackObserver(PackObserver observer) {
+        if (observer == null) return;
+        synchronized (observers) {
+            if (!observers.contains(observer)) observers.add(observer);
+        }
+    }
+
+    public void removePackObserver(PackObserver observer) {
+        synchronized (observers) {
+            observers.remove(observer);
+        }
+    }
+
+    private PackStatus statusOf(Voice voice) {
+        Pack pack = packFor(voice);
+        PackJob j = job(pack.id);
+        PackState state;
+        long downloaded;
+        String error;
+        long installed;
+        synchronized (j) {
+            state = j.state;
+            downloaded = j.downloaded;
+            error = j.errorCode;
+            installed = j.installedBytes;
+        }
+        if (isPackDownloaded(voice)
+                && state != PackState.DOWNLOADING
+                && state != PackState.QUEUED
+                && state != PackState.PAUSED
+                && state != PackState.VERIFYING
+                && state != PackState.UNPACKING) {
+            state = PackState.INSTALLED;
+            downloaded = pack.sizeBytes;
+            if (installed < 0) installed = readInstalledSize(voice);
+        } else if (state == PackState.NOT_DOWNLOADED
+                || state == PackState.ERROR
+                || state == PackState.CANCELLED) {
+            downloaded = partialBytes(voice);
+        }
+        int percent = state == PackState.INSTALLED ? 100
+                : (int) Math.min(99, downloaded * 100 / Math.max(1, pack.sizeBytes));
+        return new PackStatus(state, downloaded, pack.sizeBytes,
+                percent, error, installed);
+    }
+
+    public PackStatus getPackStatus(Voice voice) {
+        return statusOf(voice);
+    }
+
+    private void notifyStatus(Voice voice) {
+        final PackStatus status = statusOf(voice);
+        final List<PackObserver> copy;
+        synchronized (observers) {
+            copy = new ArrayList<>(observers);
+        }
+        if (copy.isEmpty()) return;
+        mainHandler.post(() -> {
+            for (PackObserver o : copy) {
+                try { o.onPackStatus(voice, status); } catch (Exception ignored) { }
+            }
+        });
+    }
+
+    private void setState(Voice voice, PackState state, String errorCode) {
+        PackJob j = job(voice.packId);
+        synchronized (j) {
+            j.state = state;
+            j.errorCode = errorCode;
+        }
+        notifyStatus(voice);
+    }
+
+    /** Bytes of the kept partial download (resume point), 0 if none. */
+    public long partialBytes(Voice voice) {
+        File part = new File(new File(appContext.getFilesDir(), "voice-packs"),
+                packFor(voice).fileName + ".part");
+        return part.isFile() ? part.length() : 0;
+    }
+
+    private long readInstalledSize(Voice voice) {
+        PackJob j = job(voice.packId);
+        synchronized (j) {
+            if (j.installedBytes >= 0) return j.installedBytes;
+        }
+        try {
+            File marker = new File(packDir(voice.packId), ".complete");
+            byte[] raw = new byte[(int) Math.min(512, marker.length())];
+            try (InputStream in = new FileInputStream(marker)) {
+                int n = in.read(raw);
+                if (n > 0) {
+                    String[] lines = new String(raw, 0, n, "UTF-8").split("\n");
+                    if (lines.length > 1) {
+                        long size = Long.parseLong(lines[1].trim());
+                        synchronized (j) { j.installedBytes = size; }
+                        return size;
+                    }
+                }
+            }
+        } catch (Exception ignored) { }
+        // Older installs have no recorded size: measure once in the
+        // background (never on the UI thread) and then notify.
+        synchronized (j) {
+            if (j.measuringSize) return -1;
+            j.measuringSize = true;
+        }
+        new Thread(() -> {
+            long size = dirSize(packDir(voice.packId));
+            synchronized (j) {
+                j.installedBytes = size;
+                j.measuringSize = false;
+            }
+            notifyStatus(voice);
+        }, "voice-pack-size").start();
+        return -1;
+    }
+
+    private static long dirSize(File file) {
+        if (file == null || !file.exists()) return 0;
+        if (file.isFile()) return file.length();
+        long total = 0;
+        File[] children = file.listFiles();
+        if (children != null) for (File c : children) total += dirSize(c);
+        return total;
+    }
 
     private VoiceEngine(Context appContext) {
         this.appContext = appContext;
@@ -199,74 +385,206 @@ public final class VoiceEngine {
         return voice.packId.equals(downloadingPackId);
     }
 
-    /** Async. Safe to call when already downloaded (immediate onComplete). */
+    /**
+     * Async download with pause / cancel / resume. Safe to call when
+     * already downloaded (immediate onComplete), while queued or
+     * downloading (attaches the callback), or while paused (resumes).
+     * A kept ".part" file resumes with an HTTP Range request, so a
+     * retry after an error or cancel continues where it stopped.
+     * Downloads run one at a time; extra packs wait as QUEUED.
+     */
     public void downloadPack(final Voice voice, final ProgressCallback callback) {
         final Pack pack = packFor(voice);
         if (isPackDownloaded(voice)) {
+            setState(voice, PackState.INSTALLED, null);
             postProgressComplete(voice, callback);
             return;
         }
-        downloadExecutor.execute(() -> {
-            downloadingPackId = pack.id;
-            downloadCancelled = false;
-            File baseDir = new File(appContext.getFilesDir(), "voice-packs");
-            //noinspection ResultOfMethodCallIgnored
-            baseDir.mkdirs();
-            File zipFile = new File(baseDir, pack.fileName + ".part");
-            File tmpDir = new File(baseDir, pack.id + ".tmp");
-            try {
-                downloadFile(pack, zipFile, voice, callback);
-                if (downloadCancelled) throw new DownloadException("cancelled");
-                String actual = sha256(zipFile);
-                if (!pack.sha256.equalsIgnoreCase(actual)) {
-                    //noinspection ResultOfMethodCallIgnored
-                    zipFile.delete();
-                    throw new DownloadException("sha256_mismatch");
-                }
-                deleteRecursively(tmpDir);
-                //noinspection ResultOfMethodCallIgnored
-                tmpDir.mkdirs();
-                unzip(zipFile, tmpDir);
-                if (!new File(tmpDir, "model.onnx").isFile()
-                        || !new File(tmpDir, "tokens.txt").isFile()
-                        || !new File(tmpDir, "espeak-ng-data").isDirectory()) {
-                    throw new DownloadException("unzip");
-                }
-                writeText(new File(tmpDir, ".complete"), pack.sha256);
-                File dest = packDir(pack.id);
-                deleteRecursively(dest);
-                if (!tmpDir.renameTo(dest)) throw new DownloadException("io");
-                //noinspection ResultOfMethodCallIgnored
-                zipFile.delete();
-                postProgressComplete(voice, callback);
-            } catch (DownloadException e) {
-                deleteRecursively(tmpDir);
-                postProgressError(voice, callback, e.code);
-            } catch (Exception e) {
-                deleteRecursively(tmpDir);
-                postProgressError(voice, callback, "io");
-            } finally {
-                downloadingPackId = null;
+        PackJob j = job(pack.id);
+        synchronized (j) {
+            if (callback != null) j.callbacks.add(callback);
+            if (j.state == PackState.DOWNLOADING
+                    || j.state == PackState.QUEUED
+                    || j.state == PackState.VERIFYING
+                    || j.state == PackState.UNPACKING) {
+                return; // already running; callback attached
             }
+            if (j.state == PackState.PAUSED
+                    && pack.id.equals(downloadingPackId)) {
+                downloadPaused = false;
+                j.state = PackState.DOWNLOADING;
+                notifyStatus(voice);
+                return;
+            }
+            j.state = PackState.QUEUED;
+            j.errorCode = null;
+            j.downloaded = partialBytes(voice);
+        }
+        final int generation;
+        synchronized (j) { generation = ++j.generation; }
+        notifyStatus(voice);
+        downloadExecutor.execute(() -> {
+            synchronized (j) {
+                // Cancelled while queued (or superseded by a retry):
+                // this queued task must not start.
+                if (j.generation != generation
+                        || j.state == PackState.CANCELLED) return;
+            }
+            runDownload(voice, pack);
         });
     }
 
-    public void cancelDownload(Voice voice) {
-        if (voice.packId.equals(downloadingPackId)) {
-            downloadCancelled = true;
+    private void runDownload(final Voice voice, final Pack pack) {
+        PackJob j = job(pack.id);
+        downloadingPackId = pack.id;
+        downloadCancelled = false;
+        downloadPaused = false;
+        File baseDir = new File(appContext.getFilesDir(), "voice-packs");
+        //noinspection ResultOfMethodCallIgnored
+        baseDir.mkdirs();
+        File zipFile = new File(baseDir, pack.fileName + ".part");
+        File tmpDir = new File(baseDir, pack.id + ".tmp");
+        try {
+            long existing = zipFile.isFile() ? zipFile.length() : 0;
+            if (existing > pack.sizeBytes) {
+                //noinspection ResultOfMethodCallIgnored
+                zipFile.delete();
+                existing = 0;
+            }
+            long usable = baseDir.getUsableSpace();
+            long need = (pack.sizeBytes - existing) + pack.sizeBytes;
+            if (usable > 0 && usable < need) {
+                throw new DownloadException("storage");
+            }
+            setState(voice, PackState.DOWNLOADING, null);
+            if (existing < pack.sizeBytes) {
+                downloadFile(pack, zipFile, voice);
+            }
+            if (downloadCancelled) throw new DownloadException("cancelled");
+            setState(voice, PackState.VERIFYING, null);
+            String actual = sha256(zipFile);
+            if (!pack.sha256.equalsIgnoreCase(actual)) {
+                //noinspection ResultOfMethodCallIgnored
+                zipFile.delete();
+                throw new DownloadException("sha256_mismatch");
+            }
+            if (downloadCancelled) throw new DownloadException("cancelled");
+            setState(voice, PackState.UNPACKING, null);
+            deleteRecursively(tmpDir);
+            //noinspection ResultOfMethodCallIgnored
+            tmpDir.mkdirs();
+            unzip(zipFile, tmpDir);
+            if (!new File(tmpDir, "model.onnx").isFile()
+                    || !new File(tmpDir, "tokens.txt").isFile()
+                    || !new File(tmpDir, "espeak-ng-data").isDirectory()) {
+                throw new DownloadException("unzip");
+            }
+            long installedSize = dirSize(tmpDir);
+            writeText(new File(tmpDir, ".complete"),
+                    pack.sha256 + "\n" + installedSize);
+            File dest = packDir(pack.id);
+            deleteRecursively(dest);
+            if (!tmpDir.renameTo(dest)) throw new DownloadException("io");
+            //noinspection ResultOfMethodCallIgnored
+            zipFile.delete();
+            synchronized (j) {
+                j.downloaded = pack.sizeBytes;
+                j.installedBytes = installedSize;
+            }
+            setState(voice, PackState.INSTALLED, null);
+            finishCallbacks(voice, null);
+        } catch (DownloadException e) {
+            deleteRecursively(tmpDir);
+            // The .part file is kept (except a corrupt sha256 one,
+            // deleted above) so Retry/Resume continues from there.
+            synchronized (j) { j.downloaded = partialBytes(voice); }
+            setState(voice, "cancelled".equals(e.code)
+                    ? PackState.CANCELLED : PackState.ERROR, e.code);
+            finishCallbacks(voice, e.code);
+        } catch (Exception e) {
+            deleteRecursively(tmpDir);
+            synchronized (j) { j.downloaded = partialBytes(voice); }
+            setState(voice, PackState.ERROR, "io");
+            finishCallbacks(voice, "io");
+        } finally {
+            downloadingPackId = null;
+            downloadPaused = false;
         }
     }
 
-    /** Deletes the pack for this voice (Bangla male/female share one pack). */
+    private void finishCallbacks(Voice voice, String errorCode) {
+        PackJob j = job(voice.packId);
+        List<ProgressCallback> copy;
+        synchronized (j) {
+            copy = new ArrayList<>(j.callbacks);
+            j.callbacks.clear();
+        }
+        for (ProgressCallback cb : copy) {
+            if (errorCode == null) postProgressComplete(voice, cb);
+            else postProgressError(voice, cb, errorCode);
+        }
+    }
+
+    /** Pauses the running download of this pack (keeps the connection). */
+    public void pauseDownload(Voice voice) {
+        if (voice.packId.equals(downloadingPackId)
+                && job(voice.packId).state == PackState.DOWNLOADING) {
+            downloadPaused = true;
+            setState(voice, PackState.PAUSED, null);
+        }
+    }
+
+    public boolean isPausedDownload(Voice voice) {
+        return voice.packId.equals(downloadingPackId) && downloadPaused;
+    }
+
+    public void cancelDownload(Voice voice) {
+        PackJob j = job(voice.packId);
+        synchronized (j) {
+            if (j.state == PackState.QUEUED) {
+                j.generation++;
+                j.state = PackState.CANCELLED;
+                j.errorCode = "cancelled";
+                notifyStatus(voice);
+                finishCallbacks(voice, "cancelled");
+                return;
+            }
+        }
+        if (voice.packId.equals(downloadingPackId)) {
+            downloadCancelled = true;
+            downloadPaused = false; // wake the pause loop to cancel
+        }
+    }
+
+    /**
+     * Deletes the installed pack and any partial download for this
+     * voice (Bangla male/female share one pack).
+     */
     public boolean deletePack(Voice voice) {
-        if (isDownloading(voice)) return false;
+        PackState state = job(voice.packId).state;
+        if (state == PackState.DOWNLOADING || state == PackState.QUEUED
+                || state == PackState.PAUSED || state == PackState.VERIFYING
+                || state == PackState.UNPACKING) {
+            return false;
+        }
         stop();
         synchronized (this) {
             if (voice.packId.equals(ttsPackId)) releaseTtsLocked();
         }
         File dir = packDir(voice.packId);
         deleteRecursively(dir);
-        return !dir.exists();
+        File part = new File(new File(appContext.getFilesDir(), "voice-packs"),
+                packFor(voice).fileName + ".part");
+        //noinspection ResultOfMethodCallIgnored
+        part.delete();
+        PackJob j = job(voice.packId);
+        synchronized (j) {
+            j.downloaded = 0;
+            j.installedBytes = -1;
+            j.errorCode = null;
+        }
+        setState(voice, PackState.NOT_DOWNLOADED, null);
+        return !dir.exists() && !part.exists();
     }
 
     private static final class DownloadException extends Exception {
@@ -274,40 +592,62 @@ public final class VoiceEngine {
         DownloadException(String code) { super(code); this.code = code; }
     }
 
-    private void downloadFile(Pack pack, File dest, Voice voice,
-                              ProgressCallback callback) throws Exception {
+    private void downloadFile(Pack pack, File dest, Voice voice) throws Exception {
+        long existing = dest.isFile() ? dest.length() : 0;
         HttpURLConnection conn = (HttpURLConnection)
                 new URL(RELEASE_BASE + pack.fileName).openConnection();
         conn.setConnectTimeout(20000);
         conn.setReadTimeout(30000);
         conn.setInstanceFollowRedirects(true);
+        if (existing > 0) {
+            conn.setRequestProperty("Range", "bytes=" + existing + "-");
+        }
         int code = conn.getResponseCode();
-        if (code < 200 || code >= 300) {
+        boolean append = false;
+        if (code == 206 && existing > 0) {
+            append = true; // server honoured the resume point
+        } else if (code >= 200 && code < 300) {
+            existing = 0; // server sent the whole file: start over
+        } else {
             conn.disconnect();
             throw new DownloadException("http_" + code);
         }
-        long total = conn.getContentLengthLong();
-        if (total <= 0) total = pack.sizeBytes;
-        long done = 0;
+        PackJob j = job(pack.id);
+        long done = existing;
         int lastPercent = -1;
+        long lastNotify = 0;
         try (InputStream in = new BufferedInputStream(conn.getInputStream());
-             OutputStream out = new BufferedOutputStream(new FileOutputStream(dest))) {
+             OutputStream out = new BufferedOutputStream(
+                     new FileOutputStream(dest, append))) {
             byte[] buf = new byte[64 * 1024];
             int n;
             while ((n = in.read(buf)) != -1) {
                 if (downloadCancelled) throw new DownloadException("cancelled");
+                while (downloadPaused && !downloadCancelled) {
+                    sleepQuietly(150);
+                }
+                if (downloadCancelled) throw new DownloadException("cancelled");
                 out.write(buf, 0, n);
                 done += n;
-                int percent = (int) Math.min(99, done * 100 / Math.max(1, total));
-                if (percent != lastPercent) {
+                synchronized (j) { j.downloaded = done; }
+                int percent = (int) Math.min(99,
+                        done * 100 / Math.max(1, pack.sizeBytes));
+                long now = System.currentTimeMillis();
+                if (percent != lastPercent || now - lastNotify >= 400) {
                     lastPercent = percent;
-                    final long d = done, t = total;
+                    lastNotify = now;
+                    notifyStatus(voice);
+                    List<ProgressCallback> copy;
+                    synchronized (j) { copy = new ArrayList<>(j.callbacks); }
+                    final long d = done;
                     final int p = percent;
-                    if (callback != null) {
-                        mainHandler.post(() -> callback.onProgress(voice, d, t, p));
+                    for (ProgressCallback cb : copy) {
+                        mainHandler.post(() -> cb.onProgress(
+                                voice, d, pack.sizeBytes, p));
                     }
                 }
             }
+            out.flush();
         } catch (DownloadException e) {
             throw e;
         } catch (IOException e) {
@@ -315,6 +655,12 @@ public final class VoiceEngine {
         } finally {
             conn.disconnect();
         }
+        if (done < pack.sizeBytes) {
+            // Connection dropped early: keep .part for resume.
+            throw new DownloadException("network");
+        }
+        synchronized (j) { j.downloaded = done; }
+        notifyStatus(voice);
     }
 
     private void unzip(File zipFile, File destDir) throws Exception {
