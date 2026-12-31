@@ -227,6 +227,11 @@ public class MainActivity extends Activity{
 
  // ---------- ui helpers ----------
  LinearLayout root,content;FrameLayout frame;String screen="home";boolean unlocked=false;
+ // Back navigation: history of previous screens. Back always returns to
+ // the previous screen; the app exits only from Home (back on Home).
+ ArrayDeque<String> backStack=new ArrayDeque<>();boolean backNav=false;int introPage=0;
+ int resCorrect=0,resTotal=0,resScore=0,resWrong=0,resBlank=0,resCutPer=0,resLevel=1;
+ List<String> resReview=new ArrayList<>();boolean hasResult=false;
  TextView bannerTv;Views.PullScrollView mainScroll;boolean refreshing=false;int refreshSeq=0;
  Views.PullSpinner pullSpinner;
  TextView tv(String s,float sp,int col,boolean bold){TextView v=new TextView(this);v.setText(s);
@@ -313,9 +318,9 @@ public class MainActivity extends Activity{
   else if(hasLock()&&!unlocked)showLock();
   else openPendingOrHome();
   showSplash();}
- boolean splashShowing=false;Runnable splashTick=null;
+ boolean splashShowing=false;Runnable splashTick=null;View splashView=null;
  void showSplash(){if(frame==null||splashShowing)return;splashShowing=true;
-  LinearLayout ov=new LinearLayout(this);ov.setOrientation(LinearLayout.VERTICAL);
+  LinearLayout ov=new LinearLayout(this);splashView=ov;ov.setOrientation(LinearLayout.VERTICAL);
   ov.setGravity(Gravity.CENTER);ov.setBackgroundColor(BG);ov.setPadding(dp(32),dp(32),dp(32),dp(32));
   ov.setClickable(true);ov.setFocusable(true);
   ov.setContentDescription(t("Welcome — এগিয়ে যেতে tap করুন","Welcome — tap to continue"));
@@ -349,7 +354,7 @@ public class MainActivity extends Activity{
    if(f>=1f)finishSplash(ov);else handler.postDelayed(tick[0],45);};
   splashTick=tick[0];handler.postDelayed(tick[0],45);
   ov.setOnClickListener(v->finishSplash(ov));}
- void finishSplash(View ov){if(!splashShowing)return;splashShowing=false;
+ void finishSplash(View ov){if(!splashShowing)return;splashShowing=false;splashView=null;
   if(splashTick!=null)handler.removeCallbacks(splashTick);
   ov.animate().alpha(0f).scaleX(1.04f).scaleY(1.04f).setDuration(320)
    .withEndAction(()->{if(frame!=null)frame.removeView(ov);maybeUpdatePopup();}).start();}
@@ -379,12 +384,31 @@ public class MainActivity extends Activity{
  protected void onStart(){super.onStart();
   if(pausedAt>0&&hasLock()&&unlocked&&System.currentTimeMillis()-pausedAt>60000){
    unlocked=false;if(sp().getBoolean("intro_done",false))showLock();}}
+ // Record where we came from so Back can return to the previous screen.
+ // Home is the root: going Home clears history, so Back on Home exits.
+ void pushBack(String from,String to){
+  if(backNav||from==null||to==null)return;
+  if(to.equals("home")){backStack.clear();return;}
+  String f=(from.equals("lock")||from.equals("intro"))?"home":from;
+  if(f.equals(to))return; // refresh / filter / same-screen re-render
+  backStack.push(f);
+  while(backStack.size()>50)backStack.removeLast();}
+ void goBackScreen(String s){backNav=true;try{show(s);}finally{backNav=false;}}
  public void onBackPressed(){
-  if(screen.equals("lock")||screen.equals("intro"))return; // lock cannot be bypassed
+  if(splashShowing&&splashView!=null){finishSplash(splashView);return;}
   if(drawerOpen){closeDrawer();return;}
-  if(screen.equals("practice"))show("daily");
-  else if(screen.equals("quiz")){saveQuizState();show("cats");}
-  else if(!screen.equals("home"))show("home");else super.onBackPressed();}
+  if(screen.equals("lock"))return; // lock cannot be bypassed, never exits
+  if(screen.equals("intro")){if(introPage>0)showIntro(introPage-1);return;}
+  if(screen.equals("home")){backStack.clear();super.onBackPressed();return;}
+  if(screen.equals("quiz")){saveQuizState();stopTimer();}
+  while(!backStack.isEmpty()){
+   String prev=backStack.pop();
+   if(prev.equals(screen)||prev.equals("lock")||prev.equals("intro"))continue;
+   if(prev.equals("quiz")&&!quizActive&&!sp().contains("saved_quiz"))continue;
+   if(prev.equals("practice")&&practiceQ==null)continue;
+   if(prev.equals("result")&&!hasResult)continue;
+   goBackScreen(prev);return;}
+  goBackScreen("home");} // no history left: Home first, exit only from Home
 
  void buildScaffold(){palette();root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);
   root.setBackgroundColor(BG);
@@ -448,7 +472,7 @@ public class MainActivity extends Activity{
    {"exam","🎓",t("পরীক্ষা","Exam")},
    {"stats","📊",t("পরিসংখ্যান","Stats")},{"profile","👤",t("প্রোফাইল","Profile")}};
   for(String[] it:items){
-   boolean sel=screen.equals(it[0])||(it[0].equals("exam")&&(screen.equals("cats")||screen.equals("quiz")||screen.equals("study")||screen.equals("saved")||screen.equals("history")||screen.equals("pdf")))||(it[0].equals("profile")&&screen.equals("settings"));
+   boolean sel=screen.equals(it[0])||(it[0].equals("exam")&&(screen.equals("cats")||screen.equals("quiz")||screen.equals("study")||screen.equals("saved")||screen.equals("history")||screen.equals("pdf")||screen.equals("result")))||(it[0].equals("profile")&&screen.equals("settings"));
    if(it[0].equals("exam")){
     // Centre Exam tab: raised circular highlighted button above the bar,
     // label clear underneath, whole column tappable.
@@ -582,6 +606,7 @@ public class MainActivity extends Activity{
   frame.addView(overlay,new FrameLayout.LayoutParams(-1,-1));
   panel.setTranslationX(-w);panel.animate().translationX(0f).setDuration(220).start();}
  void show(String s){if(hasLock()&&!unlocked&&!s.equals("lock")){showLock();return;}if(quizActive&&!s.equals("quiz")){saveQuizState();stopTimer();}
+  if(s.equals("home"))backStack.clear();else pushBack(screen,s);
   screen=s;buildScaffold();content.removeAllViews();
   content.setAlpha(0f);content.setTranslationY(dp(10));
   content.animate().alpha(1f).translationY(0f).setDuration(220)
@@ -596,7 +621,9 @@ public class MainActivity extends Activity{
    case "study":screenStudy();break;
    case "saved":screenSaved();break;
    case "pdf":screenPdfList();break;
-   case "quiz":case "practice":break;default:screenHome();}}
+   case "quiz":restoreQuiz();break;
+   case "practice":practiceAnswered=false;renderPractice();break;
+   case "result":renderResult();break;default:screenHome();}}
  long points(){Object v=sp().getAll().get("points");return v instanceof Number?((Number)v).longValue():0;}
  int level(){return (int)(points()/500)+1;}
 
@@ -1308,7 +1335,7 @@ public class MainActivity extends Activity{
   da.setOnClickListener(v->{pdfSelectedYears.clear();show("pdf");});r2.addView(da);
   bar.addView(r2);
   Button back=ghostBtn(t("⬅ ফিরে যান","⬅ Back"));
-  back.setTextSize(13f);back.setOnClickListener(v->show("home"));bar.addView(back);
+  back.setTextSize(13f);back.setOnClickListener(v->onBackPressed());bar.addView(back);
   content.addView(bar);
   if(src.isEmpty()){LinearLayout c=card();c.setGravity(Gravity.CENTER_HORIZONTAL);
    c.addView(tv(pdfBookmarksOnly?t("এখনো Bookmark করা তথ্য নেই — আগে Bookmark করুন।",
@@ -1570,6 +1597,7 @@ public class MainActivity extends Activity{
    confirm(t("⏸ মাঝপথে Quiz আছে","⏸ Quiz in progress"),
     t("আগের Quiz বাদ দিয়ে নতুন শুরু করবেন?","Discard the saved quiz and start new?"),
     ()->{sp().edit().remove("saved_quiz").apply();beginQuiz(cat,qs);});return;}
+  pushBack(screen,"quiz");
   quizCat=cat;quizQs=new ArrayList<>(qs);pendingCatStats=new JSONObject();qBlank=0;
   quizTimerSecs=modelMode?0:savedQuizTimer();
   cutPer=sp().getInt(modelMode?"model_cut_per":"quiz_cut_per",0);
@@ -1780,25 +1808,31 @@ public class MainActivity extends Activity{
       "-day streak goal."
      :"Amazing! Keep the streak going, play a quiz every day.",true);}
   sound(1318,300);
-  buildScaffold();content.removeAllViews();
+  // Result replaces the quiz in history: Back from Result returns to the
+  // screen the quiz was started from, never back into the questions.
+  screen="result";hasResult=true;resCorrect=qCorrect;resTotal=quizQs.size();
+  resScore=qScore;resWrong=qWrong;resBlank=qBlank;resCutPer=cutPer;
+  resLevel=level();resReview=new ArrayList<>(review);
+  renderResult();}
+ void renderResult(){screen="result";buildScaffold();content.removeAllViews();
   LinearLayout c=card();c.setGravity(Gravity.CENTER_HORIZONTAL);
   TextView big=tv("🏆",34,TEXT);big.setGravity(Gravity.CENTER);c.addView(big);
-  TextView sc=tv(num(qCorrect)+"/"+num(quizQs.size())+t(" সঠিক"," correct"),20,ACCENT,true);
+  TextView sc=tv(num(resCorrect)+"/"+num(resTotal)+t(" সঠিক"," correct"),20,ACCENT,true);
   sc.setGravity(Gravity.CENTER);c.addView(sc);
-  TextView pt=tv("⭐ +"+num(qScore)+" Points • Level "+num(level()),16,TEXT,true);
+  TextView pt=tv("⭐ +"+num(resScore)+" Points • Level "+num(resLevel),16,TEXT,true);
   pt.setGravity(Gravity.CENTER);c.addView(pt);
-  double cut=cutPer>0?qWrong/(double)cutPer:0;
-  double totalMark=qCorrect-cut;
-  TextView br=tv(t("✅ সঠিক: ","✅ Correct: ")+num(qCorrect)+
-   t(" • ❌ ভুল: "," • ❌ Wrong: ")+num(qWrong)+
-   t(" • ⏭ blank: "," • ⏭ blank: ")+num(qBlank)+
-   (cutPer>0?t("\n✂️ Cut Mark: −","\n✂️ Cut mark: −")+fmtMark(cut)+
-    " ("+cutLabel(cutPer)+")":"")+
+  double cut=resCutPer>0?resWrong/(double)resCutPer:0;
+  double totalMark=resCorrect-cut;
+  TextView br=tv(t("✅ সঠিক: ","✅ Correct: ")+num(resCorrect)+
+   t(" • ❌ ভুল: "," • ❌ Wrong: ")+num(resWrong)+
+   t(" • ⏭ blank: "," • ⏭ blank: ")+num(resBlank)+
+   (resCutPer>0?t("\n✂️ Cut Mark: −","\n✂️ Cut mark: −")+fmtMark(cut)+
+    " ("+cutLabel(resCutPer)+")":"")+
    t("\n🏁 মোট Mark: ","\n🏁 Total mark: ")+fmtMark(totalMark)+
-   " / "+num(quizQs.size()),15,TEXT,true);
+   " / "+num(resTotal),15,TEXT,true);
   br.setGravity(Gravity.CENTER);c.addView(br);content.addView(c);
   section(content,t("📝 Review","📝 Review"));
-  for(String r:review){LinearLayout rc=card();rc.addView(tv(r,14,TEXT));content.addView(rc);}
+  for(String r:resReview){LinearLayout rc=card();rc.addView(tv(r,14,TEXT));content.addView(rc);}
   LinearLayout bc=card();
   addBtn(bc,t("🏠 হোমে যান","🏠 Go Home"),true,()->show("home"));
   content.addView(bc);}
@@ -1816,7 +1850,11 @@ public class MainActivity extends Activity{
    qo.put("exp",q.exp);qo.put("expEn",q.expEn);qs.put(qo);}
    o.put("qs",qs);JSONArray rv=new JSONArray();for(String r:review)rv.put(r);o.put("review",rv);
    sp().edit().putString("saved_quiz",o.toString()).apply();}catch(Exception ignored){}}
- void resumeSaved(){try{JSONObject o=new JSONObject(sp().getString("saved_quiz","{}"));
+ void restoreQuiz(){if(sp().contains("saved_quiz")){resumeSaved();return;}
+  if(quizActive&&!quizQs.isEmpty()&&qIdx<quizQs.size()){
+   screen="quiz";buildScaffold();showQuestion();return;}
+  goBackScreen("home");}
+ void resumeSaved(){if(!screen.equals("quiz"))pushBack(screen,"quiz");try{JSONObject o=new JSONObject(sp().getString("saved_quiz","{}"));
   JSONArray qs=o.getJSONArray("qs");List<Q> list=new ArrayList<>();
   Map<String,Q> byBn=new HashMap<>();for(Q q:allQ)byBn.put(q.qBn,q);
   for(int i=0;i<qs.length();i++){JSONObject qo=qs.optJSONObject(i);Q q=qo!=null?new Q(qo):byBn.get(qs.optString(i));if(q!=null)list.add(q);}
@@ -2748,6 +2786,7 @@ public class MainActivity extends Activity{
     t("🕘 History (","🕘 History (")+num(hHits.size())+")");
    for(JSONObject h:hHits)searchHistoryRow(searchResults,h);}}
  void startPractice(Q q){if(quizActive){saveQuizState();stopTimer();quizActive=false;}
+  if(!screen.equals("practice"))pushBack(screen,"practice");
   practiceQ=q;practiceAnswered=false;screen="practice";buildScaffold();
   content.removeAllViews();renderPractice();}
  void renderPractice(){section(content,t("🎯 Practice","🎯 Practice"));
@@ -3290,7 +3329,7 @@ public class MainActivity extends Activity{
   addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
 
  // ---------- intro ----------
- void showIntro(int page){screen="intro";buildScaffold();content.removeAllViews();
+ void showIntro(int page){introPage=page;screen="intro";buildScaffold();content.removeAllViews();
   String[][] pages={
    {"🧠",t("My GK Master-এ স্বাগতম!","Welcome to My GK Master!"),
     t("বাংলাদেশ, বিশ্ব, বিজ্ঞান, খেলা, ইসলাম, বাংলা, English, গণিত, ICTসহ ১৯টি category-তে Quiz খেলুন।",
@@ -3335,7 +3374,7 @@ public class MainActivity extends Activity{
  void maybeUpdatePopup(boolean force){String pending=UpdateChecker.pendingVersion(this);
   if(!force&&!sp().getBoolean("auto_update",true))return;
   if(!force&&pending.equals(sp().getString("update_snooze_ver",""))&&System.currentTimeMillis()<sp().getLong("update_snooze_until",0))return;
-  if(pending.isEmpty()||updatePopupShown||splashShowing||quizActive||screen.equals("quiz")||screen.equals("intro")||screen.equals("lock"))return;
+  if(pending.isEmpty()||updatePopupShown||splashShowing||quizActive||screen.equals("quiz")||screen.equals("result")||screen.equals("intro")||screen.equals("lock"))return;
   onUpdateAvailable(pending);updatePopupShown=true;
   LinearLayout b=new LinearLayout(this);b.setOrientation(LinearLayout.VERTICAL);
   b.addView(tv(t("⬆️ নতুন Update এসেছে! v","⬆️ New Update! v")+pending,18,ACCENT,true));
