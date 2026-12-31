@@ -53856,7 +53856,292 @@
     "451.5 million"
    ],
    "exp": "এনসিটিবির তথ্য অনুযায়ী ২০২৫ সালে প্রায় চার কোটি শিক্ষার্থীর জন্য ৪০.১৫ কোটি কপি পাঠ্যবই বিতরণের কথা ছিল।\nSource: NCTB"
+  },
+  {
+   "catBn": "বিজ্ঞান",
+   "catEn": "Science",
+   "qBn": "টোকিওতে Sentinel Asia সভায় ISRO কয়টি পুরস্কার পায়?",
+   "qEn": "How many awards did ISRO receive at the Sentinel Asia meeting in Tokyo?",
+   "bn": [
+    "৩টি",
+    "২টি",
+    "৪টি",
+    "১টি"
+   ],
+   "en": [
+    "Three",
+    "Two",
+    "Four",
+    "One"
+   ],
+   "exp": "১৬ ডিসেম্বর ২০২৬ ১১তম JPTM-এ ডেটা সরবরাহ, সক্ষমতা বৃদ্ধি ও ফিডব্যাক—এই তিন ক্ষেত্রে পুরস্কার পায় ISRO।\nSource: ISRO"
+  },
+  {
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "qBn": "৪৮তম FIDE দাবা অলিম্পিয়াড ২০৩০ কোথায় হবে?",
+   "qEn": "Where will the 48th FIDE Chess Olympiad 2030 be held?",
+   "bn": [
+    "আস্তানা, কাজাখস্তান",
+    "সমরকন্দ, উজবেকিস্তান",
+    "ইস্তাম্বুল, তুরস্ক",
+    "দুবাই, সংযুক্ত আরব আমিরাত"
+   ],
+   "en": [
+    "Astana, Kazakhstan",
+    "Samarkand, Uzbekistan",
+    "Istanbul, Türkiye",
+    "Dubai, UAE"
+   ],
+   "exp": "২৭ ডিসেম্বর ২০২৬ FIDE সাধারণ সভায় ১১৩–৪৮ ভোটে আস্তানা নির্বাচিত হয়।\nSource: FIDE"
+  },
+  {
+   "catBn": "বিজ্ঞান",
+   "catEn": "Science",
+   "qBn": "রূপপুর পারমাণবিক বিদ্যুৎকেন্দ্রের প্রথম ইউনিট ট্রায়াল অপারেশনের লাইসেন্স পায় কোন তারিখে?",
+   "qEn": "When did Rooppur Unit-1 receive its trial operation licence?",
+   "bn": [
+    "২৭ ডিসেম্বর ২০২৬",
+    "১১ অক্টোবর ২০২৬",
+    "১৭ নভেম্বর ২০২৬",
+    "৩০ ডিসেম্বর ২০২৬"
+   ],
+   "en": [
+    "27 December 2026",
+    "11 October 2026",
+    "17 November 2026",
+    "30 December 2026"
+   ],
+   "exp": "BAERA লাইসেন্স দেয় NPCBL-কে; প্রতিটি ইউনিটের ক্ষমতা ১,২০০ মেগাওয়াট, ট্রায়াল চলবে প্রায় ১০ মাস।\nSource: BAERA via TBS / Financial Express"
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "কয়টি সরকারি প্রাথমিক বিদ্যালয়ে ফ্রি ওয়াই-ফাইয়ের জন্য মাসে ১,০০০ টাকা বরাদ্দের ঘোষণা দেওয়া হয়?",
+   "qEn": "For how many government primary schools was Tk 1,000/month free Wi-Fi announced?",
+   "bn": [
+    "৬৯,০০০টি",
+    "৬৫,৫৬৯টি",
+    "৫০,০০০টি",
+    "৮২,০০০টি"
+   ],
+   "en": [
+    "69,000",
+    "65,569",
+    "50,000",
+    "82,000"
+   ],
+   "exp": "২৯ ডিসেম্বর সচিবালয়ে সংবাদ সম্মেলনে এ ঘোষণা দেওয়া হয়; মাল্টিমিডিয়া ক্লাসরুমের অগ্রগতি ৮২%।\nSource: PID press conference reports"
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "নতুন প্রজ্ঞাপনে তৈরি পোশাকশ্রমিকদের সর্বনিম্ন মাসিক মজুরি কত করা হয়?",
+   "qEn": "What is the new minimum monthly wage for garment workers?",
+   "bn": [
+    "১৭,০০০ টাকা",
+    "১২,৫০০ টাকা",
+    "১৩,৫০৫ টাকা",
+    "২০,০০০ টাকা"
+   ],
+   "en": [
+    "Tk 17,000",
+    "Tk 12,500",
+    "Tk 13,505",
+    "Tk 20,000"
+   ],
+   "exp": "আগের ১২,৫০০ টাকা থেকে বেড়ে ১৭,০০০ টাকা হয়; ১ ডিসেম্বর ২০২৬ থেকে কার্যকর, প্রজ্ঞাপন ২৯ ডিসেম্বর রাতে।\nSource: Ministry of Labour gazette reports"
+  },
+  {
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "qBn": "এক ক্যালেন্ডার বছরে ব্রিটেনে সবচেয়ে বেশি জয়ের নতুন রেকর্ড কতটি জয়ে গড়েন বিলি লাফনেন?",
+   "qEn": "With how many wins did Billy Loughnane set the British calendar-year record?",
+   "bn": [
+    "৩০৭টি",
+    "৩০৬টি",
+    "৩০৫টি",
+    "২৭০টি"
+   ],
+   "en": [
+    "307",
+    "306",
+    "305",
+    "270"
+   ],
+   "exp": "নিউক্যাসলে ৩০ ডিসেম্বর ৩০৭তম জয়ে এপি ম্যাককয়ের ২০০২ সালের ৩০৬ জয়ের রেকর্ড ভাঙেন ২০ বছর বয়সী লাফনেন।\nSource: Reuters / BBC Sport"
+  },
+  {
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "qBn": "২০২৬ সালের ডিসেম্বরে ভারতের বিপক্ষে মহিলা T20I সিরিজ কত ব্যবধানে জেতে দক্ষিণ আফ্রিকা?",
+   "qEn": "By what margin did South Africa women win the Dec 2026 T20I series against India?",
+   "bn": [
+    "২–১",
+    "৩–০",
+    "১–২",
+    "২–০"
+   ],
+   "en": [
+    "2-1",
+    "3-0",
+    "1-2",
+    "2-0"
+   ],
+   "exp": "পচেফস্ট্রুমে তৃতীয় ম্যাচে ভারতের ১৩৪/৭ তাড়া করে ১৭.২ ওভারে ১৩৬/৩ করে ৭ উইকেটে জেতে দক্ষিণ আফ্রিকা।\nSource: News18 / match reports"
+  },
+  {
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "qBn": "২০২৬ সালের AIPS সেরা নারী ক্রীড়াবিদ নির্বাচিত হন কে?",
+   "qEn": "Who was named AIPS Best Female Athlete of 2026?",
+   "bn": [
+    "আলেক্সিয়া পুতেয়াস (স্পেন, ফুটবল)",
+    "এলেনা রিবাকিনা (কাজাখস্তান, টেনিস)",
+    "ফেদেরিকা ব্রিনিওনে (ইতালি, স্কিইং)",
+    "মিকােলা শিফরিন (যুক্তরাষ্ট্র, স্কিইং)"
+   ],
+   "en": [
+    "Alexia Putellas (Spain, football)",
+    "Elena Rybakina (Kazakhstan, tennis)",
+    "Federica Brignone (Italy, skiing)",
+    "Mikaela Shiffrin (USA, skiing)"
+   ],
+   "exp": "৭৪৪ পয়েন্ট পেয়ে দ্বিতীয়বার (প্রথম ২০২২) এই সম্মান পান পুতেয়াস; সেরা দল হয় স্পেনের পুরুষ জাতীয় ফুটবল দল।\nSource: AIPS via LaPresse"
+  },
+  {
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "qBn": "২০২৬ সালের AIPS সেরা পুরুষ ক্রীড়াবিদ নির্বাচিত হন কে?",
+   "qEn": "Who was named AIPS Best Male Athlete of 2026?",
+   "bn": [
+    "কিমি আন্তোনেল্লি (ইতালি, ফর্মুলা ওয়ান)",
+    "হ্যারি কেইন (ইংল্যান্ড, ফুটবল)",
+    "আরমান্ড ডুপ্লান্টিস (সুইডেন, অ্যাথলেটিকস)",
+    "কার্লোস আলকারাজ (স্পেন, টেনিস)"
+   ],
+   "en": [
+    "Kimi Antonelli (Italy, Formula 1)",
+    "Harry Kane (England, football)",
+    "Armand Duplantis (Sweden, athletics)",
+    "Carlos Alcaraz (Spain, tennis)"
+   ],
+   "exp": "৭৪২ পয়েন্ট পেয়ে হ্যারি কেইনকে (৭২০) মাত্র ২২ পয়েন্টে পেছনে ফেলেন আন্তোনেল্লি; ১৩০ দেশের ৭৫৭ সাংবাদিক ভোট দেন।\nSource: AIPS via LaPresse"
+  },
+  {
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "qBn": "২০২৬ FIDE মহিলা বিশ্ব ব্লিটজ শিরোপা জেতেন কে?",
+   "qEn": "Who won the 2026 FIDE Women's World Blitz title?",
+   "bn": [
+    "ঝু জিনার (চীন)",
+    "বোধানা শিবানন্দন (ইংল্যান্ড)",
+    "তান ঝংয়ি (চীন)",
+    "লেই তিংজিয়ে (চীন)"
+   ],
+   "en": [
+    "Zhu Jiner (China)",
+    "Bodhana Sivanandan (England)",
+    "Tan Zhongyi (China)",
+    "Lei Tingjie (China)"
+   ],
+   "exp": "ফাইনালে ইংল্যান্ডের ১১ বছর বয়সী বোধানা শিবানন্দনকে ৩–১ ব্যবধানে হারান ঝু জিনার।\nSource: Reuters / Anadolu"
+  },
+  {
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "qBn": "২০২৬ FIDE বিশ্ব ব্লিটজ চ্যাম্পিয়নশিপে ম্যাগনাস কার্লসেন কততম শিরোপা জেতেন?",
+   "qEn": "Which World Blitz title number did Magnus Carlsen win in 2026?",
+   "bn": [
+    "১০ম",
+    "৯ম",
+    "৮ম",
+    "১২তম"
+   ],
+   "en": [
+    "10th",
+    "9th",
+    "8th",
+    "12th"
+   ],
+   "exp": "ইস্তাম্বুলে ফাইনালে তুরস্কের এদিজ গুরেলকে ২.৫–০.৫ ব্যবধানে হারিয়ে টানা পঞ্চম ও মোট ১০ম ব্লিটজ শিরোপা জেতেন কার্লসেন।\nSource: Reuters / FIDE reports"
+  },
+  {
+   "catBn": "ইতিহাস",
+   "catEn": "History",
+   "qBn": "সাবেক প্রধানমন্ত্রী খালেদা জিয়ার প্রথম মৃত্যুবার্ষিকী পালিত হয় কোন তারিখে?",
+   "qEn": "On what date was former PM Khaleda Zia's first death anniversary observed?",
+   "bn": [
+    "৩০ ডিসেম্বর ২০২৬",
+    "৩০ নভেম্বর ২০২৬",
+    "১৫ আগস্ট ২০২৬",
+    "৩১ ডিসেম্বর ২০২৬"
+   ],
+   "en": [
+    "30 December 2026",
+    "30 November 2026",
+    "15 August 2026",
+    "31 December 2026"
+   ],
+   "exp": "৩০ ডিসেম্বর ২০২৬ সারা দেশে শ্রদ্ধা, স্মরণসভা ও বিশেষ দোয়ার মাধ্যমে প্রথম মৃত্যুবার্ষিকী পালিত হয়।\nSource: National press reports 30 Dec 2026"
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "৩০ ডিসেম্বর ২০২৬ থেকে ২২ ক্যারেট স্বর্ণের ভরিপ্রতি দাম কত নির্ধারণ করে বাজুস?",
+   "qEn": "What price per bhori did BAJUS set for 22-carat gold from 30 Dec 2026?",
+   "bn": [
+    "১,৯৮,৪০৫ টাকা",
+    "১,৮৯,৪৮২ টাকা",
+    "১,৬২,৭৭১ টাকা",
+    "২,১০,০০০ টাকা"
+   ],
+   "en": [
+    "Tk 198,405",
+    "Tk 189,482",
+    "Tk 162,771",
+    "Tk 210,000"
+   ],
+   "exp": "ভরিতে ১,০৪৯ টাকা কমিয়ে ভ্যাটসহ দাম ১,৯৮,৪০৫ টাকা করা হয়, সকাল ১০টা থেকে কার্যকর।\nSource: BAJUS"
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "BBS-এর Elderly Population Survey 2025 অনুযায়ী কত শতাংশ প্রবীণ কোনো আর্থিক সহায়তা পান না?",
+   "qEn": "According to BBS Elderly Population Survey 2025, what share of elderly people get no financial assistance?",
+   "bn": [
+    "প্রায় ৩৯%",
+    "প্রায় ১৯%",
+    "প্রায় ৫৯%",
+    "প্রায় ৯%"
+   ],
+   "en": [
+    "Nearly 39%",
+    "Nearly 19%",
+    "Nearly 59%",
+    "Nearly 9%"
+   ],
+   "exp": "৬০ বছর বা তার বেশি বয়সীদের ৬১.০৮% কোনো না কোনো আর্থিক সহায়তা পান; জরিপে ২২,১৬৫ জন প্রবীণের তথ্য নেওয়া হয়।\nSource: BBS via The Business Standard"
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "বাংলাদেশের প্রথম সরকারি বিনিয়োগ সুকুকের পরিমাণ কত ছিল?",
+   "qEn": "What was the size of Bangladesh's first government investment Sukuk?",
+   "bn": [
+    "৫,০০০ কোটি টাকা",
+    "৫০০ কোটি টাকা",
+    "১০,০০০ কোটি টাকা",
+    "৫৬,৫০০ কোটি টাকা"
+   ],
+   "en": [
+    "Tk 5,000 crore",
+    "Tk 500 crore",
+    "Tk 10,000 crore",
+    "Tk 56,500 crore"
+   ],
+   "exp": "৩০ ডিসেম্বর ২০২১-এ ইস্যু করা ৫ বছর মেয়াদি ইজারা সুকুক ৩০ ডিসেম্বর ২০২৬-এ মেয়াদপূর্তিতে পরিশোধ হয়; অর্থে সরকারি প্রাথমিক বিদ্যালয়ে ৩৭,৩৩৫টি অতিরিক্ত শ্রেণিকক্ষ হয়।\nSource: BSS / Finance Division"
   }
  ],
- "updated": "2026-12-30"
+ "updated": "2026-12-31"
 }
