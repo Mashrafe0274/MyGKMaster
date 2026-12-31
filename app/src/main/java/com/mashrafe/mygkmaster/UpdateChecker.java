@@ -263,8 +263,12 @@ public class UpdateChecker {
                 +(bn?" পাওয়া গেছে!":" available!");
             if(!ver.equals(
                     Prefs.sp(app).getString("notified_version",""))){
+                // One notification per version, clearly an APP update
+                // (never confused with the 🗞️ Daily Update); tapping
+                // it opens the update popup directly.
                 boolean sent=Prefs.notify(app,Prefs.CH_UPDATES,7401,
-                    "My GK Master "+ver,msg);
+                    "⬆️ App Update — My GK Master v"+ver,msg,
+                    "app_update");
                 // Only mark notified when it truly went out, so a
                 // missing permission doesn't swallow the alert forever.
                 if(sent) Prefs.sp(app).edit()

@@ -17,8 +17,16 @@ public class Prefs{
  public static String num(Context c,String s){if(!bn(c)||s==null)return s;StringBuilder b=new StringBuilder();for(char ch:s.toCharArray())b.append(ch>='0'&&ch<='9'?D[ch-'0']:String.valueOf(ch));return b.toString();}
  public static String fmt(Context c,long v){return num(c,String.format(Locale.US,"%,d",v));}
  public static String timeLabel(Context c,long ms){if(ms<=0)return bn(c)?"কখনো নয়":"never";String s=new SimpleDateFormat("d MMM yyyy, h:mm a",bn(c)?new Locale("bn","BD"):Locale.ENGLISH).format(new Date(ms));return num(c,s);}
+ // Distinct channels: App Update vs Daily Update vs everything else,
+ // so the two are never confused in the notification shade/settings.
  public static final String CH_UPDATES="app_updates_silent";
- public static void ensureChannels(Context c){NotificationManager nm=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);if(nm==null)return;try{nm.deleteNotificationChannel("app_updates");}catch(Exception ignored){}NotificationChannel ch=new NotificationChannel(CH_UPDATES,bn(c)?"Notification":"Notifications",NotificationManager.IMPORTANCE_LOW);ch.setSound(null,null);ch.enableVibration(false);nm.createNotificationChannel(ch);}
+ public static final String CH_DAILY="daily_updates_silent";
+ public static final String CH_GENERAL="general_silent";
+ public static void ensureChannels(Context c){NotificationManager nm=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);if(nm==null)return;try{nm.deleteNotificationChannel("app_updates");}catch(Exception ignored){}
+  String[][] chans={{CH_UPDATES,"⬆️ App Update"},
+   {CH_DAILY,bn(c)?"🗞️ প্রতিদিনের আপডেট (Daily Update)":"🗞️ Daily Update"},
+   {CH_GENERAL,bn(c)?"Notification":"Notifications"}};
+  for(String[] e:chans){NotificationChannel ch=new NotificationChannel(e[0],e[1],NotificationManager.IMPORTANCE_LOW);ch.setSound(null,null);ch.enableVibration(false);nm.createNotificationChannel(ch);}}
  public static boolean canNotify(Context c){if(!notifications(c))return false;if(Build.VERSION.SDK_INT<33)return true;return c.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)==android.content.pm.PackageManager.PERMISSION_GRANTED;}
  public static boolean notify(Context c,String channel,int id,String title,String body){return notify(c,channel,id,title,body,null);}
  public static boolean notify(Context c,String channel,int id,String title,String body,String screen){if(!canNotify(c))return false;try{ensureChannels(c);Intent open=new Intent(c,MainActivity.class);if(screen!=null&&!screen.isEmpty())open.putExtra("open_screen",screen);open.setData(android.net.Uri.parse("mygkmaster://open/"+(screen==null?"home":screen)+"/"+id));open.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);PendingIntent pi=PendingIntent.getActivity(c,id,open,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);Notification n=new Notification.Builder(c,channel).setSmallIcon(android.R.drawable.stat_notify_sync).setContentTitle(title).setContentText(body).setStyle(new Notification.BigTextStyle().bigText(body)).setContentIntent(pi).setAutoCancel(true).setSound(null).setOnlyAlertOnce(true).build();NotificationManager nm=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);if(nm==null)return false;nm.notify(id,n);return true;}catch(Exception ignored){return false;}}

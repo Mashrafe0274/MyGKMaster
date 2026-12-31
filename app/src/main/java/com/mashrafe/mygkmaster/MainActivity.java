@@ -368,6 +368,11 @@ public class MainActivity extends Activity{
  String pendingOpen=null;
  void openPendingOrHome(){String o=pendingOpen;pendingOpen=null;
   if(o==null||o.isEmpty()){show("home");return;}
+  // App-update notification tap: home + the update popup at once
+  // (force: the user tapped it, so it shows even if auto-check is off).
+  if(o.equals("app_update")){show("home");
+   handler.postDelayed(()->{updatePopupShown=false;maybeUpdatePopup(true);},350);
+   return;}
   if(o.equals("daily")){dailyFilter="unread";dailyQuery="";}
   show(o);}
  protected void onNewIntent(android.content.Intent i){super.onNewIntent(i);setIntent(i);
@@ -378,8 +383,16 @@ public class MainActivity extends Activity{
   ensureDailyNotifications();
   String pend=UpdateChecker.pendingVersion(this);
   if(!pend.isEmpty())onUpdateAvailable(pend);
+  // Entering/resuming: a known newer version pops up IMMEDIATELY
+  // (no waiting for the network, no snooze — Cancel only closes it
+  // for this visit). The fresh check runs right behind it; a 45s
+  // throttle only stops rapid foreground/background flips from
+  // hammering GitHub into its rate limit.
+  updatePopupShown=false;
   if(sp().getBoolean("auto_update",true)&&sp().getBoolean("intro_done",false)&&(!hasLock()||unlocked)){
-   UpdateChecker.check(this,false,(st,msg)->runOnUiThread(this::maybeUpdatePopup));}
+   maybeUpdatePopup();
+   if(System.currentTimeMillis()-sp().getLong("last_update_attempt",0)>45000L)
+    UpdateChecker.check(this,false,(st,msg)->runOnUiThread(this::maybeUpdatePopup));}
   if(quizActive&&screen.equals("quiz")&&pausedAt>0){long el=(System.currentTimeMillis()-pausedAt)/1000;
    if(modelMode)modelSecsLeft=(int)Math.max(0,modelSecsLeft-el);
    else if(!answered)timeLeft=(int)Math.max(0,timeLeft-el);
@@ -636,7 +649,10 @@ public class MainActivity extends Activity{
    case "pdf":screenPdfList();break;
    case "quiz":restoreQuiz();break;
    case "practice":practiceAnswered=false;renderPractice();break;
-   case "result":renderResult();break;default:screenHome();}}
+   case "result":renderResult();break;default:screenHome();}
+  // A check that finished during a quiz/lock/splash still pops up
+  // the moment the user lands back on Home.
+  if(s.equals("home"))handler.postDelayed(this::maybeUpdatePopup,350);}
  long points(){Object v=sp().getAll().get("points");return v instanceof Number?((Number)v).longValue():0;}
  int level(){return (int)(points()/500)+1;}
 
@@ -2986,7 +3002,11 @@ public class MainActivity extends Activity{
    JSONArray na=new JSONArray();na.put(o);
    for(int i=0;i<Math.min(99,a.length());i++)na.put(a.get(i));
    saveNotifArray(na);}catch(Exception e){return false;}
-  if(systemNotify)Prefs.notify(this,Prefs.CH_UPDATES,
+  // Daily Update and App Update are distinct notifications:
+  // separate channels, ids, icons/titles and tap destinations.
+  if(systemNotify)Prefs.notify(this,
+   type.equals("daily_update")?Prefs.CH_DAILY
+    :type.equals("update")?Prefs.CH_UPDATES:Prefs.CH_GENERAL,
    7500+Math.abs((type+"|"+action).hashCode()%400),bn()?titleBn:titleEn,
    bn()?bodyBn:bodyEn,notifScreen(type));
   return true;}
@@ -3398,26 +3418,43 @@ public class MainActivity extends Activity{
   UpdateChecker.check(this,false,(st,msg)->runOnUiThread(this::maybeUpdatePopup));}
 
  // ---------- update ----------
- boolean updatePopupShown=false;
+ boolean updatePopupShown=false;Dialog updateDialog=null;
  void maybeUpdatePopup(){maybeUpdatePopup(false);}
  void maybeUpdatePopup(boolean force){String pending=UpdateChecker.pendingVersion(this);
   if(!force&&!sp().getBoolean("auto_update",true))return;
-  if(!force&&pending.equals(sp().getString("update_snooze_ver",""))&&System.currentTimeMillis()<sp().getLong("update_snooze_until",0))return;
+  // No snooze (legacy keys cleared): Cancel closes for this visit
+  // only; the popup returns on the next open/resume.
+  sp().edit().remove("update_snooze_ver").remove("update_snooze_until").apply();
+  if(updateDialog!=null&&updateDialog.isShowing()){updatePopupShown=true;return;}
   if(pending.isEmpty()||updatePopupShown||splashShowing||quizActive||screen.equals("quiz")||screen.equals("result")||screen.equals("intro")||screen.equals("lock"))return;
   onUpdateAvailable(pending);updatePopupShown=true;
   LinearLayout b=new LinearLayout(this);b.setOrientation(LinearLayout.VERTICAL);
   b.addView(tv(t("⬆️ নতুন Update এসেছে! v","⬆️ New Update! v")+pending,18,ACCENT,true));
   b.addView(tv(t("কী কী update এলো:","What's new:"),15,TEXT,true));
+  // Serial-numbered Bangla changelog, decoded from the MSC1 block;
+  // it is shown ONLY here, never anywhere else in the app.
   List<String> items=UpdateChecker.changelogItems(this);
-  if(items.isEmpty())b.addView(tv(t("• Bug fix ও উন্নতি","• Bug fixes and improvements"),14,TEXT));
-  for(String it:items)b.addView(tv(it,14,TEXT));
-  Dialog d=dialog(b);
+  LinearLayout listBox=new LinearLayout(this);listBox.setOrientation(LinearLayout.VERTICAL);
+  if(items.isEmpty())listBox.addView(tv(num(1)+t(". Bug fix ও উন্নতি",". Bug fixes and improvements"),14,TEXT));
+  for(int i=0;i<items.size();i++){
+   TextView item=tv(num(i+1)+". "+items.get(i),14,TEXT);
+   item.setPadding(0,dp(2),0,dp(2));listBox.addView(item);}
+  // Changelog scrolls in its own capped area so the side-by-side
+  // Cancel / Update buttons are always visible below it.
+  ScrollView listScroll=new ScrollView(this);listScroll.addView(listBox);
+  listScroll.setLayoutParams(new LinearLayout.LayoutParams(-1,
+   Math.min(dp(240),(int)(getResources().getDisplayMetrics().heightPixels*0.34f))));
+  b.addView(listScroll);
+  Dialog d=dialog(b);updateDialog=d;
+  d.setOnDismissListener(x->{if(updateDialog==d)updateDialog=null;});
   LinearLayout r=row();
   Button cancel=ghostBtn(t("✕ Cancel","✕ Cancel"));
-  cancel.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
-  cancel.setOnClickListener(v->{sp().edit().putString("update_snooze_ver",pending).putLong("update_snooze_until",System.currentTimeMillis()+86400000L).apply();d.dismiss();});r.addView(cancel);
+  LinearLayout.LayoutParams clp=new LinearLayout.LayoutParams(0,-2,1);
+  clp.setMargins(0,dp(4),dp(5),dp(4));cancel.setLayoutParams(clp);
+  cancel.setOnClickListener(v->d.dismiss());r.addView(cancel);
   Button up=accentBtn(t("⬆️ Update","⬆️ Update"));
-  up.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
+  LinearLayout.LayoutParams ulp=new LinearLayout.LayoutParams(0,-2,1);
+  ulp.setMargins(dp(5),dp(4),0,dp(4));up.setLayoutParams(ulp);
   up.setOnClickListener(v->{d.dismiss();downloadUpdate();});r.addView(up);
   b.addView(r);d.show();}
  void showUpdate(){String pending=UpdateChecker.pendingVersion(this);
@@ -3477,7 +3514,10 @@ public class MainActivity extends Activity{
     for(String k:boolKeys)if(o.has(k))e.putBoolean(k,o.optBoolean(k,true));
     Iterator<String> it=o.keys();
     while(it.hasNext()){String k=it.next();
-     if(k.startsWith("lock_")||k.equals("pending_version"))continue;
+     if(k.startsWith("lock_")||k.startsWith("pending_")
+      ||k.startsWith("update_snooze")||k.equals("notified_version")
+      ||k.equals("last_update_attempt")||k.equals("last_update_check")
+      ||k.equals("next_update_alarm"))continue;
      boolean typed=false;
      for(String x:longKeys)if(x.equals(k))typed=true;
      for(String x:intKeys)if(x.equals(k))typed=true;
