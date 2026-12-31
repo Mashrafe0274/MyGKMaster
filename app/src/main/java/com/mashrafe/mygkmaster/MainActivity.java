@@ -877,6 +877,14 @@ public class MainActivity extends Activity{
  TextView tv(String s,float sp,int col){return tv(s,sp,col,false);}
  GradientDrawable gd(int fill,int stroke,float rad){GradientDrawable g=new GradientDrawable();
   g.setColor(fill);g.setCornerRadius(dp(rad));if(stroke!=0)g.setStroke(dp(1),stroke);return g;}
+ // Icon tile background that never hides the icon: near-white cream
+ // with a strong rim, identical in Dark/Mid/Light/System, so colourful
+ // emoji/symbols stay clearly readable (gold/accent fills washed them out).
+ static final int ICON_BG=0xFFFFF6DE,ICON_RIM=0xFFB8860B,ICON_FG=0xFF1A1405;
+ GradientDrawable iconBg(float rad){
+  GradientDrawable g=new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+   new int[]{0xFFFFFFFF,0xFFFFF3D6,0xFFFFE3A3});
+  g.setCornerRadius(dp(rad));g.setStroke(dp(2),ICON_RIM);return g;}
  LinearLayout card(){LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);
   l.setBackground(gd(CARD,BORDER,15));l.setPadding(dp(13),dp(12),dp(13),dp(12));
   LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);
@@ -908,8 +916,11 @@ public class MainActivity extends Activity{
   l.setGravity(Gravity.CENTER_VERTICAL);return l;}
  TextView arrowView(){TextView a=tv("›",18,MUTED,true);a.setGravity(Gravity.CENTER);
   a.setLayoutParams(new LinearLayout.LayoutParams(dp(24),-2));return a;}
- TextView rowIcon(String icon,float size){TextView i=tv(icon,size,TEXT);
-  i.setGravity(Gravity.CENTER);i.setLayoutParams(new LinearLayout.LayoutParams(dp(32),-2));return i;}
+ TextView rowIcon(String icon,float size){
+  TextView i=tv(icon,size*1.3f,0xFF1A1405);i.setGravity(Gravity.CENTER);
+  i.setIncludeFontPadding(false);
+  i.setBackground(iconBg(11));i.setElevation(dp(2));
+  i.setLayoutParams(new LinearLayout.LayoutParams(dp(38),dp(38)));return i;}
  LinearLayout.LayoutParams fullRow(){return new LinearLayout.LayoutParams(-1,-2);}
  void section(LinearLayout p,String s){TextView v=tv(s,16,TEXT,true);
   v.setPadding(dp(16),dp(14),dp(16),dp(4));p.addView(v);}
@@ -1095,8 +1106,8 @@ public class MainActivity extends Activity{
    if(navKeys.get(i).equals("exam")){
     if(i<navInds.size()&&navInds.get(i)!=null)
      navInds.get(i).setBackground(gd(sel?ACCENT:0x00000000,0,2));}
-   else{navCells.get(i).setBackground(sel?gd(ACCENT,0,14):null);
-    navIcons.get(i).setTextColor(sel?ONACC:TEXT);
+   else{navCells.get(i).setBackground(sel?iconBg(14):null);
+    navIcons.get(i).setTextColor(sel?ICON_FG:TEXT);
     navLabels.get(i).setTextColor(sel?ONACC:MUTED);}}
   if(notifBadge!=null){int unread=unreadNotifs();
    notifBadge.setVisibility(unread>0?View.VISIBLE:View.GONE);
@@ -1122,18 +1133,23 @@ public class MainActivity extends Activity{
   if(!gatedTop){TextView menu=tv("☰",19,TEXT,true);menu.setGravity(Gravity.CENTER);
    menu.setBackground(gd(CARD,BORDER,12));menu.setClickable(true);menu.setFocusable(true);
    menu.setContentDescription(t("Menu — সব Feature","Menu — all features"));
-   LinearLayout.LayoutParams mlp=new LinearLayout.LayoutParams(dp(48),dp(48));
+   LinearLayout.LayoutParams mlp=new LinearLayout.LayoutParams(dp(44),dp(44));
    mlp.setMargins(0,0,dp(6),0);menu.setLayoutParams(mlp);
    menu.setOnClickListener(v->openDrawer());top.addView(menu);}
-  Views.Logo logo=new Views.Logo(this,ACCENT);logo.setLayoutParams(new LinearLayout.LayoutParams(dp(32),dp(32)));
+  Views.Logo logo=new Views.Logo(this,ACCENT);logo.setLayoutParams(new LinearLayout.LayoutParams(dp(28),dp(28)));
   top.addView(logo);
   LinearLayout tt=new LinearLayout(this);tt.setOrientation(LinearLayout.VERTICAL);
   tt.setPadding(dp(7),0,dp(2),0);
   TextView appTitle=tv("My GK Master",15,TEXT,true);
-  appTitle.setSingleLine(true);appTitle.setEllipsize(TextUtils.TruncateAt.END);
+  appTitle.setSingleLine(true);
+  // Full app name always fits (shrinks instead of "My GK Ma…").
+  appTitle.setAutoSizeTextTypeUniformWithConfiguration(11,15,1,
+   android.util.TypedValue.COMPLEX_UNIT_SP);
   tt.addView(appTitle);
   TextView appSub=tv(t("জ্ঞান বাড়ান, Master হোন","Grow knowledge, be a Master"),10.5f,MUTED);
-  appSub.setSingleLine(true);appSub.setEllipsize(TextUtils.TruncateAt.END);
+  appSub.setSingleLine(true);
+  appSub.setAutoSizeTextTypeUniformWithConfiguration(8,11,1,
+   android.util.TypedValue.COMPLEX_UNIT_SP);
   tt.addView(appSub);
   top.addView(tt,new LinearLayout.LayoutParams(0,-2,1));
   boolean gated=screen.equals("intro")||screen.equals("lock");
@@ -1142,10 +1158,10 @@ public class MainActivity extends Activity{
     ()->show("search")));
    top.addView(topIcon("🔔",t("Notification — নতুন প্রশ্ন, update ও reminder",
     "Notifications — new questions, updates and reminders"),()->show("notifications")));
-   FrameLayout prof=avatarView(48,CARD,TEXT);
+   FrameLayout prof=avatarView(44,CARD,TEXT);
    prof.setContentDescription(t("Profile খুলুন","Open Profile"));
    prof.setOnClickListener(v->show("profile"));
-   LinearLayout.LayoutParams plp=new LinearLayout.LayoutParams(dp(48),dp(48));
+   LinearLayout.LayoutParams plp=new LinearLayout.LayoutParams(dp(44),dp(44));
    plp.setMargins(dp(5),0,0,0);prof.setLayoutParams(plp);top.addView(prof);}
   root.addView(top);
   bannerTv=tv("",13,ONACC,true);bannerTv.setGravity(Gravity.CENTER);
@@ -1184,9 +1200,9 @@ public class MainActivity extends Activity{
     FrameLayout c=new FrameLayout(this);c.setClipChildren(false);c.setClipToPadding(false);
     c.setContentDescription(it[2]);c.setClickable(true);c.setFocusable(true);
     FrameLayout circle=new FrameLayout(this);
-    circle.setBackground(gd(ACCENT,sel?ONACC:BORDER,27));
+    circle.setBackground(iconBg(27));
     circle.setElevation(dp(8));
-    TextView ic=tv(it[1],24,ONACC);ic.setGravity(Gravity.CENTER);
+    TextView ic=tv(it[1],27,ICON_FG);ic.setGravity(Gravity.CENTER);ic.setIncludeFontPadding(false);
     circle.addView(ic,new FrameLayout.LayoutParams(-1,-1));
     FrameLayout.LayoutParams clp=new FrameLayout.LayoutParams(dp(54),dp(54));
     clp.gravity=Gravity.TOP|Gravity.CENTER_HORIZONTAL;circle.setLayoutParams(clp);
@@ -1207,8 +1223,8 @@ public class MainActivity extends Activity{
     LinearLayout c=new LinearLayout(this);c.setOrientation(LinearLayout.VERTICAL);
     c.setGravity(Gravity.CENTER);c.setPadding(dp(2),dp(4),dp(2),dp(4));
     c.setContentDescription(it[2]);
-    if(sel)c.setBackground(gd(ACCENT,0,14));
-    TextView ic=tv(it[1],16,sel?ONACC:TEXT);ic.setGravity(Gravity.CENTER);c.addView(ic);
+    if(sel)c.setBackground(iconBg(14));
+    TextView ic=tv(it[1],19,sel?ICON_FG:TEXT);ic.setGravity(Gravity.CENTER);ic.setIncludeFontPadding(false);c.addView(ic);
     TextView lb=tv(it[2],10.5f,sel?ONACC:MUTED,true);lb.setSingleLine(true);lb.setGravity(Gravity.CENTER);c.addView(lb);
     c.setOnClickListener(v->show(it[0]));
     nav.addView(c,new LinearLayout.LayoutParams(0,dp(64),1));
@@ -1219,11 +1235,13 @@ public class MainActivity extends Activity{
   frame.addView(root,new FrameLayout.LayoutParams(-1,-1));setContentView(frame);}
  FrameLayout topIcon(String icon,String desc,Runnable r){
   FrameLayout f=new FrameLayout(this);
-  LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(48),dp(48));
+  LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(44),dp(44));
   lp.setMargins(dp(5),0,0,0);f.setLayoutParams(lp);
-  f.setBackground(gd(CARD,BORDER,18));f.setContentDescription(desc);
+  f.setBackground(iconBg(14));f.setElevation(dp(2));
+  f.setContentDescription(desc);
   f.setClickable(true);f.setFocusable(true);
-  TextView ic=tv(icon,17,TEXT);ic.setGravity(Gravity.CENTER);
+  TextView ic=tv(icon,21,ICON_FG);ic.setGravity(Gravity.CENTER);
+  ic.setIncludeFontPadding(false);
   f.addView(ic,new FrameLayout.LayoutParams(-1,-1));
   if(icon.equals("🔔")){int unread=unreadNotifs();
    if(unread==0){TextView badge=tv("",10,0xFFFFFFFF,true);
@@ -1247,11 +1265,11 @@ public class MainActivity extends Activity{
  FrameLayout drawerTile(String icon,int size,float textSize){
   FrameLayout f=new FrameLayout(this);
   f.setLayoutParams(new LinearLayout.LayoutParams(dp(size),dp(size)));
-  GradientDrawable g=new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-   new int[]{0xFFFFE9A8,0xFFD4AF37,0xFF9A7418});
-  g.setCornerRadius(dp(size*0.32f));g.setStroke(dp(1),0xFF7A5A00);
-  f.setBackground(g);f.setElevation(dp(2));
-  TextView ic=tv(icon,textSize,0xFF1A1405);ic.setGravity(Gravity.CENTER);
+  // Cream tile (not gold): colourful feature emoji stay clearly
+  // readable on it in dark, mid and light modes; gold rim keeps the
+  // premium family look.
+  f.setBackground(iconBg(size*0.32f));f.setElevation(dp(3));
+  TextView ic=tv(icon,textSize*1.28f,0xFF1A1405);ic.setGravity(Gravity.CENTER);
   ic.setIncludeFontPadding(false);
   f.addView(ic,new FrameLayout.LayoutParams(-1,-1));return f;}
  TextView drawerBadge(String text,boolean alert){
@@ -1639,7 +1657,13 @@ public class MainActivity extends Activity{
   // where the user left it (Home, Update, Profile included).
   if(mainScroll!=null&&screen!=null)
    scrollMem.put(screen,mainScroll.getScrollY());
-  final int keepScroll=scrollMem.containsKey(s)?scrollMem.get(s):0;
+  // Settings always opens at the top when entered from elsewhere
+  // (Profile door / drawer); only an in-Settings refresh (language,
+  // theme, accent change) keeps the current scroll place.
+  boolean freshSettings=s.equals("settings")&&!"settings".equals(screen);
+  if(freshSettings)scrollMem.remove("settings");
+  final int keepScroll=freshSettings?0
+   :(scrollMem.containsKey(s)?scrollMem.get(s):0);
   pushBack(screen,s); // Home/tab destinations record previous too
   screen=s;buildScaffold();content.removeAllViews();
   // Tabs (Home/Update/Exam/Stats/Profile) appear instantly with
@@ -1670,6 +1694,10 @@ public class MainActivity extends Activity{
    case "quiz":restoreQuiz();break;
    case "practice":practiceAnswered=false;renderPractice();break;
    case "result":renderResult();break;default:screenHome();}
+  if(freshSettings&&mainScroll!=null){
+   mainScroll.post(()->mainScroll.scrollTo(0,0));
+   handler.postDelayed(()->{if(screen.equals(s)&&mainScroll!=null)
+    mainScroll.scrollTo(0,0);},140);}
   if(keepScroll>0&&mainScroll!=null){
    mainScroll.post(()->mainScroll.scrollTo(0,keepScroll));
    handler.postDelayed(()->{if(screen.equals(s)&&mainScroll!=null
@@ -1690,7 +1718,7 @@ public class MainActivity extends Activity{
  void statCard(LinearLayout r,String icon,String label,String val){
   LinearLayout c=new LinearLayout(this);c.setOrientation(LinearLayout.VERTICAL);
   c.setGravity(Gravity.CENTER);c.setBackground(gd(CARD,BORDER,16));c.setPadding(dp(6),dp(10),dp(6),dp(10));
-  c.addView(tv(icon,17,TEXT));TextView v=tv(val,15,ACCENT,true);v.setGravity(Gravity.CENTER);c.addView(v);
+  c.addView(tv(icon,21,TEXT));TextView v=tv(val,15,ACCENT,true);v.setGravity(Gravity.CENTER);c.addView(v);
   TextView l=tv(label,12,MUTED);l.setGravity(Gravity.CENTER);c.addView(l);
   LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);
   lp.setMargins(dp(5),dp(4),dp(5),dp(4));r.addView(c,lp);}
@@ -3597,14 +3625,14 @@ public class MainActivity extends Activity{
   LinearLayout r=row();r.setPadding(dp(12),dp(4),dp(12),dp(8));
   for(int th:thresholds){boolean has=value>=th,isNext=th==nextTh;
    LinearLayout c=col();c.setGravity(Gravity.CENTER_HORIZONTAL);
-   c.setBackground(gd(has?ACCENT:CARD2,has?0:isNext?ACCENT:BORDER,16));
+   c.setBackground(has?iconBg(16):gd(CARD2,isNext?ACCENT:BORDER,16));
    c.setPadding(dp(8),dp(9),dp(8),dp(9));c.setElevation(has?dp(3):0);
-   TextView ic=tv(has?"🏅":isNext?"🎯":"🔒",17,has?ONACC:MUTED);
+   TextView ic=tv(has?"🏅":isNext?"🎯":"🔒",21,has?ICON_FG:TEXT);
    ic.setGravity(Gravity.CENTER);c.addView(ic);
-   TextView v=tv(num(th),14.5f,has?ONACC:TEXT,true);
+   TextView v=tv(num(th),14.5f,has?ICON_FG:TEXT,true);
    v.setGravity(Gravity.CENTER);c.addView(v);
    TextView l=tv(has?t("আনলক ✓","Unlocked ✓"):isNext?t("পরের লক্ষ্য","Next goal")
-    :t("বন্ধ","Locked"),10.5f,has?ONACC:MUTED,true);
+    :t("বন্ধ","Locked"),10.5f,has?ICON_FG:MUTED,true);
    l.setGravity(Gravity.CENTER);c.addView(l);
    LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(80),-2);
    lp.setMargins(dp(4),0,dp(4),0);r.addView(c,lp);}
@@ -3748,14 +3776,12 @@ public class MainActivity extends Activity{
   target.setLayoutParams(new LinearLayout.LayoutParams(dp(34),dp(34)));
   gr.addView(target);
   TextView goalTv=tv(t("লক্ষ্য: ","Goal: ")
-   +(goal.isEmpty()?t("লক্ষ্য ঠিক করুন","Set your goal"):goal),15,TEXT,true);
+   +(goal.isEmpty()?t("লক্ষ্য দেওয়া নেই","No goal set"):goal),15,TEXT,true);
   goalTv.setSingleLine(true);goalTv.setEllipsize(TextUtils.TruncateAt.END);
   goalTv.setPadding(dp(10),0,dp(4),0);
   gr.addView(goalTv,new LinearLayout.LayoutParams(0,-2,1));
-  gr.addView(arrowView());goalCard.addView(gr);
-  goalCard.setClickable(true);goalCard.setFocusable(true);
-  goalCard.setContentDescription(goalTv.getText());
-  goalCard.setOnClickListener(v->editProfile());
+  goalCard.addView(gr); // display only — the single Edit is beside
+  // the Profile title; goal is changed inside that Edit screen.
   content.addView(goalCard);
   profileWeekly();
   profileBadges();
@@ -3806,15 +3832,15 @@ public class MainActivity extends Activity{
   gap(content,18);}
  LinearLayout studyTile(Object[] tile){
   LinearLayout c=col();c.setPadding(dp(9),dp(10),dp(7),dp(10));
-  c.setBackground(gd(CARD,BORDER,15));c.setMinimumHeight(dp(74));
+  c.setBackground(gd(CARD,BORDER,15));c.setMinimumHeight(dp(86));
   LinearLayout r=row();
   r.addView(drawerTile((String)tile[0],36,17));
   LinearLayout tx=col();tx.setPadding(dp(8),0,dp(2),0);
-  TextView label=tv((String)tile[1],13.5f,TEXT,true);
-  label.setSingleLine(true);label.setEllipsize(TextUtils.TruncateAt.END);
+  TextView label=tv((String)tile[1],13,TEXT,true);
+  label.setMaxLines(2);label.setEllipsize(TextUtils.TruncateAt.END);
   tx.addView(label);
   TextView sub=tv((String)tile[2],10.5f,MUTED);
-  sub.setSingleLine(true);sub.setEllipsize(TextUtils.TruncateAt.END);
+  sub.setMaxLines(2);sub.setEllipsize(TextUtils.TruncateAt.END);
   tx.addView(sub);
   r.addView(tx,new LinearLayout.LayoutParams(0,-2,1));
   int badge=(Integer)tile[3];
@@ -3902,9 +3928,9 @@ public class MainActivity extends Activity{
    FrameLayout ring=new FrameLayout(this);
    GradientDrawable rg=new GradientDrawable();rg.setShape(GradientDrawable.OVAL);
    rg.setColor(unlocked?CARD2:CARD);
-   rg.setStroke(dp(2),unlocked?color:BORDER);ring.setBackground(rg);
+   rg.setStroke(dp(2),color);ring.setBackground(rg);
    if(unlocked)ring.setElevation(dp(6));
-   TextView icon=tv((String)b[0],20,unlocked?color:MUTED,true);
+   TextView icon=tv((String)b[0],21,color,true);
    icon.setGravity(Gravity.CENTER);
    ring.addView(icon,new FrameLayout.LayoutParams(-1,-1));
    ring.setLayoutParams(new LinearLayout.LayoutParams(dp(54),dp(54)));
@@ -3916,7 +3942,7 @@ public class MainActivity extends Activity{
     :num(Math.min(value,th))+"/"+num(th),10,
     unlocked?GOOD:MUTED,true);
    prog.setGravity(Gravity.CENTER);cell.addView(prog);
-   if(!unlocked)cell.setAlpha(0.55f);
+   if(!unlocked)cell.setAlpha(0.82f);
    cell.setClickable(true);cell.setFocusable(true);
    cell.setContentDescription(b[1]+" "+prog.getText());
    cell.setOnClickListener(v->show("stats"));
@@ -3982,23 +4008,10 @@ public class MainActivity extends Activity{
   // ---- front: name / username / level / points / streak ----
   LinearLayout front=col();
   LinearLayout mid=row();
-  FrameLayout avatarWrap=new FrameLayout(this);
-  avatarWrap.setLayoutParams(new LinearLayout.LayoutParams(dp(76),dp(76)));
+  // No Edit badge on the photo — the only Edit entry is beside the
+  // Profile title (photo/name/username/goal all change in there).
   FrameLayout av=avatarView(68,0xFF0B4229,cream);
-  FrameLayout.LayoutParams avlp=new FrameLayout.LayoutParams(dp(68),dp(68));
-  avlp.gravity=Gravity.TOP|Gravity.START;avatarWrap.addView(av,avlp);
-  TextView editBadge=tv("✏️ Edit",10.5f,0xFF1A1405,true);
-  editBadge.setGravity(Gravity.CENTER);
-  editBadge.setBackground(gd(amber,gold,12));
-  editBadge.setPadding(dp(7),dp(3),dp(7),dp(3));
-  editBadge.setMinHeight(dp(28));editBadge.setClickable(true);
-  editBadge.setFocusable(true);
-  editBadge.setContentDescription(
-   t("ছবি, নাম ও Username Edit করুন","Edit photo, name and username"));
-  FrameLayout.LayoutParams ebp=new FrameLayout.LayoutParams(-2,-2);
-  ebp.gravity=Gravity.BOTTOM|Gravity.END;avatarWrap.addView(editBadge,ebp);
-  editBadge.setOnClickListener(v->editProfile());
-  mid.addView(avatarWrap);
+  mid.addView(av);
   LinearLayout who=col();who.setPadding(dp(10),dp(2),0,0);
   String name=sp().getString("p_name","").trim();
   TextView nameTv=tv(name.isEmpty()?t("আপনার নাম","Your Name"):name,18,cream,true);
