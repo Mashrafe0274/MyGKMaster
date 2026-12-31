@@ -20,7 +20,18 @@ public class Prefs{
  private static final String[] D={"০","১","২","৩","৪","৫","৬","৭","৮","৯"};
  public static String num(Context c,String s){if(!bn(c)||s==null)return s;StringBuilder b=new StringBuilder();for(char ch:s.toCharArray())b.append(ch>='0'&&ch<='9'?D[ch-'0']:String.valueOf(ch));return b.toString();}
  public static String fmt(Context c,long v){return num(c,String.format(Locale.US,"%,d",v));}
- public static String timeLabel(Context c,long ms){if(ms<=0)return bn(c)?"কখনো নয়":"never";String s=new SimpleDateFormat("d MMM yyyy, h:mm a",bn(c)?new Locale("bn","BD"):Locale.ENGLISH).format(new Date(ms));return num(c,s);}
+ public static TimeZone dhaka(){return TimeZone.getTimeZone("Asia/Dhaka");}
+ public static Calendar dhakaCal(long ms){Calendar cal=Calendar.getInstance(dhaka());cal.setTimeInMillis(ms);return cal;}
+ public static long bdDay(long ms){Calendar cal=dhakaCal(ms);
+  cal.set(Calendar.HOUR_OF_DAY,12);cal.set(Calendar.MINUTE,0);
+  cal.set(Calendar.SECOND,0);cal.set(Calendar.MILLISECOND,0);
+  return Math.floorDiv(cal.getTimeInMillis()+6*3600000L,86400000L);}
+ public static int notifId(String type,String action){
+  int base="daily_update".equals(type)?20000:"revision".equals(type)?30000
+   :"update".equals(type)?7401:40000;
+  if(base==7401)return base;
+  return base+((type+"|"+action).hashCode()&0x1fff);}
+ public static String timeLabel(Context c,long ms){if(ms<=0)return bn(c)?"কখনো নয়":"never";SimpleDateFormat f=new SimpleDateFormat("d MMM yyyy, h:mm a",bn(c)?new Locale("bn","BD"):Locale.ENGLISH);f.setTimeZone(dhaka());return num(c,f.format(new Date(ms)));}
  // Distinct channels: App Update vs Daily Update vs everything else,
  // so the two are never confused in the notification shade/settings.
  public static final String CH_UPDATES="app_updates_silent";
@@ -86,7 +97,7 @@ public class Prefs{
    for(int i=0;i<pend.length();i++){
     org.json.JSONObject o=pend.optJSONObject(i);if(o==null)continue;
     long due=daily21ForDate(o.optString("date"));
-    if(due>0&&due<=now)at=Math.min(at,now+30000L);
+    if(due>0&&due<=now)at=Math.min(at,now+(canNotify(c)?30000L:6*3600000L));
     else if(due>now)at=Math.min(at,due);}
   }catch(Exception ignored){}
   setAlarm(c,at,dailyPi(c));}
@@ -105,7 +116,7 @@ public class Prefs{
     if(due>0&&due<next)next=due;}
   }catch(Exception ignored){}
   if(next==Long.MAX_VALUE){am.cancel(revisionPi(c));return;}
-  setAlarm(c,next<=now?now+30000L:next,revisionPi(c));}
+  setAlarm(c,next<=now?now+(canNotify(c)?30000L:6*3600000L):next,revisionPi(c));}
  /** Append an in-app notification entry (dedupe by action).
   *  Returns true if the entry exists after the call. */
  public static boolean addInAppNotif(Context c,String type,String action,

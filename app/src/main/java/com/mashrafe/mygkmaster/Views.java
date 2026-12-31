@@ -27,7 +27,7 @@ public class Views{
   int fixedMax=0;String suffix="";
   public Bars(Context c,List<String> l,List<Integer> v,int a,int t,int m,boolean bn){
    super(c);labels=l;values=v;accent=a;textCol=t;mutedCol=m;this.bn=bn;
-   StringBuilder cd=new StringBuilder(bn?"সেরা Score-এর Graph: ":"Best scores graph: ");
+   StringBuilder cd=new StringBuilder(bn?"Graph: ":"Chart: ");
    for(int i=0;i<labels.size()&&i<values.size();i++)
     cd.append(labels.get(i)).append(' ').append(Prefs.num(c,String.valueOf(values.get(i)))).append(", ");
    setContentDescription(cd.toString());}
@@ -35,6 +35,12 @@ public class Views{
    int fixedMax,String suffix){this(c,l,v,a,t,m,bn);this.fixedMax=fixedMax;
    this.suffix=suffix==null?"":suffix;}
   boolean externalY=false;
+  public void setChartTitle(String title){
+   StringBuilder cd=new StringBuilder(title).append(": ");
+   for(int i=0;i<labels.size()&&i<values.size();i++)
+    cd.append(labels.get(i)).append(' ')
+     .append(Prefs.num(getContext(),String.valueOf(values.get(i)))).append(", ");
+   setContentDescription(cd.toString());}
   int axisMax(){int max=0;for(int v:values)max=Math.max(max,v);
    return fixedMax>0?fixedMax:axisStep(max)*4;}
   int axisStepVal(){return Math.max(1,axisMax()/4);}

@@ -79,8 +79,10 @@ public class Receivers{
    +offsetDays*86400000L));}
  static String dateLabel(Context c,String iso){
   try{SimpleDateFormat in=new SimpleDateFormat("yyyy-MM-dd",Locale.US);
+   in.setTimeZone(Prefs.dhaka());
    SimpleDateFormat out=new SimpleDateFormat("d MMMM yyyy",
     Prefs.bn(c)?new Locale("bn","BD"):Locale.ENGLISH);
+   out.setTimeZone(Prefs.dhaka());
    return Prefs.num(c,out.format(in.parse(iso)));}
   catch(Exception e){return iso;}}
 
@@ -103,7 +105,7 @@ public class Receivers{
    hashKey.append(ty).append(':').append(e.optString("ref"))
     .append(':').append(e.optInt("stage")).append(';');}
   if(dueCount==0)return;
-  long bdDay=(now+6*3600000L)/86400000L;
+  long bdDay=Prefs.bdDay(now);
   String action="revision:"+bdDay+":"+Math.abs(hashKey.toString().hashCode());
   String titleBn="🔔 Revision-এর সময় হয়েছে — "+dueCount+"টি";
   String titleEn="🔔 Revision time — "+dueCount+" item(s)";
@@ -115,7 +117,7 @@ public class Receivers{
   boolean inApp=Prefs.addInAppNotif(app,"revision",action,
    titleBn,titleEn,bodyBn,bodyEn);
   boolean sent=inApp&&Prefs.notify(app,Prefs.CH_GENERAL,
-   7500+Math.abs(("revision|"+action).hashCode()%400),
+   Prefs.notifId("revision",action),
    Prefs.bn(app)?titleBn:titleEn,Prefs.bn(app)?bodyBn:bodyEn,"revision");
   if(!sent)return; // keep due entries; retry next alarm/open
   JSONArray na=new JSONArray();
@@ -159,7 +161,7 @@ public class Receivers{
    boolean inApp=Prefs.addInAppNotif(app,"daily_update",key,
     titleBn,titleEn,bodyBn,bodyEn);
    boolean sent=inApp&&Prefs.notify(app,Prefs.CH_DAILY,
-    7500+Math.abs(("daily_update|"+key).hashCode()%400),
+    Prefs.notifId("daily_update",key),
     Prefs.bn(app)?titleBn:titleEn,Prefs.bn(app)?bodyBn:bodyEn,spec);
    if(sent){done.add(key);notifiedDates.add(date);}
    else keep.put(o);}

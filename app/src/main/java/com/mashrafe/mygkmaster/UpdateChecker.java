@@ -247,9 +247,16 @@ public class UpdateChecker {
         String status,msg;
         if(cmpVersion(ver,currentVersion(app))>0){
             // keep an earlier API-fetched changelog for same version
-            String oldBody=ver.equals(Prefs.sp(app)
-                .getString("pending_version",""))
-                ?Prefs.sp(app).getString("pending_changelog",""):"";
+            boolean sameVer=ver.equals(Prefs.sp(app)
+                .getString("pending_version",""));
+            String oldBody=sameVer?Prefs.sp(app)
+                .getString("pending_changelog",""):"";
+            // Redirect fallback has no digest/size: never erase a
+            // checksum learned from the API for the same version.
+            if(sameVer&&digest.isEmpty())
+                digest=Prefs.sp(app).getString("pending_digest","");
+            if(sameVer&&apkSize<=0)
+                apkSize=Prefs.sp(app).getLong("pending_size",0);
             Prefs.sp(app).edit()
                 .putString("pending_version",ver)
                 .putString("pending_changelog",
@@ -331,7 +338,8 @@ public class UpdateChecker {
                 if(url.isEmpty()) throw new Exception("no download url");
                 File dir=new File(app.getFilesDir(),"updates");
                 if(!dir.exists()) dir.mkdirs();
-                File out=new File(dir,ASSET); outFile=out;
+                File out=new File(dir,ASSET);
+                File tmp=new File(dir,ASSET+".part"); outFile=tmp;
                 // Reuse an already-downloaded, fully verified APK
                 // (e.g. after granting install permission) — no re-download.
                 if(out.exists()&&out.length()>10000&&verify(app,out)==null){
@@ -354,7 +362,7 @@ public class UpdateChecker {
                 long done=0;
                 if(cb!=null) cb.onProgress(0);
                 try(InputStream in=con.getInputStream();
-                    FileOutputStream fos=new FileOutputStream(out)){
+                    FileOutputStream fos=new FileOutputStream(tmp)){
                     byte[] buf=new byte[16384]; int n,lastPct=-1;
                     while((n=in.read(buf))!=-1){
                         if(downloadCancelled)
@@ -367,8 +375,11 @@ public class UpdateChecker {
                         }
                     }
                 }
-                String err=verify(app,out);
-                if(err!=null){ out.delete(); if(cb!=null)cb.onDone(null,err); return; }
+                String err=verify(app,tmp);
+                if(err!=null){ tmp.delete(); if(cb!=null)cb.onDone(null,err); return; }
+                if(out.exists())out.delete();
+                if(!tmp.renameTo(out))throw new Exception("rename failed");
+                outFile=null;
                 if(cb!=null) cb.onDone(out,null);
             }catch(Exception e){
                 if(outFile!=null) outFile.delete(); // no partial APK

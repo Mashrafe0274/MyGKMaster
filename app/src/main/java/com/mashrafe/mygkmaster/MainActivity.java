@@ -228,7 +228,19 @@ public class MainActivity extends Activity{
  // Build every index once per swap; daily items merge into the bank
  // (daily version wins a duplicate) without mutating live lists.
  synchronized void rebuildData(List<Q> bank,List<DItem> daily){
-  List<DItem> dSorted=new ArrayList<>(daily);
+  // Serial integrity: one item per id and per positive serial
+  // (newest date wins a duplicate); missing serials continue after max.
+  Map<String,DItem> byIdD=new LinkedHashMap<>();
+  for(DItem d:daily){DItem old=byIdD.get(d.id);
+   if(old==null||d.serial>old.serial)byIdD.put(d.id,d);}
+  Map<Integer,DItem> bySerial=new HashMap<>();List<DItem> dedup=new ArrayList<>();
+  for(DItem d:byIdD.values()){
+   if(d.serial>0){DItem old=bySerial.get(d.serial);
+    if(old!=null){if(d.date.compareTo(old.date)<=0)continue;
+     dedup.remove(old);}
+    bySerial.put(d.serial,d);}
+   dedup.add(d);}
+  List<DItem> dSorted=dedup;
   int maxSerial=0;List<DItem> missing=new ArrayList<>();
   for(DItem d:dSorted){if(d.serial>maxSerial)maxSerial=d.serial;
    if(d.serial<=0)missing.add(d);}
@@ -299,10 +311,10 @@ public class MainActivity extends Activity{
  // ---- cached meta: Home/tabs render instantly with last known exact
  // counts/content while the bank parses/indexes in the background;
  // the UI then updates silently when the real data is ready. ----
- static final int[] BUNDLED_CAT_COUNTS={2784,3087,2881,3096,2747,3159,
-  2380,2872,2869,2838,2809,2854,2861,3105,2781,2726,2779,2794,2746};
- static final int BUNDLED_TOTAL_Q=54168,BUNDLED_DAILY_N=916,
-  BUNDLED_DAILY_SERIAL=916;
+ static final int[] BUNDLED_CAT_COUNTS={2802,3092,2892,3097,2753,3167,
+  2398,2872,2897,2853,2809,2854,2864,3105,2781,2750,2813,2810,2756};
+ static final int BUNDLED_TOTAL_Q=54365,BUNDLED_DAILY_N=952,
+  BUNDLED_DAILY_SERIAL=952,BUNDLED_PREV_N=161;
  int[] cachedCatCountsCache=null;
  int[] cachedCatCounts(){
   if(cachedCatCountsCache!=null)return cachedCatCountsCache;
@@ -322,13 +334,13 @@ public class MainActivity extends Activity{
  int dailyUnreadDisplay(){if(dataReady)return dailyUnread();
   return Math.max(0,dailyCountDisplay()-prefSet("daily_read").size());}
  String latestDailyDateDisplay(){return dataReady?latestDailyDate()
-  :sp().getString("meta_daily_date","2026-12-30");}
+  :sp().getString("meta_daily_date","2026-12-31");}
  String latestDailyTitleDisplay(){if(dataReady)
    return dailyItems.isEmpty()?"":dailyItems.get(0).title(bn());
-  return bn()?sp().getString("meta_daily_title_bn","লাফনেনের ব্রিটিশ রেকর্ড")
-   :sp().getString("meta_daily_title_en","Loughnane British Record");}
+  return bn()?sp().getString("meta_daily_title_bn","তরুণ উদ্যোক্তা তৈরির উদ্যোগ")
+   :sp().getString("meta_daily_title_en","Youth entrepreneur initiative");}
  int prevCountDisplay(){return dataReady?prevYearIdx.size()
-  :sp().getInt("meta_prev_n",0);}
+  :sp().getInt("meta_prev_n",BUNDLED_PREV_N);}
  void saveMetaCache(){
   if(allQ.isEmpty())return; // never clobber cached counts with empty
   try{StringBuilder cb=new StringBuilder();
@@ -368,14 +380,14 @@ public class MainActivity extends Activity{
  // the background and writes this compact binary index. Later opens
  // read the index directly: no JSON parse, no per-question SHA-256,
  // no search-text normalisation. Home never waits for either path.
- static final int INDEX_FORMAT=1;
+ static final int INDEX_FORMAT=2;
  String indexFingerprint(long bankVer,boolean useBankCache,File bankCache,
    long dailyVer,String dailyUpd,boolean useDailyCache,File dailyCache){
   return INDEX_FORMAT+"|"+appVersionCode()+"|"+bankVer+"|"
    +(useBankCache?bankCache.length()+"@"+bankCache.lastModified():"bundled")
    +"|"+dailyVer+"|"+dailyUpd+"|"
    +(useDailyCache?dailyCache.length()+"@"+dailyCache.lastModified():"bundled");}
- File indexFile(){return new File(getFilesDir(),"bank_index_v1.bin");}
+ File indexFile(){return new File(getFilesDir(),"bank_index_v2.bin");}
  void writeStr(DataOutputStream o,String v)throws Exception{
   byte[] b=(v==null?"":v).getBytes(StandardCharsets.UTF_8);
   o.writeInt(b.length);o.write(b);}
@@ -390,9 +402,10 @@ public class MainActivity extends Activity{
  void writeIndexCache(String fingerprint,List<Q> bank,List<DItem> daily){
   synchronized(indexWriteLock){writeIndexCacheLocked(fingerprint,bank,daily);}}
  void writeIndexCacheLocked(String fingerprint,List<Q> bank,List<DItem> daily){
-  File tmp=new File(getFilesDir(),"bank_index_v1.tmp");
+  File tmp=new File(getFilesDir(),"bank_index_v2.tmp");
+  java.util.zip.CRC32 crc=new java.util.zip.CRC32();
   try{DataOutputStream o=new DataOutputStream(new BufferedOutputStream(
-    new FileOutputStream(tmp),262144));
+    new java.util.zip.CheckedOutputStream(new FileOutputStream(tmp),crc),262144));
    o.writeInt(0x474B4D31);o.writeInt(INDEX_FORMAT);
    writeStr(o,fingerprint);
    o.writeLong(bankVersion);o.writeLong(dailyVersion);
@@ -417,12 +430,25 @@ public class MainActivity extends Activity{
     writeStr(o,d.detailBn);writeStr(o,d.detailEn);
     writeStr(o,d.source);writeStr(o,d.searchNorm);}
    o.flush();o.close();
+   // CRC32 trailer over every preceding byte (checksum-verified read).
+   try(DataOutputStream tail=new DataOutputStream(
+     new FileOutputStream(tmp,true))){tail.writeLong(crc.getValue());}
    File dest=indexFile();dest.delete();
    if(!tmp.renameTo(dest))tmp.delete();
   }catch(Exception e){tmp.delete();}}
  // Returns {bank, daily} or null when missing/stale/corrupt.
+ boolean indexChecksumOk(File f){
+  try{long len=f.length();if(len<16)return false;
+   java.util.zip.CRC32 crc=new java.util.zip.CRC32();
+   try(InputStream in=new BufferedInputStream(new FileInputStream(f),262144)){
+    byte[] buf=new byte[32768];long left=len-8;
+    while(left>0){int n=in.read(buf,0,(int)Math.min(buf.length,left));
+     if(n<0)return false;crc.update(buf,0,n);left-=n;}}
+   try(java.io.RandomAccessFile raf=new java.io.RandomAccessFile(f,"r")){
+    raf.seek(len-8);return raf.readLong()==crc.getValue();}
+  }catch(Exception e){return false;}}
  Object[] readIndexCache(String fingerprint){
-  File f=indexFile();if(!f.isFile()||f.length()==0)return null;
+  File f=indexFile();if(!f.isFile()||f.length()==0||!indexChecksumOk(f))return null;
   try{DataInputStream in=new DataInputStream(new BufferedInputStream(
     new FileInputStream(f),262144));
    if(in.readInt()!=0x474B4D31||in.readInt()!=INDEX_FORMAT){
@@ -580,7 +606,7 @@ public class MainActivity extends Activity{
   runOnUiThread(()->{if(!dataReady&&!splashShowing
     &&(screen.equals("daily")||screen.equals("home")))show(screen);});}
  void onDataReady(List<Runnable> waiters){
-  migrateLegacyIds();seedNotebookMeta();seedRevisionQueue();
+  migrateLegacyIds();seedNotebookMeta();seedRevisionQueue();pruneRevisionStale();
   ensureDailyNotifications();checkRevisionReminders();checkDailyNotifQueue();
   bundledDailyNotifyCheck();
   for(Runnable r:waiters)try{r.run();}catch(Exception ignored){}
@@ -740,31 +766,42 @@ public class MainActivity extends Activity{
  // checkbox per category (with its question count). onChange re-renders
  // the caller's summary; this box re-renders itself.
  void fillCatPicker(LinearLayout box,Set<String> selected,Runnable onChange){
+  // In-place updates: tapping a category restyles the existing chips
+  // only — rebuilding 19 rows per tap was the setup lag.
   box.removeAllViews();
+  List<Button> btns=new ArrayList<>();List<String> keys=new ArrayList<>();
+  Runnable[] update=new Runnable[1];
+  java.util.function.BiConsumer<Button,String> style=(b,key)->{
+   boolean sel=key.equals("__all__")?isAllCats(selected)
+    :key.equals("__sel__")?isAllCats(selected)
+    :key.equals("__none__")?selected.isEmpty():selected.contains(key);
+   String label;
+   if(key.equals("__all__"))label=(sel?"☑ ":"☐ ")+t("সব Category","All Categories");
+   else if(key.equals("__sel__"))label=t("☑ সব Select","☑ Select All");
+   else if(key.equals("__none__"))label=t("☐ সব বাদ","☐ Deselect All");
+   else{String[] c=null;for(String[] cc:CATS)if(cc[0].equals(key))c=cc;
+    label=(sel?"☑ ":"☐ ")+c[2]+" "+(bn()?c[0]:c[1])+" ("+num(catCount(c[0]))+")";}
+   b.setText(label);b.setBackground(gd(sel?ACCENT:CARD,sel?0:BORDER,13));
+   b.setTextColor(sel?ONACC:TEXT);};
+  update[0]=()->{for(int i=0;i<btns.size();i++)style.accept(btns.get(i),keys.get(i));};
+  java.util.function.BiFunction<String,Runnable,Button> mk=(key,act)->{
+   Button b=chip("",false,()->{act.run();update[0].run();onChange.run();});
+   btns.add(b);keys.add(key);return b;};
   LinearLayout top=row();
-  top.addView(chip((isAllCats(selected)?"☑ ":"☐ ")
-   +t("সব Category","All Categories"),isAllCats(selected),
-   ()->{selected.clear();selected.addAll(allCatKeys());
-    fillCatPicker(box,selected,onChange);onChange.run();}));
+  top.addView(mk.apply("__all__",()->{selected.clear();selected.addAll(allCatKeys());}));
   box.addView(top);
   LinearLayout acts=row();
-  acts.addView(chip(t("☑ সব Select","☑ Select All"),false,
-   ()->{selected.clear();selected.addAll(allCatKeys());
-    fillCatPicker(box,selected,onChange);onChange.run();}));
-  acts.addView(chip(t("☐ সব বাদ","☐ Deselect All"),false,
-   ()->{selected.clear();fillCatPicker(box,selected,onChange);onChange.run();}));
+  acts.addView(mk.apply("__sel__",()->{selected.clear();selected.addAll(allCatKeys());}));
+  acts.addView(mk.apply("__none__",selected::clear));
   box.addView(acts);
   for(int i=0;i<CATS.length;i+=2){LinearLayout r=row();
-   for(int j=i;j<Math.min(i+2,CATS.length);j++){String[] c=CATS[j];
-    boolean sel=selected.contains(c[0]);
-    r.addView(chip((sel?"☑ ":"☐ ")+c[2]+" "+(bn()?c[0]:c[1])
-     +" ("+num(catCount(c[0]))+")",sel,
-     ()->{if(selected.contains(c[0]))selected.remove(c[0]);
-      else selected.add(c[0]);
-      fillCatPicker(box,selected,onChange);onChange.run();}));}
+   for(int j=i;j<Math.min(i+2,CATS.length);j++){final String key=CATS[j][0];
+    r.addView(mk.apply(key,()->{
+     if(selected.contains(key))selected.remove(key);else selected.add(key);}));}
    if(r.getChildCount()<2){View spc=new View(this);
     spc.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));r.addView(spc);}
-   box.addView(r);}}
+   box.addView(r);}
+  update[0].run();}
 
  // ---------- daily updates ----------
  static class DItem{String id,date,catBn,catEn,titleBn,titleEn,qBn,qEn,aBn,aEn,
@@ -785,7 +822,11 @@ public class MainActivity extends Activity{
   for(DItem d:items)if(d.serial>m)m=d.serial;return m;}
  String latestDailyDate(){List<DItem> items=dailyItems;
   return items.isEmpty()?"":items.get(0).date;}
- long bdDay(){return (System.currentTimeMillis()+6*3600000L)/86400000L;}
+ long bdDay(){return Prefs.bdDay(System.currentTimeMillis());}
+ int currentStreak(){long last=sp().getLong("last_day",0),today=bdDay();
+  return (last==today||last==today-1)?sp().getInt("streak",0):0;}
+ String bdDateOf(long ms){SimpleDateFormat f=new SimpleDateFormat("yyyy-MM-dd",Locale.US);
+  f.setTimeZone(Prefs.dhaka());return f.format(new Date(ms));}
  String bdDateStr(long offsetDays){
   SimpleDateFormat f=new SimpleDateFormat("yyyy-MM-dd",Locale.US);
   f.setTimeZone(TimeZone.getTimeZone("Asia/Dhaka"));
@@ -923,7 +964,10 @@ public class MainActivity extends Activity{
   i.setLayoutParams(new LinearLayout.LayoutParams(dp(38),dp(38)));return i;}
  LinearLayout.LayoutParams fullRow(){return new LinearLayout.LayoutParams(-1,-2);}
  void section(LinearLayout p,String s){TextView v=tv(s,16,TEXT,true);
+  v.setAccessibilityHeading(true);
   v.setPadding(dp(16),dp(14),dp(16),dp(4));p.addView(v);}
+ void accessible(View v,String label){v.setClickable(true);v.setFocusable(true);
+  if(label!=null&&!label.isEmpty())v.setContentDescription(label);}
  EditText input(String hint,boolean password){EditText e=new EditText(this);e.setHint(hint);
   e.setTextColor(TEXT);e.setHintTextColor(MUTED);e.setTextSize(14);e.setMinHeight(0);
   e.setBackground(gd(CARD,BORDER,12));e.setPadding(dp(11),dp(8),dp(11),dp(8));
@@ -1033,6 +1077,14 @@ public class MainActivity extends Activity{
   if(open!=null&&!open.isEmpty()){pendingOpen=open;
    if(sp().getBoolean("intro_done",false)&&(!hasLock()||unlocked))openPendingOrHome();}}
  protected void onResume(){super.onResume();Prefs.scheduleAll(this);autoBackup(false,null);
+  String pendInstall=sp().getString("pending_install_path","");
+  if(!pendInstall.isEmpty()&&Build.VERSION.SDK_INT>=26
+    &&getPackageManager().canRequestPackageInstalls()){
+   File apk=new File(pendInstall);
+   sp().edit().remove("pending_install_path").apply();
+   if(apk.isFile())handler.postDelayed(()->{
+    if(!UpdateChecker.install(this,apk))
+     toast(t("Install শুরু করা যায়নি","Could not start install"));},400);}
   fetchBank();fetchDaily();
   ensureDailyNotifications();checkRevisionReminders();checkDailyNotifQueue();
   String pend=UpdateChecker.pendingVersion(this);
@@ -1042,20 +1094,22 @@ public class MainActivity extends Activity{
   // for this visit). The fresh check runs right behind it; a 45s
   // throttle only stops rapid foreground/background flips from
   // hammering GitHub into its rate limit.
-  updatePopupShown=false;
   if(sp().getBoolean("auto_update",true)&&sp().getBoolean("intro_done",false)&&(!hasLock()||unlocked)){
    maybeUpdatePopup();
    if(System.currentTimeMillis()-sp().getLong("last_update_attempt",0)>45000L)
     UpdateChecker.check(this,false,(st,msg)->runOnUiThread(this::maybeUpdatePopup));}
-  if(quizActive&&screen.equals("quiz")&&pausedAt>0){long el=(System.currentTimeMillis()-pausedAt)/1000;
-   if(modelMode)modelSecsLeft=(int)Math.max(0,modelSecsLeft-el);
-   else if(!answered)timeLeft=(int)Math.max(0,timeLeft-el);
-   resumedQuestion=!answered;startTimer();}
+  if(quizActive&&screen.equals("quiz")&&pausedAt>0){
+   resumedQuestion=!answered;startTimer();} // timer froze while paused
   pausedAt=0;handler.removeCallbacks(bankTick);handler.postDelayed(bankTick,5*60*1000L);}
  long pausedAt=0;
  protected void onPause(){super.onPause();handler.removeCallbacks(bankTick);
   pausedAt=System.currentTimeMillis();stopTimer();saveQuizState();
   autoBackup(false,null);} // always-on automatic backup on leaving
+ public void onConfigurationChanged(android.content.res.Configuration cfg){
+  super.onConfigurationChanged(cfg);
+  if(Prefs.themeRaw(this).equals("system")){
+   scaffoldDirty=true;
+   if(screen!=null&&!screen.equals("quiz"))show(screen);}}
  protected void onStart(){super.onStart();
   if(pausedAt>0&&hasLock()&&unlocked&&System.currentTimeMillis()-pausedAt>60000){
    unlocked=false;if(sp().getBoolean("intro_done",false))showLock();}}
@@ -1098,10 +1152,10 @@ public class MainActivity extends Activity{
  boolean navSelected(String key){
   return screen.equals(key)||(key.equals("exam")&&(screen.equals("cats")
    ||screen.equals("quiz")||screen.equals("study")||screen.equals("saved")
-   ||screen.equals("history")||screen.equals("pdf")||screen.equals("result")
+   ||screen.equals("pdf")||screen.equals("result")
    ||screen.equals("notebook")||screen.equals("smart")||screen.equals("prevyear")
    ||screen.equals("revision")||screen.equals("practice")))
-   ||(key.equals("profile")&&screen.equals("settings"));}
+   ||(key.equals("profile")&&(screen.equals("settings")||screen.equals("history")||screen.equals("history_detail")));}
  void updateNavSelection(){
   for(int i=0;i<navKeys.size();i++){boolean sel=navSelected(navKeys.get(i));
    if(navKeys.get(i).equals("exam")){
@@ -1194,7 +1248,7 @@ public class MainActivity extends Activity{
    {"exam","🎓",t("পরীক্ষা","Exam")},
    {"stats","📊",t("পরিসংখ্যান","Stats")},{"profile","👤",t("প্রোফাইল","Profile")}};
   for(String[] it:items){
-   boolean sel=screen.equals(it[0])||(it[0].equals("exam")&&(screen.equals("cats")||screen.equals("quiz")||screen.equals("study")||screen.equals("saved")||screen.equals("history")||screen.equals("pdf")||screen.equals("result")||screen.equals("notebook")||screen.equals("smart")||screen.equals("prevyear")||screen.equals("revision")||screen.equals("practice")))||(it[0].equals("profile")&&screen.equals("settings"));
+   boolean sel=screen.equals(it[0])||(it[0].equals("exam")&&(screen.equals("cats")||screen.equals("quiz")||screen.equals("study")||screen.equals("saved")||screen.equals("pdf")||screen.equals("result")||screen.equals("notebook")||screen.equals("smart")||screen.equals("prevyear")||screen.equals("revision")||screen.equals("practice")))||(it[0].equals("profile")&&(screen.equals("settings")||screen.equals("history")||screen.equals("history_detail")));
    if(it[0].equals("exam")){
     // Centre Exam tab: raised circular highlighted button above the bar,
     // label clear underneath, whole column tappable.
@@ -1389,8 +1443,8 @@ public class MainActivity extends Activity{
   drawerQueues.clear();drawerChevs.clear();drawerKidsList.clear();
   // Live counts, read once when the drawer opens.
   int totalQ=totalQDisplay(),dailyUnreadN=dailyUnreadDisplay(),notifN=unreadNotifs();
-  int wrongN=prefSet("q_wrong").size(),masteredN=masteredSet().size();
-  int qMarkN=prefSet("q_bookmarks").size(),dMarkN=prefSet("daily_bookmarks").size();
+  int wrongN=wrongCount(),masteredN=masteredCount();
+  int qMarkN=qBookmarkCount(),dMarkN=dailyBookmarkCount();
   int dueN=dueRevisionEntries().size(),prevN=prevCountDisplay();
   int islamN=catCount("ইসলাম");
   String pendingVer=UpdateChecker.pendingVersion(this);
@@ -1457,7 +1511,7 @@ public class MainActivity extends Activity{
   LinearLayout s2=cardCell("⭐",num(points()),"Level "+num(level()));
   ((LinearLayout.LayoutParams)s2.getLayoutParams()).setMargins(dp(4),0,dp(4),0);
   stats.addView(s2);
-  LinearLayout s3=cardCell("🔥",num(sp().getInt("streak",0)),t("Streak (দিন)","Streak (days)"));
+  LinearLayout s3=cardCell("🔥",num(currentStreak()),t("Streak (দিন)","Streak (days)"));
   ((LinearLayout.LayoutParams)s3.getLayoutParams()).setMargins(dp(4),0,0,0);
   stats.addView(s3);
   header.addView(stats,fullRow());
@@ -1569,7 +1623,7 @@ public class MainActivity extends Activity{
    t("কী যোগ হলো ও সম্পন্ন কাজ, date অনুযায়ী","Additions & completed work, date-wise"),
    "",false,screen.equals("history"),()->show("history"));
   drawerItem(library,"📊",t("পরিসংখ্যান ও Achievements","Statistics & Achievements"),
-   "⭐ "+num(points())+" • Level "+num(level())+" • 🔥 "+num(sp().getInt("streak",0)),
+   "⭐ "+num(points())+" • Level "+num(level())+" • 🔥 "+num(currentStreak()),
    "",false,screen.equals("stats"),()->show("stats"));
   // App
   LinearLayout app=drawerSection(list,"⚙️",t("অ্যাপ","App"),
@@ -1684,6 +1738,7 @@ public class MainActivity extends Activity{
    case "notifications":screenNotifications();break;
    case "daily":screenDaily();break;
    case "history":screenHistory();break;
+   case "history_detail":screenHistoryDetail();break;
    case "exam":screenExam();break;
    case "study":screenStudy();break;
    case "saved":screenSaved();break;
@@ -1845,7 +1900,7 @@ public class MainActivity extends Activity{
   lvCard.setClickable(true);lvCard.setFocusable(true);
   lvCard.setContentDescription(t("সব Level দেখুন","See all levels"));
   lvCard.setOnClickListener(v->showLevels());
-  statCard(r,"🔥",t("Streak (দিন)","Streak (days)"),num(sp().getInt("streak",0)));
+  statCard(r,"🔥",t("Streak (দিন)","Streak (days)"),num(currentStreak()));
   content.addView(r);
   content.addView(levelProgressCard());
   LinearLayout hero=card();
@@ -1884,8 +1939,8 @@ public class MainActivity extends Activity{
   LinearLayout learn=card();
   learn.addView(tv(t("📓 ভুল থেকে শিখুন","📓 Learn From Mistakes"),16,ACCENT,true));
   menuRow(learn,"📓",t("ভুল প্রশ্নের খাতা","Wrong-Question Notebook"),
-   num(prefSet("q_wrong").size())+t("টি ভুল প্রশ্ন • "," wrong questions • ")
-    +num(masteredSet().size())+t("টি Mastered"," mastered"),()->show("notebook"));
+   num(wrongCount())+t("টি ভুল প্রশ্ন • "," wrong questions • ")
+    +num(masteredCount())+t("টি Mastered"," mastered"),()->show("notebook"));
   menuRow(learn,"🎯",t("Smart Practice","Smart Practice"),
    t("ভুল ও দুর্বল Category থেকে বেছে প্রশ্ন","Questions chosen from your mistakes & weak categories"),
    ()->show("smart"));
@@ -1942,10 +1997,10 @@ public class MainActivity extends Activity{
   menuRow(feat,"🗓️",t("মাসিক Revision Test","Monthly Revision Test"),
    t("শেষ ৩০ দিনের তথ্য থেকে","From the last 30 days of info"),()->revisionTest(30));
   menuRow(feat,"🔖",t("Bookmark ও ভুল প্রশ্ন","Bookmarks & Wrong Questions"),
-   num(prefSet("q_bookmarks").size())+t("টি Bookmark • "," bookmarks • ")+
-   num(prefSet("q_wrong").size())+t("টি ভুল প্রশ্ন"," wrong questions"),()->show("saved"));
+   num(qBookmarkCount())+t("টি Bookmark • "," bookmarks • ")+
+   num(wrongCount())+t("টি ভুল প্রশ্ন"," wrong questions"),()->show("saved"));
   menuRow(feat,"📓",t("ভুল প্রশ্নের খাতা","Wrong-Question Notebook"),
-   num(prefSet("q_wrong").size())+t("টি ভুল • তারিখ, কতবার ভুল, অনুশীলন ও Mastered",
+   num(wrongCount())+t("টি ভুল • তারিখ, কতবার ভুল, অনুশীলন ও Mastered",
     " wrong • date, wrong count, practice & mastered"),()->show("notebook"));
   menuRow(feat,"🎯",t("Smart Practice (ভুল থেকে)","Smart Practice (from mistakes)"),
    t("ভুল প্রশ্ন, দুর্বল Category ও একই ধরনের প্রশ্ন বেশি আসবে",
@@ -2078,8 +2133,10 @@ public class MainActivity extends Activity{
  String dailyQuery="";String dailyFilter="all";int dailyLimit=60;Set<String> dailyExpanded=new HashSet<>();Set<String> dailyPinned=new HashSet<>();Set<String> dailyDateExpanded=new HashSet<>();
  String dailyDateLabel(String iso){try{
    java.text.SimpleDateFormat in=new java.text.SimpleDateFormat("yyyy-MM-dd",Locale.US);
+   in.setTimeZone(Prefs.dhaka());
    java.text.SimpleDateFormat out=new java.text.SimpleDateFormat("d MMMM yyyy",
     bn()?new Locale("bn","BD"):Locale.ENGLISH);
+   out.setTimeZone(Prefs.dhaka());
    return Prefs.num(this,out.format(in.parse(iso)));}catch(Exception e){return iso;}}
  void screenDaily(){fetchDaily();
   section(content,t("🗞️ প্রতিদিনের আপডেট","🗞️ Daily Update"));
@@ -2100,7 +2157,7 @@ public class MainActivity extends Activity{
   LinearLayout chips=row();chips.setPadding(0,dp(6),0,0);
   // Filter counts computed once from the snapshot (not per chip).
   int fAll=dailyCountDisplay(),fUnread=dailyUnreadDisplay(),
-   fMark=prefSet("daily_bookmarks").size(),fBd=0,fWorld=0;
+   fMark=dailyBookmarkCount(),fBd=0,fWorld=0;
   for(DItem d:dailyItems){
    if(d.catBn.equals("সাম্প্রতিক বাংলাদেশ"))fBd++;
    else if(d.catBn.equals("সাম্প্রতিক বিশ্ব"))fWorld++;}
@@ -2310,12 +2367,15 @@ public class MainActivity extends Activity{
    render[0].run();};
   title.setOnClickListener(toggle);qa.setOnClickListener(toggle);ans.setOnClickListener(toggle);
   more.setOnClickListener(toggle);c.setOnClickListener(toggle);
+  accessible(c,d.title(bn())+", "+(expanded?t("কম দেখুন","show less")
+   :t("বিস্তারিত দেখুন","show details")));
   return c;}
  void practiceDaily(DItem d){
   if(d==null||d.bn==null||d.en==null||d.bn.length!=4||d.en.length!=4){
    toast(t("এই তথ্যের MCQ এখনো তৈরি হয়নি","MCQ not ready for this item"));return;}
-  bumpCounter("daily_practice_done");
-  Q q=new Q(d.catBn,d.catEn,d.qBn,d.qEn,d.bn,d.en,
+  practiceDailyId=d.id; // counter bumps only after answering
+  Q q=new Q(d.catBn,d.catEn,d.qBn,d.qEn,
+   reorderAnswer(d.bn,d.aBn),reorderAnswer(d.en,d.aEn),
    d.detailBn+(d.source.isEmpty()?"":"\nSource: "+d.source),
    d.detailEn+(d.source.isEmpty()?"":"\nSource: "+d.source),
    d.source,"","");
@@ -2449,8 +2509,8 @@ public class MainActivity extends Activity{
  void screenSaved(){section(content,t("🔖 Bookmark ও ভুল প্রশ্ন","🔖 Bookmarks & Wrong Questions"));
   LinearLayout nc=card();
   nc.addView(tv(t("📓 ভুল প্রশ্নের খাতা","📓 Wrong-Question Notebook"),16,ACCENT,true));
-  nc.addView(tv(num(prefSet("q_wrong").size())+t("টি ভুল প্রশ্ন • "," wrong questions • ")
-   +num(masteredSet().size())+t("টি Mastered • "," mastered • ")
+  nc.addView(tv(num(wrongCount())+t("টি ভুল প্রশ্ন • "," wrong questions • ")
+   +num(masteredCount())+t("টি Mastered • "," mastered • ")
    +num(dueRevisionEntries().size())+t("টি revision due"," revisions due"),13.5f,MUTED));
   addBtn(nc,t("📓 খাতা খুলুন","📓 Open Notebook"),true,()->show("notebook"));
   addBtn(nc,t("🎯 Smart Practice","🎯 Smart Practice"),false,()->show("smart"));
@@ -2554,10 +2614,11 @@ public class MainActivity extends Activity{
   LinearLayout catBox=col();catSec.addView(catBox);
   final int[] cutPer={sp().getInt("model_cut_per",0)};
   Runnable[] refresh=new Runnable[1];
-  refresh[0]=()->{int pool=catsCount(cats);
+  Runnable summaryOnly=()->{int pool=catsCount(cats);
    summary.setText("📝 "+num(count[0])+" MCQ • ⏱️ "+durationLabel(count[0]*36));
    summarySub.setText(cutLabel(cutPer[0])+"\n"+catsLabel(cats)+
-    " • "+num(pool)+t("টি প্রশ্ন আছে"," questions available"));
+    " • "+num(pool)+t("টি প্রশ্ন আছে"," questions available"));};
+  refresh[0]=()->{summaryOnly.run();
    countRow.removeAllViews();
    for(int n:new int[]{100,120,150,200}){final int nn=n;
     countRow.addView(chip(num(nn),count[0]==nn,
@@ -2566,7 +2627,7 @@ public class MainActivity extends Activity{
    for(int per:new int[]{0,2,4}){final int pp=per;
     cutRow.addView(chip(cutChipLabel(pp),cutPer[0]==pp,
      ()->{cutPer[0]=pp;customCut.setText("");refresh[0].run();}));}
-   fillCatPicker(catBox,cats,()->refresh[0].run());};
+   if(catBox.getChildCount()==0)fillCatPicker(catBox,cats,summaryOnly);};
   TextWatcher tw=new TextWatcher(){public void beforeTextChanged(CharSequence a,int b1,int c,int d1){}
    public void onTextChanged(CharSequence a,int b1,int c,int d1){}
    public void afterTextChanged(Editable a){int v=parseNum(customCount.getText().toString());
@@ -2604,9 +2665,19 @@ public class MainActivity extends Activity{
   modelTotalSecs=n*36;modelSecsLeft=modelTotalSecs;
   beginQuiz(t("Model Test — ","Model Test — ")+catsLabel(cats),
    sampleCats(cats,n,new Random()),true,null);}
- Q dailyToQ(DItem d){if(d==null)return null;
-  return new Q(d.catBn,d.catEn,d.qBn,d.qEn,d.bn,d.en,
+ Q dailyToQ(DItem d){if(d==null||d.bn==null||d.en==null
+    ||d.bn.length!=4||d.en.length!=4)return null;
+  // Correct answer is always option 0 in a Q: reorder from aBn/aEn
+  // instead of trusting the stored option order.
+  String[] bnOpts=reorderAnswer(d.bn,d.aBn),enOpts=reorderAnswer(d.en,d.aEn);
+  if(bnOpts==null||enOpts==null)return null;
+  return new Q(d.catBn,d.catEn,d.qBn,d.qEn,bnOpts,enOpts,
    d.detailBn,d.detailEn,d.source,"","");}
+ String[] reorderAnswer(String[] opts,String ans){
+  if(opts==null||ans==null)return null;int at=-1;
+  for(int i=0;i<opts.length;i++)if(ans.equals(opts[i])){at=i;break;}
+  if(at<0)return null;String[] r=new String[opts.length];r[0]=opts[at];
+  int j=1;for(int i=0;i<opts.length;i++)if(i!=at)r[j++]=opts[i];return r;}
  void revisionTest(int days){
   if(!dataReady){runWhenDataReady(()->revisionTest(days));return;}
   Map<String,Q> uniq=new LinkedHashMap<>();
@@ -2832,8 +2903,18 @@ public class MainActivity extends Activity{
      .Builder(W,H,pageNo).create());
     cv=page.getCanvas();y=top;
     drawPdfBranding(cv,W,H,margin,title,items.size(),pageNo,head,sub,linePaint);}
-   for(String ln:qLines){cv.drawText(ln,margin,y,qPaint);y+=14;}
-   for(String ln:aLines){cv.drawText(ln,margin+14,y,aPaint);y+=14;}
+   for(String ln:qLines){
+    if(y>bottom){drawPdfFooter(cv,W,H,margin,pageNo,sub);doc.finishPage(page);
+     pageNo++;page=doc.startPage(new android.graphics.pdf.PdfDocument.PageInfo
+      .Builder(W,H,pageNo).create());cv=page.getCanvas();y=top;
+     drawPdfBranding(cv,W,H,margin,title,items.size(),pageNo,head,sub,linePaint);}
+    cv.drawText(ln,margin,y,qPaint);y+=14;}
+   for(String ln:aLines){
+    if(y>bottom){drawPdfFooter(cv,W,H,margin,pageNo,sub);doc.finishPage(page);
+     pageNo++;page=doc.startPage(new android.graphics.pdf.PdfDocument.PageInfo
+      .Builder(W,H,pageNo).create());cv=page.getCanvas();y=top;
+     drawPdfBranding(cv,W,H,margin,title,items.size(),pageNo,head,sub,linePaint);}
+    cv.drawText(ln,margin+14,y,aPaint);y+=14;}
    y+=7;}
   if(page!=null){drawPdfFooter(cv,W,H,margin,pageNo,sub);doc.finishPage(page);}
   doc.writeTo(out);out.flush();doc.close();}
@@ -2863,24 +2944,38 @@ public class MainActivity extends Activity{
    +" • "+t("পৃষ্ঠা ","Page ")+num(pageNo);
   cv.drawText(s,(W-sub.measureText(s))/2f,H-19,sub);}
  List<String> wrapText(String text,Paint paint,float maxW){
-  List<String> out=new ArrayList<>();StringBuilder cur=new StringBuilder();
-  for(String word:text.split(" ")){
-   String trial=cur.length()==0?word:cur+" "+word;
-   if(paint.measureText(trial)>maxW&&cur.length()>0){
-    out.add(cur.toString());cur=new StringBuilder(word);}
-   else cur=new StringBuilder(trial);
-   while(paint.measureText(cur.toString())>maxW&&cur.length()>1){
-    int cut=cur.length()-1;
-    while(cut>1&&paint.measureText(cur.substring(0,cut))>maxW)cut--;
-    out.add(cur.substring(0,cut));
-    cur=new StringBuilder(cur.substring(cut));}}
-  if(cur.length()>0)out.add(cur.toString());
+  // Grapheme-safe wrapping: Bangla conjuncts / combining marks and
+  // surrogate pairs are never split across lines.
+  List<String> out=new ArrayList<>();
+  if(text==null||text.isEmpty()){out.add("");return out;}
+  for(String para:text.split("\n",-1)){
+   StringBuilder cur=new StringBuilder();
+   for(String word:para.split(" +")){
+    if(word.isEmpty())continue;
+    String trial=cur.length()==0?word:cur+" "+word;
+    if(paint.measureText(trial)<=maxW){cur=new StringBuilder(trial);continue;}
+    if(cur.length()>0){out.add(cur.toString());cur=new StringBuilder();}
+    if(paint.measureText(word)<=maxW){cur=new StringBuilder(word);continue;}
+    java.text.BreakIterator bi=java.text.BreakIterator.getCharacterInstance(
+     bn()?new Locale("bn","BD"):Locale.ENGLISH);bi.setText(word);
+    int prev=bi.first();
+    for(int next=bi.next();next!=java.text.BreakIterator.DONE;
+        prev=next,next=bi.next()){
+     String cluster=word.substring(prev,next);
+     if(cur.length()>0&&paint.measureText(cur.toString()+cluster)>maxW){
+      out.add(cur.toString());cur=new StringBuilder();}
+     cur.append(cluster);}}
+   if(cur.length()>0)out.add(cur.toString());}
   if(out.isEmpty())out.add("");return out;}
 
  // ---------- quiz ----------
  List<Q> quizQs=new ArrayList<>();int qIdx=0,qScore=0,qCorrect=0,qWrong=0,cutPer=0,hintsLeft=3,fiftyLeft=2;
  String quizCat="";List<String> review=new ArrayList<>();boolean answered=false;
- int timeLeft=30,quizTimerSecs=30,qBlank=0;boolean hintUsed=false,fiftyUsed=false,resumedQuestion=false;
+ int timeLeft=30,quizTimerSecs=30,qBlank=0,qPointsAwarded=0;
+ boolean hintUsed=false,fiftyUsed=false,resumedQuestion=false;
+ long timerDeadlineMs=0;List<Integer> curOrder=new ArrayList<>();
+ Set<Integer> fiftyRemoved=new HashSet<>();Set<String> quizAwardedIds=new HashSet<>();
+ String practiceDailyId=null;
  JSONObject pendingCatStats=new JSONObject();Runnable timerRun;List<Button> optBtns=new ArrayList<>();int correctPos=0;
  TextView timerTv,feedbackTv;boolean quizActive=false;int achAtQuizStart=-1;
  long pendingWeakPracticeAt=0;
@@ -2926,11 +3021,12 @@ public class MainActivity extends Activity{
   LinearLayout catBox=col();catSec.addView(catBox);
   final int[] qCut={sp().getInt("quiz_cut_per",0)};
   Runnable[] refresh=new Runnable[1];
-  refresh[0]=()->{summary.setText("🧠 "+num(count[0])+t(" প্রশ্ন • ⏱️ "," questions • ⏱️ ")+
-    quizTimerLabel(timer[0]));
+  Runnable summaryOnly=()->{summary.setText("🧠 "+num(count[0])
+    +t(" প্রশ্ন • ⏱️ "," questions • ⏱️ ")+quizTimerLabel(timer[0]));
    summarySub.setText(cutLabel(qCut[0])+"\n"+catsLabel(cats)+
-    " • "+num(catsCount(cats))+t("টি প্রশ্ন আছে"," questions available"));
-   fillCatPicker(catBox,cats,()->refresh[0].run());
+    " • "+num(catsCount(cats))+t("টি প্রশ্ন আছে"," questions available"));};
+  refresh[0]=()->{summaryOnly.run();
+   if(catBox.getChildCount()==0)fillCatPicker(catBox,cats,summaryOnly);
    countRow.removeAllViews();
    for(int n:new int[]{5,10,15,20,30}){final int nn=n;
     countRow.addView(chip(num(nn),count[0]==nn,()->{count[0]=nn;refresh[0].run();}));}
@@ -3022,7 +3118,8 @@ public class MainActivity extends Activity{
   pendingCatStats=new JSONObject();qBlank=0;reviewCodes.setLength(0);
   quizTimerSecs=modelMode?0:savedQuizTimer();
   cutPer=sp().getInt(modelMode?"model_cut_per":"quiz_cut_per",0);
-  qIdx=0;qScore=0;qCorrect=0;qWrong=0;hintsLeft=3;fiftyLeft=2;review.clear();quizActive=true;
+  qIdx=0;qScore=0;qPointsAwarded=0;qCorrect=0;qWrong=0;hintsLeft=3;fiftyLeft=2;
+  fiftyRemoved.clear();quizAwardedIds.clear();review.clear();quizActive=true;
   screen="quiz";buildScaffold();showQuestion();}
  void showQuestion(){content.removeAllViews();answered=false;if(!resumedQuestion){hintUsed=false;fiftyUsed=false;}optBtns.clear();
   if(qIdx>=quizQs.size()){finishQuiz();return;}
@@ -3032,7 +3129,8 @@ public class MainActivity extends Activity{
    (modelMode?"":" • ⭐ "+num(qScore)),14,ACCENT,true));
   timerTv=tv(modelMode?"⏱️ "+t("মোট বাকি ","Total left ")+num(modelSecsLeft/60)+":"+
    Prefs.num(this,String.format(Locale.US,"%02d",modelSecsLeft%60))
-   :quizTimerSecs==0?"⏱️ "+t("Timer নেই","No timer"):"⏱️ "+num(quizTimerSecs),16,TEXT,true);
+   :quizTimerSecs==0?"⏱️ "+t("Timer নেই","No timer")
+   :"⏱️ "+num(resumedQuestion?Math.max(0,timeLeft):quizTimerSecs),16,TEXT,true);
   head.addView(timerTv);
   content.addView(head);
   LinearLayout qc=card();qc.addView(tv(q.q(bn()),17,TEXT,true));
@@ -3040,14 +3138,18 @@ public class MainActivity extends Activity{
    qc.addView(tv(prevYearLabel(q),12,ACCENT,true));
   content.addView(qc);
   List<Integer> order=new ArrayList<>(Arrays.asList(0,1,2,3));Collections.shuffle(order);
-  correctPos=order.indexOf(0);
+  curOrder=order;correctPos=order.indexOf(0);
   String[] opts=q.opts(bn());
   for(int i=0;i<4;i++){int oi=order.get(i);
    Button b=ghostBtn("ABCD".charAt(i)+". "+opts[oi]);b.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
    LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);
    lp.setMargins(dp(14),dp(4),dp(14),dp(4));b.setLayoutParams(lp);
-   final int pos=i;b.setOnClickListener(v->answer(pos));optBtns.add(b);content.addView(b);}
-  feedbackTv=tv("",15,TEXT,true);feedbackTv.setPadding(dp(16),dp(8),dp(16),dp(4));
+   final int pos=i;b.setOnClickListener(v->answer(pos));
+   if(fiftyUsed&&fiftyRemoved.contains(oi)){b.setEnabled(false);b.setAlpha(0.35f);}
+   optBtns.add(b);content.addView(b);}
+  feedbackTv=tv(hintUsed&&!answered?hintText(q):"",15,TEXT,true);
+  feedbackTv.setPadding(dp(16),dp(8),dp(16),dp(4));
+  feedbackTv.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
   content.addView(feedbackTv);
   LinearLayout r=row();r.setPadding(dp(10),0,dp(10),0);
   Button bm=ghostBtn(prefSet("q_bookmarks").contains(q.id)?"🔖":"☆ Bookmark");
@@ -3061,33 +3163,46 @@ public class MainActivity extends Activity{
   r.addView(bm);
   Button hint=ghostBtn("💡 Hint ("+num(hintsLeft)+")");
   hint.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
-  hint.setOnClickListener(v->useHint(hint));if(!modelMode)r.addView(hint);
+  hint.setOnClickListener(v->useHint(hint));
+  if(hintUsed||hintsLeft<=0){hint.setEnabled(false);hint.setAlpha(0.5f);}
+  if(!modelMode)r.addView(hint);
   Button ff=ghostBtn("50/50 ("+num(fiftyLeft)+")");
   ff.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
-  ff.setOnClickListener(v->useFifty(ff));if(!modelMode)r.addView(ff);
+  ff.setOnClickListener(v->useFifty(ff));
+  if(fiftyUsed||fiftyLeft<=0){ff.setEnabled(false);ff.setAlpha(0.5f);}
+  if(!modelMode)r.addView(ff);
   if(modelMode){Button skip=ghostBtn(t("⏭ Skip (blank রাখুন)","⏭ Skip (leave blank)"));
    skip.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
    skip.setOnClickListener(v->answer(-2));r.addView(skip);}
   content.addView(r);
   startTimer();}
+ void syncTimerRemaining(){
+  if(timerDeadlineMs<=0)return;
+  long left=Math.max(0,(timerDeadlineMs-System.currentTimeMillis()+999)/1000);
+  if(modelMode)modelSecsLeft=(int)Math.min(Integer.MAX_VALUE,left);
+  else if(!answered)timeLeft=(int)Math.min(Integer.MAX_VALUE,left);}
  void startTimer(){stopTimer();
-  if(!modelMode&&quizTimerSecs==0){timeLeft=0;return;}
+  if(!modelMode&&quizTimerSecs==0){timeLeft=0;timerDeadlineMs=0;return;}
   if(!modelMode){if(resumedQuestion)resumedQuestion=false;else timeLeft=quizTimerSecs;}
   if(modelMode&&modelSecsLeft<=0){handler.post(this::modelTimeUp);return;}
   if(!modelMode&&!answered&&timeLeft<=0){handler.post(()->answer(-1));return;}
+  // Deadline-based ticking: handler jitter can never drift the clock.
+  timerDeadlineMs=System.currentTimeMillis()
+   +(modelMode?modelSecsLeft:timeLeft)*1000L;
   timerRun=new Runnable(){public void run(){if(!quizActive)return;
-   if(modelMode){modelSecsLeft--;
+   syncTimerRemaining();
+   if(modelMode){
     if(timerTv!=null){timerTv.setText("⏱️ "+t("মোট বাকি ","Total left ")+
       num(Math.max(0,modelSecsLeft/60))+":"+
       Prefs.num(MainActivity.this,String.format(Locale.US,"%02d",Math.max(0,modelSecsLeft%60))));
      timerTv.setTextColor(modelSecsLeft<=10?BAD:TEXT);}
     if(modelSecsLeft<=0){modelTimeUp();return;}}
-   else{if(answered)return;timeLeft--;
+   else{if(answered)return;
     if(timerTv!=null){timerTv.setText("⏱️ "+num(Math.max(0,timeLeft)));
      timerTv.setTextColor(timeLeft<=5?BAD:TEXT);}
     if(timeLeft<=0){answer(-1);return;}}
-   handler.postDelayed(this,1000);}};
-  handler.postDelayed(timerRun,1000);}
+   handler.postDelayed(this,200);}};
+  handler.postDelayed(timerRun,200);}
  void stopTimer(){if(timerRun!=null)handler.removeCallbacks(timerRun);}
  void modelTimeUp(){if(!quizActive||!modelMode)return;stopTimer();
   int start=answered?qIdx+1:qIdx;
@@ -3101,15 +3216,18 @@ public class MainActivity extends Activity{
   qIdx=quizQs.size();answered=true;
   toast(t("⏰ মোট সময় শেষ — Auto Submit হয়েছে","⏰ Total time up — auto-submitted"));
   finishQuiz();}
+ String hintText(Q q){String ans=q.opts(bn())[0];
+  java.text.BreakIterator bi=java.text.BreakIterator.getCharacterInstance(
+   bn()?new Locale("bn","BD"):Locale.ENGLISH);bi.setText(ans);
+  int end=bi.next();String first=end>0?ans.substring(0,end):ans;
+  return t("💡 সঠিক উত্তরের প্রথম অক্ষর: ","💡 First letter of correct answer: ")
+   +first+" • "+q.cat(bn());}
  void useHint(Button b){if(answered||hintUsed)return;
   if(hintsLeft<=0){b.setEnabled(false);b.setAlpha(0.5f);
    toast(t("Hint শেষ","No hints left"));return;}
   hintUsed=true;b.setEnabled(false);b.setAlpha(0.5f);
   hintsLeft--;b.setText("💡 Hint ("+num(hintsLeft)+")");
-  Q q=quizQs.get(qIdx);String ans=q.opts(bn())[0];
-  String first=ans.isEmpty()?"":ans.substring(0,Math.min(1,ans.length()));
-  feedbackTv.setText(t("💡 সঠিক উত্তরের প্রথম অক্ষর: ","💡 First letter of correct answer: ")+first+
-   " • "+q.cat(bn()));sound(880,80);}
+  feedbackTv.setText(hintText(quizQs.get(qIdx)));sound(880,80);}
  void useFifty(Button b){if(answered||fiftyUsed)return;
   if(fiftyLeft<=0){b.setEnabled(false);b.setAlpha(0.5f);
    toast(t("50/50 শেষ","No fifty-fifty left"));return;}
@@ -3117,8 +3235,9 @@ public class MainActivity extends Activity{
   fiftyLeft--;b.setText("50/50 ("+num(fiftyLeft)+")");
   List<Integer> wrong=new ArrayList<>();
   for(int i=0;i<4;i++)if(i!=correctPos&&optBtns.get(i).isEnabled())wrong.add(i);
-  Collections.shuffle(wrong);
+  Collections.shuffle(wrong);fiftyRemoved.clear();
   for(int i=0;i<Math.min(2,wrong.size());i++){Button wb=optBtns.get(wrong.get(i));
+   fiftyRemoved.add(curOrder.get(wrong.get(i)));
    wb.setEnabled(false);wb.setAlpha(0.35f);}sound(660,80);}
  void recordCatAnswer(Q q,boolean ok){
   try{JSONObject cs=new JSONObject(sp().getString("cat_stats","{}"));
@@ -3132,8 +3251,8 @@ public class MainActivity extends Activity{
  void answer(int pos){if(answered)return;answered=true;if(!modelMode)stopTimer();
   Q q=quizQs.get(qIdx);boolean ok=pos==correctPos;
   if(pos<0)qBlank++;else if(!ok)qWrong++;
-  if(pos>=0){ // blank/skip/timeout: no notebook, no category stat
-   recordCatAnswer(q,ok);
+  if(pos>=0){ // blank/skip/timeout: no notebook; category stats are
+   // committed only at finish (pendingCatStats), matching global stats
    try{JSONObject one=pendingCatStats.optJSONObject(q.catBn);
     if(one==null)one=new JSONObject();
     one.put("answered",one.optInt("answered")+1);
@@ -3144,13 +3263,21 @@ public class MainActivity extends Activity{
    if(modelMode){if(i==pos)b.setBackground(gd(ACCENT,0,14));}
    else if(i==correctPos)b.setBackground(gd(GOOD,0,14));
    else if(i==pos)b.setBackground(gd(BAD,0,14));}
-  int gained=0;
-  if(ok){gained=modelMode||quizTimerSecs==0?10:10+Math.min(10,Math.max(0,timeLeft/3));qScore+=gained;qCorrect++;
+  int gained=0;boolean pointsAlready=false;
+  if(ok){gained=modelMode||quizTimerSecs==0?10:10+Math.min(10,Math.max(0,timeLeft/3));
+   qScore+=gained;qCorrect++;
+   // Anti-farming: a question earns Points once per Dhaka day, however
+   // often it is replayed; exam score above is unaffected.
+   String dayKey="points_day_"+bdDay();
+   if(quizAwardedIds.contains(q.id)||prefSet(dayKey).contains(q.id)){
+    pointsAlready=true;}
+   else{quizAwardedIds.add(q.id);qPointsAwarded+=gained;}
   try{JSONObject one=pendingCatStats.optJSONObject(q.catBn);if(one!=null){one.put("score",one.optInt("score")+gained);pendingCatStats.put(q.catBn,one);}}catch(Exception ignored){}}
   String correct=q.opts(bn())[0];
   feedbackTv.setText(modelMode?t("উত্তর নেওয়া হয়েছে — পরের প্রশ্নে যান।",
      "Answer recorded — go to the next question.")
-   :(ok?t("✅ সঠিক! +","✅ Correct! +")+num(gained)
+   :(ok?t("✅ সঠিক! +","✅ Correct! +")+num(pointsAlready?0:gained)
+     +(pointsAlready?t(" (আজ এই প্রশ্নের Points পাওয়া হয়েছে)"," (points for this question already earned today)"):"")
     :pos==-2?t("⏭ Skip করা হয়েছে। সঠিক উত্তর: ","⏭ Skipped. Correct answer: ")+correct
     :pos<0?t("⏰ সময় শেষ! সঠিক উত্তর: ","⏰ Time up! Correct answer: ")+correct
     :t("❌ ভুল। সঠিক উত্তর: ","❌ Wrong. Correct answer: ")+correct)
@@ -3174,7 +3301,7 @@ public class MainActivity extends Activity{
   long intoBefore=points()%500,lastDayBefore=sp().getLong("last_day",0);
   long today=bdDay();
   SharedPreferences.Editor e=sp().edit();
-  e.putLong("points",points()+qScore);
+  e.putLong("points",points()+qPointsAwarded);
   e.putInt("played",sp().getInt("played",0)+1);
   e.putInt("answered",sp().getInt("answered",0)+qCorrect+qWrong);
   e.putInt("correct_total",sp().getInt("correct_total",0)+qCorrect);
@@ -3187,9 +3314,8 @@ public class MainActivity extends Activity{
    Iterator<String> kit=pendingCatStats.keys();
    while(kit.hasNext()){String k=kit.next();JSONObject add=pendingCatStats.getJSONObject(k);
     JSONObject one=cs.optJSONObject(k);if(one==null)one=new JSONObject();
-    // answered/correct were already recorded per answer (so weak
-    // category includes practice + finished answers); finish only
-    // adds the per-quiz played count and best category score.
+    one.put("answered",one.optInt("answered")+add.optInt("answered"));
+    one.put("correct",one.optInt("correct")+add.optInt("correct"));
     one.put("played",one.optInt("played")+1);
     one.put("best",Math.max(one.optInt("best"),add.optInt("score")));
     cs.put(k,one);}
@@ -3203,6 +3329,13 @@ public class MainActivity extends Activity{
    for(int i=0;i<Math.min(199,hist.length());i++)nh.put(hist.get(i));
    e.putString("quiz_history",nh.toString());}catch(Exception ignored){}
   e.apply();
+  if(!quizAwardedIds.isEmpty()){
+   String dayKey="points_day_"+bdDay();
+   Set<String> awarded=prefSet(dayKey);awarded.addAll(quizAwardedIds);
+   savePrefSet(dayKey,awarded);quizAwardedIds.clear();
+   for(String k:new ArrayList<>(sp().getAll().keySet()))
+    if(k.startsWith("points_day_")&&!k.equals(dayKey))
+     sp().edit().remove(k).apply();}
   int achAfter=achUnlocked();
   sp().edit().putInt("notif_ach_baseline",achAfter).apply();
   if(achAfter>achBefore)addNotif("achievement","ach:"+achAfter+":"+System.currentTimeMillis(),
@@ -3254,7 +3387,7 @@ public class MainActivity extends Activity{
   // Result replaces the quiz in history: Back from Result returns to the
   // screen the quiz was started from, never back into the questions.
   screen="result";hasResult=true;resCorrect=qCorrect;resTotal=quizQs.size();
-  resScore=qScore;resWrong=qWrong;resBlank=qBlank;resCutPer=cutPer;
+  resScore=qPointsAwarded;resWrong=qWrong;resBlank=qBlank;resCutPer=cutPer;
   resLevel=level();resReview=new ArrayList<>(review);resLimit=50;
   renderResult();}
  void renderResult(){screen="result";buildScaffold();content.removeAllViews();
@@ -3291,12 +3424,16 @@ public class MainActivity extends Activity{
   addBtn(bc,t("🏠 হোমে যান","🏠 Go Home"),true,()->show("home"));
   content.addView(bc);}
  void saveQuizState(){if(!quizActive||quizQs.isEmpty()||qIdx>=quizQs.size())return;
+  syncTimerRemaining();
   try{JSONObject o=new JSONObject();o.put("cat",quizCat);o.put("idx",qIdx);
    o.put("score",qScore);o.put("correct",qCorrect);o.put("hints",hintsLeft);o.put("fifty",fiftyLeft);
    o.put("quiz_timer",quizTimerSecs);o.put("model",modelMode);
    o.put("wrong",qWrong);o.put("blank",qBlank);o.put("cut_per",cutPer);
    o.put("answered",answered);o.put("hint_used",hintUsed);o.put("fifty_used",fiftyUsed);o.put("time_left",timeLeft);o.put("saved_at",System.currentTimeMillis());
    o.put("pending_cat",pendingCatStats.toString());
+   o.put("points_awarded",qPointsAwarded);
+   o.put("awarded_ids",new JSONArray(new ArrayList<>(quizAwardedIds)));
+   o.put("fifty_removed",new JSONArray(new ArrayList<>(fiftyRemoved)));
    o.put("model_left",modelSecsLeft);o.put("model_total",modelTotalSecs);
    // IDs + outcome codes only — never serialize the whole quiz
    // (a 1,000-question Model Test saves in a few KB per answer).
@@ -3360,12 +3497,15 @@ public class MainActivity extends Activity{
   hintsLeft=o.optInt("hints",3);fiftyLeft=o.optInt("fifty",2);
   quizTimerSecs=o.optInt("quiz_timer",savedQuizTimer());
   modelTotalSecs=o.optInt("model_total",0);
-  long elapsed=Math.max(0,(System.currentTimeMillis()
-   -o.optLong("saved_at",System.currentTimeMillis()))/1000);
-  timeLeft=Math.max(0,o.optInt("time_left",quizTimerSecs)
-   -(int)Math.min(elapsed,3600));
-  modelSecsLeft=Math.max(0,o.optInt("model_left",modelTotalSecs)
-   -(int)Math.min(elapsed,86400));
+  // Saved timer is frozen while away: Continue resumes exactly where
+  // it stopped, never with the closed-app time deducted.
+  timeLeft=Math.max(0,o.optInt("time_left",quizTimerSecs));
+  modelSecsLeft=Math.max(0,o.optInt("model_left",modelTotalSecs));
+  qPointsAwarded=o.optInt("points_awarded",0);
+  quizAwardedIds.clear();JSONArray aw=o.optJSONArray("awarded_ids");
+  if(aw!=null)for(int i=0;i<aw.length();i++)quizAwardedIds.add(aw.optString(i));
+  fiftyRemoved.clear();JSONArray fr=o.optJSONArray("fifty_removed");
+  if(fr!=null)for(int i=0;i<fr.length();i++)fiftyRemoved.add(fr.optInt(i));
   hintUsed=o.optBoolean("hint_used")&&!o.optBoolean("answered");
   fiftyUsed=o.optBoolean("fifty_used")&&!o.optBoolean("answered");
   quizActive=true;achAtQuizStart=achUnlocked();
@@ -3426,11 +3566,11 @@ public class MainActivity extends Activity{
   final int played=sp().getInt("played",0),ans=sp().getInt("answered",0),
    cor=sp().getInt("correct_total",0),wrong=Math.max(0,ans-cor);
   final int acc=ans==0?0:Math.round(cor*100f/ans);
-  final int streak=sp().getInt("streak",0),perfect=sp().getInt("perfect",0);
+  final int streak=currentStreak(),perfect=sp().getInt("perfect",0);
   // history-derived: model tests, last-7-days activity, today
   int modelCount=0,todayCount=0;int[] last7=new int[7];
   long todayStart=Calendar.getInstance().getTimeInMillis();
-  Calendar cal=Calendar.getInstance();
+  Calendar cal=Calendar.getInstance(Prefs.dhaka());
   cal.set(Calendar.HOUR_OF_DAY,0);cal.set(Calendar.MINUTE,0);
   cal.set(Calendar.SECOND,0);cal.set(Calendar.MILLISECOND,0);
   todayStart=cal.getTimeInMillis();
@@ -3439,7 +3579,7 @@ public class MainActivity extends Activity{
     if(h==null)continue;
     if(h.optBoolean("model"))modelCount++;
     long ts=h.optLong("ts");if(ts<=0)continue;
-    Calendar dc=Calendar.getInstance();dc.setTimeInMillis(ts);
+    Calendar dc=Calendar.getInstance(Prefs.dhaka());dc.setTimeInMillis(ts);
     dc.set(Calendar.HOUR_OF_DAY,0);dc.set(Calendar.MINUTE,0);
     dc.set(Calendar.SECOND,0);dc.set(Calendar.MILLISECOND,0);
     long dayDiff=Math.round((todayStart-dc.getTimeInMillis())/86400000.0);
@@ -3532,7 +3672,7 @@ public class MainActivity extends Activity{
   String[] wdEn={"Sun","Mon","Tue","Wed","Thu","Fri","Sat"};
   List<String> dayLabels=new ArrayList<>();List<Integer> dayVals=new ArrayList<>();
   int weekTotal=0,activeDays=0;
-  for(int i=0;i<7;i++){Calendar d=Calendar.getInstance();
+  for(int i=0;i<7;i++){Calendar d=Calendar.getInstance(Prefs.dhaka());
    d.add(Calendar.DAY_OF_YEAR,i-6);
    dayLabels.add((bn()?wdBn[d.get(Calendar.DAY_OF_WEEK)-1]
      :wdEn[d.get(Calendar.DAY_OF_WEEK)-1])+" "+num(d.get(Calendar.DAY_OF_MONTH)));
@@ -3540,8 +3680,9 @@ public class MainActivity extends Activity{
   lc.addView(tv(t("এই সপ্তাহে ","This week: ")+num(weekTotal)+
    t("টি Quiz • "," quizzes • ")+num(activeDays)+
    t(" দিন অনুশীলন"," active days"),14,TEXT,true));
-  lc.addView(Views.scrollableBars(
-   new Views.Bars(this,dayLabels,dayVals,ACCENT,TEXT,MUTED,bn())));
+  Views.Bars weekBars=new Views.Bars(this,dayLabels,dayVals,ACCENT,TEXT,MUTED,bn());
+  weekBars.setChartTitle(t("শেষ ৭ দিনের Quiz Graph","Last 7 days quiz chart"));
+  lc.addView(Views.scrollableBars(weekBars));
   content.addView(lc);
   // ---- category chart (toggle) + breakdown ----
   final List<String[]> playedCats=new ArrayList<>();
@@ -3578,9 +3719,13 @@ public class MainActivity extends Activity{
     List<String> labels=new ArrayList<>();List<Integer> vals=new ArrayList<>();
     for(int i:order){labels.add(bn()?playedCats.get(i)[0]:playedCats.get(i)[1]);
      vals.add(playedVals.get(i)[idx]);}
-    chartBox.addView(Views.scrollableBars(statsChartScore
+    Views.Bars catBars=statsChartScore
      ?new Views.Bars(this,labels,vals,ACCENT,TEXT,MUTED,bn())
-     :new Views.Bars(this,labels,vals,ACCENT,TEXT,MUTED,bn(),100,"%")));
+     :new Views.Bars(this,labels,vals,ACCENT,TEXT,MUTED,bn(),100,"%");
+    catBars.setChartTitle(statsChartScore
+     ?t("Category সেরা Score Graph","Category best score chart")
+     :t("Category সঠিক হার Graph","Category accuracy chart"));
+    chartBox.addView(Views.scrollableBars(catBars));
     bAcc.setBackground(gd(statsChartScore?CARD:ACCENT,
      statsChartScore?BORDER:0,14));
     bAcc.setTextColor(statsChartScore?TEXT:ONACC);
@@ -3629,8 +3774,8 @@ public class MainActivity extends Activity{
   weakCard(content);
   LinearLayout nc=card();
   nc.addView(tv(t("📓 ভুল প্রশ্নের খাতা ও Smart Practice","📓 Notebook & Smart Practice"),16,ACCENT,true));
-  nc.addView(tv(num(prefSet("q_wrong").size())+t("টি ভুল প্রশ্ন • "," wrong questions • ")
-   +num(masteredSet().size())+t("টি Mastered • "," mastered • ")
+  nc.addView(tv(num(wrongCount())+t("টি ভুল প্রশ্ন • "," wrong questions • ")
+   +num(masteredCount())+t("টি Mastered • "," mastered • ")
    +num(dueRevisionEntries().size())+t("টি revision due"," revisions due"),13.5f,MUTED));
   LinearLayout nbr=row();
   Button nb1=accentBtn(t("📓 খাতা","📓 Notebook"));nb1.setTextSize(13.5f);
@@ -3643,10 +3788,11 @@ public class MainActivity extends Activity{
   // ---- achievements (same catalog as Profile badges) ----
   section(content,t("🏅 Achievements","🏅 Achievements"));
   List<Object[]> achGroups=achievementGroups();
-  int unlocked=0,total=0;String nextText=null;double nextRatio=-1;
-  for(Object[] e:achGroups){int v=(Integer)e[2];
+  int unlocked=achUnlockedCount(),total=0;String nextText=null;double nextRatio=-1;
+  Set<String> achKeys=achUnlockedKeys();
+  for(int gi=0;gi<achGroups.size();gi++){Object[] e=achGroups.get(gi);int v=(Integer)e[2];
    for(int th:(int[])e[3]){total++;
-    if(v>=th)unlocked++;
+    if(achKeys.contains(gi+":"+th)){}
     else{double ratio=th==0?0:(double)v/th;
      if(ratio>nextRatio){nextRatio=ratio;
       nextText=e[0]+" "+e[1]+" "+num(th)+
@@ -3662,14 +3808,14 @@ public class MainActivity extends Activity{
    "🎉 All achievements unlocked!")
    :t("পরের Achievement: ","Next achievement: ")+nextText,12.5f,MUTED));
   content.addView(sum);
-  for(Object[] e:achGroups)
-   achRow(e[0]+" "+e[1],(Integer)e[2],(int[])e[3]);}
+  for(int gi=0;gi<achGroups.size();gi++){Object[] e=achGroups.get(gi);
+   achRow(gi,e[0]+" "+e[1],(Integer)e[2],(int[])e[3]);}}
  // ---------- achievements: one catalog for Profile + Statistics ----------
  // Every value is real stored data; nothing unlocks without the
  // underlying record. Each entry: {icon, title, value, thresholds}.
  List<Object[]> achievementGroups(){
   int played=sp().getInt("played",0),ans=sp().getInt("answered",0),
-   cor=sp().getInt("correct_total",0),streak=sp().getInt("streak",0),
+   cor=sp().getInt("correct_total",0),streak=currentStreak(),
    perfect=sp().getInt("perfect",0),best=sp().getInt("best",0);
   int acc=ans>=20?Math.round(cor*100f/Math.max(1,ans)):0;
   int catsPlayed=0,catsStrong=0,catsDeep=0;
@@ -3684,7 +3830,7 @@ public class MainActivity extends Activity{
    for(int i=0;i<hist.length();i++){JSONObject h=hist.optJSONObject(i);
     if(h==null)continue;if(h.optBoolean("model"))modelCount++;
     long ts=h.optLong("ts");if(ts>0)activeDays.add(
-     new SimpleDateFormat("yyyy-MM-dd",Locale.US).format(new Date(ts)));}}
+     bdDateOf(ts));}}
   catch(Exception ignored){}
   List<Object[]> g=new ArrayList<>();
   g.add(new Object[]{"🎮",t("Quiz খেলা","Quizzes Played"),played,
@@ -3713,15 +3859,15 @@ public class MainActivity extends Activity{
   g.add(new Object[]{"📚",t("Category-তে ৫০+ উত্তর",
    "Categories with 50+ answers"),catsDeep,new int[]{1,3,5,10,19}});
   g.add(new Object[]{"🗞️",t("Daily Update পড়া","Daily Updates Read"),
-   prefSet("daily_read").size(),new int[]{1,10,25,50,100,250,500}});
+   dailyReadCount(),new int[]{1,10,25,50,100,250,500}});
   g.add(new Object[]{"🎯",t("Daily MCQ অনুশীলন","Daily MCQ Practice"),
    sp().getInt("daily_practice_done",0),new int[]{1,5,10,25,50,100}});
   g.add(new Object[]{"🔖",t("Bookmark করা প্রশ্ন","Bookmarked Questions"),
-   prefSet("q_bookmarks").size(),new int[]{1,5,10,25,50,100,250}});
+   qBookmarkCount(),new int[]{1,5,10,25,50,100,250}});
   g.add(new Object[]{"📰",t("Bookmark করা তথ্য","Bookmarked Info"),
-   prefSet("daily_bookmarks").size(),new int[]{1,5,10,25,50,100}});
+   dailyBookmarkCount(),new int[]{1,5,10,25,50,100}});
   g.add(new Object[]{"📓",t("ভুল Mastered","Mistakes Mastered"),
-   masteredSet().size(),new int[]{1,5,10,25,50,100,250}});
+   masteredCount(),new int[]{1,5,10,25,50,100,250}});
   g.add(new Object[]{"🔁",t("Revision অনুশীলন","Revision Practice"),
    sp().getInt("revision_practice_done",0),new int[]{1,3,5,10,25,50}});
   g.add(new Object[]{"📉",t("Weak Category অনুশীলন","Weak Category Practice"),
@@ -3731,16 +3877,22 @@ public class MainActivity extends Activity{
   g.add(new Object[]{"📅",t("সক্রিয় দিন (History)","Active Days (history)"),
    activeDays.size(),new int[]{1,3,7,14,30,60,100}});
   return g;}
- int achUnlockedCount(){int n=0;
-  for(Object[] e:achievementGroups()){int v=(Integer)e[2];
-   for(int th:(int[])e[3])if(v>=th)n++;}return n;}
+ Set<String> achUnlockedKeys(){
+  Set<String> keys=prefSet("ach_unlocked_keys");boolean changed=false;
+  List<Object[]> groups=achievementGroups();
+  for(int i=0;i<groups.size();i++){int v=(Integer)groups.get(i)[2];
+   for(int th:(int[])groups.get(i)[3])if(v>=th&&keys.add(i+":"+th))changed=true;}
+  if(changed)savePrefSet("ach_unlocked_keys",keys);
+  return keys;}
+ int achUnlockedCount(){return achUnlockedKeys().size();}
  int achTotalCount(){int n=0;
   for(Object[] e:achievementGroups())n+=((int[])e[3]).length;return n;}
  void bumpCounter(String key){
   sp().edit().putInt(key,sp().getInt(key,0)+1).apply();}
- void achRow(String title,int value,int[] thresholds){
-  int nextTh=-1,got=0;
-  for(int th:thresholds){if(value>=th)got++;else if(nextTh<0)nextTh=th;}
+ void achRow(int groupIdx,String title,int value,int[] thresholds){
+  Set<String> keys=achUnlockedKeys();int nextTh=-1,got=0;
+  for(int th:thresholds){if(keys.contains(groupIdx+":"+th))got++;
+   else if(nextTh<0)nextTh=th;}
   LinearLayout head=row();head.setPadding(dp(16),dp(10),dp(16),dp(0));
   head.addView(tv(title,15,TEXT,true),new LinearLayout.LayoutParams(0,-2,1));
   head.addView(tv(num(value),15,ACCENT,true));content.addView(head);
@@ -3752,7 +3904,7 @@ public class MainActivity extends Activity{
   HorizontalScrollView hs=new HorizontalScrollView(this);
   hs.setHorizontalScrollBarEnabled(false);
   LinearLayout r=row();r.setPadding(dp(12),dp(4),dp(12),dp(8));
-  for(int th:thresholds){boolean has=value>=th,isNext=th==nextTh;
+  for(int th:thresholds){boolean has=keys.contains(groupIdx+":"+th),isNext=th==nextTh;
    LinearLayout c=col();c.setGravity(Gravity.CENTER_HORIZONTAL);
    c.setBackground(has?iconBg(16):gd(CARD2,isNext?ACCENT:BORDER,16));
    c.setPadding(dp(8),dp(9),dp(8),dp(9));c.setElevation(has?dp(3):0);
@@ -3800,7 +3952,7 @@ public class MainActivity extends Activity{
  void gap(LinearLayout p,int h){View v=new View(this);
   v.setLayoutParams(new LinearLayout.LayoutParams(1,dp(h)));p.addView(v);}
  String memberId(){String id=sp().getString("member_id","");
-  if(id.isEmpty()){Random r=new Random();
+  if(id.isEmpty()){java.security.SecureRandom r=new java.security.SecureRandom();
    id=String.format(Locale.US,"%04d %04d",1000+r.nextInt(9000),1000+r.nextInt(9000));
    sp().edit().putString("member_id",id).apply();}return id;}
  String levelTitle(){int lv=level();
@@ -3817,7 +3969,11 @@ public class MainActivity extends Activity{
    iv.setBackground(clip);iv.setClipToOutline(true);
    f.addView(iv,new FrameLayout.LayoutParams(-1,-1));}
   else{String name=sp().getString("p_name","").trim();
-   TextView tvv=tv(name.isEmpty()?"👤":name.substring(0,1).toUpperCase(Locale.US),
+   String initial="👤";
+   if(!name.isEmpty()){java.text.BreakIterator bi=
+     java.text.BreakIterator.getCharacterInstance(new Locale("bn","BD"));
+    bi.setText(name);int e=bi.next();initial=name.substring(0,e>0?e:1);}
+   TextView tvv=tv(initial,
     size>=64?22:18,fgCol,true);tvv.setGravity(Gravity.CENTER);
    f.addView(tvv,new FrameLayout.LayoutParams(-1,-1));}
   f.setContentDescription(t("Profile ছবি — Gallery থেকে বদলাতে চাপ দিন",
@@ -3852,8 +4008,9 @@ public class MainActivity extends Activity{
   ms=earliest>0?earliest:System.currentTimeMillis();
   sp().edit().putLong("member_since",ms).apply();return ms;}
  String joinDateLabel(){
-  try{String d=new SimpleDateFormat("d MMMM yyyy",
-    bn()?new Locale("bn","BD"):Locale.ENGLISH).format(new Date(joinDateMs()));
+  try{SimpleDateFormat jf=new SimpleDateFormat("d MMMM yyyy",
+    bn()?new Locale("bn","BD"):Locale.ENGLISH);jf.setTimeZone(Prefs.dhaka());
+   String d=jf.format(new Date(joinDateMs()));
    return t("যোগদান: ","Joined: ")+Prefs.num(this,d);}
   catch(Exception e){return "";}}
  String[] bestCategoryInfo(){String[] best=null;int bestAcc=-1,bestCor=0;
@@ -3922,10 +4079,10 @@ public class MainActivity extends Activity{
   studyTitle.setPadding(dp(16),dp(10),dp(16),dp(2));content.addView(studyTitle);
   Object[][] tiles={
    {"🔖","Bookmark",t("সংরক্ষিত প্রশ্ন","Saved questions"),
-    prefSet("q_bookmarks").size(),(Runnable)()->show("saved")},
+    qBookmarkCount(),(Runnable)()->show("saved")},
    {"📓",t("ভুলের খাতা","Mistake Notebook"),
     t("ভুল প্রশ্ন আবার পড়ুন","Re-read wrong questions"),
-    prefSet("q_wrong").size(),(Runnable)()->show("notebook")},
+    wrongCount(),(Runnable)()->show("notebook")},
    {"🕐","Revision",t("৩ / ৭ দিনে মনে করিয়ে দেবে","Reminds in 3 / 7 days"),
     dueRevisionEntries().size(),(Runnable)()->show("revision")},
    {"📉","Weak Category",t("দুর্বল বিষয়ে অনুশীলন","Practise weak topics"),
@@ -3994,14 +4151,14 @@ public class MainActivity extends Activity{
   hr.addView(tv(t("শেষ ৭ দিন","Last 7 days"),11.5f,MUTED));
   c.addView(hr);gap(c,8);
   int[] vals=new int[7];
-  Calendar cal=Calendar.getInstance();
+  Calendar cal=Calendar.getInstance(Prefs.dhaka());
   cal.set(Calendar.HOUR_OF_DAY,0);cal.set(Calendar.MINUTE,0);
   cal.set(Calendar.SECOND,0);cal.set(Calendar.MILLISECOND,0);
   long todayStart=cal.getTimeInMillis();
   try{JSONArray hist=quizHistory();
    for(int i=0;i<hist.length();i++){JSONObject h=hist.optJSONObject(i);
     if(h==null)continue;long ts=h.optLong("ts");if(ts<=0)continue;
-    Calendar dc=Calendar.getInstance();dc.setTimeInMillis(ts);
+    Calendar dc=Calendar.getInstance(Prefs.dhaka());dc.setTimeInMillis(ts);
     dc.set(Calendar.HOUR_OF_DAY,0);dc.set(Calendar.MINUTE,0);
     dc.set(Calendar.SECOND,0);dc.set(Calendar.MILLISECOND,0);
     long diff=Math.round((todayStart-dc.getTimeInMillis())/86400000.0);
@@ -4011,7 +4168,7 @@ public class MainActivity extends Activity{
   String[] wdBn={"রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"};
   String[] wdEn={"Sun","Mon","Tue","Wed","Thu","Fri","Sat"};
   LinearLayout bars=row();bars.setGravity(Gravity.BOTTOM);
-  for(int i=0;i<7;i++){Calendar d=Calendar.getInstance();
+  for(int i=0;i<7;i++){Calendar d=Calendar.getInstance(Prefs.dhaka());
    d.add(Calendar.DAY_OF_YEAR,i-6);
    LinearLayout col=col();col.setGravity(Gravity.CENTER_HORIZONTAL);
    TextView v=tv(num(vals[i]),11.5f,TEXT,true);v.setGravity(Gravity.CENTER);
@@ -4046,11 +4203,12 @@ public class MainActivity extends Activity{
    +num(achTotalCount()),11.5f,MUTED));
   gap(c,8);
   int played=sp().getInt("played",0),best=sp().getInt("best",0),
-   streak=sp().getInt("streak",0),ans=sp().getInt("answered",0);
+   streak=currentStreak(),ans=sp().getInt("answered",0);
   Object[][] badges={
    {"★",t("প্রথম জয়","First Win"),played,1,0xFFFFD700},
    {"♛",t("সেরা স্কোর","Best Score"),best,100,0xFFFF9F1C},
-   {"◆",t("৭ দিন Streak","7-Day Streak"),streak,7,0xFFFF6B57},
+   {"◆",t("৭ দিন Streak","7-Day Streak"),
+    achUnlockedKeys().contains("6:7")?7:streak,7,0xFFFF6B57},
    {"●",t("১০০ প্রশ্ন","100 Questions"),ans,100,0xFF2ED3A6}};
   LinearLayout r=row();
   for(Object[] b:badges){
@@ -4198,7 +4356,7 @@ public class MainActivity extends Activity{
   stats.addView(cardCell("",num(level()),"Level"));
   View g2=new View(this);g2.setLayoutParams(new LinearLayout.LayoutParams(dp(6),1));
   stats.addView(g2);
-  stats.addView(cardCell("",num(sp().getInt("streak",0)),
+  stats.addView(cardCell("",num(currentStreak()),
    t("Streak (দিন)","Streak (days)")));
   front.addView(stats);gap(front,8);
   View fSpace=new View(this);
@@ -4231,10 +4389,8 @@ public class MainActivity extends Activity{
   bestTv.setMaxLines(2);bestTv.setEllipsize(TextUtils.TruncateAt.END);
   backStats.addView(bestTv);
   backRow.addView(backStats,new LinearLayout.LayoutParams(0,-2,1));
-  String qrText="My GK Master Member\n"
-   +(name.isEmpty()?"Member":name)+"\n"
-   +(user.isEmpty()?"":"@"+user+"\n")
-   +"Member ID: "+memberId()+"\nLevel: "+level();
+  // QR carries no name/username/level — app + Member ID only.
+  String qrText="My GK Master Member\nMember ID: "+memberId();
   Bitmap qr=qrBitmap(qrText,384);
   if(qr!=null){ImageView qrView=new ImageView(this);
    qrView.setImageBitmap(qr);
@@ -4357,6 +4513,7 @@ public class MainActivity extends Activity{
      android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
     fallback.setType("image/*");startActivityForResult(fallback,41);}
    catch(Exception e2){toast(t("Gallery খোলা যায়নি","Could not open gallery"));}}}
+ String[] editDraft=null;
  void editProfile(){LinearLayout b=col();b.setGravity(Gravity.CENTER_HORIZONTAL);
   b.addView(tv(t("✏️ Edit Profile","✏️ Edit Profile"),18,TEXT,true));gap(b,8);
   FrameLayout avatarWrap=new FrameLayout(this);
@@ -4371,7 +4528,9 @@ public class MainActivity extends Activity{
   FrameLayout.LayoutParams ebp=new FrameLayout.LayoutParams(-2,-2);
   ebp.gravity=Gravity.BOTTOM|Gravity.END;avatarWrap.addView(editBadge,ebp);
   final Dialog[] dh=new Dialog[1];
-  View.OnClickListener pick=v->{if(dh[0]!=null)dh[0].dismiss();pickPhoto();};
+  View.OnClickListener pick=v->{if(editDraft==null)editDraft=new String[3];
+   // values stashed below once inputs exist (see stashDraft wiring)
+   if(dh[0]!=null)dh[0].dismiss();pickPhoto();};
   av.setOnClickListener(pick);editBadge.setOnClickListener(pick);
   editBadge.setClickable(true);editBadge.setFocusable(true);
   editBadge.setContentDescription(t("Gallery থেকে ছবি বেছে নিন",
@@ -4380,28 +4539,46 @@ public class MainActivity extends Activity{
   b.addView(tv(t("ছবিতে চাপ দিলে Gallery খুলবে",
    "Tap the photo to open the gallery"),12,MUTED));
   EditText name=input(t("নাম","Name"),false);
-  name.setText(sp().getString("p_name",""));
+  name.setText(editDraft!=null?editDraft[0]:sp().getString("p_name",""));
   name.setSingleLine(true);
   EditText user=input("Username",false);
-  user.setText(sp().getString("p_user",""));user.setSingleLine(true);
+  user.setText(editDraft!=null?editDraft[1]:sp().getString("p_user",""));
+  user.setSingleLine(true);
   EditText goal=input(t("লক্ষ্য (কোন চাকরি)","Goal (target job)"),false);
-  goal.setText(sp().getString("p_goal",""));goal.setSingleLine(true);
+  goal.setText(editDraft!=null?editDraft[2]:sp().getString("p_goal",""));
+  goal.setSingleLine(true);
+  Runnable stashDraft=()->editDraft=new String[]{name.getText().toString(),
+   user.getText().toString(),goal.getText().toString()};
   b.addView(name);b.addView(user);b.addView(goal);
   Dialog d=dialog(b);dh[0]=d;
+  View.OnClickListener pick2=v->{stashDraft.run();d.dismiss();pickPhoto();};
+  av.setOnClickListener(pick2);editBadge.setOnClickListener(pick2);
   addBtn(b,t("🖼️ Gallery থেকে ছবি","🖼️ Photo from Gallery"),false,
-   ()->{d.dismiss();pickPhoto();});
+   ()->{stashDraft.run();d.dismiss();pickPhoto();});
   if(!sp().getString("p_photo","").isEmpty())
    addBtn(b,t("🗑️ ছবি সরান","🗑️ Remove photo"),false,()->{
+    stashDraft.run();
     sp().edit().remove("p_photo").apply();cachedProfile=null;cachedProfileUri="";
-    d.dismiss();scaffoldDirty=true;show("profile");});
-  addBtn(b,t("💾 Save","💾 Save"),true,()->{sp().edit()
+    d.dismiss();scaffoldDirty=true;editProfile();});
+  addBtn(b,t("💾 Save","💾 Save"),true,()->{editDraft=null;sp().edit()
    .putString("p_name",name.getText().toString().trim())
    .putString("p_user",user.getText().toString().trim()
      .replace("@","").replaceAll("\\s+",""))
    .putString("p_goal",goal.getText().toString().trim()).apply();
    toast(t("✅ Profile Save হয়েছে","✅ Profile saved"));
    d.dismiss();scaffoldDirty=true;show("profile");});
-  addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
+  Runnable tryCancel=()->{
+   boolean changed=!name.getText().toString().trim()
+     .equals(sp().getString("p_name",""))
+    ||!user.getText().toString().trim().replace("@","")
+     .equals(sp().getString("p_user",""))
+    ||!goal.getText().toString().trim().equals(sp().getString("p_goal",""));
+   if(!changed){editDraft=null;d.dismiss();return;}
+   confirm(t("Save হয়নি","Unsaved changes"),
+    t("লেখা Save না করে বের হবেন?","Leave without saving your edits?"),
+    ()->{editDraft=null;d.dismiss();});};
+  d.setOnCancelListener(x->tryCancel.run());
+  addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,tryCancel);d.show();}
  boolean saveProfilePhoto(Uri u){
   // Copy the picked photo into app storage (downscaled) so it
   // survives restarts without any file-manager permission.
@@ -4528,10 +4705,10 @@ public class MainActivity extends Activity{
    String nq=normText(q);
    List<Q> qHits=new ArrayList<>();int qTotal=0;
    for(Q qq:bank)if(matchesNorm(nq,qq.searchNorm)){
-    qTotal++;if(qHits.size()<300)qHits.add(qq);}
+    qTotal++;qHits.add(qq);}
    List<DItem> dHits=new ArrayList<>();int dTotal=0;
    for(DItem dd:daily)if(matchesNorm(nq,dd.searchNorm)){
-    dTotal++;if(dHits.size()<300)dHits.add(dd);}
+    dTotal++;dHits.add(dd);}
    final int fqTotal=qTotal,fdTotal=dTotal;
    runOnUiThread(()->{if(seq!=searchSeq||searchResults==null
       ||!screen.equals("search"))return;
@@ -4569,7 +4746,7 @@ public class MainActivity extends Activity{
    dc.setOnClickListener(v->show("daily"));searchResults.addView(dc);
    section(searchResults,t("📓 শেখার Feature","📓 Learning Features"));
    searchFeatureRow(searchResults,"📓",t("ভুল প্রশ্নের খাতা","Wrong-Question Notebook"),
-    num(prefSet("q_wrong").size())+t("টি ভুল প্রশ্ন"," wrong questions"),"notebook");
+    num(wrongCount())+t("টি ভুল প্রশ্ন"," wrong questions"),"notebook");
    searchFeatureRow(searchResults,"🎯",t("Smart Practice","Smart Practice"),
     t("ভুল ও দুর্বল Category থেকে প্রশ্ন","From mistakes & weak categories"),"smart");
    searchFeatureRow(searchResults,"🏛️",
@@ -4612,6 +4789,7 @@ public class MainActivity extends Activity{
     card.addView(tv("📅 "+dailyDateLabel(dd.date)+" • "+dd.cat(bn()),12,ACCENT,true));
     card.addView(tv(dd.title(bn()),15,TEXT,true));
     card.addView(tv(t("উত্তর: ","A: ")+dd.a(bn()),13.5f,MUTED));
+    accessible(card,dd.title(bn()));
     card.setOnClickListener(v->{saveRecent(q);dailyQuery="";
      dailyExpanded.add(dd.id);dailyDateExpanded.add(dd.date);
      dailyFilter="all";show("daily");});
@@ -4627,6 +4805,7 @@ public class MainActivity extends Activity{
     card.addView(tv(qq.cat(bn())+" • "+t("Practice করতে চাপ দিন","Tap to practice")
      +(prevYearLabel(qq).isEmpty()?"":" • "+prevYearLabel(qq)),12,ACCENT,true));
     card.addView(tv(qq.q(bn()),15,TEXT,true));
+    accessible(card,qq.q(bn()));
     card.setOnClickListener(v->{saveRecent(q);startPractice(qq);});
     searchResults.addView(card);}}
   if(lastQHits.size()>searchLimit||lastDHits.size()>searchLimit){
@@ -4637,7 +4816,9 @@ public class MainActivity extends Activity{
   if(!hHits.isEmpty()){section(searchResults,
     t("🕘 History (","🕘 History (")+num(hHits.size())+")");
    for(JSONObject h:hHits)searchHistoryRow(searchResults,h);}}
- void startPractice(Q q){if(quizActive){saveQuizState();stopTimer();quizActive=false;}
+ void startPractice(Q q){if(practiceQ==null||q==null||!q.id.equals(practiceQ.id))
+   { /* daily flag set by practiceDaily before calling */ }
+  if(quizActive){saveQuizState();stopTimer();quizActive=false;}
   if(!screen.equals("practice"))pushBack(screen,"practice");
   practiceQ=q;practiceAnswered=false;screen="practice";buildScaffold();
   content.removeAllViews();renderPractice();}
@@ -4666,6 +4847,8 @@ public class MainActivity extends Activity{
      if(j==correct)btns.get(j).setBackground(gd(GOOD,0,14));
      else if(j==pos)btns.get(j).setBackground(gd(BAD,0,14));}
     boolean masteredNow=false;recordCatAnswer(q,ok);
+    if(practiceDailyId!=null){bumpCounter("daily_practice_done");
+     practiceDailyId=null;}
     if(ok)masteredNow=recordCorrect(q);else recordWrong(q);
     if(masteredNow)toast(t("✅ পরপর ২ বার সঠিক — খাতা থেকে Mastered হয়েছে!",
      "✅ Correct twice in a row — mastered from the notebook!"));
@@ -4737,6 +4920,17 @@ public class MainActivity extends Activity{
  // Indexed lookup by stable id, with legacy Bangla-text fallback.
  Q findQ(String ref){if(ref==null)return null;
   Q q=byIdIdx.get(ref);return q!=null?q:byBnIdx.get(ref);}
+ int resolvableQCount(String key){Set<String> keys=prefSet(key);
+  if(!dataReady)return keys.size();Set<String> seen=new HashSet<>();
+  for(String k:keys){Q q=findQ(k);if(q!=null)seen.add(q.id);}return seen.size();}
+ int resolvableDailyCount(String key){Set<String> keys=prefSet(key);
+  if(!dataReady)return keys.size();int n=0;
+  for(String k:keys)if(dailyByIdIdx.containsKey(k))n++;return n;}
+ int wrongCount(){return resolvableQCount("q_wrong");}
+ int masteredCount(){return resolvableQCount("notebook_mastered");}
+ int qBookmarkCount(){return resolvableQCount("q_bookmarks");}
+ int dailyBookmarkCount(){return resolvableDailyCount("daily_bookmarks");}
+ int dailyReadCount(){return resolvableDailyCount("daily_read");}
  void seedNotebookMeta(){try{JSONObject meta=notebookMeta();boolean changed=false;
   for(String k:prefSet("q_wrong"))if(!meta.has(k)){JSONObject e=new JSONObject();
    Q q=findQ(k);e.put("count",1);e.put("first",0);e.put("last",0);
@@ -4797,7 +4991,7 @@ public class MainActivity extends Activity{
   List<Q> all=notebookQuestions();JSONObject meta=notebookMeta();
   LinearLayout sum=card();
   sum.addView(tv(num(all.size())+t("টি ভুল প্রশ্ন • "," wrong questions • ")
-   +num(masteredSet().size())+t("টি Mastered • "," mastered • ")
+   +num(masteredCount())+t("টি Mastered • "," mastered • ")
    +num(dueRevisionEntries().size())+t("টি revision due"," revisions due"),
    14.5f,TEXT,true));
   if(!all.isEmpty()){
@@ -4920,9 +5114,11 @@ public class MainActivity extends Activity{
     addBtn(c,t("⬇ আরো দেখুন","⬇ Load more"),false,
      ()->{nbLimit[0]+=80;render[0].run();});list.addView(c);}
    // mastered section
-   Set<String> ms=masteredSet();
-   if(!ms.isEmpty()){section(list,t("✅ Mastered (", "✅ Mastered (")+num(ms.size())+")");
-    int n=0;for(String k:ms){if(++n>masteredLimit)break;Q q=findQ(k);if(q==null)continue;
+   List<Q> msList=new ArrayList<>();Set<String> msSeen=new HashSet<>();
+   for(String k:masteredSet()){Q q=findQ(k);
+    if(q!=null&&msSeen.add(q.id))msList.add(q);}
+   if(!msList.isEmpty()){section(list,t("✅ Mastered (", "✅ Mastered (")+num(msList.size())+")");
+    int n=0;for(Q q:msList){if(++n>masteredLimit)break;
      LinearLayout c=card();c.setPadding(dp(13),dp(10),dp(13),dp(10));
      c.addView(tv(q.cat(bn()),12,GOOD,true));
      c.addView(tv(q.q(bn()),14.5f,TEXT,true));
@@ -4943,7 +5139,7 @@ public class MainActivity extends Activity{
        mt.put(q.id,e2);saveNotebookMeta(mt);}catch(Exception ignored){}
       scheduleRevision("wrong",q.id,q.qBn,q.qEn);show("notebook");});
      r.addView(back);c.addView(r);list.addView(c);}
-    if(ms.size()>masteredLimit){LinearLayout mc=card();
+    if(msList.size()>masteredLimit){LinearLayout mc=card();
      addBtn(mc,t("⬇ আরো Mastered দেখুন","⬇ Load more mastered"),false,
       ()->{masteredLimit+=30;render[0].run();});list.addView(mc);}}
    if(keepY>0&&mainScroll!=null)mainScroll.post(()->mainScroll.scrollTo(0,keepY));};
@@ -5023,7 +5219,7 @@ public class MainActivity extends Activity{
    chip.setTextSize(13);chip.setPadding(dp(12),dp(6),dp(12),dp(6));
    LinearLayout.LayoutParams clp=new LinearLayout.LayoutParams(-2,-2);
    clp.setMargins(dp(3),0,dp(3),0);chip.setLayoutParams(clp);
-   chip.setOnClickListener(v->{prevExamFilter=ty[0];show("prevyear");});
+   chip.setOnClickListener(v->{prevExamFilter=ty[0];prevLimit=80;show("prevyear");});
    chips.addView(chip);}
   hs.addView(chips);sc.addView(hs);
   TreeSet<String> years=new TreeSet<>(Collections.reverseOrder());
@@ -5038,7 +5234,7 @@ public class MainActivity extends Activity{
     chip.setTextSize(13);chip.setPadding(dp(12),dp(6),dp(12),dp(6));
     LinearLayout.LayoutParams clp=new LinearLayout.LayoutParams(-2,-2);
     clp.setMargins(dp(3),0,dp(3),0);chip.setLayoutParams(clp);
-    chip.setOnClickListener(v->{prevYearFilter=y;show("prevyear");});
+    chip.setOnClickListener(v->{prevYearFilter=y;prevLimit=80;show("prevyear");});
     yc.addView(chip);}
    hs2.addView(yc);sc.addView(hs2);}
   content.addView(sc);
@@ -5074,12 +5270,17 @@ public class MainActivity extends Activity{
     Button pr=accentBtn(t("🎯 অনুশীলন","🎯 Practice"));pr.setTextSize(13.5f);
     pr.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
     pr.setOnClickListener(v->startPractice(q));r.addView(pr);
-    c.addView(r);list.addView(c);}};
+    c.addView(r);list.addView(c);}
+   if(pool.size()>prevLimit){LinearLayout mc=card();
+    mc.addView(tv(t("দেখানো হচ্ছে ","Showing ")+num(prevLimit)+"/"
+     +num(pool.size()),13,MUTED));
+    addBtn(mc,t("⬇ আরো দেখুন","⬇ Load more"),false,
+     ()->{prevLimit+=80;render[0].run();});list.addView(mc);}};
   Runnable[] prevDeb=new Runnable[1];
   in.addTextChangedListener(new TextWatcher(){
    public void beforeTextChanged(CharSequence s,int a,int b,int cc){}
    public void onTextChanged(CharSequence s,int a,int b,int cc){}
-   public void afterTextChanged(Editable s){prevQuery=s.toString();
+   public void afterTextChanged(Editable s){prevQuery=s.toString();prevLimit=80;
     if(prevDeb[0]!=null)handler.removeCallbacks(prevDeb[0]);
     prevDeb[0]=render[0];handler.postDelayed(prevDeb[0],250);}});
   render[0].run();}
@@ -5137,6 +5338,12 @@ public class MainActivity extends Activity{
   Set<String> dm=prefSet("daily_bookmarks");
   for(String id:dm){DItem d=dailyByIdIdx.get(id);
    if(d!=null)scheduleRevision("daily",d.id,d.titleBn,d.titleEn);}}
+ void pruneRevisionStale(){if(!dataReady)return;
+  try{JSONArray a=revisionQueue();JSONArray na=new JSONArray();
+   boolean changed=false;
+   for(int i=0;i<a.length();i++){JSONObject e=a.optJSONObject(i);
+    if(e!=null&&revisionEntryQ(e)!=null)na.put(e);else changed=true;}
+   if(changed)saveRevisionQueue(na);}catch(Exception ignored){}}
  List<JSONObject> dueRevisionEntries(){List<JSONObject> r=new ArrayList<>();
   long now=System.currentTimeMillis();JSONArray a=revisionQueue();
   for(int i=0;i<a.length();i++){JSONObject e=a.optJSONObject(i);
@@ -5266,19 +5473,24 @@ public class MainActivity extends Activity{
   for(int i=0;i<Math.min(120,notebook.size());i++){Q q=notebook.get(i);
    JSONObject e=meta.optJSONObject(q.id);
    add.accept(q,(double)(60+15*(e==null?1:e.optInt("count",1))));}
+  Set<String> dueSeen=new HashSet<>();
   for(JSONObject e:dueRevisionEntries()){
-   Q q=revisionEntryQ(e);if(q!=null)add.accept(q,35.0);}
-  int markAdded=0;
-  for(String k:marks){if(markAdded>=80)break;
+   Q q=revisionEntryQ(e);if(q!=null&&dueSeen.add(q.id))add.accept(q,35.0);}
+  int markAdded=0;List<String> markKeys=new ArrayList<>(marks);
+  Collections.sort(markKeys);
+  for(String k:markKeys){if(markAdded>=80)break;
    Q q=findQ(k);if(q!=null){add.accept(q,18.0);markAdded++;}}
   Map<String,Integer> wrongByCat=new HashMap<>();
   for(Q q:notebook)wrongByCat.put(q.catBn,
    wrongByCat.containsKey(q.catBn)?wrongByCat.get(q.catBn)+1:1);
   Map<String,int[]> cs=catStatsMap();Random rnd=new Random();
   Set<String> similarCats=new HashSet<>(wrongByCat.keySet());
-  for(String[] cat:weakestCats()){int[] v=cs.get(cat[0]);
+  List<String[]> weakCats=weakestCats();
+  for(String[] cat:weakCats){int[] v=cs.get(cat[0]);
    if(v!=null&&v[0]>=5&&Math.round(v[1]*100f/v[0])<80)
     similarCats.add(cat[0]);}
+  if(similarCats.isEmpty()&&!weakCats.isEmpty())
+   similarCats.add(weakCats.get(0)[0]); // weakest even if >=80%
   for(String catBn:similarCats){
    int[] v=cs.get(catBn);
    double w=8;
@@ -5286,8 +5498,9 @@ public class MainActivity extends Activity{
     if(acc<80)w+=(80-acc)*0.7;}
    Integer wc=wrongByCat.get(catBn);
    if(wc!=null)w+=Math.min(24,wc*5);
+   Set<String> mastered=masteredSet();
    for(Q q:sampleQs(catList(catBn),40,rnd))
-    if(!wrongSet.contains(q.id))add.accept(q,w);}
+    if(!wrongSet.contains(q.id)&&!mastered.contains(q.id))add.accept(q,w);}
   List<Q> cand=new ArrayList<>(candMap.values());
   smartPool=new ArrayList<>();
   if(cand.isEmpty()){smartMixBn="";smartMixEn="";return false;}
@@ -5363,7 +5576,7 @@ public class MainActivity extends Activity{
  List<String[]> featureHits(String q){List<String[]> r=new ArrayList<>();
   String[][] feats={
    {"📓",t("ভুল প্রশ্নের খাতা","Wrong-Question Notebook"),
-    num(prefSet("q_wrong").size())+t("টি ভুল প্রশ্ন"," wrong questions"),"notebook",
+    num(wrongCount())+t("টি ভুল প্রশ্ন"," wrong questions"),"notebook",
     "notebook wrong mistake ভুল খাতা mastered"},
    {"🎯",t("Smart Practice","Smart Practice"),
     t("ভুল ও দুর্বল Category থেকে","From mistakes & weak categories"),"smart",
@@ -5548,6 +5761,7 @@ public class MainActivity extends Activity{
  String dayLabel(long ms){try{
    java.text.SimpleDateFormat out=new java.text.SimpleDateFormat("d MMMM yyyy",
     bn()?new Locale("bn","BD"):Locale.ENGLISH);
+   out.setTimeZone(Prefs.dhaka());
    return Prefs.num(this,out.format(new Date(ms)));}catch(Exception e){return "";}}
  void histRow(LinearLayout c,String icon,String title,String sub,String right){
   LinearLayout r=row();r.setPadding(0,dp(5),0,dp(5));
@@ -5559,121 +5773,276 @@ public class MainActivity extends Activity{
   if(right!=null&&!right.isEmpty()){TextView rv=tv(right,13.5f,ACCENT,true);
    rv.setGravity(Gravity.END);r.addView(rv);}
   c.addView(r);}
+// ---------- history: নতুন কী যোগ হলো (Settings section) ----------
+ String histTab="all";int histLimit=30,histDoneLimit=20;
+ String histDetailId=null;List<HistEntry> histCache=null;String histCacheKey="";
+ static class HistEntry{String id,date,type,badge,titleBn,titleEn,subBn,subEn;
+  int count,order;LinkedHashMap<String,Integer> cats=new LinkedHashMap<>();
+  HistEntry(String id,String date,String type,String badge,String tBn,
+   String tEn,String sBn,String sEn,int count,int order){
+   this.id=id;this.date=date;this.type=type;this.badge=badge;
+   titleBn=tBn;titleEn=tEn;subBn=sBn;subEn=sEn;this.count=count;this.order=order;}}
+ void histAddCat(HistEntry e,String catBn){
+  Integer n=e.cats.get(catBn);e.cats.put(catBn,n==null?1:n+1);}
+ String histCatSub(HistEntry e){
+  List<Map.Entry<String,Integer>> list=new ArrayList<>(e.cats.entrySet());
+  Collections.sort(list,(a,b)->Integer.compare(b.getValue(),a.getValue()));
+  StringBuilder sb=new StringBuilder();
+  for(int i=0;i<Math.min(3,list.size());i++){
+   if(i>0)sb.append(" • ");
+   String cat=list.get(i).getKey();
+   for(String[] c:CATS)if(c[0].equals(cat)&&!bn())cat=c[1];
+   sb.append(cat).append(' ').append(num(list.get(i).getValue()));}
+  if(list.size()>3)sb.append(t(" • আরো "," • +")).append(num(list.size()-3))
+   .append(t("টি category"," categories"));
+  return sb.toString();}
+ List<HistEntry> histEntries(){
+  String key=dailyItems.size()+"|"+prevYearIdx.size()+"|"+allQ.size();
+  if(histCache!=null&&key.equals(histCacheKey))return histCache;
+  List<HistEntry> out=new ArrayList<>();
+  // Feature additions (feature names only — version changelog stays
+  // exclusively in the update popup).
+  HistEntry feat=new HistEntry("feature-history","2026-12-31","feature","★",
+   "যোগ হওয়ার History","Additions History",
+   "Settings থেকে সব / প্রশ্ন / Daily / Feature date অনুযায়ী",
+   "All / Questions / Daily / Features by date, from Settings",1,90);
+  feat.cats.put("সব",1);feat.cats.put("প্রশ্ন",1);
+  feat.cats.put("Daily Update",1);feat.cats.put("Feature",1);
+  out.add(feat);
+  // IMG batch: daily items from user images (Daily + MCQ, counted once)
+  Map<String,HistEntry> imgByDate=new LinkedHashMap<>();
+  for(DItem d:dailyItems){
+   if(d.source==null||!d.source.contains("ছবি"))continue;
+   HistEntry e=imgByDate.get(d.date);
+   if(e==null){e=new HistEntry("img-"+d.date,d.date,"both","IMG",
+     "ছবি থেকে নতুন তথ্য","New info from images",
+     "বিশ্ব অর্থনীতি ১০ + ফিরে দেখা ছাব্বিশ ২৬",
+     "World economy 10 + year-in-review 26",0,0);
+    imgByDate.put(d.date,e);out.add(e);}
+   e.count++;histAddCat(e,d.catBn);}
+  // PDF source cards from verified previous-year questions
+  Map<String,HistEntry> pdfBySource=new LinkedHashMap<>();
+  String[][] pdfOrder={
+   {"Yearly MCQ Job Solution 2025","বিগত বছরের পরীক্ষার প্রশ্ন","Previous exam questions"},
+   {"Yearly MCQ Job Solution 2026","বিগত বছরের পরীক্ষার প্রশ্ন","Previous exam questions"},
+   {"Yearly Written Job Solution 2026","লিখিত পরীক্ষা থেকে MCQ","MCQs from written exams"},
+   {"Yearly Written Job Solution 2025","লিখিত পরীক্ষা থেকে MCQ","MCQs from written exams"}};
+  for(Q q:prevYearIdx){
+   String src=q.source==null?"":q.source.replace(" (Job Solutions)","").trim();
+   HistEntry e=pdfBySource.get(src);
+   if(e==null){int ord=10;String sBn="বিগত বছরের পরীক্ষার প্রশ্ন",
+     sEn="Previous exam questions";
+    for(int i=0;i<pdfOrder.length;i++)if(pdfOrder[i][0].equals(src)){
+     ord=10+i;sBn=pdfOrder[i][1];sEn=pdfOrder[i][2];}
+    e=new HistEntry("pdf-"+src,"2026-12-31","question","PDF",
+     src,src,sBn,sEn,0,ord);
+    pdfBySource.put(src,e);out.add(e);}
+   e.count++;histAddCat(e,q.catBn);}
+  // Daily Update additions grouped by date + source (no meta entries:
+  // every card is real items; the IMG batch above is not repeated)
+  Map<String,HistEntry> dailyByKey=new LinkedHashMap<>();
+  for(DItem d:dailyItems){
+   if(d.source!=null&&d.source.contains("ছবি"))continue;
+   String src=d.source==null||d.source.trim().isEmpty()
+    ?"প্রতিদিনের আপডেট":d.source.trim();
+   String k=d.date+"|"+src;
+   HistEntry e=dailyByKey.get(k);
+   if(e==null){e=new HistEntry("daily-"+k,d.date,"daily","Daily",
+     src,src,"","",0,50);
+    dailyByKey.put(k,e);out.add(e);}
+   e.count++;histAddCat(e,d.catBn);}
+  Collections.sort(out,(a,b)->{int d=b.date.compareTo(a.date);
+   return d!=0?d:Integer.compare(a.order,b.order);});
+  histCache=out;histCacheKey=key;return out;}
+ boolean histInTab(HistEntry e){
+  return histTab.equals("all")
+   ||(histTab.equals("question")&&(e.type.equals("question")||e.type.equals("both")))
+   ||(histTab.equals("daily")&&(e.type.equals("daily")||e.type.equals("both")))
+   ||(histTab.equals("feature")&&e.type.equals("feature"));}
+ String histBadgeLabel(HistEntry e){
+  if(e.type.equals("both"))return num(e.count)+t("টি Daily + MCQ"," Daily + MCQ");
+  if(e.type.equals("question"))return num(e.count)+t("টি প্রশ্ন"," questions");
+  if(e.type.equals("daily"))return num(e.count)+t("টি Daily"," Daily items");
+  return t("নতুন Feature","New feature");}
+ LinearLayout histCard(HistEntry e){
+  LinearLayout c=card();c.setPadding(dp(13),dp(11),dp(13),dp(11));
+  LinearLayout r=row();
+  TextView tile=tv(e.badge,e.badge.length()>3?11:15,ICON_FG,true);
+  tile.setGravity(Gravity.CENTER);tile.setBackground(iconBg(13));
+  tile.setLayoutParams(new LinearLayout.LayoutParams(dp(56),dp(56)));
+  r.addView(tile);
+  LinearLayout lt=col();lt.setPadding(dp(11),0,dp(4),0);
+  lt.addView(tv(bn()?e.titleBn:e.titleEn,15.5f,TEXT,true));
+  String sub=bn()?e.subBn:e.subEn;
+  if(sub==null||sub.isEmpty())sub=histCatSub(e);
+  lt.addView(tv(sub,12.5f,MUTED));
+  TextView pill=tv(histBadgeLabel(e),12,ACCENT,true);
+  pill.setBackground(gd(CARD2,BORDER,10));
+  pill.setPadding(dp(9),dp(3),dp(9),dp(3));
+  LinearLayout pillRow=row();pillRow.setPadding(0,dp(5),0,0);
+  pillRow.addView(pill);lt.addView(pillRow);
+  r.addView(lt,new LinearLayout.LayoutParams(0,-2,1));
+  TextView arrow=tv("›",24,ACCENT,true);arrow.setGravity(Gravity.CENTER);
+  r.addView(arrow);c.addView(r);
+  accessible(c,(bn()?e.titleBn:e.titleEn)+", "+histBadgeLabel(e)
+   +t(" — category detail দেখুন"," — see category detail"));
+  c.setOnClickListener(v->{histDetailId=e.id;show("history_detail");});
+  return c;}
  void screenHistory(){
-  section(content,t("🕘 History","🕘 History"));
-  TextView sub=tv(t("কী কী যোগ হয়েছে, কী যোগ হয়নি, আর আপনি কী সম্পন্ন করেছেন — সব date অনুযায়ী।",
-   "What was added, what is not added yet, and what you completed — all date-wise."),
-   12.5f,MUTED);
-  sub.setPadding(dp(16),0,dp(16),dp(2));content.addView(sub);
-  // summary
-  LinearLayout sum=card();
-  sum.addView(tv(t("📊 সারসংক্ষেপ","📊 Summary"),15,ACCENT,true));
-  histRow(sum,"🗞️",t("প্রতিদিনের আপডেট তথ্য","Daily Update items"),
-   t("নং ১–","No. 1–")+num(dailySerialDisplay())+
-   (dailyItems.isEmpty()?"":t(" • সর্বশেষ "," • latest ")+
-    dailyDateLabel(latestDailyDateDisplay())),num(dailyCountDisplay()));
-  histRow(sum,"🧠",t("মোট MCQ প্রশ্ন","Total MCQ questions"),
-   num(CATS.length)+t("টি category • লক্ষ্য প্রতি category ২,০০০ (মোট ",
-    " categories • goal 2,000 per category (total ")+num(CATS.length*2000)+")",
-   num(totalQDisplay()));
-  histRow(sum,"✅",t("আপনার পড়া তথ্য","Info you have read"),
-   num(dailyUnreadDisplay())+t("টি এখনো পড়া হয়নি"," not read yet"),
-   num(dailyCountDisplay()-dailyUnreadDisplay()));
-  histRow(sum,"🔖",t("Bookmark","Bookmarks"),
-   t("তথ্য ","Info ")+num(prefSet("daily_bookmarks").size())+
-   t("টি • প্রশ্ন "," • questions ")+num(prefSet("q_bookmarks").size()),
-   num(prefSet("daily_bookmarks").size()+prefSet("q_bookmarks").size()));
-  histRow(sum,"📓",t("ভুল প্রশ্নের খাতা","Wrong-Question Notebook"),
-   num(masteredSet().size())+t("টি Mastered • "," mastered • ")
-    +num(dueRevisionEntries().size())+t("টি revision due"," revisions due"),
-   num(prefSet("q_wrong").size()));
-  histRow(sum,"🏛️",t("আগের বছরের verified প্রশ্ন","Verified previous-year questions"),
-   t("BCS/Bank/Primary — শুধু source/year লেবেলসহ","BCS/Bank/Primary — source/year labelled only"),
-   num(prevCountDisplay()));
-  histRow(sum,"🎯",t("সম্পন্ন Quiz / Model Test","Completed quizzes / model tests"),
-   t("মোট Points ","Total points ")+num(points())+" • Level "+num(level()),
-   num(sp().getInt("played",0)));
+  LinearLayout head=row();head.setPadding(dp(16),dp(10),dp(14),dp(2));
+  LinearLayout ht=col();
+  ht.addView(tv(t("নতুন কী যোগ হলো","What Was Added"),24,TEXT,true));
+  ht.addView(tv(t("Settings > যোগ হওয়ার History",
+   "Settings > Additions History"),12.5f,MUTED));
+  head.addView(ht,new LinearLayout.LayoutParams(0,-2,1));
+  Button settingsBtn=ghostBtn(t("সেটিংস","Settings"));
+  settingsBtn.setLayoutParams(new LinearLayout.LayoutParams(-2,-2));
+  settingsBtn.setOnClickListener(v->show("settings"));
+  head.addView(settingsBtn);content.addView(head);
+  List<HistEntry> entries=histEntries();
+  // Summary: today's additions (latest date if none today), counted
+  // once per real item — IMG Daily+MCQ is one batch, features excluded.
+  String today=bdDateStr(0);String sumDate=null;int sumCount=0;
+  for(HistEntry e:entries){
+   if(e.type.equals("feature"))continue;
+   if(sumDate==null)sumDate=e.date;
+   if(e.date.equals(today)){sumDate=today;sumCount+=e.count;}}
+  boolean isToday=today.equals(sumDate);
+  if(!isToday&&sumDate!=null){sumCount=0;
+   for(HistEntry e:entries)
+    if(!e.type.equals("feature")&&e.date.equals(sumDate))sumCount+=e.count;}
+  LinearLayout sum=card();sum.setBackground(gd(CARD,ACCENT,16));
+  sum.addView(tv(isToday?t("আজকের যোগ","Added today")
+   :t("সর্বশেষ যোগ — ","Latest additions — ")+dailyDateLabel(sumDate==null?today:sumDate),
+   14,ACCENT,true));
+  sum.addView(tv(num(sumCount)+t("টি নতুন প্রশ্ন ও তথ্য"," new questions & info"),
+   21,TEXT,true));
+  sum.addView(tv(t("মোট প্রশ্ন ","Total questions ")+num(totalQDisplay())
+   +"  |  Daily "+num(dailyCountDisplay())+t("টি"," items"),13,MUTED));
   content.addView(sum);
-  // additions log: daily items grouped by date, newest first
-  section(content,t("➕ যোগ হওয়ার History (date অনুযায়ী)",
-   "➕ Additions history (date-wise)"));
-  LinearLayout add=card();
-  if(dailyItems.isEmpty())add.addView(tv(
-   t("এখনো কোনো তথ্য যোগ হয়নি — Refresh করলে নতুন তথ্য এখানে date অনুযায়ী দেখাবে।",
-     "Nothing added yet — refresh and new info will appear here date-wise."),14,MUTED));
-  else{String lastDate=null;int cnt=0,lo=0,hi=0;StringBuilder cats=new StringBuilder();
-   List<String[]> groups=new ArrayList<>();
-   List<DItem> byDateItems=new ArrayList<>(dailyItems);
-   Collections.sort(byDateItems,(a,b)->{int d=b.date.compareTo(a.date);
-     return d!=0?d:Integer.compare(b.serial,a.serial);});
-   for(DItem d:byDateItems){
-    if(lastDate!=null&&!d.date.equals(lastDate)){
-     groups.add(new String[]{lastDate,String.valueOf(cnt),
-      String.valueOf(lo),String.valueOf(hi),cats.toString()});
-     cnt=0;lo=0;hi=0;cats=new StringBuilder();}
-    lastDate=d.date;cnt++;lo=lo==0?d.serial:Math.min(lo,d.serial);
-    hi=Math.max(hi,d.serial);
-    if(cats.indexOf(d.cat(bn()))<0){if(cats.length()>0)cats.append(", ");
-     cats.append(d.cat(bn()));}}
-   if(lastDate!=null)groups.add(new String[]{lastDate,String.valueOf(cnt),
-    String.valueOf(lo),String.valueOf(hi),cats.toString()});
-   int shownG=0;
-   for(String[] g:groups){if(++shownG>60)break;
-    histRow(add,"🗞️",dailyDateLabel(g[0]),
-     t("নং ","No. ")+num(Integer.parseInt(g[2]))+"–"+num(Integer.parseInt(g[3]))+
-     " • "+g[4],"+"+num(Integer.parseInt(g[1])));}
-   if(groups.size()>60)add.addView(tv(t("…আরো ","…and ")+
-    num(groups.size()-60)+t("টি date-এর তথ্য প্রতিদিনের আপডেট page-এ আছে।",
-     " more dates are on the Daily Update page."),12.5f,MUTED));}
-  content.addView(add);
-  // not added yet / remaining
-  section(content,t("⏳ এখনো যোগ হয়নি / বাকি","⏳ Not added yet / remaining"));
-  LinearLayout rem=card();
-  rem.addView(tv(t("মোট ৫০,০০০-এর বেশি ও প্রতি category-তে ২,০০০-এর বেশি প্রশ্ন আছে। প্রতিদিন সকাল ৯:০০ am নতুন তথ্য যোগ হলে তা নিজ নিজ category-র MCQ, Model Test, পরীক্ষা, search ও statistics-এ স্বয়ংক্রিয়ভাবে যোগ হয়ে যায়।",
-   "More than 50,000 questions in total; every category has more than 2,000. New Daily Update items are automatically added to their category MCQ, Model Test, exams, search and statistics."),
-   13,MUTED));
-  for(String[] c:CATS){int n=catCount(c[0]);
-   histRow(rem,c[2],bn()?c[0]:c[1],
-    num(n)+"/"+num(2000)+t("টি প্রশ্ন"," questions"),
-    n>2000?t("✅ ২,০০০+ পূর্ণ","✅ Over 2,000"):t("বাকি ","Left ")+num(2000-n));}
-  content.addView(rem);
-  // App update history/changelog is shown ONLY in the update popup.
-  // user completion history date-wise
-  section(content,t("🏆 আপনার সম্পন্ন কাজ (date অনুযায়ী)",
-   "🏆 What you completed (date-wise)"));
-  LinearLayout done=card();
-  JSONArray hist=quizHistory();
-  if(hist.length()==0&&dailyItems.size()-dailyUnread()==0)
-   done.addView(tv(t("এখনো কিছু সম্পন্ন হয়নি — Quiz খেললে বা তথ্য পড়লে এখানে date অনুযায়ী scoreসহ দেখাবে।",
-    "Nothing completed yet — play a quiz or read info and it will show here date-wise with scores."),
+  // Tabs: সব / প্রশ্ন / Daily Update / Feature
+  String[][] tabs={{"all",t("সব","All")},{"question",t("প্রশ্ন","Questions")},
+   {"daily","Daily Update"},{"feature","Feature"}};
+  HorizontalScrollView hs=new HorizontalScrollView(this);
+  hs.setHorizontalScrollBarEnabled(false);
+  LinearLayout chipRow=row();chipRow.setPadding(dp(14),dp(6),dp(14),dp(4));
+  for(String[] tab:tabs){boolean sel=histTab.equals(tab[0]);
+   Button chip=btn(tab[1],sel?ACCENT:CARD,sel?ONACC:TEXT);
+   chip.setTextSize(14);chip.setPadding(dp(18),dp(8),dp(18),dp(8));
+   LinearLayout.LayoutParams clp=new LinearLayout.LayoutParams(-2,-2);
+   clp.setMargins(dp(3),0,dp(3),0);chip.setLayoutParams(clp);
+   chip.setContentDescription(tab[1]);
+   final String key=tab[0];
+   chip.setOnClickListener(v->{histTab=key;histLimit=30;show("history");});
+   chipRow.addView(chip);}
+  hs.addView(chipRow);content.addView(hs);
+  // Date groups, paginated (no history lag)
+  List<HistEntry> filtered=new ArrayList<>();
+  for(HistEntry e:entries)if(histInTab(e))filtered.add(e);
+  if(filtered.isEmpty()){LinearLayout c=card();
+   c.addView(tv(t("এই tab-এ এখনো কিছু যোগ হয়নি।","Nothing added in this tab yet."),
+    14,MUTED));content.addView(c);}
+  String lastDate=null;int shown=0;
+  for(HistEntry e:filtered){
+   if(shown>=histLimit)break;
+   if(!e.date.equals(lastDate)){lastDate=e.date;
+    TextView dh=tv(dailyDateLabel(e.date),15,ACCENT,true);
+    dh.setAccessibilityHeading(true);
+    dh.setPadding(dp(16),dp(12),dp(16),dp(2));content.addView(dh);}
+   content.addView(histCard(e));shown++;}
+  if(filtered.size()>histLimit){LinearLayout mc=card();
+   mc.addView(tv(t("দেখানো হচ্ছে ","Showing ")+num(histLimit)+"/"
+    +num(filtered.size()),13,MUTED));
+   addBtn(mc,t("⬇ আরো দেখুন","⬇ Load more"),false,
+    ()->{histLimit+=30;int y=mainScroll==null?0:mainScroll.getScrollY();
+     show("history");
+     if(mainScroll!=null)mainScroll.post(()->mainScroll.scrollTo(0,y));});
+   content.addView(mc);}
+  LinearLayout note=card();note.setBackground(gd(CARD2,ACCENT,14));
+  TextView n1=tv(t("Tap করলে কোন category-তে গেছে দেখা যাবে",
+   "Tap a card to see which categories it went to"),14,TEXT,true);
+  n1.setGravity(Gravity.CENTER);note.addView(n1);
+  TextView n2=tv(t("Daily Update-এ meta entry থাকবে না",
+   "No meta entries in Daily Update"),12.5f,MUTED);
+  n2.setGravity(Gravity.CENTER);note.addView(n2);
+  content.addView(note);
+  // Completed work (kept from the old History, paginated)
+  if(histTab.equals("all")){
+   section(content,t("🏆 আপনার সম্পন্ন কাজ","🏆 What you completed"));
+   LinearLayout done=card();
+   JSONArray hist=quizHistory();
+   if(hist.length()==0)done.addView(tv(
+    t("এখনো কিছু সম্পন্ন হয়নি — Quiz খেললে এখানে scoreসহ দেখাবে।",
+     "Nothing completed yet — play a quiz and it will show here with scores."),
     14,MUTED));
-  else{String lastDay=null;
-   for(int i=0;i<hist.length();i++){JSONObject h=hist.optJSONObject(i);
-    if(h==null)continue;
-    String day=dayLabel(h.optLong("ts"));
-    if(!day.equals(lastDay)){lastDay=day;
-     TextView dh=tv("📅 "+day,13.5f,ACCENT,true);dh.setPadding(0,dp(8),0,dp(2));
-     done.addView(dh);}
-    String cat=h.optString("cat","");String icon=h.optBoolean("model")?"📝":"🧠";
-    String label=cat;
-    for(String[] cc:CATS)if(cc[0].equals(cat)){icon=h.optBoolean("model")?"📝":cc[2];
-     label=bn()?cc[0]:cc[1];break;}
-    if(cat.contains("Quiz")&&!h.optBoolean("model"))icon="📅";
-    int cor=h.optInt("correct"),tot=h.optInt("total");
-    histRow(done,icon,(h.optBoolean("model")?t("Model Test — ","Model Test — "):"")+label,
-     Prefs.timeLabel(this,h.optLong("ts"))+" • "+num(cor)+"/"+num(tot)+
-     t(" সঠিক"," correct")+" • "+num(tot==0?0:cor*100/tot)+"%",
-     "⭐ "+num(h.optInt("score")));}
-   int readN=dailyCountDisplay()-dailyUnreadDisplay();
-   if(readN>0){TextView dh=tv(t("🗞️ পড়া তথ্য","🗞️ Info read"),13.5f,ACCENT,true);
-    dh.setPadding(0,dp(8),0,dp(2));done.addView(dh);
-    histRow(done,"✅",t("প্রতিদিনের আপডেট পড়েছেন","Daily Update items read"),
-     num(dailyUnreadDisplay())+t("টি বাকি"," remaining"),num(readN)+"/"+num(dailyCountDisplay()));
-    histRow(done,"🔖",t("Bookmark করেছেন","Bookmarked"),
-     t("তথ্য ","Info ")+num(prefSet("daily_bookmarks").size())+
-     t("টি • প্রশ্ন "," • questions ")+num(prefSet("q_bookmarks").size()),
-     num(prefSet("daily_bookmarks").size()+prefSet("q_bookmarks").size()));}}
-  content.addView(done);}
+   else{String lastDay=null;int dn=0;
+    for(int i=0;i<hist.length()&&dn<histDoneLimit;i++){
+     JSONObject h=hist.optJSONObject(i);if(h==null)continue;dn++;
+     String day=dayLabel(h.optLong("ts"));
+     if(!day.equals(lastDay)){lastDay=day;
+      TextView dh=tv("📅 "+day,13.5f,ACCENT,true);
+      dh.setPadding(0,dp(8),0,dp(2));done.addView(dh);}
+     String cat=h.optString("cat","");String icon=h.optBoolean("model")?"📝":"🧠";
+     String label=cat;
+     for(String[] cc:CATS)if(cc[0].equals(cat)){
+      icon=h.optBoolean("model")?"📝":cc[2];label=bn()?cc[0]:cc[1];break;}
+     if(cat.contains("Quiz")&&!h.optBoolean("model"))icon="📅";
+     int cor=h.optInt("correct"),tot=h.optInt("total");
+     histRow(done,icon,(h.optBoolean("model")?"Model Test — ":"")+label,
+      Prefs.timeLabel(this,h.optLong("ts"))+" • "+num(cor)+"/"+num(tot)
+      +t(" সঠিক"," correct")+" • "+num(tot==0?0:cor*100/tot)+"%",
+      "⭐ "+num(h.optInt("score")));}
+    if(hist.length()>histDoneLimit)
+     addBtn(done,t("⬇ আরো সম্পন্ন কাজ দেখুন","⬇ Load more completed"),false,
+      ()->{histDoneLimit+=20;show("history");});}
+   content.addView(done);}}
+ void screenHistoryDetail(){
+  HistEntry found=null;
+  for(HistEntry e:histEntries())if(e.id.equals(histDetailId))found=e;
+  if(found==null){show("history");return;}
+  final HistEntry e=found;
+  LinearLayout head=row();head.setPadding(dp(16),dp(10),dp(14),dp(2));
+  LinearLayout ht=col();
+  ht.addView(tv(bn()?e.titleBn:e.titleEn,21,TEXT,true));
+  ht.addView(tv(dailyDateLabel(e.date)+" • "+histBadgeLabel(e),12.5f,MUTED));
+  head.addView(ht,new LinearLayout.LayoutParams(0,-2,1));
+  Button back=ghostBtn(t("⬅ Back","⬅ Back"));
+  back.setLayoutParams(new LinearLayout.LayoutParams(-2,-2));
+  back.setOnClickListener(v->onBackPressed());
+  head.addView(back);content.addView(head);
+  String sub=bn()?e.subBn:e.subEn;
+  if(sub!=null&&!sub.isEmpty()){
+   TextView sv=tv(sub,13.5f,MUTED);sv.setPadding(dp(16),0,dp(16),dp(2));
+   content.addView(sv);}
+  section(content,t("কোন category-তে গেছে","Which categories it went to"));
+  LinearLayout c=card();
+  List<Map.Entry<String,Integer>> list=new ArrayList<>(e.cats.entrySet());
+  Collections.sort(list,(a,b)->Integer.compare(b.getValue(),a.getValue()));
+  int total=0;for(Map.Entry<String,Integer> en:list)total+=en.getValue();
+  for(Map.Entry<String,Integer> en:list){
+   String catBn=en.getKey();String icon="🧠",label=catBn;
+   for(String[] cc:CATS)if(cc[0].equals(catBn)){
+    icon=cc[2];label=bn()?cc[0]:cc[1];break;}
+   LinearLayout r=row();r.setPadding(0,dp(6),0,dp(6));
+   r.addView(rowIcon(icon,15));
+   LinearLayout lt=col();lt.setPadding(dp(9),0,dp(6),0);
+   lt.addView(tv(label,14.5f,TEXT,true));
+   lt.addView(progressBar(total==0?0:en.getValue()/(float)total,ACCENT));
+   r.addView(lt,new LinearLayout.LayoutParams(0,-2,1));
+   r.addView(tv(num(en.getValue()),15,ACCENT,true));
+   c.addView(r);}
+  c.addView(tv(t("মোট ","Total ")+num(total),13,MUTED,true));
+  content.addView(c);
+  LinearLayout bc=card();
+  if(e.type.equals("daily")||e.type.equals("both"))
+   addBtn(bc,t("🗞️ Daily Update খুলুন","🗞️ Open Daily Update"),true,
+    ()->show("daily"));
+  if(e.type.equals("question"))
+   addBtn(bc,t("🏛️ আগের বছরের প্রশ্ন খুলুন","🏛️ Open Previous Year"),true,
+    ()->show("prevyear"));
+  addBtn(bc,t("⬅ History-তে ফিরুন","⬅ Back to History"),false,
+   this::onBackPressed);
+  content.addView(bc);}
 
  // ---------- notifications ----------
  JSONArray notifArray(){try{return new JSONArray(sp().getString("notif_list","[]"));}
@@ -5707,7 +6076,7 @@ public class MainActivity extends Activity{
    return Prefs.notify(this,
     type.equals("daily_update")?Prefs.CH_DAILY
      :type.equals("update")?Prefs.CH_UPDATES:Prefs.CH_GENERAL,
-    7500+Math.abs((type+"|"+action).hashCode()%400),bn()?titleBn:titleEn,
+    Prefs.notifId(type,action),bn()?titleBn:titleEn,
     bn()?bodyBn:bodyEn,
     action!=null&&action.startsWith("daily_new:")?action:notifScreen(type));}
   return true;}
@@ -5730,7 +6099,7 @@ public class MainActivity extends Activity{
    sp().edit().putInt("notif_ach_baseline",achUnlocked()).apply();
   if(!sp().getBoolean("notifications",true))return;
   long today=bdDay();
-  long last=sp().getLong("last_day",0);int streak=sp().getInt("streak",0);
+  long last=sp().getLong("last_day",0);int streak=currentStreak();
   if(last!=today)addNotif("daily","daily:"+today,
    "📅 আজকের Quiz তৈরি!","📅 Today's Quiz is ready!",
    "আজকের ১০টি প্রশ্ন এখনো খেলা হয়নি। চাপ দিলেই শুরু হবে।",
@@ -5859,13 +6228,16 @@ public class MainActivity extends Activity{
   c.setPadding(dp(8),0,dp(6),0);c.addView(tv(label,14.5f,TEXT,true));
   if(sub!=null&&!sub.isEmpty())c.addView(tv(sub,12.5f,MUTED));
   row.addView(c,new LinearLayout.LayoutParams(0,-2,1));
-  row.addView(arrowView());row.setOnClickListener(v->r.run());p.addView(row,fullRow());}
+  row.addView(arrowView());row.setOnClickListener(v->r.run());
+  accessible(row,label+(sub==null||sub.isEmpty()?"":", "+sub));
+  p.addView(row,fullRow());}
  void toggleRow(LinearLayout p,String icon,String label,String key,boolean def){
   LinearLayout row=row();row.setPadding(dp(2),dp(10),dp(2),dp(10));
   row.addView(rowIcon(icon,17));
   TextView l=tv(label,15,TEXT,true);l.setPadding(dp(8),0,dp(6),0);
   row.addView(l,new LinearLayout.LayoutParams(0,-2,1));
   Switch sw=new Switch(this);sw.setChecked(sp().getBoolean(key,def));
+  sw.setContentDescription(label);
   sw.setOnCheckedChangeListener((v,chk)->{sp().edit().putBoolean(key,chk).apply();
    if(key.equals("auto_update")||key.equals("notifications")
      ||key.equals("revision_reminders"))Prefs.scheduleAll(this);
@@ -5874,6 +6246,7 @@ public class MainActivity extends Activity{
    if(key.equals("notifications")&&chk){ensureNotifPermission();
     checkRevisionReminders();checkDailyNotifQueue();}});
   row.addView(sw);row.setMinimumHeight(dp(56));
+  accessible(row,label);
   row.setOnClickListener(v->sw.setChecked(!sw.isChecked()));
   p.addView(row,fullRow());}
  void screenSettings(){section(content,t("⚙️ সেটিংস","⚙️ Settings"));
@@ -5903,6 +6276,10 @@ public class MainActivity extends Activity{
   content.addView(c);
   LinearLayout c2=card();
   c2.addView(tv(t("🔐 নিরাপত্তা, Backup ও App","🔐 Security, Backup & App"),15,ACCENT,true));
+  menuRow(c2,"🆕",t("নতুন কী যোগ হলো","What Was Added"),
+   t("যোগ হওয়ার History — সব / প্রশ্ন / Daily / Feature, date অনুযায়ী",
+    "Additions History — All / Questions / Daily / Features, by date"),
+   ()->show("history"));
   menuRow(c2,"⬆️",t("App Update","App Update"),"v"+UpdateChecker.currentVersion(this)+
    (UpdateChecker.pendingVersion(this).isEmpty()?"":t(" • নতুন v"," • New v")+
     UpdateChecker.pendingVersion(this)+t(" এসেছে!"," available!")),this::showUpdate);
@@ -5963,7 +6340,7 @@ public class MainActivity extends Activity{
    t("🕌 ইসলামিক GK আলাদা করে সামনে","🕌 Islamic GK featured prominently"),
    t("⚡ Home ও Update ট্যাব সঙ্গে সঙ্গে খোলে — কোনো loading screen নয়, cached সংখ্যা/তথ্য আগে দেখায়, প্রশ্ন পেছনে তৈরি হয়ে নীরবে update হয়; Profile-এ Member Card, সাপ্তাহিক graph, badge ও দুই column-এর পড়াশোনার অপশন","⚡ Home and Update tabs open instantly — no loading screen, cached counts/content first while questions prepare in the background and update silently; Profile has the Member Card, weekly graph, badges and two-column study options"),
    t("🎯 গ্রেড ১০–২০ চাকরির MCQ প্রস্তুতি — হোম, আপডেট, পরীক্ষা (MCQসহ), পরিসংখ্যান, প্রোফাইল","🎯 Grade 10–20 job MCQ preparation — Home, Update, Exam (incl. MCQ), Stats, Profile"),
-   t("🕘 History — কী যোগ হলো, কী বাকি, App Update ও আপনার সম্পন্ন Quiz/Model Test date অনুযায়ী scoreসহ","🕘 History — what was added, what remains, app updates and your completed quizzes/model tests date-wise with scores"),
+   t("🆕 Settings-এ নতুন কী যোগ হলো — সব/প্রশ্ন/Daily/Feature tab, date অনুযায়ী source card, tap করলে category detail","🆕 What Was Added in Settings — All/Questions/Daily/Feature tabs, date-wise source cards, tap for category detail"),
    t("👤 উপরে Profile icon (নিচের menu-তেও আছে)","👤 Profile icon on top (also in the bottom menu)"),
    t("📱 Developer Info-তে আমার অন্য ৮টি App — logo, নাম ও ছোট lineসহ serial অনুযায়ী; Open Now/Play Now চাপলেই GitHub-এর latest download খুলবে","📱 Developer Info shows my other 8 apps in serial order with logo, name and a short line; Open Now/Play Now opens the latest GitHub download")};
   for(String x:f)s.append(x).append("\n\n");
@@ -6069,6 +6446,33 @@ public class MainActivity extends Activity{
 
  // ---------- lock ----------
  boolean hasLock(){return !sp().getString("lock_hash","").isEmpty();}
+ String newLockHash(String pw){try{
+   byte[] salt=new byte[16];new java.security.SecureRandom().nextBytes(salt);
+   javax.crypto.spec.PBEKeySpec spec=new javax.crypto.spec.PBEKeySpec(
+    pw.toCharArray(),salt,120000,256);
+   byte[] h=javax.crypto.SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
+    .generateSecret(spec).getEncoded();
+   return "pbkdf2$120000$"+android.util.Base64.encodeToString(salt,android.util.Base64.NO_WRAP)
+    +"$"+android.util.Base64.encodeToString(h,android.util.Base64.NO_WRAP);
+  }catch(Exception e){return "";}}
+ boolean verifyLock(String pw){String stored=sp().getString("lock_hash","");
+  if(stored.startsWith("pbkdf2$")){try{String[] parts=stored.split("\\$");
+    int iters=Integer.parseInt(parts[1]);
+    byte[] salt=android.util.Base64.decode(parts[2],android.util.Base64.NO_WRAP);
+    byte[] want=android.util.Base64.decode(parts[3],android.util.Base64.NO_WRAP);
+    javax.crypto.spec.PBEKeySpec spec=new javax.crypto.spec.PBEKeySpec(
+     pw.toCharArray(),salt,iters,want.length*8);
+    byte[] got=javax.crypto.SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
+     .generateSecret(spec).getEncoded();
+    return MessageDigest.isEqual(got,want);}catch(Exception e){return false;}}
+  String salt=sp().getString("lock_salt","");
+  boolean ok=MessageDigest.isEqual(hash(salt,pw).getBytes(StandardCharsets.UTF_8),
+    stored.getBytes(StandardCharsets.UTF_8))
+   ||MessageDigest.isEqual(hash(salt,pw,1).getBytes(StandardCharsets.UTF_8),
+    stored.getBytes(StandardCharsets.UTF_8));
+  if(ok){String nh=newLockHash(pw); // migrate legacy weak hash at once
+   if(!nh.isEmpty())sp().edit().putString("lock_hash",nh).remove("lock_salt").apply();}
+  return ok;}
  String hash(String salt,String pw){return hash(salt,pw,10000);}
  String hash(String salt,String pw,int rounds){try{byte[] h=(salt+pw).getBytes(StandardCharsets.UTF_8);
   for(int i=0;i<rounds;i++)h=MessageDigest.getInstance("SHA-256").digest(h);
@@ -6084,9 +6488,8 @@ public class MainActivity extends Activity{
   addBtn(c,t("🔓 খুলুন","🔓 Unlock"),true,()->{
    if(sp().getLong("lock_until",0)>System.currentTimeMillis()){
     toast(t("অপেক্ষা করুন","Please wait"));return;}
-   String salt=sp().getString("lock_salt",""),stored=sp().getString("lock_hash","");
    String in=pw.getText().toString();
-   if(hash(salt,in).equals(stored)||hash(salt,in,1).equals(stored)){
+   if(verifyLock(in)){
     sp().edit().remove("lock_fails").remove("lock_until").apply();
     unlocked=true;openPendingOrHome();}
    else{int fails=sp().getInt("lock_fails",0)+1;
@@ -6103,15 +6506,17 @@ public class MainActivity extends Activity{
   b.addView(tv(t("ভুলে গেলে App-এর তথ্য ফেরত পাওয়া যাবে না।","If forgotten, app data cannot be recovered."),13,MUTED));
   Dialog d=dialog(b);
   addBtn(b,t("💾 Save","💾 Save"),true,()->{
-   if(hasLock()&&!(hash(sp().getString("lock_salt",""),cur.getText().toString()).equals(sp().getString("lock_hash",""))||hash(sp().getString("lock_salt",""),cur.getText().toString(),1).equals(sp().getString("lock_hash","")))){toast(t("বর্তমানটা ভুল","Current is wrong"));return;}
+   if(hasLock()&&!verifyLock(cur.getText().toString())){toast(t("বর্তমানটা ভুল","Current is wrong"));return;}
    String p=nw.getText().toString();
    if(p.length()<4){toast(t("কমপক্ষে ৪ অক্ষর দিন","At least 4 characters"));return;}
    if(!p.equals(cf.getText().toString())){toast(t("দুটো মিলছে না","They do not match"));return;}
-   String salt=String.valueOf(System.nanoTime());
-   sp().edit().putString("lock_salt",salt).putString("lock_hash",hash(salt,p)).apply();
+   String nh=newLockHash(p);
+   if(nh.isEmpty()){toast(t("Password Save হয়নি","Could not save password"));return;}
+   sp().edit().remove("lock_salt").putString("lock_hash",nh)
+    .remove("lock_fails").remove("lock_until").apply();
    unlocked=true;d.dismiss();toast(t("✅ Password চালু হয়েছে","✅ Password set"));show("settings");});
   if(hasLock())addBtn(b,t("🔓 No lock (Password বাদ)","🔓 No lock (remove password)"),false,()->{
-   if(!(hash(sp().getString("lock_salt",""),cur.getText().toString()).equals(sp().getString("lock_hash",""))||hash(sp().getString("lock_salt",""),cur.getText().toString(),1).equals(sp().getString("lock_hash","")))){toast(t("বর্তমানটা ভুল","Current is wrong"));return;}
+   if(!verifyLock(cur.getText().toString())){toast(t("বর্তমানটা ভুল","Current is wrong"));return;}
    sp().edit().remove("lock_hash").remove("lock_salt").apply();
    d.dismiss();toast(t("✅ No lock চালু","✅ No lock on"));show("settings");});
   addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
@@ -6161,9 +6566,10 @@ public class MainActivity extends Activity{
  void maybeUpdatePopup(){maybeUpdatePopup(false);}
  void maybeUpdatePopup(boolean force){String pending=UpdateChecker.pendingVersion(this);
   if(!force&&!sp().getBoolean("auto_update",true))return;
-  // No snooze (legacy keys cleared): Cancel closes for this visit
-  // only; the popup returns on the next open/resume.
-  sp().edit().remove("update_snooze_ver").remove("update_snooze_until").apply();
+  // Cancel snoozes this version for 24 hours (manual check / update
+  // notification still force it) — no repeat on every resume.
+  if(!force&&pending.equals(sp().getString("update_snooze_ver",""))
+    &&System.currentTimeMillis()<sp().getLong("update_snooze_until",0))return;
   if(updateDialog!=null&&updateDialog.isShowing()){updatePopupShown=true;return;}
   if(pending.isEmpty()||updatePopupShown||splashShowing||quizActive||screen.equals("quiz")||screen.equals("result")||screen.equals("intro")||screen.equals("lock"))return;
   onUpdateAvailable(pending);updatePopupShown=true;
@@ -6190,7 +6596,10 @@ public class MainActivity extends Activity{
   Button cancel=ghostBtn(t("✕ Cancel","✕ Cancel"));
   LinearLayout.LayoutParams clp=new LinearLayout.LayoutParams(0,-2,1);
   clp.setMargins(0,dp(4),dp(5),dp(4));cancel.setLayoutParams(clp);
-  cancel.setOnClickListener(v->d.dismiss());r.addView(cancel);
+  cancel.setOnClickListener(v->{sp().edit()
+    .putString("update_snooze_ver",pending)
+    .putLong("update_snooze_until",System.currentTimeMillis()+24*3600000L)
+    .apply();d.dismiss();});r.addView(cancel);
   Button up=accentBtn(t("⬆️ Update","⬆️ Update"));
   LinearLayout.LayoutParams ulp=new LinearLayout.LayoutParams(0,-2,1);
   ulp.setMargins(dp(5),dp(4),0,dp(4));up.setLayoutParams(ulp);
@@ -6217,8 +6626,10 @@ public class MainActivity extends Activity{
     if(percent>=0){pb.setProgress(percent);pct.setText(num(percent)+"%");}});}
    public void onDone(File apk,String error){runOnUiThread(()->{d.dismiss();
     if(userCancelled[0])return;
-    if(apk!=null){if(!UpdateChecker.install(MainActivity.this,apk))
-      toast(t("Install শুরু করা যায়নি — Settings থেকে অনুমতি দিন","Could not start install — allow in Settings"));}
+    if(apk!=null){if(!UpdateChecker.install(MainActivity.this,apk)){
+      sp().edit().putString("pending_install_path",apk.getAbsolutePath()).apply();
+      toast(t("Settings থেকে Install অনুমতি দিন — ফিরে এলেই Install শুরু হবে",
+       "Allow install in Settings — installation will start when you return"));}}
     else toast(error==null?t("Download ব্যর্থ — আবার চেষ্টা করুন","Download failed — try again"):error);});}});}
 
  // ---------- backup ----------
@@ -6379,14 +6790,17 @@ public class MainActivity extends Activity{
   addBtn(b,t("⬆️ Backup Export (একবারের File)","⬆️ Export Backup (one-time file)"),false,()->{d.dismiss();
    Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);
    i.setType("application/json");i.putExtra(Intent.EXTRA_TITLE,"MyGKMaster-backup.json");
-   try{startActivityForResult(i,51);}catch(Exception e){toast("Export failed");}});
+   try{startActivityForResult(i,51);}catch(Exception e){toast(t("Backup Export হয়নি","Export failed"));}});
   addBtn(b,t("⬇️ Backup Restore","⬇️ Restore Backup"),false,()->{d.dismiss();
    Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);
-   i.setType("*/*");try{startActivityForResult(i,52);}catch(Exception e){toast("Restore failed");}});
+   i.setType("*/*");try{startActivityForResult(i,52);}catch(Exception e){toast(t("Backup Restore খোলা যায়নি","Restore failed"));}});
   addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
  boolean isTransientKey(String k){
   return k.startsWith("lock_")||k.startsWith("pending_")
-   ||k.startsWith("backup_")
+   ||k.startsWith("backup_")||k.startsWith("meta_")
+   ||k.startsWith("daily_notif_")||k.equals("daily_known_max_serial")
+   ||k.equals("daily_pending_notif")||k.equals("notif_deleted")
+   ||k.equals("p_photo")
    ||k.startsWith("update_snooze")||k.equals("notified_version")
    ||k.equals("last_update_attempt")||k.equals("last_update_check")
    ||k.equals("next_update_alarm")||k.equals("bank_etag")
@@ -6457,10 +6871,29 @@ public class MainActivity extends Activity{
      for(String x:boolKeys)if(x.equals(k))typed=true;
      if(typed)continue;
      Object v=o.get(k);
-     if(v instanceof String){
-      if(((String)v).length()<=2*1024*1024)e.putString(k,(String)v);}
-     else if(v instanceof Boolean)e.putBoolean(k,(Boolean)v);
-     else if(v instanceof Number)e.putString(k,String.valueOf(v));}
+     // Whitelist only: a crafted backup cannot inject arbitrary keys.
+     java.util.Set<String> strKeys=new java.util.HashSet<>(java.util.Arrays.asList(
+      "p_name","p_user","p_goal","member_id","theme","cat_stats",
+      "quiz_history","notebook_meta","revision_queue","saved_quiz",
+      "q_wrong","q_bookmarks","notebook_mastered","daily_read",
+      "daily_bookmarks","quiz_cats","model_cats","model_cat",
+      "recent_searches","notif_list","ach_unlocked_keys"));
+     boolean isPointsDay=k.startsWith("points_day_");
+     if(v instanceof String&&(strKeys.contains(k)||isPointsDay)){
+      String sv=(String)v;
+      if(sv.length()>2*1024*1024)continue;
+      try{ // structured values must parse as their real shape
+       if(k.equals("cat_stats")||k.equals("notebook_meta")
+         ||k.equals("saved_quiz"))new JSONObject(sv);
+       else if(k.equals("quiz_history")||k.equals("revision_queue")
+         ||k.equals("q_wrong")||k.equals("q_bookmarks")
+         ||k.equals("notebook_mastered")||k.equals("daily_read")
+         ||k.equals("daily_bookmarks")||k.equals("quiz_cats")
+         ||k.equals("model_cats")||k.equals("recent_searches")
+         ||k.equals("notif_list")||k.equals("ach_unlocked_keys")
+         ||isPointsDay)new JSONArray(sv);
+      }catch(Exception bad){continue;}
+      e.putString(k,sv);}}
     // Sanitize restored enums so nothing can crash the UI.
     String th=o.optString("theme","dark");
     if(!th.equals("dark")&&!th.equals("mid")&&!th.equals("light")
@@ -6470,21 +6903,28 @@ public class MainActivity extends Activity{
     for(String dk:new String[]{"p_email","p_phone","p_district","p_bio",
       "voice_enabled","voice_autoplay","voice_bn_gender","voice_en_gender",
       "voice_speed_x100","voice_pitch_x100"})e.remove(dk);
+    e.remove("p_photo"); // photo file does not travel in JSON backup
     e.apply();
+    quizActive=false;stopTimer();practiceQ=null;practiceDailyId=null;
+    hasResult=false;editDraft=null;cardFlipped=false;
     prefSetCache.clear();prefSetRaw.clear();scaffoldDirty=true;
     Prefs.scheduleAll(this);
     toast(t("✅ Restore হয়েছে","✅ Restored"));show("home");
    }catch(Exception ex){toast(t("Backup file ঠিক নয়","Invalid backup file"));}});
  }catch(Exception e){toast(t("Backup file ঠিক নয়","Invalid backup file"));}}
  protected void onActivityResult(int req,int res,Intent data){super.onActivityResult(req,res,data);
-  if(res!=RESULT_OK||data==null)return;
+  if(res!=RESULT_OK||data==null){
+   if(req==53&&pendingPdfFile!=null){pendingPdfFile.delete();pendingPdfFile=null;}
+   if(req==41&&editDraft!=null)editProfile();
+   return;}
   try{if(req==41&&data.getData()!=null){Uri u=data.getData();
     if(!saveProfilePhoto(u)){
      try{getContentResolver().takePersistableUriPermission(u,
       Intent.FLAG_GRANT_READ_URI_PERMISSION);}catch(Exception ignored){}
      sp().edit().putString("p_photo",u.toString()).apply();
      cachedProfile=null;cachedProfileUri="";}
-    scaffoldDirty=true;show("profile");}
+    scaffoldDirty=true;
+    if(editDraft!=null)editProfile();else show("profile");}
    else if(req==51&&data.getData()!=null){
     OutputStream o=getContentResolver().openOutputStream(data.getData());
     o.write(backupJson().getBytes(StandardCharsets.UTF_8));o.close();
