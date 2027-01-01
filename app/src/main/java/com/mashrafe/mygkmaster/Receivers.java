@@ -54,6 +54,15 @@ public class Receivers{
      catch(Exception ignored){}
      finally{Prefs.scheduleDaily(app);
       try{pr.finish();}catch(Exception ignored){}}},"bg-daily").start();}}
+ /** Silent 9:00 pm automatic backup (no notification), then
+  *  re-arm for tomorrow night. Runs with the app closed. */
+ public static class AutoBackup extends BroadcastReceiver{
+  public void onReceive(Context c,Intent i){
+   final PendingResult pr=goAsync();final Context app=c.getApplicationContext();
+   new Thread(()->{try{Backup.writeBackup(app,true);}
+     catch(Exception ignored){}
+     finally{Prefs.scheduleBackup(app);
+      try{pr.finish();}catch(Exception ignored){}}},"bg-backup").start();}}
  public static class Revision extends BroadcastReceiver{
   public void onReceive(Context c,Intent i){
    final PendingResult pr=goAsync();final Context app=c.getApplicationContext();

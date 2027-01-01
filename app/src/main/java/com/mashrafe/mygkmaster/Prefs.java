@@ -47,7 +47,7 @@ public class Prefs{
  public static boolean notify(Context c,String channel,int id,String title,String body,String screen){if(!canNotify(c))return false;try{ensureChannels(c);Intent open=new Intent(c,MainActivity.class);if(screen!=null&&!screen.isEmpty())open.putExtra("open_screen",screen);open.setData(android.net.Uri.parse("mygkmaster://open/"+(screen==null?"home":screen)+"/"+id));open.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);PendingIntent pi=PendingIntent.getActivity(c,id,open,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);Notification n=new Notification.Builder(c,channel).setSmallIcon(android.R.drawable.stat_notify_sync).setContentTitle(title).setContentText(body).setStyle(new Notification.BigTextStyle().bigText(body)).setContentIntent(pi).setAutoCancel(true).setSound(null).setOnlyAlertOnce(true).build();NotificationManager nm=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);if(nm==null)return false;nm.notify(id,n);return true;}catch(Exception ignored){return false;}}
  public static void cancelNotification(Context c,int id){try{NotificationManager nm=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);if(nm!=null)nm.cancel(id);}catch(Exception ignored){}}
  public static void scheduleAll(Context c){
-  scheduleUpdate(c);scheduleDaily(c);scheduleRevision(c);}
+  scheduleUpdate(c);scheduleDaily(c);scheduleRevision(c);scheduleBackup(c);}
  // Exact-ish alarm: exact when the user granted SCHEDULE_EXACT_ALARM,
  // otherwise a 15-minute window (never a crash, never silent loss).
  static void setAlarm(Context c,long at,PendingIntent pi){
@@ -66,6 +66,29 @@ public class Prefs{
   return PendingIntent.getBroadcast(c,7103,
    new Intent(c,Receivers.Daily.class),
    PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);}
+ static PendingIntent backupPi(Context c){
+  return PendingIntent.getBroadcast(c,7105,
+   new Intent(c,Receivers.AutoBackup.class),
+   PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);}
+ /** Silent automatic backup every night 9:00 pm Asia/Dhaka, app open
+  *  or closed (alarm + boot re-arm). No notification. If tonight's
+  *  9:00 pm was missed (phone off / app updated), one catch-up run is
+  *  armed a minute from now, unless an attempt already happened. */
+ public static void scheduleBackup(Context c){
+  AlarmManager am=(AlarmManager)c.getSystemService(Context.ALARM_SERVICE);
+  if(am==null)return;
+  if(sp(c).getString("backup_folder_uri","").isEmpty()){
+   am.cancel(backupPi(c));return;}
+  long now=System.currentTimeMillis();
+  long at=nextDaily21(now);
+  Calendar cal=Calendar.getInstance(dhaka());cal.setTimeInMillis(now);
+  cal.set(Calendar.HOUR_OF_DAY,21);cal.set(Calendar.MINUTE,0);
+  cal.set(Calendar.SECOND,0);cal.set(Calendar.MILLISECOND,0);
+  long today21=cal.getTimeInMillis();
+  long lastTry=Math.max(sp(c).getLong("backup_last_ms",0),
+   sp(c).getLong("backup_last_error_ms",0));
+  if(today21<=now&&lastTry<today21)at=now+60000L; // missed: catch up
+  setAlarm(c,at,backupPi(c));}
  static PendingIntent revisionPi(Context c){
   return PendingIntent.getBroadcast(c,7104,
    new Intent(c,Receivers.Revision.class),

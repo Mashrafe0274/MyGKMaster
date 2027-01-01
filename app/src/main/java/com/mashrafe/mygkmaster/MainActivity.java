@@ -1056,6 +1056,15 @@ public class MainActivity extends Activity{
   no.setOnClickListener(v->d.dismiss());r.addView(no);
   Button y=accentBtn(t("হ্যাঁ","Yes"));y.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
   y.setOnClickListener(v->{d.dismiss();yes.run();});r.addView(y);b.addView(r);d.show();}
+ void confirmYesNo(String title,String msg,Runnable yes){
+  LinearLayout b=new LinearLayout(this);
+  b.setOrientation(LinearLayout.VERTICAL);b.addView(tv(title,18,TEXT,true));
+  TextView m=tv(msg,15,MUTED);m.setPadding(0,dp(8),0,dp(6));b.addView(m);
+  Dialog d=dialog(b);LinearLayout r=row();
+  Button no=ghostBtn(t("না (No)","No"));no.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
+  no.setOnClickListener(v->d.dismiss());r.addView(no);
+  Button y=accentBtn(t("হ্যাঁ (Yes)","Yes"));y.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
+  y.setOnClickListener(v->{d.dismiss();yes.run();});r.addView(y);b.addView(r);d.show();}
  void info(String title,String msg){LinearLayout b=new LinearLayout(this);
   b.setOrientation(LinearLayout.VERTICAL);b.addView(tv(title,18,TEXT,true));
   TextView m=tv(msg,15,TEXT);m.setPadding(0,dp(8),0,dp(6));b.addView(m);
@@ -6707,7 +6716,13 @@ public class MainActivity extends Activity{
   menuRow(c2,"💾",t("Backup / Restore","Backup / Restore"),
    backupFolderUri().isEmpty()
     ?t("Automatic Backup-এর folder বেছে নিন","Choose the automatic backup folder")
-    :"📁 "+backupFolderName()+t(" • Automatic Backup চালু"," • Automatic backup on"),
+    :!backupFolderWritable()
+     ?t("⚠️ Folder permission নেই — আবার বেছে নিন","⚠️ Folder permission lost — choose again")
+     :"📁 "+backupFolderName()
+      +(sp().getLong("backup_last_ms",0)>0
+       ?t(" • শেষ Backup "," • Last backup ")
+        +Prefs.timeLabel(this,sp().getLong("backup_last_ms",0))
+       :t(" • Automatic Backup চালু"," • Automatic backup on")),
    this::backupMenu);
   menuRow(c2,"🌟",t("সব Feature","All Features"),"",this::allFeatures);
   menuRow(c2,"🔒",t("Privacy","Privacy"),"",()->info(t("🔒 Privacy","🔒 Privacy"),
@@ -6744,7 +6759,7 @@ public class MainActivity extends Activity{
    t("👑 Member Card — tap করলে flip, পেছনে QR ও Member ID","👑 Member Card — tap to flip, QR and Member ID on the back"),
    t("🔥 সাম্প্রতিক GK সঙ্গে সঙ্গে যোগ, প্রশ্ন batch অনুযায়ী বাড়ে","🔥 Current GK added immediately, questions grow in batches"),
    t("⬆️ Update popup + notification, app-এর ভেতরে download/install","⬆️ Update popup + notification, in-app download/install"),
-   t("🔐 Password/PIN/No lock, 💾 Backup/Restore — File Manager/Drive-এর যেকোনো folder-এ Automatic Backup সবসময় চালু, Change Folder ও Refresh button","🔐 Password/PIN/No lock, 💾 Backup/Restore — automatic backup always on in any file manager/Drive folder, with Change Folder and Refresh"),
+   t("🔐 Password/PIN/No lock, 💾 Backup/Restore — File Manager বা Google Drive folder-এ (একবার permission) প্রতিদিন রাত ৯:০০ pm (Asia/Dhaka) app বন্ধ থাকলেও silent Automatic Backup, Change Folder, Refresh, Yes/No Restore ও শেষ Backup-এর সময়","🔐 Password/PIN/No lock, 💾 Backup/Restore — silent automatic backup every night at 9:00 pm (Asia/Dhaka) even with the app closed, to a File Manager or Google Drive folder (one-time permission), with Change Folder, Refresh, Yes/No restore and last-backup time"),
    t("🌐 বাংলা/English, 🎨 Dark/Mid/Light/System Theme","🌐 Bangla/English, 🎨 Dark/Mid/Light/System themes"),
    t("🔍 Search — প্রশ্ন, category ও history খোঁজা, সাম্প্রতিক search, প্রশ্নে চাপ দিলেই Practice","🔍 Search questions, categories and history, recent searches, tap a question to practice"),
    t("🔔 Notification — নতুন প্রশ্ন কয়টা যোগ হলো, App Update, আজকের Quiz/Streak reminder, Level/Streak/লক্ষ্যের progress ও Achievement, unread সংখ্যা icon-এ","🔔 Notifications — how many new questions were added, app updates, daily quiz/streak reminders, level/streak/goal progress and achievements, unread count on the icon"),
@@ -6860,6 +6875,9 @@ public class MainActivity extends Activity{
    "https://github.com/Mashrafe0274/MyCalculatorPro/releases/latest/download/MyCalculatorPro.apk",false),promoCard("9","My Theme","Dark wallpapers, themes and fonts.",
    "Open Now",R.drawable.promo_theme,
    "https://github.com/Mashrafe0274/MyTheme/releases/latest/download/MyTheme.apk",false));
+  promoRow(b,promoCard("10","My Ramadan","Sehri, Iftar, Quran and dua.",
+   "Open Now",R.drawable.promo_ramadan,
+   "https://github.com/Mashrafe0274/MyRamadan/releases/latest/download/MyRamadan.apk",false),null);
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
  void bugReport(){String body=t("আসসালামু আলাইকুম,\n\nBug-টা কী: \nকোন screen-এ: \n\n---\nApp: My GK Master v",
    "Assalamu alaikum,\n\nBug: \nScreen: \n\n---\nApp: My GK Master v")+UpdateChecker.currentVersion(this);
@@ -7076,11 +7094,11 @@ public class MainActivity extends Activity{
 
  // ---------- backup ----------
  // Automatic backup is ALWAYS on once a folder is chosen (no
- // toggle): the user picks any folder in File Manager / Drive via
- // SAF, the grant is persisted, and MyGKMaster-backup.json in that
- // folder is rewritten on resume/pause, every 5 minutes while open,
- // and whenever the small Refresh button is tapped. Writes run on a
- // background thread and are skipped when nothing changed.
+ // toggle): File Manager or Google Drive folder via SAF, grant
+ // persisted once. The shared Backup engine writes silently every
+ // night 9:00 pm Asia/Dhaka (alarm, app closed too, no
+ // notification), on resume/pause, every 5 minutes while open, and
+ // on Refresh — with checksum + temp/prev-file corruption guard.
  final java.util.concurrent.atomic.AtomicBoolean backupWriting=
   new java.util.concurrent.atomic.AtomicBoolean(false);
  String backupFolderUri(){return sp().getString("backup_folder_uri","");}
@@ -7104,82 +7122,50 @@ public class MainActivity extends Activity{
    if(perm.getUri().toString().equals(u)&&perm.isWritePermission())
     return true;
   return false;}
- void pickBackupFolder(){
+ String backupKindLabel(){
+  return "drive".equals(sp().getString("backup_folder_kind",""))
+   ?"☁️ Google Drive":"📁 File Manager";}
+ void chooseBackupFolder(){
+  LinearLayout b=new LinearLayout(this);b.setOrientation(LinearLayout.VERTICAL);
+  b.addView(tv(t("📁 Backup Folder কোথায় রাখবেন?","📁 Where should the backup folder be?"),18,TEXT,true));
+  TextView m=tv(t("একবার folder বেছে permission দিলেই হবে — প্রতিদিন রাত ৯:০০ pm (Asia/Dhaka) app বন্ধ থাকলেও নিজে নিজে Backup হবে, কোনো notification আসবে না।",
+   "Choose a folder and grant permission once — backup then runs by itself every night at 9:00 pm (Asia/Dhaka), even with the app closed, with no notification."),13.5f,MUTED);
+  m.setPadding(0,dp(6),0,dp(2));b.addView(m);
+  Dialog d=dialog(b);
+  addBtn(b,t("📁 File Manager-এর Folder","📁 File Manager Folder"),true,
+   ()->{d.dismiss();pickBackupFolder("file");});
+  addBtn(b,t("☁️ Google Drive-এর Folder","☁️ Google Drive Folder"),false,
+   ()->{d.dismiss();pickBackupFolder("drive");});
+  addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
+ void pickBackupFolder(String kind){
+  sp().edit().putString("backup_folder_kind_pending",kind).apply();
   Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
   i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
    |Intent.FLAG_GRANT_WRITE_URI_PERMISSION
    |Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
    |Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
-  try{i.putExtra("android.provider.extra.INITIAL_URI",
-   DocumentsContract.buildDocumentUri(
-    "com.android.externalstorage.documents","primary:Download"));}
+  try{
+   if("drive".equals(kind))
+    i.putExtra("android.provider.extra.INITIAL_URI",
+     DocumentsContract.buildDocumentUri(
+      "com.google.android.apps.docs.storage","root"));
+   else
+    i.putExtra("android.provider.extra.INITIAL_URI",
+     DocumentsContract.buildDocumentUri(
+      "com.android.externalstorage.documents","primary:Download"));}
   catch(Exception ignored){}
   try{startActivityForResult(i,54);}
-  catch(Exception e){toast(t("File Manager খোলা যায়নি",
-   "Could not open the file manager"));}}
- // Find (or create) MyGKMaster-backup.json inside the chosen tree.
- Uri backupFileInFolder(Uri tree)throws Exception{
-  String treeId=DocumentsContract.getTreeDocumentId(tree);
-  Uri children=DocumentsContract.buildChildDocumentsUriUsingTree(
-   tree,treeId);
-  try(Cursor c=getContentResolver().query(children,new String[]{
-    DocumentsContract.Document.COLUMN_DOCUMENT_ID,
-    OpenableColumns.DISPLAY_NAME},null,null,null)){
-   if(c!=null)while(c.moveToNext())
-    if("MyGKMaster-backup.json".equals(c.getString(1)))
-     return DocumentsContract.buildDocumentUriUsingTree(
-      tree,c.getString(0));}
-  Uri parent=DocumentsContract.buildDocumentUriUsingTree(tree,treeId);
-  return DocumentsContract.createDocument(getContentResolver(),parent,
-   "application/json","MyGKMaster-backup.json");}
+  catch(Exception e){toast(t("Folder বেছে নেওয়ার screen খোলা যায়নি",
+   "Could not open the folder picker"));}}
  interface BackupCb{void done(boolean ok);}
  void autoBackup(boolean force,BackupCb cb){
-  String folder=backupFolderUri();
-  if(folder.isEmpty()){if(cb!=null)cb.done(false);return;}
+  if(backupFolderUri().isEmpty()){if(cb!=null)cb.done(false);return;}
   if(!backupWriting.compareAndSet(false,true)){
    if(cb!=null)runOnUiThread(()->cb.done(false));return;}
   new Thread(()->{
-   boolean ok=false;
-   try{
-    String json=backupJson();
-    StringBuilder hb=new StringBuilder();
-    for(byte x:MessageDigest.getInstance("SHA-256")
-        .digest(json.getBytes(StandardCharsets.UTF_8)))
-     hb.append(String.format(Locale.US,"%02x",x));
-    String hash=hb.toString();
-    if(!force&&hash.equals(sp().getString("backup_last_hash",""))
-      &&sp().getLong("backup_last_ms",0)>0){ok=true;}
-    else{
-     Uri tree=Uri.parse(folder);
-     Uri file=null;
-     String savedFile=sp().getString("backup_file_uri","");
-     if(!savedFile.isEmpty()){
-      try{file=Uri.parse(savedFile);
-       // probe: a deleted/renamed file must not silently "succeed"
-       try(Cursor c=getContentResolver().query(file,
-         new String[]{OpenableColumns.DISPLAY_NAME},null,null,null)){
-        if(c==null||!c.moveToFirst())file=null;}}
-      catch(Exception e){file=null;}}
-     if(file==null)file=backupFileInFolder(tree);
-     if(file==null)throw new Exception("no backup file");
-     OutputStream o=null;
-     try{o=getContentResolver().openOutputStream(file,"wt");}
-     catch(Exception e){o=null;}
-     if(o==null)o=getContentResolver().openOutputStream(file,"w");
-     if(o==null)throw new Exception("cannot open backup file");
-     try{o.write(json.getBytes(StandardCharsets.UTF_8));o.flush();}
-     finally{o.close();}
-     sp().edit().putString("backup_file_uri",file.toString())
-      .putString("backup_last_hash",hash)
-      .putLong("backup_last_ms",System.currentTimeMillis())
-      .remove("backup_last_error_ms").apply();
-     ok=true;}
-   }catch(Exception e){
-    sp().edit().putLong("backup_last_error_ms",
-     System.currentTimeMillis()).apply();}
+   boolean ok=Backup.writeBackup(this,force);
    backupWriting.set(false);
-   final boolean fok=ok;
-   if(cb!=null)runOnUiThread(()->cb.done(fok));
+   if(cb!=null)runOnUiThread(()->cb.done(ok));
   },"auto-backup").start();}
  void backupMenu(){LinearLayout b=new LinearLayout(this);b.setOrientation(LinearLayout.VERTICAL);
   b.addView(tv(t("💾 Backup / Restore","💾 Backup / Restore"),18,TEXT,true));
@@ -7188,32 +7174,36 @@ public class MainActivity extends Activity{
   Runnable[] refreshStatus=new Runnable[1];
   refreshStatus[0]=()->{
    if(backupFolderUri().isEmpty())
-    status.setText(t("📁 Backup Folder বেছে নিন — File Manager বা Google Drive-এর যেকোনো folder। Folder বেছে নিলেই Automatic Backup সবসময় চালু থাকবে, MyGKMaster-backup.json ওই folder-এ নিজে নিজে update হবে।",
-     "📁 Choose a backup folder — any folder in your file manager or Google Drive. Once chosen, automatic backup is always on and MyGKMaster-backup.json in that folder updates by itself."));
+    status.setText(t("📁 Backup Folder বেছে নিন — File Manager বা Google Drive। একবার permission দিলেই প্রতিদিন রাত ৯:০০ pm (Asia/Dhaka) app বন্ধ থাকলেও silent Backup হবে (notification আসবে না), MyGKMaster-backup.json ওই folder-এ update হবে।",
+     "📁 Choose a backup folder — File Manager or Google Drive. Grant permission once and backup runs silently every night at 9:00 pm (Asia/Dhaka), even with the app closed (no notification), updating MyGKMaster-backup.json in that folder."));
    else{
     long last=sp().getLong("backup_last_ms",0);
     long err=sp().getLong("backup_last_error_ms",0);
-    status.setText(t("📁 Folder: ","📁 Folder: ")+backupFolderName()
-     +"\n"+t("✅ Automatic Backup: সবসময় চালু",
-       "✅ Automatic backup: always on")
-     +"\n"+(last>0?t("শেষ Backup: ","Last backup: ")
+    status.setText(backupKindLabel()+" • "+backupFolderName()
+     +"\n"+t("✅ Automatic Backup: প্রতিদিন রাত ৯:০০ pm (Asia/Dhaka), app বন্ধ থাকলেও, notification ছাড়া",
+       "✅ Automatic backup: every night 9:00 pm (Asia/Dhaka), even with the app closed, no notification")
+     +"\n"+(last>0?t("✅ শেষ সফল Backup: ","✅ Last successful backup: ")
         +Prefs.timeLabel(this,last)
        :t("এখনো Backup হয়নি","No backup yet"))
      +(!backupFolderWritable()
-        ?t("\n⚠️ Folder-এর permission নেই — Change Folder দিয়ে আবার বেছে নিন।",
-          "\n⚠️ Folder permission lost — choose it again with Change Folder.")
-       :err>last?t("\n⚠️ শেষ চেষ্টা ব্যর্থ হয়েছে — Refresh চাপুন বা Change Folder করুন।",
-          "\n⚠️ Last attempt failed — tap Refresh or Change Folder."):""));}};
+        ?t("\n⚠️ Folder-এর permission নেই — Change Folder দিয়ে আবার বেছে নিন, নাহলে রাত ৯টার Backup হবে না।",
+          "\n⚠️ Folder permission lost — choose it again with Change Folder, otherwise the 9:00 pm backup cannot run.")
+       :err>last?t("\n⚠️ শেষ চেষ্টা ব্যর্থ হয়েছে (","\n⚠️ Last attempt failed (")
+          +Prefs.timeLabel(this,err)
+          +t(") — Refresh চাপুন বা Change Folder করুন।",
+            ") — tap Refresh or Change Folder."):""));}};
   refreshStatus[0].run();b.addView(status);
   Dialog d=dialog(b);
   if(!hasFolder){
-   addBtn(b,t("📁 Backup Folder বেছে নিন","📁 Choose Backup Folder"),true,
-    ()->{d.dismiss();pickBackupFolder();});
+   addBtn(b,t("📁 File Manager-এর Folder বেছে নিন","📁 Choose File Manager Folder"),true,
+    ()->{d.dismiss();pickBackupFolder("file");});
+   addBtn(b,t("☁️ Google Drive-এর Folder বেছে নিন","☁️ Choose Google Drive Folder"),false,
+    ()->{d.dismiss();pickBackupFolder("drive");});
   }else{
    LinearLayout r=row();
    Button change=accentBtn(t("📁 Change Folder","📁 Change Folder"));
    change.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
-   change.setOnClickListener(v->{d.dismiss();pickBackupFolder();});
+   change.setOnClickListener(v->{d.dismiss();chooseBackupFolder();});
    r.addView(change);
    Button refresh=ghostBtn("🔄");
    refresh.setTextSize(17);
@@ -7237,45 +7227,24 @@ public class MainActivity extends Activity{
    Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);
    i.setType("*/*");try{startActivityForResult(i,52);}catch(Exception e){toast(t("Backup Restore খোলা যায়নি","Restore failed"));}});
   addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
- boolean isTransientKey(String k){
-  return k.startsWith("lock_")||k.startsWith("pending_")
-   ||k.startsWith("backup_")||k.startsWith("meta_")
-   ||k.startsWith("daily_notif_")||k.equals("daily_known_max_serial")
-   ||k.equals("daily_pending_notif")||k.equals("notif_deleted")
-   ||k.equals("p_photo")
-   ||k.startsWith("update_snooze")||k.equals("notified_version")
-   ||k.equals("last_update_attempt")||k.equals("last_update_check")
-   ||k.equals("next_update_alarm")||k.equals("bank_etag")
-   ||k.equals("daily_etag")||k.equals("bank_cache_appcode")
-   ||k.equals("daily_cache_appcode");}
- String backupJson(){try{JSONObject o=new JSONObject();
-  for(Map.Entry<String,?> e:sp().getAll().entrySet()){
-   if(isTransientKey(e.getKey()))continue;
-   if(e.getKey().equals("p_email")||e.getKey().equals("p_phone")
-     ||e.getKey().equals("p_district")||e.getKey().equals("p_bio")
-     ||e.getKey().startsWith("voice_"))continue;
-   Object v=e.getValue();
-   if(v instanceof String&&((String)v).length()>2*1024*1024)continue;
-   o.put(e.getKey(),v);}
-  return o.toString(1);}catch(Exception e){return "{}";}}
+ boolean isTransientKey(String k){return Backup.isTransientKey(k);}
+ String backupJson(){return Backup.backupJson(this);}
  void restoreJson(String s){try{
-  if(s==null||s.length()>5*1024*1024)throw new Exception("too large");
-  JSONObject o=new JSONObject(s);
-  if(o.length()>300)throw new Exception("too many keys");
-  // validate: must look like our backup, known keys with sane types only
+  // Engine validation first: size, shape, known keys, value types
+  // and checksum — a corrupt/foreign file is rejected untouched.
+  JSONObject o=Backup.validate(s);
   String[] longKeys={"points","last_day","member_since"};
   String[] intKeys={"played","answered","correct_total","best","perfect","streak",
    "accent","quiz_timer_secs","quiz_cut_per","model_count","model_cut_per","model_total_secs",
    "notif_ach_baseline","pdf_exports","weak_practice_done","daily_practice_done","revision_practice_done"};
   String[] boolKeys={"bn","sound","vibrate","notifications","auto_update","intro_done",
    "revision_reminders","revision_seeded_v1"};
-  int known=0;for(String k:longKeys)if(o.has(k))known++;
-  for(String k:intKeys)if(o.has(k))known++;for(String k:boolKeys)if(o.has(k))known++;
-  if(o.has("p_name")||o.has("cat_stats")||o.has("quiz_history"))known++;
-  if(known==0)throw new Exception("not a backup");
-  confirm(t("⬇️ Backup Restore করবেন?","⬇️ Restore this backup?"),
+  long btime=o.optLong("_backup_time",0);
+  confirmYesNo(t("⬇️ Backup Restore করবেন?","⬇️ Restore this backup?"),
    t("বর্তমান Points, Profile ও Record backup-এর তথ্য দিয়ে বদলে যাবে।",
-     "Current points, profile and records will be replaced by the backup."),
+     "Current points, profile and records will be replaced by the backup.")
+    +(btime>0?t("\nBackup-এর সময়: ","\nBackup time: ")
+      +Prefs.timeLabel(this,btime):""),
    ()->{try{
     // REPLACE, never merge: snapshot only device-local keys that a
     // backup must not touch (lock, pending update, etags, alarm and
@@ -7350,7 +7319,7 @@ public class MainActivity extends Activity{
     quizActive=false;stopTimer();practiceQ=null;practiceDailyId=null;
     hasResult=false;editDraft=null;cardFlipped=false;
     prefSetCache.clear();prefSetRaw.clear();scaffoldDirty=true;
-    Prefs.scheduleAll(this);
+    Prefs.scheduleAll(this); // includes the silent 9:00 pm backup
     toast(t("✅ Restore হয়েছে","✅ Restored"));show("home");
    }catch(Exception ex){toast(t("Backup file ঠিক নয়","Invalid backup file"));}});
  }catch(Exception e){toast(t("Backup file ঠিক নয়","Invalid backup file"));}}
@@ -7390,8 +7359,12 @@ public class MainActivity extends Activity{
      try{getContentResolver().releasePersistableUriPermission(
       Uri.parse(old),flags);}catch(Exception ignored){}
     sp().edit().putString("backup_folder_uri",tree.toString())
+     .putString("backup_folder_kind",
+      sp().getString("backup_folder_kind_pending","file"))
+     .remove("backup_folder_kind_pending")
      .remove("backup_file_uri").remove("backup_last_hash")
      .remove("backup_last_error_ms").apply();
+    Prefs.scheduleBackup(this);
     toast(t("📁 Folder বেছে নেওয়া হয়েছে — Automatic Backup চালু ✅",
      "📁 Folder chosen — automatic backup is on ✅"));
     autoBackup(true,ok->{toast(ok
