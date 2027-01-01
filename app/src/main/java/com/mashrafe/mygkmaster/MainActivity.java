@@ -7122,9 +7122,63 @@ public class MainActivity extends Activity{
    if(perm.getUri().toString().equals(u)&&perm.isWritePermission())
     return true;
   return false;}
+ static final String DRIVE_AUTHORITY=
+  "com.google.android.apps.docs.storage";
+ static final String DRIVE_PACKAGE="com.google.android.apps.docs";
+ boolean isDriveTree(Uri u){
+  return u!=null&&DRIVE_AUTHORITY.equals(u.getAuthority());}
  String backupKindLabel(){
+  // Truth from the saved folder's authority, never the tapped
+  // button: a local folder can never be labelled Google Drive.
+  String u=backupFolderUri();
+  if(!u.isEmpty())return isDriveTree(Uri.parse(u))
+   ?"☁️ Google Drive":"📁 File Manager";
   return "drive".equals(sp().getString("backup_folder_kind",""))
    ?"☁️ Google Drive":"📁 File Manager";}
+ /** Initial location for the Drive picker. The old code passed a
+  *  document URI with document id "root", which is not a Drive
+  *  document (Drive ids look like "acc=1;doc=..."), so DocumentsUI
+  *  could not locate it and fell back to the last local folder —
+  *  the File Manager. Correct forms, best first: (1) a Drive tree
+  *  the user already granted, (2) the Drive root URI read from the
+  *  provider's roots (usually blocked by MANAGE_DOCUMENTS, hence
+  *  try/catch), (3) the Drive account root URI "acc=1", which
+  *  DocumentsUI loadRoot() resolves to the Drive root. */
+ Uri driveInitialUri(){
+  try{for(android.content.UriPermission p:
+       getContentResolver().getPersistedUriPermissions())
+   if(p.isWritePermission()&&isDriveTree(p.getUri()))
+    return p.getUri();}catch(Exception ignored){}
+  try(Cursor c=getContentResolver().query(
+    DocumentsContract.buildRootsUri(DRIVE_AUTHORITY),
+    new String[]{DocumentsContract.Root.COLUMN_ROOT_ID,
+     DocumentsContract.Root.COLUMN_FLAGS,
+     DocumentsContract.Root.COLUMN_TITLE},null,null,null)){
+   if(c!=null){String first=null;
+    while(c.moveToNext()){String rootId=c.getString(0);
+     if(rootId==null||rootId.isEmpty())continue;
+     if(first==null)first=rootId;
+     int flags=c.isNull(1)?0:c.getInt(1);
+     if((flags&DocumentsContract.Root.FLAG_SUPPORTS_CREATE)!=0)
+      return DocumentsContract.buildRootUri(DRIVE_AUTHORITY,rootId);}
+    if(first!=null)
+     return DocumentsContract.buildRootUri(DRIVE_AUTHORITY,first);}}
+  catch(Exception ignored){} // MANAGE_DOCUMENTS: roots not readable
+  return DocumentsContract.buildRootUri(DRIVE_AUTHORITY,"acc=1");}
+ Uri fileInitialUri(){
+  try{for(android.content.UriPermission p:
+       getContentResolver().getPersistedUriPermissions())
+   if(p.isWritePermission()&&!isDriveTree(p.getUri())
+     &&"com.android.externalstorage.documents"
+       .equals(p.getUri().getAuthority()))
+    return p.getUri();}catch(Exception ignored){}
+  // Documents, not Download: Android 11+ blocks selecting the
+  // Download folder itself as a tree, which only confuses.
+  return DocumentsContract.buildDocumentUri(
+   "com.android.externalstorage.documents","primary:Documents");}
+ boolean driveAppInstalled(){
+  try{getPackageManager().getPackageInfo(DRIVE_PACKAGE,0);
+   return true;}catch(Exception e){return false;}}
  void chooseBackupFolder(){
   LinearLayout b=new LinearLayout(this);b.setOrientation(LinearLayout.VERTICAL);
   b.addView(tv(t("📁 Backup Folder কোথায় রাখবেন?","📁 Where should the backup folder be?"),18,TEXT,true));
@@ -7138,22 +7192,25 @@ public class MainActivity extends Activity{
    ()->{d.dismiss();pickBackupFolder("drive");});
   addBtn(b,t("✕ বাতিল (Cancel)","✕ Cancel"),false,d::dismiss);d.show();}
  void pickBackupFolder(String kind){
+  boolean drive="drive".equals(kind);
+  if(drive&&!driveAppInstalled()){
+   // Never silently open the File Manager instead of Drive.
+   toast(t("☁️ Google Drive app পাওয়া যায়নি — Drive app install করে sign in করে আবার চেষ্টা করুন",
+    "☁️ Google Drive app not found — install Drive, sign in, then try again"));
+   return;}
   sp().edit().putString("backup_folder_kind_pending",kind).apply();
   Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
   i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
    |Intent.FLAG_GRANT_WRITE_URI_PERMISSION
    |Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
    |Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
-  try{
-   if("drive".equals(kind))
-    i.putExtra("android.provider.extra.INITIAL_URI",
-     DocumentsContract.buildDocumentUri(
-      "com.google.android.apps.docs.storage","root"));
-   else
-    i.putExtra("android.provider.extra.INITIAL_URI",
-     DocumentsContract.buildDocumentUri(
-      "com.android.externalstorage.documents","primary:Download"));}
+  // Show every root (internal storage + Drive) in the picker menu.
+  i.putExtra("android.provider.extra.SHOW_ADVANCED",true);
+  try{i.putExtra(DocumentsContract.EXTRA_INITIAL_URI,
+    drive?driveInitialUri():fileInitialUri());}
   catch(Exception ignored){}
+  if(drive)toast(t("☁️ Google Drive খুলছে — Drive-এর folder বেছে \"Use this folder\" চাপুন। Drive না দেখালে উপরের ☰ menu থেকে Google Drive বেছে নিন।",
+   "☁️ Opening Google Drive — pick a Drive folder and tap \"Use this folder\". If Drive is not shown, choose Google Drive from the ☰ menu."));
   try{startActivityForResult(i,54);}
   catch(Exception e){toast(t("Folder বেছে নেওয়ার screen খোলা যায়নি",
    "Could not open the folder picker"));}}
@@ -7349,6 +7406,16 @@ public class MainActivity extends Activity{
     toast(t("✅ PDF Note Download হয়েছে","✅ PDF notes downloaded"));}
    else if(req==54&&data.getData()!=null){
     Uri tree=data.getData();
+    // Drive was tapped but a local (File Manager) folder came
+    // back: never save it as a Drive backup. Explain and offer
+    // to reopen Drive instead of silently backing up locally.
+    if("drive".equals(sp().getString(
+        "backup_folder_kind_pending",""))&&!isDriveTree(tree)){
+     confirmYesNo(t("☁️ এটা Google Drive নয়","☁️ This is not Google Drive"),
+      t("আপনি File Manager-এর folder বেছেছেন, Google Drive-এর নয় — তাই এটা save করা হয়নি। আবার খুলে উপরের ☰ menu থেকে Google Drive বেছে, Drive-এর folder-এ \"Use this folder\" চাপুন।",
+       "You picked a File Manager folder, not a Google Drive folder — so it was not saved. Open again, choose Google Drive from the ☰ menu, then tap \"Use this folder\" on a Drive folder."),
+      ()->pickBackupFolder("drive"));
+     return;}
     int flags=Intent.FLAG_GRANT_READ_URI_PERMISSION
      |Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
     try{getContentResolver().takePersistableUriPermission(tree,flags);}
@@ -7360,7 +7427,7 @@ public class MainActivity extends Activity{
       Uri.parse(old),flags);}catch(Exception ignored){}
     sp().edit().putString("backup_folder_uri",tree.toString())
      .putString("backup_folder_kind",
-      sp().getString("backup_folder_kind_pending","file"))
+      isDriveTree(tree)?"drive":"file")
      .remove("backup_folder_kind_pending")
      .remove("backup_file_uri").remove("backup_last_hash")
      .remove("backup_last_error_ms").apply();
