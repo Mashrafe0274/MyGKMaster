@@ -6872,12 +6872,9 @@ public class MainActivity extends Activity{
    "https://github.com/Mashrafe0274/MyWeatherApp/releases/latest/download/MyWeatherApp.apk",false));
   promoRow(b,promoCard("8","My Calculator Pro","Fast, exact, professional.",
    "Open Now",R.drawable.promo_calculator_pro,
-   "https://github.com/Mashrafe0274/MyCalculatorPro/releases/latest/download/MyCalculatorPro.apk",false),promoCard("9","My Theme","Dark wallpapers, themes and fonts.",
-   "Open Now",R.drawable.promo_theme,
-   "https://github.com/Mashrafe0274/MyTheme/releases/latest/download/MyTheme.apk",false));
-  promoRow(b,promoCard("10","My Ramadan","Sehri, Iftar, Quran and dua.",
+   "https://github.com/Mashrafe0274/MyCalculatorPro/releases/latest/download/MyCalculatorPro.apk",false),promoCard("9","My Ramadan","Sehri, Iftar, Quran and dua.",
    "Open Now",R.drawable.promo_ramadan,
-   "https://github.com/Mashrafe0274/MyRamadan/releases/latest/download/MyRamadan.apk",false),null);
+   "https://github.com/Mashrafe0274/MyRamadan/releases/latest/download/MyRamadan.apk",false));
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
  void bugReport(){String body=t("আসসালামু আলাইকুম,\n\nBug-টা কী: \nকোন screen-এ: \n\n---\nApp: My GK Master v",
    "Assalamu alaikum,\n\nBug: \nScreen: \n\n---\nApp: My GK Master v")+UpdateChecker.currentVersion(this);

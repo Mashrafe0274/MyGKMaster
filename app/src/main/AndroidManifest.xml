@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.mashrafe.mygkmaster" android:versionCode="37" android:versionName="4.6">
+    package="com.mashrafe.mygkmaster" android:versionCode="38" android:versionName="4.7">
     <queries><package android:name="com.google.android.apps.docs"/></queries>
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
