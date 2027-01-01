@@ -12,7 +12,7 @@ new day's batch is added on top continuing the serial (sync assigns the
 next serials to items without one, in date order — never renumber old
 items, never reuse a serial). Display order is DATE descending, then serial descending within the date (strict; serial alone must never reorder dates). Standing rule: every daily item automatically enters its own category MCQ pool (MCQ/Model Test/exam/search/statistics) via sync and in-app merge; never ask again.
 Backfill 2010 -> 2026-12-30 9:00 am continues in verified batches."""
-import json, pathlib, sys, collections
+import json, pathlib, sys, collections, datetime
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DAILY = ROOT / "daily-updates.json"
 ASSETS = ROOT / "app/src/main/assets/daily-updates.json"
@@ -96,6 +96,13 @@ def sync():
         d.clear(); d["id"] = items[0][1]; d["serial"] = nxt
         for k, v in items[1:]:
             d[k] = v
+    # Monotonic version (Dhaka timestamp): the app compares it to
+    # decide bundled-vs-cache, so it MUST rise on every sync —
+    # a constant version let a stale cache/bundle win after updates.
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=6)))
+    data["version"] = max(int(data.get("version", 0)) + 1,
+                          int(now.strftime("%Y%m%d%H%M")))
+    data["updated"] = now.strftime("%Y-%m-%d")
     data["items"] = sorted(data["items"],
                            key=lambda d: (d["date"], d["serial"], d["id"]),
                            reverse=True)
@@ -120,6 +127,9 @@ def sync():
             bank["questions"].append(q); added += 1
         by_qbn[d["qBn"].strip()] = existing or q
         by_qen[d["qEn"].strip().lower()] = existing or q
+    bank["version"] = max(int(bank.get("version", 0)) + 1,
+                          int(now.strftime("%Y%m%d%H%M")))
+    bank["updated"] = now.strftime("%Y-%m-%d")
     btext = json.dumps(bank, ensure_ascii=False, indent=1)
     BANK.write_text(btext + "\n", encoding="utf-8")
     BANK_ASSETS.write_text(btext + "\n", encoding="utf-8")

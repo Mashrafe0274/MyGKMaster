@@ -174,15 +174,23 @@ public class Receivers{
   SharedPreferences sp=Prefs.sp(app);
   File tmp=new File(app.getFilesDir(),"daily_bg_tmp.json");
   try{
-   HttpURLConnection c=(HttpURLConnection)new URL(
-    "https://raw.githubusercontent.com/Mashrafe0274/MyGKMaster/main/daily-updates.json")
-    .openConnection();
-   c.setConnectTimeout(8000);c.setReadTimeout(20000);
-   c.setRequestProperty("User-Agent","MyGKMaster");
-   String etag=sp.getString("daily_etag","");
-   if(!etag.isEmpty())c.setRequestProperty("If-None-Match",etag);
-   int code=c.getResponseCode();
-   if(code==304)return;
+   HttpURLConnection c=null;int code=0;
+   for(int attempt=0;attempt<2;attempt++){
+    c=(HttpURLConnection)new URL(
+     "https://raw.githubusercontent.com/Mashrafe0274/MyGKMaster/main/daily-updates.json")
+     .openConnection();
+    c.setConnectTimeout(8000);c.setReadTimeout(20000);
+    c.setUseCaches(false);
+    c.setRequestProperty("User-Agent","MyGKMaster");
+    c.setRequestProperty("Cache-Control","no-cache");
+    String etag=attempt==0?sp.getString("daily_etag",""):"";
+    File cacheF=new File(app.getFilesDir(),"daily_cache.json");
+    if(!etag.isEmpty()&&cacheF.isFile()&&cacheF.length()>0)
+     c.setRequestProperty("If-None-Match",etag);
+    code=c.getResponseCode();
+    if(code==304&&cacheF.isFile()&&cacheF.length()>0)return;
+    if(code==304){sp.edit().remove("daily_etag").commit();continue;}
+    break;}
    if(code!=200)return;
    InputStream in=c.getInputStream();
    FileOutputStream o=new FileOutputStream(tmp);
@@ -222,13 +230,16 @@ public class Receivers{
    r.endObject();r.close();
    if(count==0||maxSerial<known){tmp.delete();return;} // regressed body
    File cache=new File(app.getFilesDir(),"daily_cache.json");
-   if(tmp.renameTo(cache)){
+   boolean moved=tmp.renameTo(cache);
+   if(!moved){cache.delete();moved=tmp.renameTo(cache);}
+   if(moved){
     SharedPreferences.Editor e=sp.edit();
     try{e.putInt("daily_cache_appcode",app.getPackageManager()
       .getPackageInfo(app.getPackageName(),0).versionCode);}
     catch(Exception ignored){}
     String ne=c.getHeaderField("ETag");
-    if(ne!=null)e.putString("daily_etag",ne);
+    if(ne!=null&&!ne.isEmpty())e.putString("daily_etag",ne);
+    else e.remove("daily_etag");
     e.commit();}
    if(!knownSet){
     // First run: seed only — bundled/backfill items never spam.

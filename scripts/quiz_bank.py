@@ -86,7 +86,11 @@ def main():
             bank["questions"].append(q)
             seen_en.add(q["qEn"].strip().lower()); seen_bn.add(q["qBn"].strip())
             added += 1
-        bank["updated"] = datetime.date.today().isoformat()
+        now = datetime.datetime.now(
+            datetime.timezone(datetime.timedelta(hours=6)))
+        bank["version"] = max(int(bank.get("version", 0)) + 1,
+                              int(now.strftime("%Y%m%d%H%M")))
+        bank["updated"] = now.strftime("%Y-%m-%d")
         text = json.dumps(bank, ensure_ascii=False, indent=1) + "\n"
         BANK.write_text(text, encoding="utf-8")
         (ROOT / "app/src/main/assets/quiz-bank.json").write_text(text, encoding="utf-8")
