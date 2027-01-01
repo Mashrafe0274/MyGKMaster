@@ -982172,7 +982172,427 @@
    "year": 2026,
    "source": "Yearly Written Job Solution 2026 (Job Solutions)",
    "gold": false
+  },
+  {
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "qBn": "গণতান্ত্রিক প্রজাতন্ত্র কঙ্গোতে মানবিক বিরতি কতদিনের জন্য কার্যকর হয়?",
+   "qEn": "For how long did the humanitarian pause in DR Congo take effect?",
+   "bn": [
+    "এক মাস",
+    "এক সপ্তাহ",
+    "তিন মাস",
+    "ছয় মাস"
+   ],
+   "en": [
+    "One month",
+    "One week",
+    "Three months",
+    "Six months"
+   ],
+   "exp": "সরকার ও ফ্রন্ট ফর দ্য রিফাউন্ডেশন অব দ্য নেশনের চুক্তিতে ৩১ ডিসেম্বর রাত ১০টা থেকে এক মাসের বিরতি শুরু হয়, সম্মতিতে বাড়ানো যাবে।\nSource: Reuters / US State Department joint statement",
+   "expEn": "Under the government-FRN agreement the pause began at 10:00 pm on 31 Dec for one month, renewable by agreement."
+  },
+  {
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "qBn": "৩১ ডিসেম্বর ২০২৬ জাতিসংঘে যুক্তরাষ্ট্রের ভারপ্রাপ্ত রাষ্ট্রদূত নিয়োগ পান কে?",
+   "qEn": "Who was appointed acting US ambassador to the United Nations on 31 Dec 2026?",
+   "bn": [
+    "লি জেলডিন",
+    "মাইক ওয়াল্টজ",
+    "মার্কো রুবিও",
+    "এলিস স্টেফানিক"
+   ],
+   "en": [
+    "Lee Zeldin",
+    "Mike Waltz",
+    "Marco Rubio",
+    "Elise Stefanik"
+   ],
+   "exp": "পরিবেশ সুরক্ষা সংস্থা EPA-এর প্রশাসক লি জেলডিন মাইক ওয়াল্টজের স্থলাভিষিক্ত হন, EPA-র দায়িত্বও বজায় রাখবেন।\nSource: Reuters / EPA",
+   "expEn": "EPA Administrator Lee Zeldin succeeded Mike Waltz while keeping his EPA role."
+  },
+  {
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "qBn": "লেবাননে জাতিসংঘ শান্তিরক্ষী বাহিনী UNIFIL কোন সালে প্রতিষ্ঠিত হয়েছিল?",
+   "qEn": "In which year was the UN peacekeeping force UNIFIL in Lebanon established?",
+   "bn": [
+    "১৯৭৮ সালে",
+    "১৯৮২ সালে",
+    "২০০০ সালে",
+    "২০০৬ সালে"
+   ],
+   "en": [
+    "1978",
+    "1982",
+    "2000",
+    "2006"
+   ],
+   "exp": "৩১ ডিসেম্বর ২০২৬ প্রায় ৪৮ বছর পর UNIFIL-এর ম্যান্ডেট শেষ হয়; ২০২৭ সালজুড়ে প্রত্যাহার চলবে।\nSource: UN Security Council press release",
+   "expEn": "UNIFIL's mandate ended on 31 Dec 2026 after about 48 years; withdrawal will run through 2027."
+  },
+  {
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "qBn": "৩১ ডিসেম্বর ২০২৬ বিগ ব্যাশে মেলবোর্ন স্টার্সকে কত রানে হারায় অ্যাডিলেড স্ট্রাইকার্স?",
+   "qEn": "By how many runs did Adelaide Strikers beat Melbourne Stars in the Big Bash on 31 Dec 2026?",
+   "bn": [
+    "৬৪ রানে",
+    "৫৪ রানে",
+    "৭৪ রানে",
+    "৬ উইকেটে"
+   ],
+   "en": [
+    "64 runs",
+    "54 runs",
+    "74 runs",
+    "6 wickets"
+   ],
+   "exp": "অ্যাডিলেডের ১৬৭/৫-এর জবাবে মেলবোর্ন স্টার্স ১৭.৪ ওভারে ১০৩ রানে অলআউট হয়।\nSource: Sportradar match report",
+   "expEn": "Chasing Adelaide's 167/5, Melbourne Stars were bowled out for 103 in 17.4 overs."
+  },
+  {
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "qBn": "রিচার্ড হ্যাডলির পর নিউজিল্যান্ডের দ্বিতীয় ক্রিকেটার হিসেবে নাইটহুড পান কে?",
+   "qEn": "Who became the second New Zealand cricketer after Richard Hadlee to be knighted?",
+   "bn": [
+    "কেন উইলিয়ামসন",
+    "রস টেলর",
+    "ব্রেন্ডন ম্যাককালাম",
+    "টিম সাউদি"
+   ],
+   "en": [
+    "Kane Williamson",
+    "Ross Taylor",
+    "Brendon McCullum",
+    "Tim Southee"
+   ],
+   "exp": "২০২৭ নববর্ষ সম্মাননায় তিনি নিউজিল্যান্ড অর্ডার অব মেরিটের নাইট কম্প্যানিয়ন হন; টেস্টে তার রান ৯,৫১৫।\nSource: ESPNcricinfo / The Hindu",
+   "expEn": "He was made a Knight Companion of the New Zealand Order of Merit in the 2027 New Year Honours; he scored 9,515 Test runs."
+  },
+  {
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "qBn": "লস অ্যাঞ্জেলেস ২০২৮ অলিম্পিকে পুরুষ ক্রিকেটের শেষ দল নির্ধারণের বাছাইপর্ব কোথায় হবে?",
+   "qEn": "Where will the qualifier for the last men's cricket team at Los Angeles 2028 be held?",
+   "bn": [
+    "বাংলাদেশে",
+    "যুক্তরাষ্ট্রে",
+    "ভারতে",
+    "শ্রীলঙ্কায়"
+   ],
+   "en": [
+    "In Bangladesh",
+    "In the USA",
+    "In India",
+    "In Sri Lanka"
+   ],
+   "exp": "ICC জানায়, ২০২৮ সালের ৫–১৩ ফেব্রুয়ারি আট দলের বাছাই বাংলাদেশে হবে; সরাসরি উঠেছে ভারত, অস্ট্রেলিয়া, দক্ষিণ আফ্রিকা, গ্রেট ব্রিটেন ও স্বাগতিক যুক্তরাষ্ট্র।\nSource: ICC",
+   "expEn": "ICC said the eight-team qualifier will be in Bangladesh on 5-13 Feb 2028; India, Australia, South Africa, Great Britain and hosts USA qualified directly."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "ইংরেজি নববর্ষ ২০২৭ উদ্‌যাপনে ঢাকায় অতিরিক্ত কত পুলিশ মোতায়েন করে ডিএমপি?",
+   "qEn": "How many additional police did DMP deploy in Dhaka for English New Year 2027?",
+   "bn": [
+    "৬,১৮৩ জন",
+    "৫,১৮৩ জন",
+    "৭,১৮৩ জন",
+    "৬,৮১৩ জন"
+   ],
+   "en": [
+    "6,183",
+    "5,183",
+    "7,183",
+    "6,813"
+   ],
+   "exp": "৩১ ডিসেম্বর ডিএমপি কমিশনার মোসলেহ উদ্দিন আহমেদ এ তথ্য জানান; ঢাকায় আতশবাজি, পটকা ও ফানুস নিষিদ্ধ করা হয়।\nSource: TBS",
+   "expEn": "DMP Commissioner Mosleh Uddin Ahmed announced it on 31 Dec; fireworks, firecrackers and sky lanterns were banned in Dhaka."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "২০২৬-২৭ অর্থবছরের প্রথম ছয় মাসে (৩০ ডিসেম্বর পর্যন্ত) প্রবাসী আয় কত আসে?",
+   "qEn": "How much remittance arrived in the first six months of FY2026-27 up to 30 December?",
+   "bn": [
+    "১৬.৮১ বিলিয়ন ডলার",
+    "১৪.৪১ বিলিয়ন ডলার",
+    "১৮.৬১ বিলিয়ন ডলার",
+    "৩৫.৫৯ বিলিয়ন ডলার"
+   ],
+   "en": [
+    "$16.81 billion",
+    "$14.41 billion",
+    "$18.61 billion",
+    "$35.59 billion"
+   ],
+   "exp": "আগের বছরের একই সময়ের তুলনায় ৩.৬ শতাংশ বেশি, যদিও ডিসেম্বরে আয় ২৪.৯ শতাংশ কমে ২.৪০ বিলিয়ন ডলার হয়।\nSource: Bangladesh Bank data via UNB",
+   "expEn": "It was 3.6% higher year on year, though December inflow fell 24.9% to $2.40 billion."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "বাংলাদেশ ব্যাংকের মুদ্রানীতি অনুযায়ী ২০২৬ সালের নভেম্বরে মূল্যস্ফীতি কত ছিল?",
+   "qEn": "According to Bangladesh Bank's monetary policy, what was inflation in November 2026?",
+   "bn": [
+    "৭.৯৭ শতাংশ",
+    "৯.১৬ শতাংশ",
+    "৮.৯৭ শতাংশ",
+    "৬.৯৭ শতাংশ"
+   ],
+   "en": [
+    "7.97%",
+    "9.16%",
+    "8.97%",
+    "6.97%"
+   ],
+   "exp": "জুনের ৯.১৬ শতাংশ থেকে কমে নভেম্বরে ৭.৯৭ শতাংশ হয়, যা ২০২২ সালের জুলাইয়ের পর সর্বনিম্ন।\nSource: Bangladesh Bank MPS via BSS",
+   "expEn": "It fell from 9.16% in June to 7.97% in November, the lowest since July 2022."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "আগামী দুই মাসে বিশেষ বিসিএসের মাধ্যমে কতজন চিকিৎসক নিয়োগের কথা জানান স্বাস্থ্যমন্ত্রী?",
+   "qEn": "How many doctors did the health minister say would be recruited through a special BCS in two months?",
+   "bn": [
+    "৫,৮৩৫ জন",
+    "৪,৮৩৫ জন",
+    "৬,৮৩৫ জন",
+    "৫,৩৮৫ জন"
+   ],
+   "en": [
+    "5,835",
+    "4,835",
+    "6,835",
+    "5,385"
+   ],
+   "exp": "৩১ ডিসেম্বর ২০২৬ স্বাস্থ্যমন্ত্রী সরদার মো. সাখাওয়াত হোসেন আরও জানান, প্রতিটি উপজেলা স্বাস্থ্য কমপ্লেক্স ১৫১ শয্যায় উন্নীত করা হবে।\nSource: TBS / Dhaka Tribune",
+   "expEn": "On 31 Dec 2026 minister Sardar Md Sakhawat Husain also said every upazila health complex would be upgraded to 151 beds."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "২০২৭ সালের জুনের মধ্যে কত পরিবারকে ফ্যামিলি কার্ডের আওতায় আনার লক্ষ্য সরকারের?",
+   "qEn": "How many families does the government aim to bring under Family Card by June 2027?",
+   "bn": [
+    "৭০ লাখ",
+    "৪২ লাখ",
+    "৫০ লাখ",
+    "১ কোটি"
+   ],
+   "en": [
+    "7 million",
+    "4.2 million",
+    "5 million",
+    "10 million"
+   ],
+   "exp": "৩১ ডিসেম্বর কক্সবাজারে সমাজকল্যাণমন্ত্রী ডা. এজেডএম জাহিদ হোসেন জানান, একই সময়ে ৪২ লাখ কৃষক কৃষক কার্ড পাবেন।\nSource: TBS",
+   "expEn": "On 31 Dec in Cox's Bazar, minister Dr AZM Zahid Hossain said 4.2 million farmers would also get Farmer Card by then."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "বাংলাদেশের ইতিহাসে প্রথমবার কোন ব্যাংক বন্ধ ও অবসায়নের সিদ্ধান্ত নেয় বাংলাদেশ ব্যাংক?",
+   "qEn": "Which bank did Bangladesh Bank decide to close and liquidate for the first time in the country's history?",
+   "bn": [
+    "পদ্মা ব্যাংক",
+    "ন্যাশনাল ব্যাংক",
+    "বেসিক ব্যাংক",
+    "জনতা ব্যাংক"
+   ],
+   "en": [
+    "Padma Bank",
+    "National Bank",
+    "BASIC Bank",
+    "Janata Bank"
+   ],
+   "exp": "৩১ ডিসেম্বর ২০২৬ গভর্নর মো. মোস্তাকুর রহমান সিদ্ধান্ত জানান; সাবেক ফার্মার্স ব্যাংকের প্রায় ৮৯% ঋণ খেলাপি হয়েছিল।\nSource: bdnews24",
+   "expEn": "Governor Md Mostaqur Rahman announced it on 31 Dec 2026; about 89% of the former Farmers Bank's loans were non-performing."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "২০২৭ সালের জানুয়ারিতে প্রতি লিটার ডিজেলের দাম কত রাখা হয়?",
+   "qEn": "What diesel price per litre was kept for January 2027?",
+   "bn": [
+    "১৩৫ টাকা",
+    "১২৫ টাকা",
+    "১৪৫ টাকা",
+    "১৫৫ টাকা"
+   ],
+   "en": [
+    "Tk 135",
+    "Tk 125",
+    "Tk 145",
+    "Tk 155"
+   ],
+   "exp": "জ্বালানি ও খনিজ সম্পদ বিভাগের ৩১ ডিসেম্বরের বিজ্ঞপ্তিতে অকটেন ১৬৫, পেট্রোল ১৬০ ও কেরোসিন ১৫৫ টাকা লিটার অপরিবর্তিত রাখা হয়।\nSource: Energy Division via TBS",
+   "expEn": "The 31 Dec notice kept octane at Tk 165, petrol Tk 160 and kerosene Tk 155 per litre."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "২০২৬-২৭ করবর্ষের আয়কর রিটার্ন জরিমানা ছাড়া কত তারিখ পর্যন্ত জমা দেওয়া যাবে?",
+   "qEn": "Until when can FY2026-27 income tax returns be filed without penalty?",
+   "bn": [
+    "৩১ জানুয়ারি ২০২৭",
+    "৩১ ডিসেম্বর ২০২৬",
+    "১৫ জানুয়ারি ২০২৭",
+    "২৮ ফেব্রুয়ারি ২০২৭"
+   ],
+   "en": [
+    "31 January 2027",
+    "31 December 2026",
+    "15 January 2027",
+    "28 February 2027"
+   ],
+   "exp": "৩১ ডিসেম্বর ২০২৬ এনবিআর এক মাস সময় বাড়ায়; বর্ধিত সময়ে রিটার্ন দিলে অতিরিক্ত কর প্রযোজ্য হবে না।\nSource: NBR order via Desh TV",
+   "expEn": "NBR extended the deadline by one month on 31 Dec 2026, with no additional tax within the extended period."
+  },
+  {
+   "catBn": "প্রযুক্তি",
+   "catEn": "Technology",
+   "qBn": "আলিবাবার Qwen-Audio-4-এর পোস্ট-ট্রেনিংয়ে আংশিকভাবে কোন নিজস্ব AI চিপ ব্যবহার করা হয়?",
+   "qEn": "Which in-house AI chip was partly used in post-training Alibaba's Qwen-Audio-4?",
+   "bn": [
+    "ঝেনউ ৮১০",
+    "অ্যাসেন্ড ৯১০",
+    "কুনলুন",
+    "ক্যামব্রিকন"
+   ],
+   "en": [
+    "Zhenwu 810",
+    "Ascend 910",
+    "Kunlun",
+    "Cambricon"
+   ],
+   "exp": "৩০ ডিসেম্বর ২০২৬ প্রকাশিত তিনটি ভয়েস মডেলের (Live, TTS, ASR) পোস্ট-ট্রেনিংয়ের অংশ হয় T-Head-এর ঝেনউ ৮১০ চিপে; TTS ১৩৮ ভাষা ও ASR ১৫৩ ভাষা সমর্থন করে।\nSource: TechNode via EastFrontier reports",
+   "expEn": "Part of post-training the three voice models released 30 Dec 2026 ran on T-Head's Zhenwu 810; TTS covers 138 languages and ASR 153."
+  },
+  {
+   "catBn": "সাধারণ",
+   "catEn": "General",
+   "qBn": "ওয়ালেস অ্যান্ড গ্রোমিটের স্রষ্টা হিসেবে ২০২৭ নববর্ষ সম্মাননায় নাইটহুড পান কে?",
+   "qEn": "Who was knighted in the 2027 New Year Honours as creator of Wallace and Gromit?",
+   "bn": [
+    "নিক পার্ক",
+    "শন দ্য শিপ",
+    "রিচার্ড গোলেজোভস্কি",
+    "পিটার লর্ড"
+   ],
+   "en": [
+    "Nick Park",
+    "Shaun the Sheep",
+    "Richard Goleszowski",
+    "Peter Lord"
+   ],
+   "exp": "চারবার অস্কারজয়ী অ্যানিমেটর নিক পার্ক অ্যানিমেশন, সৃজনশীল শিল্প ও দাতব্য কাজের জন্য নাইট ব্যাচেলর হন; তালিকায় মোট ১,১৭১ জন ছিলেন।\nSource: Channel News Asia / AFP",
+   "expEn": "Four-time Oscar winner Nick Park became a Knight Bachelor for animation, creative industries and charity; 1,171 people were honoured."
+  },
+  {
+   "catBn": "সাহিত্য",
+   "catEn": "Literature",
+   "qBn": "‘মাই ফ্যামিলি'স রোল ইন দ্য ওয়ার্ল্ড রেভল্যুশন’ উপন্যাসের লেখক কে?",
+   "qEn": "Who wrote the novel 'My Family's Role in the World Revolution'?",
+   "bn": [
+    "বোরা চোসিচ",
+    "ইভো আন্দ্রিচ",
+    "মিলোরাদ পাভিচ",
+    "দানিলো কিশ"
+   ],
+   "en": [
+    "Bora Cosic",
+    "Ivo Andric",
+    "Milorad Pavic",
+    "Danilo Kis"
+   ],
+   "exp": "সার্বীয়-ক্রোয়েশীয় ঔপন্যাসিক বোরা চোসিচ ৩০ ডিসেম্বর ২০২৬ জাগরেবে ৯৪ বছর বয়সে মারা যান; ১৯৬৯ সালের উপন্যাসটি NIN পুরস্কার পেয়েছিল।\nSource: Vreme / Nova reports",
+   "expEn": "Serbian-Croatian novelist Bora Cosic died in Zagreb on 30 Dec 2026 aged 94; his 1969 novel won the NIN Award."
+  },
+  {
+   "catBn": "ইতিহাস",
+   "catEn": "History",
+   "qBn": "মুক্তিযুদ্ধে সেক্টর ২-এর অধীনে বাংলাদেশ ফিল্ড হাসপাতালের কমান্ডিং অফিসার ছিলেন কে?",
+   "qEn": "Who commanded the Bangladesh Field Hospital under Sector 2 in the Liberation War?",
+   "bn": [
+    "ক্যাপ্টেন ডা. সিতারা বেগম",
+    "ক্যাপ্টেন ডা. সেতারা মুসা",
+    "মেজর ডা. আখতারুজ্জামান",
+    "ক্যাপ্টেন ডা. রফিকুল ইসলাম"
+   ],
+   "en": [
+    "Captain Dr Sitara Begum",
+    "Captain Dr Setara Musa",
+    "Major Dr Akhtaruzzaman",
+    "Captain Dr Rafiqul Islam"
+   ],
+   "exp": "বীর প্রতীক ক্যাপ্টেন (অব.) ডা. সিতারা বেগম ২৯ ডিসেম্বর ২০২৬ ওয়াশিংটনে ৮০ বছর বয়সে মারা যান; তিনি ৪৮০ শয্যার হাসপাতালটির দায়িত্বে ছিলেন।\nSource: TBS / bdnews24",
+   "expEn": "Bir Protik Captain (retd) Dr Sitara Begum died in Washington on 29 Dec 2026 aged 80; she led the 480-bed hospital."
+  },
+  {
+   "catBn": "বিজ্ঞান",
+   "catEn": "Science",
+   "qBn": "নাসার আর্টেমিস III-এর SLS রকেট কোন উৎক্ষেপণ কমপ্লেক্সে নেওয়া হয়?",
+   "qEn": "To which launch complex was NASA's Artemis III SLS rocket rolled out?",
+   "bn": [
+    "লঞ্চ কমপ্লেক্স 39B",
+    "লঞ্চ কমপ্লেক্স 39A",
+    "লঞ্চ কমপ্লেক্স 41",
+    "ভ্যান্ডেনবার্গ"
+   ],
+   "en": [
+    "Launch Complex 39B",
+    "Launch Complex 39A",
+    "Launch Complex 41",
+    "Vandenberg"
+   ],
+   "exp": "২৮ ডিসেম্বর ২০২৬ ফ্লোরিডার কেনেডি স্পেস সেন্টারে কোর স্টেজ ও দুটি সলিড রকেট বুস্টারসহ শর্ট স্ট্যাকটি 39B-তে নেওয়া হয় ট্যাংকিং পরীক্ষার জন্য।\nSource: NASA",
+   "expEn": "On 28 Dec 2026 the short stack was rolled to 39B at Kennedy Space Center for a tanking test."
+  },
+  {
+   "catBn": "বিজ্ঞান",
+   "catEn": "Science",
+   "qBn": "নাসার কিউরিওসিটি রোভার কত সল পূর্ণ করে মঙ্গলের পৃষ্ঠে সবচেয়ে দীর্ঘ মিশনের রেকর্ড গড়ে?",
+   "qEn": "At how many sols did NASA's Curiosity set the longest Mars surface mission record?",
+   "bn": [
+    "৫,১১২ সল",
+    "৫,১১১ সল",
+    "৪,১১২ সল",
+    "৬,১১২ সল"
+   ],
+   "en": [
+    "5,112 sols",
+    "5,111 sols",
+    "4,112 sols",
+    "6,112 sols"
+   ],
+   "exp": "২৩ ডিসেম্বর ২০২৬ কিউরিওসিটি অপারচুনিটির ৫,১১১ সলের রেকর্ড ছাড়িয়ে যায়; এক সল মানে মঙ্গলের এক দিন, ২৪ ঘণ্টা ৩৯ মিনিট।\nSource: NASA JPL via Universe Today",
+   "expEn": "On 23 Dec 2026 Curiosity passed Opportunity's 5,111 sols; one sol is a Martian day of 24 hours 39 minutes."
+  },
+  {
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "qBn": "২০২৬ বিশ্ব স্কোয়াশ দলগত চ্যাম্পিয়নশিপে ভারতের পুরুষ দল কোন পদক জেতে?",
+   "qEn": "Which medal did India men win at the 2026 World Squash Team Championships?",
+   "bn": [
+    "ব্রোঞ্জ",
+    "স্বর্ণ",
+    "রৌপ্য",
+    "কোনো পদক নয়"
+   ],
+   "en": [
+    "Bronze",
+    "Gold",
+    "Silver",
+    "No medal"
+   ],
+   "exp": "দক্ষিণ কোরিয়ার চংজুতে সেমিফাইনালে ফ্রান্সের কাছে ১–২ ব্যবধানে হারলেও ৫৯ বছরের ইতিহাসে প্রথম পদক পায় ভারত।\nSource: NDTV Sports / PTI reports",
+   "expEn": "India lost 1-2 to France in the Cheongju semi-final but won their first medal in the event's 59-year history."
   }
  ],
- "updated": "2026-12-31"
+ "updated": "2027-01-01"
 }
