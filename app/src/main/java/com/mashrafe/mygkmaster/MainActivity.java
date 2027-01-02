@@ -7095,7 +7095,10 @@ public class MainActivity extends Activity{
  // persisted once. The shared Backup engine writes silently every
  // night 9:00 pm Asia/Dhaka (alarm, app closed too, no
  // notification), on resume/pause, every 5 minutes while open, and
- // on Refresh — with checksum + temp/prev-file corruption guard.
+ // on Refresh — always overwriting the ONE file
+ // MyGKMaster-backup.json in place (no new/timestamp file, no
+ // per-backup delete), with two checksum slots inside that file
+ // (newest + previous good) as the corruption guard.
  final java.util.concurrent.atomic.AtomicBoolean backupWriting=
   new java.util.concurrent.atomic.AtomicBoolean(false);
  String backupFolderUri(){return sp().getString("backup_folder_uri","");}
@@ -7228,8 +7231,8 @@ public class MainActivity extends Activity{
   Runnable[] refreshStatus=new Runnable[1];
   refreshStatus[0]=()->{
    if(backupFolderUri().isEmpty())
-    status.setText(t("📁 Backup Folder বেছে নিন — File Manager বা Google Drive। একবার permission দিলেই প্রতিদিন রাত ৯:০০ pm (Asia/Dhaka) app বন্ধ থাকলেও silent Backup হবে (notification আসবে না), MyGKMaster-backup.json ওই folder-এ update হবে।",
-     "📁 Choose a backup folder — File Manager or Google Drive. Grant permission once and backup runs silently every night at 9:00 pm (Asia/Dhaka), even with the app closed (no notification), updating MyGKMaster-backup.json in that folder."));
+    status.setText(t("📁 Backup Folder বেছে নিন — File Manager বা Google Drive। একবার permission দিলেই প্রতিদিন রাত ৯:০০ pm (Asia/Dhaka) app বন্ধ থাকলেও silent Backup হবে (notification আসবে না), ওই folder-এ একটাই file MyGKMaster-backup.json বারবার overwrite হবে, নতুন file তৈরি হবে না।",
+     "📁 Choose a backup folder — File Manager or Google Drive. Grant permission once and backup runs silently every night at 9:00 pm (Asia/Dhaka), even with the app closed (no notification), overwriting the one file MyGKMaster-backup.json in that folder, never creating a new file."));
    else{
     long last=sp().getLong("backup_last_ms",0);
     long err=sp().getLong("backup_last_error_ms",0);
@@ -7439,6 +7442,6 @@ public class MainActivity extends Activity{
    else if(req==52&&data.getData()!=null){
     // Size-capped read: a huge/hostile file cannot OOM the restore.
     restoreJson(readAllCapped(
-     getContentResolver().openInputStream(data.getData()),5*1024*1024));}
+     getContentResolver().openInputStream(data.getData()),Backup.MAX_BYTES));}
   }catch(Exception e){toast(t("কাজটা হয়নি — আবার চেষ্টা করুন","Failed — try again"));}}
 }
