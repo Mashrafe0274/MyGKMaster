@@ -1,6 +1,6 @@
 {
- "version": 202701010936,
- "updated": "2027-01-01",
+ "version": 202701020843,
+ "updated": "2027-01-02",
  "questions": [
   {
    "catBn": "বাংলাদেশ",
@@ -982593,6 +982593,606 @@
    ],
    "exp": "দক্ষিণ কোরিয়ার চংজুতে সেমিফাইনালে ফ্রান্সের কাছে ১–২ ব্যবধানে হারলেও ৫৯ বছরের ইতিহাসে প্রথম পদক পায় ভারত।\nSource: NDTV Sports / PTI reports",
    "expEn": "India lost 1-2 to France in the Cheongju semi-final but won their first medal in the event's 59-year history."
+  },
+  {
+   "catBn": "গণিত",
+   "catEn": "Mathematics",
+   "qBn": "সম্ভাবনা তত্ত্বে অবদানের জন্য এস. আর. শ্রীনিবাস বরদান কোন সালে আবেল পুরস্কার পান?",
+   "qEn": "In which year did S. R. Srinivasa Varadhan win the Abel Prize for probability theory?",
+   "bn": [
+    "২০০৭",
+    "১৯৯৬",
+    "২০০৮",
+    "২০১০"
+   ],
+   "en": [
+    "2007",
+    "1996",
+    "2008",
+    "2010"
+   ],
+   "exp": "২ জানুয়ারি ১৯৪০ মাদ্রাজে (বর্তমান চেন্নাই) জন্ম নেওয়া বরদান large deviations-এর একীভূত তত্ত্ব তৈরির জন্য পুরস্কারটি পান।\nSource: Abel Prize / Britannica",
+   "expEn": "Born 2 Jan 1940 in Madras (now Chennai), Varadhan won for creating a unified theory of large deviations."
+  },
+  {
+   "catBn": "বিশ্ব ভূগোল",
+   "catEn": "World Geography",
+   "qBn": "১ জানুয়ারি ২০২৭ ফ্রান্সে প্রায় ৫ লাখ ৫০ হাজার ঘর বিদ্যুৎহীন করে কোন ঝড়?",
+   "qEn": "Which storm left about 550,000 homes without electricity in France on 1 Jan 2027?",
+   "bn": [
+    "এরিক (Éric)",
+    "কিয়ারা",
+    "ডেনিস",
+    "জর্জ"
+   ],
+   "en": [
+    "Eric (Éric)",
+    "Ciara",
+    "Dennis",
+    "Jorge"
+   ],
+   "exp": "দক্ষিণ-পশ্চিমের জিরোন্দ ও লাঁদে বৃষ্টি-বন্যার লাল সতর্কতা জারি হয়; পূর্ব, উত্তর ও উত্তর-পশ্চিম ফ্রান্স সবচেয়ে বেশি ক্ষতিগ্রস্ত হয়।\nSource: Al Jazeera / AFP / Enedis",
+   "expEn": "Red rain-flood warnings covered Gironde and Landes in the southwest; eastern, northern and northwestern France were worst hit."
+  },
+  {
+   "catBn": "কঠিন সাহিত্য",
+   "catEn": "Hard Literature",
+   "qBn": "গুজরাটি সাহিত্যিক ড. গুণবন্ত শাহ কোন সালে পদ্মশ্রী পান?",
+   "qEn": "In which year did Gujarati writer Dr Gunvant Shah receive the Padma Shri?",
+   "bn": [
+    "২০১৫",
+    "১৯৯৭",
+    "২০০৮",
+    "২০১৯"
+   ],
+   "en": [
+    "2015",
+    "1997",
+    "2008",
+    "2019"
+   ],
+   "exp": "ডিসেম্বর ২০২৬-এ ৮৯ বছর বয়সে ভদোদরায় তিনি মারা যান; সাহিত্য ও শিক্ষায় অবদানের জন্য ২০১৫ সালে ভারতের চতুর্থ সর্বোচ্চ বেসামরিক সম্মান পান।\nSource: AffairsCloud current affairs 1-2 Jan 2027",
+   "expEn": "He died in Vadodara in Dec 2026 aged 89; he received India's fourth-highest civilian honour in 2015 for literature and education."
+  },
+  {
+   "catBn": "English",
+   "catEn": "English",
+   "qBn": "চিত্রনাট্যকার ক্যারোলিন থম্পসন কোন ছবির জন্য Hugo Award জেতেন?",
+   "qEn": "For which film did screenwriter Caroline Thompson win a Hugo Award?",
+   "bn": [
+    "Edward Scissorhands",
+    "The Addams Family",
+    "The Nightmare Before Christmas",
+    "Black Beauty"
+   ],
+   "en": [
+    "Edward Scissorhands",
+    "The Addams Family",
+    "The Nightmare Before Christmas",
+    "Black Beauty"
+   ],
+   "exp": "তিনি ২৯ ডিসেম্বর ২০২৬ ক্যালিফোর্নিয়ায় ৭০ বছর বয়সে মারা যান; The Nightmare Before Christmas-এর চিত্রনাট্যও তাঁর লেখা।\nSource: Variety via Dutch Times",
+   "expEn": "She died on 29 Dec 2026 in California aged 70; she also wrote The Nightmare Before Christmas."
+  },
+  {
+   "catBn": "কঠিন বিজ্ঞান",
+   "catEn": "Hard Science",
+   "qBn": "জেমস ওয়েব টেলিস্কোপের নতুন পর্যবেক্ষণে কোন সুপারনোভা অবশেষের ভেতরের স্তর মিশে যাওয়ার প্রমাণ মেলে?",
+   "qEn": "Webb observations found evidence of merging inner layers in which supernova remnant?",
+   "bn": [
+    "ক্যাসিওপিয়া এ (Cas A)",
+    "ক্র্যাব নীহারিকা",
+    "টাইকো সুপারনোভা অবশেষ",
+    "কেপলার সুপারনোভা অবশেষ"
+   ],
+   "en": [
+    "Cassiopeia A (Cas A)",
+    "Crab Nebula",
+    "Tycho supernova remnant",
+    "Kepler supernova remnant"
+   ],
+   "exp": "Astrophysical Journal Letters-এ প্রকাশিত গবেষণায় এক অঞ্চলে সিলিকা ধুলা ও অন্য অঞ্চলে কার্বন ধুলার প্রাধান্য দেখা যায়।\nSource: NASA / TBS Science",
+   "expEn": "The study in The Astrophysical Journal Letters found silica dust dominating one region and carbon dust another."
+  },
+  {
+   "catBn": "বিজ্ঞান",
+   "catEn": "Science",
+   "qBn": "৩৫ দিন নীরবতার পর বিজ্ঞান তথ্য পাঠানো আবার শুরু করা ভয়েজার ১ পৃথিবী থেকে প্রায় কত দূরে?",
+   "qEn": "About how far from Earth is Voyager 1, which resumed science data after 35 days of silence?",
+   "bn": [
+    "২৫.৯ বিলিয়ন কিলোমিটার",
+    "১৫.৯ বিলিয়ন কিলোমিটার",
+    "২০.৯ বিলিয়ন কিলোমিটার",
+    "৩০.৯ বিলিয়ন কিলোমিটার"
+   ],
+   "en": [
+    "25.9 billion kilometres",
+    "15.9 billion kilometres",
+    "20.9 billion kilometres",
+    "30.9 billion kilometres"
+   ],
+   "exp": "১৪ নভেম্বর বিজ্ঞান তথ্য বন্ধ হওয়ার পর ১৯ ডিসেম্বর প্রথম তথ্য NASA-র JPL-এ পৌঁছায়; দূরত্ব এক আলোকদিনের কিছু বেশি।\nSource: NASA JPL reports 1 Jan 2027",
+   "expEn": "After science data stopped on 14 Nov, first readings reached NASA JPL on 19 Dec; the distance is just over one light-day."
+  },
+  {
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "qBn": "১ জানুয়ারি ২০২৭ বিগ ব্যাশে মেলবোর্ন রেনেগেডসকে ১ রানে হারায় কোন দল?",
+   "qEn": "Which team beat Melbourne Renegades by one run in the Big Bash on 1 Jan 2027?",
+   "bn": [
+    "সিডনি সিক্সার্স",
+    "অ্যাডিলেড স্ট্রাইকার্স",
+    "ব্রিসবেন হিট",
+    "হোবার্ট হারিকেনস"
+   ],
+   "en": [
+    "Sydney Sixers",
+    "Adelaide Strikers",
+    "Brisbane Heat",
+    "Hobart Hurricanes"
+   ],
+   "exp": "সিক্সার্সের ১৬৪/৫-এর জবাবে রেনেগেডস থামে ১৬৩/৯-এ; শেষ বলে ইয়র্কারে টম রজার্সকে বোল্ড করেন ক্রিস জর্ডান (৩/২৬)।\nSource: ESPNcricinfo / Cricket Australia",
+   "expEn": "Chasing Sixers' 164/5, Renegades finished 163/9; Chris Jordan (3/26) bowled Tom Rogers with a last-ball yorker."
+  },
+  {
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "qBn": "লিস্ট এ ক্রিকেটে পাকিস্তানি ব্যাটারের সর্বোচ্চ ইনিংস হিসেবে সায়েম আইয়ুব কত রান করেন?",
+   "qEn": "How many runs did Saim Ayub score as the highest List A innings by a Pakistan batter?",
+   "bn": [
+    "অপরাজিত ২৬৪",
+    "অপরাজিত ২১০",
+    "অপরাজিত ২৫০",
+    "২৭৭"
+   ],
+   "en": [
+    "264 not out",
+    "210 not out",
+    "250 not out",
+    "277"
+   ],
+   "exp": "১ জানুয়ারি ২০২৭ করাচিতে ১৪১ বলে ১৮ চার ও ২০ ছক্কায় তিনি ফখর জামানের অপরাজিত ২১০ ছাড়িয়ে যান; দল করে ৫৩৭/৪।\nSource: Dawn / ESPNcricinfo reports",
+   "expEn": "On 1 Jan 2027 in Karachi he hit 18 fours and 20 sixes off 141 balls, passing Fakhar Zaman's 210 not out; his team made 537/4."
+  },
+  {
+   "catBn": "প্রযুক্তি",
+   "catEn": "Technology",
+   "qBn": "১ জানুয়ারি ২০২৭ বেটা হিসেবে চালু Grok 5 মডেলের প্যারামিটার কত?",
+   "qEn": "How many parameters does the Grok 5 model launched in beta on 1 Jan 2027 have?",
+   "bn": [
+    "১.৮ ট্রিলিয়ন",
+    "০.৮ ট্রিলিয়ন",
+    "২.৬৬ ট্রিলিয়ন",
+    "৩.৬ ট্রিলিয়ন"
+   ],
+   "en": [
+    "1.8 trillion",
+    "0.8 trillion",
+    "2.66 trillion",
+    "3.6 trillion"
+   ],
+   "exp": "SpaceXSI জানায় মডেলটি ১০০ ট্রিলিয়ন টোকেনে ২ লাখ ২০ হাজার Nvidia GPU ব্যবহার করে ১১ দিনে প্রশিক্ষিত হয়।\nSource: SpaceXSI via Economic Times",
+   "expEn": "SpaceXSI said it was trained on 100 trillion tokens using 220,000 Nvidia GPUs in 11 days."
+  },
+  {
+   "catBn": "প্রযুক্তি",
+   "catEn": "Technology",
+   "qBn": "চীনের প্রথম সমন্বিত কৃত্রিম বুদ্ধিমত্তা আইনের খসড়ায় কয়টি ধারা আছে?",
+   "qEn": "How many articles are in China's first comprehensive draft artificial intelligence law?",
+   "bn": [
+    "৮১টি",
+    "৫১টি",
+    "৬১টি",
+    "১০১টি"
+   ],
+   "en": [
+    "81",
+    "51",
+    "61",
+    "101"
+   ],
+   "exp": "১ জানুয়ারি ২০২৭ প্রকাশিত খসড়ায় AI মানুষের নিয়ন্ত্রণে রাখা ও 'চরম ঝুঁকি' ঠেকানোর কথা বলা হয়; গুরুতর ক্ষেত্রে ব্যবস্থা বন্ধ বা ধ্বংসের নির্দেশ দেওয়া যেতে পারে।\nSource: AP via Geo TV / Business Times",
+   "expEn": "Published 1 Jan 2027, the draft requires human control and guarding against extreme risks; in serious cases a system may be shut down or destroyed."
+  },
+  {
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "qBn": "নববর্ষের আগে দুই দিনে রাশিয়া ও ইউক্রেন মোট কতজন যুদ্ধবন্দি বিনিময় করে?",
+   "qEn": "How many prisoners of war did Russia and Ukraine exchange over two days before New Year?",
+   "bn": [
+    "১,৪০০ জন",
+    "৭০০ জন",
+    "১,০০০ জন",
+    "৩,৪০০ জন"
+   ],
+   "en": [
+    "1,400",
+    "700",
+    "1,000",
+    "3,400"
+   ],
+   "exp": "৩০ ও ৩১ ডিসেম্বর প্রতিদিন দুই পক্ষের ৩৫০ জন করে মোট ১,৪০০ জন মুক্তি পান; যুক্তরাষ্ট্র ও সংযুক্ত আরব আমিরাত মধ্যস্থতা করে।\nSource: UAE Foreign Ministry via Dawn / The National",
+   "expEn": "On 30 and 31 Dec, 350 from each side per day made 1,400 in total, mediated by the US and UAE."
+  },
+  {
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "qBn": "১ জানুয়ারি ২০২৭ ভারত ও পাকিস্তান কততম বারের মতো পারমাণবিক স্থাপনার তালিকা বিনিময় করে?",
+   "qEn": "On 1 Jan 2027, for which consecutive time did India and Pakistan exchange nuclear installation lists?",
+   "bn": [
+    "৩৬তম",
+    "২৫তম",
+    "৩০তম",
+    "৪০তম"
+   ],
+   "en": [
+    "36th",
+    "25th",
+    "30th",
+    "40th"
+   ],
+   "exp": "১৯৮৮ সালের ৩১ ডিসেম্বর স্বাক্ষরিত ও ১৯৯১ সালে কার্যকর চুক্তি অনুযায়ী প্রতি ১ জানুয়ারি তালিকা বিনিময় হয়; প্রথমবার ১৯৯২ সালে।\nSource: India MEA via Hindu BusinessLine / PTI",
+   "expEn": "Under the pact signed 31 Dec 1988 and effective in 1991, lists are exchanged every 1 Jan; the first was in 1992."
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "EU-তে প্রথম জাতীয় বয়সসীমা হিসেবে ১ জানুয়ারি ২০২৭ গ্রিসে কত বছরের কম বয়সীদের সোশ্যাল মিডিয়া নিষেধ হয়?",
+   "qEn": "As the EU's first national age limit, Greece banned social media from 1 Jan 2027 for children under what age?",
+   "bn": [
+    "১৫ বছর",
+    "১৩ বছর",
+    "১৬ বছর",
+    "১৮ বছর"
+   ],
+   "en": [
+    "15 years",
+    "13 years",
+    "16 years",
+    "18 years"
+   ],
+   "exp": "দায়িত্ব প্ল্যাটফর্মগুলোর ওপর; ২০১৩ বা তার পরে জন্ম নেওয়া শিশুরা নিষেধাজ্ঞার আওতায় পড়ে, বাবা-মা বা শিশুদের জরিমানা নেই।\nSource: AP / Euronews reports",
+   "expEn": "Platforms bear responsibility; children born in 2013 or later are covered, with no fines for parents or children."
+  },
+  {
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "qBn": "যুক্তরাজ্যে ১ জানুয়ারি ২০২৭ থেকে কোন তারিখে বা তার পরে জন্ম নেওয়াদের কাছে তামাক বিক্রি নিষেধ?",
+   "qEn": "In the UK from 1 Jan 2027, tobacco sales are banned to people born on or after which date?",
+   "bn": [
+    "১ জানুয়ারি ২০০৯",
+    "১ জানুয়ারি ২০০৮",
+    "১ জানুয়ারি ২০১০",
+    "১ জানুয়ারি ২০১২"
+   ],
+   "en": [
+    "1 January 2009",
+    "1 January 2008",
+    "1 January 2010",
+    "1 January 2012"
+   ],
+   "exp": "Tobacco and Vapes Act অনুযায়ী ইউরোপে প্রথম এমন প্রজন্মভিত্তিক নিষেধাজ্ঞা কার্যকর হয়; ধূমপান নিজে অপরাধ করা হয়নি।\nSource: Reuters via The Straits Times",
+   "expEn": "Under the Tobacco and Vapes Act this first-in-Europe generational ban took effect; smoking itself was not criminalised."
+  },
+  {
+   "catBn": "কঠিন সাধারণ",
+   "catEn": "Hard General",
+   "qBn": "২০২৭ সালের প্রথমার্ধে লিথুয়ানিয়ার EU কাউন্সিল সভাপতিত্বের মূলমন্ত্র কোনটি?",
+   "qEn": "What is the motto of Lithuania's EU Council presidency in the first half of 2027?",
+   "bn": [
+    "Union in Action, Action in Union",
+    "Strength in Unity",
+    "United in Diversity",
+    "Europe in Action"
+   ],
+   "en": [
+    "Union in Action, Action in Union",
+    "Strength in Unity",
+    "United in Diversity",
+    "Europe in Action"
+   ],
+   "exp": "৯ ডিসেম্বর ২০২৬ ভিলনিয়াসে মূলমন্ত্রটি উন্মোচন করা হয়; প্রতিরক্ষা, ইউক্রেনে সমর্থন ও EU সম্প্রসারণ অগ্রাধিকারে থাকে।\nSource: Lithuanian EU Presidency programme reports",
+   "expEn": "The motto was unveiled in Vilnius on 9 Dec 2026; defence, support for Ukraine and EU enlargement are priorities."
+  },
+  {
+   "catBn": "বিশ্ব",
+   "catEn": "World",
+   "qBn": "১ জানুয়ারি ২০২৭ থেকে ছয় মাসের জন্য ইউরোপীয় ইউনিয়ন কাউন্সিলের সভাপতিত্ব নেয় কোন দেশ?",
+   "qEn": "Which country took the six-month EU Council presidency from 1 Jan 2027?",
+   "bn": [
+    "লিথুয়ানিয়া",
+    "গ্রিস",
+    "আয়ারল্যান্ড",
+    "পোল্যান্ড"
+   ],
+   "en": [
+    "Lithuania",
+    "Greece",
+    "Ireland",
+    "Poland"
+   ],
+   "exp": "আয়ারল্যান্ডের কাছ থেকে দায়িত্ব নিয়ে লিথুয়ানিয়া ৩০ জুন ২০২৭ পর্যন্ত সভাপতিত্ব করবে; এরপর গ্রিস। ২০১৩ সালের পর এটি লিথুয়ানিয়ার দ্বিতীয় সভাপতিত্ব।\nSource: Lithuanian EU Presidency reports",
+   "expEn": "Lithuania succeeded Ireland until 30 June 2027, then Greece follows; it is Lithuania's second presidency after 2013."
+  },
+  {
+   "catBn": "সাম্প্রতিক বিশ্ব",
+   "catEn": "Recent World",
+   "qBn": "জাতিসংঘের ইতিহাসে প্রথম নারী প্রধান হিসেবে ১ জানুয়ারি ২০২৭ তত্ত্বাবধায়ক মহাসচিব হন কে?",
+   "qEn": "Who became caretaker Secretary-General on 1 Jan 2027 as the first woman to lead the UN?",
+   "bn": [
+    "ক্যাথরিন পোলার্ড",
+    "আমিনা মোহাম্মদ",
+    "মিশেল ব্যাচেলেট",
+    "হেলেন ক্লার্ক"
+   ],
+   "en": [
+    "Catherine Pollard",
+    "Amina Mohammed",
+    "Michelle Bachelet",
+    "Helen Clark"
+   ],
+   "exp": "গায়ানার ক্যাথরিন পোলার্ড ২৮ ফেব্রুয়ারি ২০২৭ পর্যন্ত দায়িত্ব পালন করবেন; আন্তোনিও গুতেরেসের দশ বছরের মেয়াদ শেষ হয় ৩১ ডিসেম্বর ২০২৬।\nSource: UN General Assembly reports via Punch / Azernews",
+   "expEn": "Guyana's Catherine Pollard serves until 28 Feb 2027; Antonio Guterres's ten-year term ended 31 Dec 2026."
+  },
+  {
+   "catBn": "ইতিহাস",
+   "catEn": "History",
+   "qBn": "স্বাধীন বাংলাদেশের মানচিত্রখচিত প্রথম পতাকা কে উত্তোলন করেন?",
+   "qEn": "Who hoisted the first map-emblazoned flag of independent Bangladesh?",
+   "bn": [
+    "আ স ম আবদুর রব",
+    "নূরে আলম সিদ্দিকী",
+    "শাজাহান সিরাজ",
+    "আব্দুল কুদ্দুস মাখন"
+   ],
+   "en": [
+    "ASM Abdur Rab",
+    "Nure Alam Siddiqui",
+    "Shahjahan Siraj",
+    "Abdul Quddus Makhan"
+   ],
+   "exp": "২ মার্চ ১৯৭১ ঢাকা বিশ্ববিদ্যালয়ের বটতলায় তিনি পতাকা উত্তোলন করেন; ১৯৪৫ সালের ২ জানুয়ারি জন্ম নেওয়া আবদুর রব মারা যান ২৪ ডিসেম্বর ২০২৬।\nSource: Daily New Nation / BSS reports",
+   "expEn": "He hoisted it at Dhaka University's Battala on 2 Mar 1971; born 2 Jan 1945, Abdur Rab died on 24 Dec 2026."
+  },
+  {
+   "catBn": "সাহিত্য",
+   "catEn": "Literature",
+   "qBn": "কবি আহসান হাবীব কোন সালে জন্মগ্রহণ করেন?",
+   "qEn": "In which year was poet Ahsan Habib born?",
+   "bn": [
+    "১৯১৭",
+    "১৯০৭",
+    "১৯২৭",
+    "১৯৩৭"
+   ],
+   "en": [
+    "1917",
+    "1907",
+    "1927",
+    "1937"
+   ],
+   "exp": "আহসান হাবীব ও শওকত ওসমান দুজনেই জন্মেছিলেন ২ জানুয়ারি ১৯১৭; ২ জানুয়ারি ২০২৭ দুজনেরই ১১০তম জন্মবার্ষিকী।\nSource: Bangladesh press reports 2 Jan 2027",
+   "expEn": "Ahsan Habib and Shawkat Osman were both born on 2 Jan 1917; 2 Jan 2027 was their 110th birth anniversary."
+  },
+  {
+   "catBn": "বাংলা",
+   "catEn": "Bangla Language",
+   "qBn": "কথাসাহিত্যিক শওকত ওসমানের প্রকৃত নাম কী?",
+   "qEn": "What was fiction writer Shawkat Osman's real name?",
+   "bn": [
+    "শেখ আজিজুর রহমান",
+    "আহসান হাবীব",
+    "সৈয়দ ওয়ালীউল্লাহ",
+    "শেখ মুজিবুর রহমান"
+   ],
+   "en": [
+    "Sheikh Azizur Rahman",
+    "Ahsan Habib",
+    "Syed Waliullah",
+    "Sheikh Mujibur Rahman"
+   ],
+   "exp": "১৯১৭ সালের ২ জানুয়ারি হুগলির সবলসিংহপুরে জন্ম নেওয়া শওকত ওসমানের ১১০তম জন্মবার্ষিকী ২ জানুয়ারি ২০২৭; তিনি মারা যান ১৪ মে ১৯৯৮।\nSource: BSS / NTV",
+   "expEn": "Born 2 Jan 1917 in Hooghly's Sabalsinghapur, Shawkat Osman's 110th birth anniversary was 2 Jan 2027; he died 14 May 1998."
+  },
+  {
+   "catBn": "সাধারণ",
+   "catEn": "General",
+   "qBn": "বাংলাদেশে জাতীয় সমাজসেবা দিবস কোন তারিখে পালিত হয়?",
+   "qEn": "On which date is National Social Service Day observed in Bangladesh?",
+   "bn": [
+    "২ জানুয়ারি",
+    "১ জানুয়ারি",
+    "১০ ডিসেম্বর",
+    "২১ ফেব্রুয়ারি"
+   ],
+   "en": [
+    "2 January",
+    "1 January",
+    "10 December",
+    "21 February"
+   ],
+   "exp": "প্রতি বছর ২ জানুয়ারি জাতীয় সমাজসেবা দিবস পালিত হয়; ২০২৭ সালেও দিনটি শনিবার পড়ে।\nSource: Bangladesh press reports 2 Jan 2027",
+   "expEn": "National Social Service Day is observed every year on 2 January; in 2027 it fell on Saturday."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "১ জানুয়ারি ২০২৭ সংঘর্ষের পর কোন জেলায় অনির্দিষ্টকালের জন্য ১৪৪ ধারা জারি হয়?",
+   "qEn": "After clashes on 1 Jan 2027, in which district was Section 144 imposed indefinitely?",
+   "bn": [
+    "গোপালগঞ্জ",
+    "খুলনা",
+    "যশোর",
+    "নারাইল"
+   ],
+   "en": [
+    "Gopalganj",
+    "Khulna",
+    "Jashore",
+    "Narail"
+   ],
+   "exp": "টুঙ্গিপাড়ায় সংঘর্ষে অন্তত ৬ জন নিহত ও ২০ জন আহত হওয়ার খবরের পর জেলাজুড়ে ১৪৪ ধারা জারি হয়।\nSource: Reuters / The Hindu",
+   "expEn": "After clashes in Tungipara left at least six dead and 20 injured, Section 144 was imposed across the district."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "৩০ ডিসেম্বর ২০২৬ IMF-এর BPM6 হিসাবে বাংলাদেশের বৈদেশিক মুদ্রার রিজার্ভ কত ছিল?",
+   "qEn": "What were Bangladesh's foreign exchange reserves under IMF BPM6 on 30 Dec 2026?",
+   "bn": [
+    "২৮.৬৪ বিলিয়ন ডলার",
+    "২৯.২৬ বিলিয়ন ডলার",
+    "৩২.৯১ বিলিয়ন ডলার",
+    "৩৩.৭৩ বিলিয়ন ডলার"
+   ],
+   "en": [
+    "28.64 billion dollars",
+    "29.26 billion dollars",
+    "32.91 billion dollars",
+    "33.73 billion dollars"
+   ],
+   "exp": "বাংলাদেশ ব্যাংকের তথ্যে ৩০ ডিসেম্বর মোট রিজার্ভ ছিল ৩৩.৭৩ বিলিয়ন ডলার, BPM6 হিসাবে ২৮.৬৪ বিলিয়ন ডলার।\nSource: Bangladesh Bank data via bdnews24",
+   "expEn": "Bangladesh Bank data put gross reserves at 33.73 billion dollars on 30 Dec, or 28.64 billion under BPM6."
+  },
+  {
+   "catBn": "খেলা",
+   "catEn": "Sports",
+   "qBn": "ডি থ্রি টি-টোয়েন্টি ট্রফিতে সিটিজেনস ব্যাংকের বিপক্ষে ওয়ালটনের হয়ে ২৯ বলে ৫৯ রান করেন কে?",
+   "qEn": "Who scored 59 off 29 balls for Walton against Citizens Bank in the D3 T20 Trophy?",
+   "bn": [
+    "হাবিবুর রহমান সোহান",
+    "লিটন দাস",
+    "নাঈম শেখ",
+    "রনি তালুকদার"
+   ],
+   "en": [
+    "Habibur Rahman Sohan",
+    "Liton Das",
+    "Naim Sheikh",
+    "Rony Talukdar"
+   ],
+   "exp": "১ জানুয়ারি ২০২৭ মিরপুরে সিটিজেনসের ১৪৬/৭-এর জবাবে ওয়ালটন ১৬.১ ওভারে ৫ উইকেটে জিতে প্লে-অফ নিশ্চিত করে; লিটন দাস করেন ৪২।\nSource: Risingbd / Channel i",
+   "expEn": "On 1 Jan 2027 at Mirpur Walton chased Citizens' 146/7 in 16.1 overs by 5 wickets to reach the playoffs; Liton Das scored 42."
+  },
+  {
+   "catBn": "ইসলাম",
+   "catEn": "Islam",
+   "qBn": "২০২৭ সালের বিশ্ব ইজতেমা কততম আসর?",
+   "qEn": "Which edition is the 2027 Biswa Ijtema?",
+   "bn": [
+    "৫৯তম",
+    "৫৭তম",
+    "৫৮তম",
+    "৬০তম"
+   ],
+   "en": [
+    "59th",
+    "57th",
+    "58th",
+    "60th"
+   ],
+   "exp": "টঙ্গীতে প্রথম পর্ব ৮–১০ জানুয়ারি ও দ্বিতীয় পর্ব ১৫–১৭ জানুয়ারি ২০২৭; প্রথম পর্বে ৮–১০ লাখ মুসল্লির প্রত্যাশা জানানো হয় ১ জানুয়ারি।\nSource: Dhaka Tribune / UNB",
+   "expEn": "The first phase in Tongi is 8-10 Jan and the second 15-17 Jan 2027; 800,000 to 1 million devotees were expected in phase one."
+  },
+  {
+   "catBn": "বাংলাদেশ",
+   "catEn": "Bangladesh",
+   "qBn": "প্রজনন মৌসুমে সুন্দরবনে কাঁকড়া ধরার দুই মাসের নিষেধাজ্ঞা ২০২৭ সালে কবে পর্যন্ত থাকে?",
+   "qEn": "Until when does the two-month Sundarbans crab-harvesting ban run in 2027?",
+   "bn": [
+    "২৮ ফেব্রুয়ারি",
+    "৩১ জানুয়ারি",
+    "৩১ মার্চ",
+    "৩০ এপ্রিল"
+   ],
+   "en": [
+    "28 February",
+    "31 January",
+    "31 March",
+    "30 April"
+   ],
+   "exp": "১ জানুয়ারি থেকে ২৮ ফেব্রুয়ারি পর্যন্ত সুন্দরবনের নদী-খালে কাঁকড়া ধরা, মজুত, বিক্রি ও পরিবহন নিষেধ থাকে।\nSource: Forest Department via BSS / TBS",
+   "expEn": "From 1 Jan to 28 Feb catching, storing, selling and transporting crabs in Sundarbans rivers and canals is prohibited."
+  },
+  {
+   "catBn": "ICT",
+   "catEn": "ICT",
+   "qBn": "বাংলাদেশে অবৈধ মোবাইল হ্যান্ডসেট ঠেকাতে BTRC-র NEIR-এর পূর্ণরূপ কোনটি?",
+   "qEn": "What is the full form of BTRC's NEIR to curb illegal mobile handsets in Bangladesh?",
+   "bn": [
+    "National Equipment Identity Register",
+    "National Electronic IMEI Record",
+    "Network Equipment Information Registry",
+    "National Equipment Internet Register"
+   ],
+   "en": [
+    "National Equipment Identity Register",
+    "National Electronic IMEI Record",
+    "Network Equipment Information Registry",
+    "National Equipment Internet Register"
+   ],
+   "exp": "NEIR দুই ধাপে চালুর পরিকল্পনা জানানো হয় ১ জানুয়ারি ২০২৭ থেকে; প্রথম ধাপে নেটওয়ার্কে সক্রিয় হ্যান্ডসেট স্বয়ংক্রিয়ভাবে নিবন্ধিত হবে, ডি-রেজিস্ট্রেশন দ্বিতীয় ধাপে।\nSource: BTRC plan via BSS / Financial Express",
+   "expEn": "NEIR was planned in two phases from 1 Jan 2027; active handsets auto-register in phase one, de-registration comes in phase two."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "১ জানুয়ারি ২০২৭ থেকে কার্যকর বাংলাদেশ ব্যাংকের নির্দেশনায় ব্যাংক লকারে কোনটি রাখা নিষেধ?",
+   "qEn": "Under Bangladesh Bank guidelines effective 1 Jan 2027, which item is prohibited in a bank locker?",
+   "bn": [
+    "নগদ টাকা",
+    "সোনার গয়না",
+    "জমির দলিল",
+    "গুরুত্বপূর্ণ কাগজপত্র"
+   ],
+   "en": [
+    "Cash",
+    "Gold jewellery",
+    "Land deed",
+    "Important documents"
+   ],
+   "exp": "গয়না, মূল্যবান জিনিস ও গুরুত্বপূর্ণ দলিল রাখা যাবে; নগদ ও বৈদেশিক মুদ্রা, আগ্নেয়াস্ত্র, বিস্ফোরক, মাদক, পচনশীল ও তেজস্ক্রিয় বস্তু নিষেধ।\nSource: Bangladesh Bank guidelines via The Bangladesh Standard",
+   "expEn": "Jewellery, valuables and documents may be kept; cash, foreign currency, firearms, explosives, drugs, perishables and radioactive items are banned."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "১ জানুয়ারি ২০২৭ থেকে আন্তঃনগর ট্রেনের অগ্রিম টিকিট সর্বোচ্চ কত দিন আগে কেনা যায়?",
+   "qEn": "From 1 Jan 2027, how many days in advance can intercity train tickets be bought at most?",
+   "bn": [
+    "৭ দিন",
+    "৫ দিন",
+    "১০ দিন",
+    "১৪ দিন"
+   ],
+   "en": [
+    "7 days",
+    "5 days",
+    "10 days",
+    "14 days"
+   ],
+   "exp": "আগের ১০ দিনের বদলে ১ জানুয়ারি ২০২৭ থেকে ৭ দিন আগে টিকিট মেলে; স্ট্যান্ডিং টিকিটে নির্দিষ্ট কোচ নম্বরও বাধ্যতামূলক হয়।\nSource: Bangladesh Railway via Ittefaq",
+   "expEn": "From 1 Jan 2027 tickets open 7 days ahead instead of 10; standing tickets must also name a specific coach."
+  },
+  {
+   "catBn": "সাম্প্রতিক বাংলাদেশ",
+   "catEn": "Recent Bangladesh",
+   "qBn": "প্রথম এইচএসসি ও সমমানের সম্পূরক পরীক্ষায় পাসের হার কত ছিল?",
+   "qEn": "What was the pass rate in the first HSC and equivalent supplementary examination?",
+   "bn": [
+    "৬৫.৪৭ শতাংশ",
+    "৫২.১২ শতাংশ",
+    "৭২.৬৭ শতাংশ",
+    "৭৯.৮৪ শতাংশ"
+   ],
+   "en": [
+    "65.47 percent",
+    "52.12 percent",
+    "72.67 percent",
+    "79.84 percent"
+   ],
+   "exp": "৩১ ডিসেম্বর ২০২৬ ফল প্রকাশ হয়; ৩ লাখ ৫৪ হাজার ১১৮ পরীক্ষার্থীর মধ্যে ২ লাখ ৩১ হাজার ৮২৯ জন উত্তীর্ণ হন, নতুন জিপিএ-৫ পান ২৩ জন।\nSource: Jugantor / Education Ministry reports",
+   "expEn": "The result was published on 31 Dec 2026; 231,829 of 354,118 candidates passed and 23 newly earned GPA-5."
   }
  ]
 }
