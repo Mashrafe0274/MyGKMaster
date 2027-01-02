@@ -6780,7 +6780,7 @@ public class MainActivity extends Activity{
    t("🎯 গ্রেড ১০–২০ চাকরির MCQ প্রস্তুতি — হোম, আপডেট, পরীক্ষা (MCQসহ), পরিসংখ্যান, প্রোফাইল","🎯 Grade 10–20 job MCQ preparation — Home, Update, Exam (incl. MCQ), Stats, Profile"),
    t("🆕 Settings-এ নতুন কী যোগ হলো — সব/প্রশ্ন/Daily/Feature tab, date অনুযায়ী source card, tap করলে category detail","🆕 What Was Added in Settings — All/Questions/Daily/Feature tabs, date-wise source cards, tap for category detail"),
    t("👤 উপরে Profile icon (নিচের menu-তেও আছে)","👤 Profile icon on top (also in the bottom menu)"),
-   t("📱 Developer Info-তে আমার অন্য ৮টি App — logo, নাম ও ছোট lineসহ serial অনুযায়ী; Open Now/Play Now চাপলেই GitHub-এর latest download খুলবে","📱 Developer Info shows my other 8 apps in serial order with logo, name and a short line; Open Now/Play Now opens the latest GitHub download")};
+   t("📱 Developer Info-তে আমার অন্য ৯টি App দুই column-এ — logo, নাম ও বাংলায় ছোট বর্ণনাসহ serial অনুযায়ী; Open Now/Play Now চাপলেই GitHub-এর latest download খুলবে","📱 Developer Info shows my other 9 apps in two columns in serial order with logo, name and a short description; Open Now/Play Now opens the latest GitHub download")};
   for(String x:f)s.append(x).append("\n\n");
   info(t("🌟 সব Feature","🌟 All Features"),s.toString().trim());}
  void openPromo(String url){try{
@@ -6855,26 +6855,29 @@ public class MainActivity extends Activity{
   TextView promoSub=tv(t("Serial অনুযায়ী — button চাপলেই latest download খুলবে",
    "In serial order — tap a button for the latest download"),12.5f,MUTED);
   promoSub.setGravity(Gravity.CENTER);promoSub.setPadding(0,0,0,dp(4));b.addView(promoSub);
-  promoRow(b,promoCard("1","My Strength Builder","You are stronger than the urge.",
+  promoRow(b,promoCard("1","My Strength Builder",t("খারাপ অভ্যাস ছাড়তে নিজেকে শক্ত রাখার app","An app to stay strong and quit bad habits"),
    "Open Now",R.drawable.promo_strength_builder,
-   "https://github.com/Mashrafe0274/my-strength-builder-updates/releases/latest/download/My-Strength-Builder.apk",false),promoCard("2","My Step Counter","Walk daily, stay healthy.",
+   "https://github.com/Mashrafe0274/my-strength-builder-updates/releases/latest/download/My-Strength-Builder.apk",false),promoCard("2","My Step Counter",t("প্রতিদিনের হাঁটা ও স্বাস্থ্য হিসাবের app","Daily walking and health tracking app"),
    "Open Now",R.drawable.promo_step_counter,
    "https://github.com/Mashrafe0274/MyStepCounter/releases/latest/download/MyStepCounter.apk",false));
-  promoRow(b,promoCard("3","My Expense","Track easily, spend wisely.",
+  promoRow(b,promoCard("3","My Expense",t("আয়-খরচ ও সঞ্চয় হিসাব রাখার app","Income, expense and savings tracker app"),
    "Open Now",R.drawable.promo_expense,
-   "https://github.com/Mashrafe0274/MyExpense/releases/latest/download/MyExpense.apk",false),promoCard("4","My Social Tracker","All your social followers in one place.",
+   "https://github.com/Mashrafe0274/MyExpense/releases/latest/download/MyExpense.apk",false),promoCard("4","My Social Tracker",t("সব social follower এক জায়গায় দেখার app","All your social followers in one place"),
    "Open Now",R.drawable.promo_social_tracker,
    "https://github.com/Mashrafe0274/MySocialTracker/releases/latest/download/MySocialTracker.apk",false));
-  promoRow(b,promoCard("5","My Gaming App","Play, win, level up.",
+  promoRow(b,promoCard("5","My Gaming App",t("মজার offline game খেলার app","Fun offline games in one app"),
    "Play Now",R.drawable.promo_gaming_app,
-   "https://github.com/Mashrafe0274/MyGamingApp/releases/latest/download/MyGamingApp.apk",true),promoCard("7","My Weather App","Weather, alerts and disasters.",
+   "https://github.com/Mashrafe0274/MyGamingApp/releases/latest/download/MyGamingApp.apk",true),promoCard("7","My Weather App",t("আবহাওয়া, সতর্কতা ও দুর্যোগের খবর জানার app","Weather, alerts and disaster news app"),
    "Open Now",R.drawable.promo_weather_app,
    "https://github.com/Mashrafe0274/MyWeatherApp/releases/latest/download/MyWeatherApp.apk",false));
-  promoRow(b,promoCard("8","My Calculator Pro","Fast, exact, professional.",
+  promoRow(b,promoCard("8","My Calculator Pro",t("হিসাব ও নানা দরকারি tool-এর app","Calculator and many useful tools in one app"),
    "Open Now",R.drawable.promo_calculator_pro,
-   "https://github.com/Mashrafe0274/MyCalculatorPro/releases/latest/download/MyCalculatorPro.apk",false),promoCard("9","My Ramadan","Sehri, Iftar, Quran and dua.",
+   "https://github.com/Mashrafe0274/MyCalculatorPro/releases/latest/download/MyCalculatorPro.apk",false),promoCard("9","My Ramadan",t("সেহরি-ইফতার, নামাজ, কুরআন ও দোয়ার app","Sehri, Iftar, prayer, Quran and dua app"),
    "Open Now",R.drawable.promo_ramadan,
    "https://github.com/Mashrafe0274/MyRamadan/releases/latest/download/MyRamadan.apk",false));
+  promoRow(b,promoCard("10","My Show Downloader",t("show-এর episode সহজে download করার app","Download show episodes easily"),
+   "Open Now",R.drawable.promo_show_downloader,
+   "https://github.com/Mashrafe0274/MyDownloader/releases/latest/download/MyDownloader.apk",false),null);
   Dialog d=dialog(b);addBtn(b,t("বন্ধ করুন","Close"),true,d::dismiss);d.show();}
  void bugReport(){String body=t("আসসালামু আলাইকুম,\n\nBug-টা কী: \nকোন screen-এ: \n\n---\nApp: My GK Master v",
    "Assalamu alaikum,\n\nBug: \nScreen: \n\n---\nApp: My GK Master v")+UpdateChecker.currentVersion(this);
